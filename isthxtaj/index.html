@@ -26,8 +26,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,9,16,.85);backdrop-fi
 .btn.sm{padding:9px 18px;font-size:14px}
 .hero{position:relative;overflow:hidden;padding:110px 0 120px;text-align:center}
 .hero:before{content:"";position:absolute;inset:-40% -20% auto;height:140%;background:radial-gradient(closest-side,rgba(160,132,183,.35),transparent 70%);filter:blur(10px)}
-.bars{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:flex-end;gap:5px;justify-content:center;opacity:.35}
-.bars span{width:6px;height:8%;background:linear-gradient(var(--p2),var(--p));border-radius:3px;transition:height .12s ease-out}
+.bars{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:flex-end;gap:9px;justify-content:center;opacity:.35}
+.bars span{width:12px;height:8%;background:linear-gradient(var(--p2),var(--p));border-radius:3px;transition:height .12s ease-out}
 .bars.idle span{transition:height .6s ease}
 @keyframes eq{0%,100%{height:15%}50%{height:90%}}
 .hero .inner{position:relative}
@@ -44,7 +44,11 @@ section{padding:90px 0}
 h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
 .lead{color:var(--m);max-width:600px}
 .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:36px}
-.tracks iframe{width:100%;height:152px;border:0;border-radius:14px;background:var(--card)}
+.tracks iframe{width:100%;height:175px;border:0;border-radius:14px;background:var(--card)}
+.sc{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sc iframe{width:100%;height:450px;border:0;display:block}
+.hide{display:none!important}
+.hint{font-size:12.5px;color:var(--m)}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:36px}
 .lists .card{padding:0;overflow:hidden}
 .lists h3{padding:18px 20px 0}
@@ -110,7 +114,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <header><div class="wrap nav">
   <a class="logo" href="#top"><img src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="">isthxtaj?</a>
-  <nav class="links"><a href="#music">Music</a><a href="#credits">Credits</a><a href="#services">Services</a><a href="#youtube">YouTube</a><a href="https://www.youtube.com/@isthata.j." target="_blank" rel="noopener">Type Beats</a></nav>
+  <nav class="links"><a href="#music">Music</a><a href="#soundcloud">SoundCloud</a><a href="#credits">Credits</a><a href="#services">Services</a><a href="#youtube">YouTube</a><a href="https://www.youtube.com/@isthata.j." target="_blank" rel="noopener">Type Beats</a></nav>
   <a class="btn sm" href="#book">Book a Session</a>
 </div></header>
 
@@ -138,16 +142,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="music"><div class="wrap">
   <div class="eyebrow">Releases</div>
   <h2>Latest music</h2>
-  <p class="lead">Tap play on any track. Or press play on the player at the bottom; it keeps going while you look around.</p>
+  <p class="lead">Tap play on any track, or use the preview player at the bottom.</p>
   <div class="tracks">
-    <iframe loading="lazy" src="https://open.spotify.com/embed/track/6fOusmnUHf7QsUAaqDJ93u?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="spacecreator"></iframe>
-    <iframe loading="lazy" src="https://open.spotify.com/embed/track/7EsOKbujNv8k58MazShR87?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="onetwentysix"></iframe>
-    <iframe loading="lazy" src="https://open.spotify.com/embed/track/5SZf19eAFf91clk3IxmAFy?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="bubbles"></iframe>
-    <iframe loading="lazy" src="https://open.spotify.com/embed/track/4JGX4fXjqLzpWlX5HjrH0o?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="just a test"></iframe>
+    <iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/song/spacecreator/6783022407" title="spacecreator"></iframe>
+    <iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/song/onetwentysix/1876068965" title="onetwentysix"></iframe>
+    <iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/song/bubbles/1887275185" title="bubbles"></iframe>
+    <iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/song/just-a-test/1855176726" title="just a test"></iframe>
   </div>
 </div></section>
 
-<section id="credits" style="background:var(--bg2)"><div class="wrap">
+<section id="soundcloud" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow">Listen</div>
+  <h2>On SoundCloud</h2>
+  <p class="lead">Beats, loosies and works in progress, straight from the studio.</p>
+  <div class="sc"><iframe loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/isthatreallyaj&amp;color=%23a084b7&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;visual=false" title="isthxtaj? on SoundCloud"></iframe></div>
+  <div class="yt">
+    <a href="https://www.soundcloud.com/isthatreallyaj" target="_blank" rel="noopener"><div class="card"><h3>isthxtaj?</h3><small>Follow on SoundCloud &rarr;</small></div></a>
+  </div>
+</div></section>
+
+<section id="credits"><div class="wrap">
   <div class="eyebrow">Credits</div>
   <h2>Produced &amp; mixed by isthxtaj?</h2>
   <p class="lead">Two running playlists of the records he's worked on.</p>
@@ -159,19 +173,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="services"><div class="wrap">
+<section id="services" style="background:var(--bg2)"><div class="wrap">
   <div class="eyebrow">Services</div>
   <h2>What you can book</h2>
   <div class="services">
     <div class="card"><h3>Studio Session</h3><p>Record with isthxtaj? running the session.</p><div class="price">Rate: set by isthxtaj?</div></div>
     <div class="card"><h3>Mixing</h3><p>Send your stems and get your record mixed.</p><div class="price">Rate: set by isthxtaj?</div></div>
-    <div class="card"><h3>Production</h3><p>A custom beat built for your record.</p><div class="price">Rate: set by isthxtaj?</div></div>
-    <div class="card"><h3>YouTube</h3><p>Mixing tutorials and track breakdowns on the main channel.</p><div class="price"><a href="https://www.youtube.com/@isthxtaj" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div></div>
-    <div class="card"><h3>Type Beats</h3><p>Ready-made beats on the type beats channel.</p><div class="price"><a href="https://www.youtube.com/@isthata.j." target="_blank" rel="noopener">Browse beats &rarr;</a></div></div>
+    <div class="card"><h3>Production</h3><p>A custom beat tailored to your liking.</p><div class="price">Rate: set by isthxtaj?</div></div>
+    <div class="card"><h3>YouTube</h3><p>Check out mixing tutorials, track breakdowns, and music videos on the main channel.</p><div class="price"><a href="https://www.youtube.com/@isthxtaj" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div></div>
+    <div class="card"><h3>Type Beats</h3><p>Hundreds of ready-made beats to choose from.</p><div class="price"><a href="https://www.youtube.com/@isthata.j." target="_blank" rel="noopener">Browse beats &rarr;</a></div></div>
   </div>
 </div></section>
 
-<section id="youtube" style="background:var(--bg2)"><div class="wrap">
+<section id="youtube"><div class="wrap">
   <div class="eyebrow">Watch</div>
   <h2>On YouTube</h2>
   <img class="banner" src="https://i1.sndcdn.com/visuals-000585446055-0oggZa-t2480x520.jpg" alt="isthxtaj? banner" loading="lazy">
@@ -185,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<section id="book"><div class="wrap">
+<section id="book" style="background:var(--bg2)"><div class="wrap">
   <div class="eyebrow">Booking</div>
   <h2>Book a studio session</h2>
   <p class="lead">Pick what you need and when. You'll get a confirmation once your time is locked in.</p>
@@ -201,9 +215,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div></div>
     <div class="card">
       <form id="bf">
-        <label>Session type<select required><option value="">Choose one</option><option>Studio session</option><option>Mixing</option><option>Production / custom beat</option><option>Not sure yet</option></select></label>
-        <div class="row"><label>Date<input type="date" required></label><label>Start time<input type="time" required></label></div>
-        <div class="row"><label>Length<select><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4+ hours</option></select></label><label>Artist name<input placeholder="Your artist name"></label></div>
+        <label>Session type<select id="stype" required><option value="">Choose one</option><option>Studio session</option><option>Mixing</option><option>Production / custom beat</option><option>Not sure yet</option></select></label>
+        <label id="mixw" class="hide">Mixing type<select id="mtype"><option value="person">In person (sit in on the mix)</option><option value="deadline">Deadline (send stems, mixed by a date)</option></select></label>
+        <div id="sched"><div class="row"><label>Date<input type="date" id="sdate" required></label><label>Start time<select id="stime" required><option value="">Pick a date first</option></select></label></div>
+        <p class="hint" style="margin-top:8px">Available Mon&ndash;Fri 8&ndash;11 PM, Sat &amp; Sun 10 AM&ndash;11 PM.</p></div>
+        <label id="dlw" class="hide">Deadline date<input type="date" id="dl"></label>
+        <div class="row"><label id="lenw">Length<select id="slen"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4+ hours</option></select></label><label>Artist name<input placeholder="Your artist name"></label></div>
         <div class="row"><label>Your name<input required placeholder="Full name"></label><label>Phone or email<input required placeholder="How to reach you"></label></div>
         <label>Project details<textarea placeholder="What are you working on? Links to references or demos help."></textarea></label>
         <button class="btn" type="submit">Request Booking</button>
@@ -226,8 +243,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <audio id="au" crossorigin="anonymous" preload="none"></audio>
 
 <script>
-const b=document.querySelector('.bars'),bars=[];for(let i=0;i<48;i++){const s=document.createElement('span');b.appendChild(s);bars.push(s)}
+const b=document.querySelector('.bars'),bars=[];for(let i=0;i<26;i++){const s=document.createElement('span');b.appendChild(s);bars.push(s)}
 document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+// Booking rules: Mon-Fri 8-11 PM, Sat & Sun 10 AM-11 PM. Mixing can be in person or by deadline.
+(function(){
+  const $=id=>document.getElementById(id),st=$('stype'),mt=$('mtype'),sd=$('sdate'),tm=$('stime'),ln=$('slen'),dl=$('dl');
+  const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const today=new Date();sd.min=iso(today);const tm1=new Date(today);tm1.setDate(tm1.getDate()+1);dl.min=iso(tm1);
+  const fmt=h=>{const H=Math.floor(h),m=h%1?'30':'00';return((H+11)%12+1)+':'+m+(H<12?' AM':' PM')};
+  function hours(){if(!sd.value)return null;const d=new Date(sd.value+'T12:00').getDay();return d===0||d===6?[10,23]:[20,23]}
+  function times(){const r=hours(),keep=tm.value;tm.innerHTML='';
+    if(!r){tm.innerHTML='<option value="">Pick a date first</option>';fitLen();return}
+    tm.add(new Option('Choose a time',''));for(let h=r[0];h<=r[1]-1;h+=.5)tm.add(new Option(fmt(h),h));
+    if([...tm.options].some(o=>o.value===keep))tm.value=keep;fitLen()}
+  function fitLen(){const r=hours(),start=tm.value!==''?+tm.value:(r?r[0]:null),max=r&&start!==null?r[1]-start:4;
+    [...ln.options].forEach(o=>{o.disabled=+o.value>max;o.hidden=o.disabled});
+    if(ln.selectedOptions[0].disabled)ln.value='1'}
+  function mode(){const mix=st.value==='Mixing',dead=mix&&mt.value==='deadline';
+    $('mixw').classList.toggle('hide',!mix);$('sched').classList.toggle('hide',dead);$('lenw').classList.toggle('hide',dead);$('dlw').classList.toggle('hide',!dead);
+    sd.required=tm.required=!dead;dl.required=dead}
+  sd.addEventListener('change',times);tm.addEventListener('change',fitLen);st.addEventListener('change',mode);mt.addEventListener('change',mode);
+  sd.addEventListener('input',times);mode()})();
 // Bottom player: Apple Music previews, plays the next song when one ends, then loops.
 // The bars read the real audio (Web Audio analyser), so they move with the music.
 const tracks=[
@@ -250,7 +286,7 @@ fetch('https://itunes.apple.com/lookup?id=1854192834&entity=song&limit=50').then
   if(au.paused&&!au.currentTime)au.src=tracks[qi].src;show()}).catch(()=>{});
 load();
 function ensureAudio(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  ctx=new C();an=ctx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.78;freq=new Uint8Array(an.frequencyBinCount);
+  ctx=new C();an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;freq=new Uint8Array(an.frequencyBinCount);
   ctx.createMediaElementSource(au).connect(an);an.connect(ctx.destination)}
 function play(){ensureAudio();if(ctx&&ctx.state==='suspended')ctx.resume();au.play().catch(()=>{})}
 pp.onclick=()=>au.paused?play():au.pause();
@@ -260,8 +296,8 @@ au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute(
 au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');b.classList.add('idle');bars.forEach(s=>s.style.height='8%')});
 au.addEventListener('ended',()=>{qi=(qi+1)%tracks.length;load();play()});
 au.addEventListener('timeupdate',()=>{pf.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
-// Map 48 bars across the spectrum (log scale, lows on the left).
-const hi=100,edges=[];bars.forEach((_,i)=>{const e=2+Math.round(96*Math.pow(i/bars.length,1.7));edges.push(i&&e<=edges[i-1]?edges[i-1]+1:e)});
+// Map 26 bars across ~40 Hz-11 kHz on a log scale, so the low end spreads over more bars.
+const hi=512,edges=[];bars.forEach((_,i)=>{const e=Math.round(2*Math.pow(hi/2,i/bars.length));edges.push(i&&e<=edges[i-1]?edges[i-1]+1:e)});
 (function tick(){
   if(an&&!au.paused){an.getByteFrequencyData(freq);
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
