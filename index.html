@@ -267,17 +267,38 @@ fieldset{border:0}
 legend{font-size:.9rem;font-weight:600;color:var(--mist);margin-bottom:6px}
 .rate{display:flex;gap:6px;flex-direction:row-reverse;justify-content:flex-end}
 .rate input{position:absolute;opacity:0;width:1px;height:1px}
-.rate label{font-size:2rem!important;line-height:1;color:#2a3a70;cursor:pointer;transition:transform .15s,color .15s,text-shadow .15s;display:block!important}
-.rate label:hover,.rate label:hover~label,.rate input:checked~label{color:var(--amber);text-shadow:0 0 14px rgba(255,181,71,.7)}
+.rf .rate label{font-size:2rem!important;line-height:1;color:#3a4a85;cursor:pointer;transition:transform .15s,color .15s,text-shadow .15s;display:block!important}
+.rf .rate label:hover,.rf .rate label:hover~label,.rf .rate input:checked~label{color:var(--amber);text-shadow:0 0 14px rgba(255,181,71,.7)}
 .rate input:focus-visible+label{outline:2px solid var(--amber)}
 .chk{display:flex!important;align-items:flex-start;gap:10px!important;font-weight:400!important}
 .chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--amber)}
 .fine{font-size:.85rem;color:var(--dim)}
-.thanks{display:none;border-left:3px solid var(--amber);padding:10px 14px;font-size:.95rem;color:var(--mist)}
-.err{display:none;color:#ff9f8a;font-size:.9rem}
 form.rf .btn{justify-self:start}
 @media(max-width:900px){.rv-grid,.two{grid-template-columns:1fr}form.rf{padding:26px}}
 
+[hidden]{display:none!important}
+form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ferr{display:block;color:#ff9f8a;font-size:.85rem;font-weight:500;min-height:0}
+.ferr:empty{display:none}
+[aria-invalid=true]{border-color:#ff9f8a!important}
+.count{display:block;text-align:right;font-size:.78rem;font-weight:400;color:var(--dim)}
+.rate-row{display:flex;align-items:center;gap:14px}
+.rate-word{color:var(--amber);font-weight:600;font-size:.95rem}
+.hint{display:block;color:var(--dim);font-size:.82rem}
+.sent{border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.07);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.sent:focus{outline:none}
+.sent h4{font-size:1.05rem}
+.sent p{color:var(--mist);font-size:.95rem}
+.sent-btns{display:flex;flex-wrap:wrap;gap:10px}
+.sent-btns .btn{padding:12px 18px;font-size:.92rem}
+.rv-sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:6px}
+.rv-sum b{font-weight:800;font-stretch:125%;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
+.rv-sum span:last-child{color:var(--mist)}
+.st{color:var(--amber);letter-spacing:3px}.st .off{color:#2a3a70}
+.rv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rv-tags .site{margin-top:0}
+.disc{font-size:.8rem;border:1px dashed var(--line);border-radius:999px;padding:6px 12px;color:var(--mist)}
 /* faq */
 .qs{max-width:860px;margin-top:40px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line);padding:22px 4px}
@@ -529,29 +550,46 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
         </div>
         <form class="rf" id="rf" novalidate>
           <h3>Leave a review</h3>
+          <p class="fine" style="margin-top:-8px">For businesses we've built a website for. Every honest review gets posted, good or bad.</p>
           <div class="two">
-            <label>Your name<input name="name" required autocomplete="name"></label>
-            <label>Your business<input name="business" required autocomplete="organization"></label>
+            <label for="f-name">Your name<input id="f-name" name="name" required autocomplete="name" maxlength="60" aria-describedby="e-name"><span class="ferr" id="e-name"></span></label>
+            <label for="f-biz">Your business<input id="f-biz" name="business" required autocomplete="organization" maxlength="80" aria-describedby="e-biz"><span class="ferr" id="e-biz"></span></label>
           </div>
-          <label>Which website did we build for you?
-            <select name="site" id="siteSel" required><option value="">Choose your website</option></select>
+          <label for="siteSel">Which website did we build for you?
+            <select name="site" id="siteSel" required aria-describedby="e-site"><option value="">Choose your website</option></select>
+            <span class="ferr" id="e-site"></span>
           </label>
-          <fieldset>
+          <label for="f-other" id="otherWrap" hidden>Your website's address<input id="f-other" name="other" inputmode="url" placeholder="yourbusiness.com" maxlength="120" aria-describedby="e-other"><span class="ferr" id="e-other"></span></label>
+          <fieldset aria-describedby="e-rate">
             <legend>Your rating</legend>
-            <div class="rate">
-              <input type="radio" id="r5" name="rating" value="5"><label for="r5" aria-label="5 stars">&#9733;</label>
-              <input type="radio" id="r4" name="rating" value="4"><label for="r4" aria-label="4 stars">&#9733;</label>
-              <input type="radio" id="r3" name="rating" value="3"><label for="r3" aria-label="3 stars">&#9733;</label>
-              <input type="radio" id="r2" name="rating" value="2"><label for="r2" aria-label="2 stars">&#9733;</label>
-              <input type="radio" id="r1" name="rating" value="1"><label for="r1" aria-label="1 star">&#9733;</label>
+            <div class="rate-row">
+              <div class="rate">
+                <input type="radio" id="r5" name="rating" value="5"><label for="r5" title="Excellent"><span class="sr">5 stars, excellent</span>&#9733;</label>
+                <input type="radio" id="r4" name="rating" value="4"><label for="r4" title="Good"><span class="sr">4 stars, good</span>&#9733;</label>
+                <input type="radio" id="r3" name="rating" value="3"><label for="r3" title="Okay"><span class="sr">3 stars, okay</span>&#9733;</label>
+                <input type="radio" id="r2" name="rating" value="2"><label for="r2" title="Poor"><span class="sr">2 stars, poor</span>&#9733;</label>
+                <input type="radio" id="r1" name="rating" value="1"><label for="r1" title="Bad"><span class="sr">1 star, bad</span>&#9733;</label>
+              </div>
+              <span class="rate-word" id="rateWord" aria-hidden="true"></span>
             </div>
+            <span class="ferr" id="e-rate"></span>
           </fieldset>
-          <label>Your review<textarea name="review" required placeholder="How was working with us? How is the new site doing?"></textarea></label>
-          <label class="chk"><input type="checkbox" name="ok" required> Ferryline can post my review, name and business on this website.</label>
-          <p class="err" id="err" role="alert"></p>
-          <button class="btn btn-amber" type="submit">Email my review</button>
-          <div class="thanks" id="thanks" role="status">Your email app should now be open with your review filled in. Press send and we'll post it after confirming you're a client.</div>
-          <p class="fine">Reviews are posted only after we confirm they come from a client.</p>
+          <label for="f-review">Your review<textarea id="f-review" name="review" required minlength="20" maxlength="1200" placeholder="How was working with us? How is the new site doing for your business?" aria-describedby="e-review f-count"></textarea>
+            <span class="count" id="f-count">0 / 1200</span><span class="ferr" id="e-review"></span></label>
+          <label class="chk"><input type="checkbox" name="related"><span>I'm a relative, friend or employee of someone at Ferryline. <span class="hint">We'll show this next to your review.</span></span></label>
+          <label class="chk"><input type="checkbox" name="ok" aria-describedby="e-ok"><span>Ferryline can post my review, name and business on this website.</span></label>
+          <span class="ferr" id="e-ok"></span>
+          <button class="btn btn-amber" type="submit">Send my review</button>
+          <div class="sent" id="sent" role="status" tabindex="-1" hidden>
+            <h4>Almost done. Send the email to finish.</h4>
+            <p>Your email app should have opened with the review filled in. Press send there. If nothing opened, use one of these:</p>
+            <div class="sent-btns">
+              <a class="btn btn-ghost" id="gmailLink" target="_blank" rel="noopener">Send with Gmail</a>
+              <button type="button" class="btn btn-ghost" id="copyBtn">Copy my review</button>
+            </div>
+            <p class="fine">If you copy it, paste it into an email to <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a>. We'll post it within a couple of days, once we've confirmed we built your site.</p>
+          </div>
+          <p class="fine">Reviews only appear after we confirm we built the reviewer's website. We never edit reviews or hide bad ones.</p>
         </form>
       </div>
     </div>
@@ -770,28 +808,68 @@ ba.addEventListener('pointerup',function(){drag=false});ba.addEventListener('poi
 bb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){setP(pos-.05);e.preventDefault()}if(e.key==='ArrowRight'){setP(pos+.05);e.preventDefault()}});
 
 /* ---------- reviews ---------- */
-var sel=document.getElementById('siteSel'),list=document.getElementById('rvList');
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function bare(u){return u.replace(/^https?:\/\//,'').replace(/\/$/,'')}
+var sel=document.getElementById('siteSel'),list=document.getElementById('rvList'),form=document.getElementById('rf');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function bare(u){return String(u).replace(/^https?:\/\//,'').replace(/\/$/,'')}
 function addOpt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)}
-fetch('reviews.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
-  var byId={};
-  (d.projects||[]).forEach(function(p){byId[p.id]=p;addOpt(p.name+' ('+bare(p.url)+')',p.name+', '+bare(p.url))});
-  addOpt('Another website','Another website we built');
-  var rv=d.reviews||[];
-  if(rv.length){list.innerHTML=rv.map(function(x){var p=byId[x.project]||{},n=Math.max(1,Math.min(5,x.rating||5));
-    return '<article class="rv"><div class="st" aria-label="'+n+' out of 5 stars">'+'&#9733;'.repeat(n)+'</div><q>'+esc(x.text)+'</q><div class="who">'+esc(x.name)+'<small>'+esc(x.business||'')+'</small></div>'+(p.url?'<a class="site" href="'+esc(p.url)+'" target="_blank" rel="noopener">About '+esc(bare(p.url))+'</a>':'')+'</article>'}).join('')}
-}).catch(function(){addOpt('isthxtaj? (isthxtaj.com)','isthxtaj?, isthxtaj.com');addOpt('Another website','Another website we built')});
-var err=document.getElementById('err');
-document.getElementById('rf').addEventListener('submit',function(e){
-  e.preventDefault();var fd=new FormData(e.target),miss=[];
-  if(!fd.get('name'))miss.push('your name');if(!fd.get('business'))miss.push('your business');if(!fd.get('site'))miss.push('which website');
-  if(!fd.get('rating'))miss.push('a star rating');if(!fd.get('review'))miss.push('your review');if(!fd.get('ok'))miss.push('the permission checkbox');
-  if(miss.length){err.textContent='Add '+miss.join(', ')+' to send your review.';err.style.display='block';return}
-  err.style.display='none';
-  var body='Name: '+fd.get('name')+'\nBusiness: '+fd.get('business')+'\nWebsite: '+fd.get('site')+'\nRating: '+fd.get('rating')+' / 5\n\nReview:\n'+fd.get('review')+'\n\nI agree that Ferryline Web Studio can post this review, my name and business on its website.';
-  location.href='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent('Ferryline review from '+fd.get('business'))+'&body='+encodeURIComponent(body);
-  document.getElementById('thanks').style.display='block';
+function stars(n){return '<span class="st" role="img" aria-label="'+n+' out of 5 stars">'+'&#9733;'.repeat(n)+'<span class="off">'+'&#9733;'.repeat(5-n)+'</span></span>'}
+function fmtDate(d){var t=Date.parse(d);return isNaN(t)?'':new Date(t).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}
+function render(d){
+  var byId={};(d.projects||[]).forEach(function(p){byId[p.id]=p});
+  var rv=(d.reviews||[]).filter(function(x){return x&&x.text&&x.name}).sort(function(a,b){return (Date.parse(b.date)||0)-(Date.parse(a.date)||0)});
+  if(!rv.length)return;
+  var sum=0;rv.forEach(function(x){sum+=Math.max(1,Math.min(5,Math.round(x.rating)||5))});
+  var avg=sum/rv.length;
+  list.innerHTML='<div class="rv-sum"><b>'+avg.toFixed(1)+'</b>'+stars(Math.round(avg))+'<span>'+rv.length+' review'+(rv.length>1?'s':'')+' from clients</span></div>'+rv.map(function(x){
+    var p=byId[x.project]||null,n=Math.max(1,Math.min(5,Math.round(x.rating)||5));
+    return '<article class="rv">'+stars(n)+'<q>'+esc(x.text)+'</q><div class="who">'+esc(x.name)+'<small>'+esc(x.business)+(x.date?' &middot; '+esc(fmtDate(x.date)):'')+'</small></div>'+
+      '<div class="rv-tags">'+(p&&p.url?'<a class="site" href="'+esc(p.url)+'" target="_blank" rel="noopener">Review of '+esc(bare(p.url))+'</a>':'')+(x.connection?'<span class="disc">'+esc(x.connection)+'</span>':'')+'</div></article>'}).join('');
+}
+function fillSites(d){(d.projects||[]).forEach(function(p){addOpt(p.name+' ('+bare(p.url)+')',p.name+', '+bare(p.url))});addOpt('other','Another website we built')}
+fetch('reviews.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){fillSites(d);render(d)})
+  .catch(function(){fillSites({projects:[{id:'isthxtaj',name:'isthxtaj?',url:'https://isthxtaj.com'}]})});
+
+var otherWrap=document.getElementById('otherWrap'),other=document.getElementById('f-other');
+sel.addEventListener('change',function(){otherWrap.hidden=sel.value!=='other';if(!otherWrap.hidden)other.focus();save()});
+var words={1:'Bad',2:'Poor',3:'Okay',4:'Good',5:'Excellent'},rateWord=document.getElementById('rateWord');
+form.querySelectorAll('input[name=rating]').forEach(function(r){r.addEventListener('change',function(){rateWord.textContent=words[r.value];save()})});
+var ta=document.getElementById('f-review'),cnt=document.getElementById('f-count');
+function count(){cnt.textContent=ta.value.length+' / 1200'}
+ta.addEventListener('input',function(){count();save()});
+['f-name','f-biz','f-other'].forEach(function(id){document.getElementById(id).addEventListener('input',save)});
+
+var KEY='ferryline-review-draft';
+function save(){try{var fd=new FormData(form),o={};fd.forEach(function(v,k){o[k]=v});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+try{var dr=JSON.parse(localStorage.getItem(KEY)||'null');if(dr){['name','business','other','review'].forEach(function(k){if(dr[k])form.elements[k].value=dr[k]});
+  if(dr.rating){var r=document.getElementById('r'+dr.rating);if(r){r.checked=true;rateWord.textContent=words[dr.rating]}}
+  if(dr.site){var keep=setInterval(function(){for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===dr.site){sel.value=dr.site;otherWrap.hidden=dr.site!=='other';clearInterval(keep);return}},200);setTimeout(function(){clearInterval(keep)},4000)}
+  count()}}catch(e){}
+
+function setErr(id,msg,field){var e=document.getElementById(id);e.textContent=msg||'';if(field){field.setAttribute('aria-invalid',msg?'true':'false')}}
+var lastBody='',lastSubject='';
+form.addEventListener('submit',function(e){
+  e.preventDefault();var fd=new FormData(form),first=null;
+  function need(cond,id,msg,field){setErr(id,cond?'':msg,field);if(!cond&&!first)first=field}
+  var name=(fd.get('name')||'').trim(),biz=(fd.get('business')||'').trim(),site=fd.get('site'),oth=(fd.get('other')||'').trim(),rating=fd.get('rating'),text=(fd.get('review')||'').trim();
+  need(name.length>=2,'e-name','Enter your name.',form.elements.name);
+  need(biz.length>=2,'e-biz','Enter your business name.',form.elements.business);
+  need(!!site,'e-site','Choose the website we built for you.',sel);
+  need(site!=='other'||oth.length>=4,'e-other','Enter your website address.',other);
+  need(!!rating,'e-rate','Pick a star rating.',document.getElementById('r5'));
+  need(text.length>=20,'e-review','Write at least 20 characters so other businesses know what it was like.',ta);
+  need(!!fd.get('ok'),'e-ok','Check the box so we can post your review.',form.elements.ok);
+  if(first){first.focus();return}
+  var siteText=site==='other'?oth:site;
+  lastSubject='Ferryline review from '+biz;
+  lastBody='Name: '+name+'\nBusiness: '+biz+'\nWebsite: '+siteText+'\nRating: '+rating+' / 5'+(fd.get('related')?'\nConnection: I am a relative, friend or employee of someone at Ferryline.':'')+'\n\nReview:\n'+text+'\n\nI agree that Ferryline Web Studio can post this review, my name and business on its website.';
+  document.getElementById('gmailLink').href='https://mail.google.com/mail/?view=cm&fs=1&to=ferrylinewebstudio@gmail.com&su='+encodeURIComponent(lastSubject)+'&body='+encodeURIComponent(lastBody);
+  var sent=document.getElementById('sent');sent.hidden=false;sent.focus();
+  location.href='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent(lastSubject)+'&body='+encodeURIComponent(lastBody);
+});
+document.getElementById('copyBtn').addEventListener('click',function(){var b=this,txt='To: ferrylinewebstudio@gmail.com\nSubject: '+lastSubject+'\n\n'+lastBody;
+  function done(){b.textContent='Copied'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
+  function fallback(){var t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){b.textContent='Select and copy manually'}document.body.removeChild(t)}
 });
 })();
 </script>
