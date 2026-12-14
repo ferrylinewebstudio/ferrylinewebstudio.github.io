@@ -4,143 +4,281 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferryline Web Studio | Websites for Small Businesses Across the US</title>
-<meta name="description" content="Ferryline Web Studio builds fast, phone-friendly websites for small businesses across the United States, from our home base on Staten Island, NY. See a free preview of your new site before you pay anything.">
+<meta name="description" content="Ferryline Web Studio builds bold, fast, phone-friendly websites for small businesses across the United States, from our home base on Staten Island, NY. See a free preview of your new site before you pay anything.">
 <meta property="og:title" content="Ferryline Web Studio">
-<meta property="og:description" content="Modern, phone-friendly websites for small businesses. Free preview first, websites from $500.">
+<meta property="og:description" content="Bold, phone-friendly websites for small businesses. Free preview first, websites from $500.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ferrylinewebstudio.github.io/">
+<meta property="og:url" content="https://ferrylinewebstudio.com/">
+<link rel="canonical" href="https://ferrylinewebstudio.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2540'/%3E%3Cpath d='M12 40h40l-6 9H18z' fill='%23f26b1d'/%3E%3Crect x='20' y='28' width='24' height='10' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0b2540;--navy-2:#123456;--orange:#f26b1d;--orange-d:#d9570c;
+  --navy:#0b2540;--navy-2:#123456;--deep:#071a2e;--orange:#f26b1d;--orange-d:#d9570c;--sun:#ffb347;
   --cream:#faf6f0;--ink:#16202b;--muted:#5b6673;--line:#e6dfd4;--white:#fff;
-  --radius:16px;--max:1120px;
+  --radius:18px;--max:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img,svg{display:block;max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;letter-spacing:-.01em}
-h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
-.lead{color:var(--muted);font-size:1.08rem;max-width:620px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;font-size:1rem}
-.btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(242,107,29,.32)}
-.btn-primary:hover{background:var(--orange-d);transform:translateY(-1px)}
-.btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(2.1rem,5vw,3.6rem);margin-bottom:16px;font-weight:700}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--orange)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
+.lead{color:var(--muted);font-size:1.1rem;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 26px rgba(242,107,29,.35)}
+.btn-primary:hover{background:var(--orange-d);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-outline{border:2px solid var(--navy);color:var(--navy);background:transparent}
+.btn-outline:hover{background:var(--navy);color:#fff}
+section{padding:110px 0;position:relative}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(11,37,64,.96);backdrop-filter:blur(8px)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Fraunces,serif;font-weight:700;font-size:1.2rem}
-.logo svg{width:34px;height:34px}
-.nav ul{display:flex;gap:28px;list-style:none}
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(7,26,46,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Fraunces,serif;font-weight:700;font-size:1.25rem}
+.logo svg{width:36px;height:36px}
+.nav ul{display:flex;gap:30px;list-style:none}
 .nav ul a{color:#cfd8e3;text-decoration:none;font-weight:500;font-size:.95rem}
 .nav ul a:hover{color:#fff}
-.nav .btn{padding:10px 18px;font-size:.92rem}
-@media(max-width:820px){.nav ul{display:none}}
+.nav .btn{padding:11px 20px;font-size:.92rem}
+@media(max-width:900px){.nav ul{display:none}}
 
 /* hero */
-.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:80px 0 120px}
-.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);max-width:760px;margin-bottom:20px}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.hero p{color:#c6d1dd;font-size:1.15rem;max-width:580px;margin-bottom:32px}
+.hero{background:radial-gradient(1200px 600px at 80% -10%,#1d4a77 0,transparent 60%),linear-gradient(180deg,var(--deep),var(--navy) 70%);color:#fff;padding:150px 0 0;overflow:hidden;min-height:100vh;display:flex;flex-direction:column}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;flex:1}
+.hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);font-weight:900;margin-bottom:22px}
+.hero h1 .swap{display:inline-block;color:var(--orange);font-style:italic;font-weight:500;min-width:4ch}
+.hero h1 .swap span{display:inline-block;animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(.4em) rotate(4deg)}to{opacity:1;transform:none}}
+.hero p.sub{color:#c6d1dd;font-size:1.18rem;max-width:560px;margin-bottom:34px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero .trust{margin-top:38px;display:flex;flex-wrap:wrap;gap:22px;color:#9fb0c3;font-size:.92rem}
-.hero .trust span{display:flex;align-items:center;gap:8px}
-.hero .trust b{color:var(--orange)}
-.waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px}
+.trust{margin-top:36px;display:flex;flex-wrap:wrap;gap:24px;color:#9fb0c3;font-size:.93rem}
+.trust b{color:var(--sun);margin-right:6px}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 45% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 40%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 8% 55%,#fff 50%,transparent 51%)}
 
-/* problem */
-section{padding:90px 0}
-.problems{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px}
-.problem{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.problem .ic{width:44px;height:44px;border-radius:12px;background:#fde8db;color:var(--orange);display:grid;place-items:center;font-weight:700;margin-bottom:14px;font-size:1.2rem}
-.problem h3{font-size:1.2rem;margin-bottom:6px;font-family:Inter,sans-serif;font-weight:700}
-.problem p{color:var(--muted);font-size:.97rem}
+/* morphing browser */
+.browser{background:#fff;border-radius:16px;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;transform:perspective(1400px) rotateY(-9deg) rotateX(4deg);transition:transform .6s;position:relative}
+.browser:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#eef1f5;border-bottom:1px solid #dde3ea}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.url{margin-left:10px;flex:1;background:#fff;border-radius:8px;font-size:.78rem;color:#5b6673;padding:5px 12px;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden}
+.screen{height:390px;position:relative;overflow:hidden}
+.demo{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .7s,transform .7s;transform:scale(1.03)}
+.demo.on{opacity:1;transform:none}
+.demo .dn{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.95rem}
+.demo .dn span{display:flex;gap:12px;font-weight:500;font-size:.72rem;opacity:.7}
+.demo .dh{font-family:Fraunces,serif;font-size:2rem;line-height:1.05;font-weight:900;margin-top:20px;max-width:80%}
+.demo .dp{font-size:.82rem;opacity:.75;max-width:75%}
+.demo .db{align-self:flex-start;padding:9px 16px;border-radius:999px;font-size:.78rem;font-weight:700}
+.demo .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto}
+.demo .cards div{height:62px;border-radius:10px}
+.d1{background:linear-gradient(135deg,#fff4e8,#fde1c8);color:#4a1f0e}.d1 .db{background:#b5452f;color:#fff}.d1 .cards div{background:#fff;box-shadow:0 4px 12px rgba(74,31,14,.1)}
+.d2{background:#111317;color:#fff}.d2 .dh{color:#ffd23f}.d2 .db{background:#ffd23f;color:#111}.d2 .cards div{background:#1d2027;border:1px solid #2c3039}
+.d3{background:radial-gradient(400px 220px at 50% 20%,#3a2b4d,#0b0910);color:#f4f1fa;text-align:center;align-items:center}.d3 .dh{max-width:none;font-family:Inter,sans-serif;font-size:2.4rem;letter-spacing:-.04em}.d3 .db{align-self:center;background:#a084b7;color:#fff}.d3 .dp{max-width:none}
+.eq{display:flex;gap:5px;align-items:flex-end;height:60px;margin-top:auto}
+.eq b{width:9px;border-radius:3px;background:#a084b7;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:12px}50%{height:58px}}
+.d4{background:linear-gradient(160deg,#eaf4e6,#cfe6c6);color:#14301a}.d4 .db{background:#2f7d4a;color:#fff}.d4 .cards div{background:rgba(255,255,255,.7)}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#cfd8e3;padding:8px 14px;border-radius:999px;font:600 .8rem Inter,sans-serif;cursor:pointer;transition:all .2s}
+.tabs button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* ferry + water */
+.harbor{position:relative;height:140px;margin-top:60px;overflow:hidden}
+.ferry{position:absolute;bottom:56px;left:-160px;width:150px;animation:sail 26s linear infinite}
+@keyframes sail{to{left:calc(100% + 160px)}}
+.ferry svg{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.water{position:absolute;left:0;right:0;bottom:0;height:90px;overflow:hidden}
+.water svg{position:absolute;bottom:0;width:200%;height:100%;animation:wave 9s linear infinite}
+.water svg.w2{animation-duration:14s;opacity:.6;bottom:8px}
+@keyframes wave{to{transform:translateX(-50%)}}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.browser{transform:none}.screen{height:330px}}
+
+/* marquee */
+.marquee{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-family:Fraunces,serif;font-size:1.5rem;font-style:italic}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+.marquee span{margin:0 26px}
+.marquee span::after{content:"✦";margin-left:52px;font-style:normal;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* before/after */
+.ba-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.ba{position:relative;border-radius:var(--radius);overflow:hidden;height:440px;box-shadow:0 30px 60px rgba(11,37,64,.18);user-select:none;touch-action:none;cursor:ew-resize}
+.ba .pane{position:absolute;inset:0;padding:28px}
+.old{background:#c0c0c0 repeating-linear-gradient(45deg,#c8c8c8 0 10px,#bcbcbc 10px 20px);font-family:"Times New Roman",serif;color:#000}
+.old h4{font-size:30px;color:#0000ee;text-decoration:underline;text-align:center;font-family:"Comic Sans MS","Comic Sans",cursive}
+.old marquee,.old .mq{display:block;background:#ff0;color:red;font-weight:bold;padding:4px;margin:12px 0;font-size:14px}
+.old p{font-size:13px;margin:8px 0;background:#fff;padding:6px;border:2px inset #999}
+.old .counter{display:inline-block;background:#000;color:#0f0;font-family:monospace;padding:2px 8px;margin-top:10px}
+.old .uc{font-size:12px;margin-top:8px}
+.new{background:linear-gradient(135deg,#0f2a44,#1b4a6b);color:#fff;clip-path:inset(0 0 0 50%)}
+.new .nn{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem}
+.new .nn span{background:var(--orange);padding:6px 12px;border-radius:999px;font-size:.75rem}
+.new h4{font-family:Fraunces,serif;font-size:2.4rem;line-height:1.05;margin:44px 0 12px;max-width:80%}
+.new h4 em{color:var(--sun);font-weight:500}
+.new p{opacity:.8;max-width:70%;font-size:.95rem}
+.new .row{display:flex;gap:10px;margin-top:24px}
+.new .row div{flex:1;height:86px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:12px;font-size:.75rem;font-weight:700}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:1.2rem;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ba .lbl{position:absolute;bottom:16px;font:800 .7rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
+.ba .lbl.l{left:16px}.ba .lbl.r{right:16px;background:var(--orange)}
+.small{font-size:.85rem;color:var(--muted);margin-top:14px}
+@media(max-width:900px){.ba-wrap{grid-template-columns:1fr}.ba{height:400px}}
+
+/* work */
+.work{background:var(--deep);color:#fff;overflow:hidden}
+.work .lead{color:#9fb0c3}
+.case{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;margin-top:50px}
+.case .browser{transform:perspective(1400px) rotateY(7deg)}
+.case .browser:hover{transform:none}
+.iz{background:radial-gradient(500px 260px at 50% 30%,#3a2b4d,#0b0910 70%);color:#f4f1fa;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;position:relative;overflow:hidden}
+.iz .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-weight:800;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.iz .top span{font-size:.7rem;background:#a084b7;padding:7px 12px;border-radius:999px}
+.iz h4{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.iz small{letter-spacing:.3em;font-size:.65rem;font-weight:700;color:#cbb8dc}
+.iz .pill{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.iz .pill i{font-style:normal;font-size:.68rem;border:1px solid rgba(255,255,255,.15);padding:5px 10px;border-radius:999px;color:#a59fb3}
+.iz .eq{height:46px;margin-top:14px}
+.iz .player{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:78%;background:#1a1522;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:.75rem;text-align:left}
+.iz .player b{width:30px;height:30px;border-radius:50%;background:#a084b7;display:grid;place-items:center;font-size:.7rem}
+.iz .player div{flex:1}.iz .player div i{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,#a084b7 40%,rgba(255,255,255,.1) 40%);margin-top:5px}
+.case h3{font-size:2.4rem;margin-bottom:6px}
+.case .meta{color:var(--sun);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.case ul{list-style:none;display:grid;gap:10px;margin:22px 0 30px;color:#c6d1dd}
+.case li{display:flex;gap:10px}.case li::before{content:"→";color:var(--orange);font-weight:800}
+.next{margin-top:70px;border:2px dashed rgba(255,255,255,.18);border-radius:var(--radius);padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.next h3{font-size:1.9rem}.next p{color:#9fb0c3}
+@media(max-width:900px){.case{grid-template-columns:1fr}.case .browser{transform:none}}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .3s,box-shadow .3s}
+.feat:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 20px 40px rgba(11,37,64,.1)}
+.feat .ic{width:48px;height:48px;border-radius:14px;background:#fde8db;display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px}
+.feat h3{font-family:Inter,sans-serif;font-size:1.08rem;font-weight:800;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:.95rem}
+@media(max-width:900px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feats{grid-template-columns:1fr}}
 
 /* steps */
 .how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;margin-top:44px;counter-reset:s}
-.step{position:relative;padding-top:58px}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:1.2rem}
-.step h3{font-family:Inter,sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:6px}
-.step p{color:var(--muted);font-size:.97rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px;position:relative}
+.steps::before{content:"";position:absolute;top:26px;left:26px;right:26px;height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 10px,transparent 10px 18px)}
+.step{position:relative;padding-top:72px}
+.step .n{position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:1.3rem;box-shadow:0 0 0 6px #fff}
+.step h3{font-family:Inter,sans-serif;font-size:1.12rem;font-weight:800;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.96rem}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
 
 /* pricing */
-.pricing{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin-top:10px}
-.price-card{background:var(--navy);color:#fff;border-radius:22px;padding:38px;position:relative;overflow:hidden}
-.price-card .tag{display:inline-block;background:var(--orange);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}
-.price-card .amt{font-family:Fraunces,serif;font-size:3.6rem;font-weight:700;line-height:1}
-.price-card .amt small{font-size:1rem;font-family:Inter,sans-serif;font-weight:500;color:#9fb0c3;margin-left:6px}
-.price-card ul{list-style:none;margin:26px 0 30px;display:grid;gap:11px}
-.price-card li{display:flex;gap:10px;color:#dbe3ec}
-.price-card li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:3px}
-.price-notes{display:grid;gap:16px}
-.note{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.note h3{font-family:Inter,sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:4px}
-.note p{color:var(--muted);font-size:.95rem}
-@media(max-width:820px){.pricing{grid-template-columns:1fr}}
-.tiers{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px;align-items:stretch;margin-top:10px}
-.tiers .price-card{display:flex;flex-direction:column}
-.tiers .price-card .tag{align-self:flex-start}
-.tier{background:#fff;border:1px solid #e3e8ef;border-radius:22px;padding:34px 30px;display:flex;flex-direction:column}
-.tname{font-size:1.15rem;margin:0 0 8px}
-.price-card .tname{color:#fff}
-.tier .amt{font-family:Fraunces,serif;font-size:2.8rem;font-weight:700;line-height:1;color:var(--navy)}
-.amt .from{font-family:Inter,sans-serif;font-size:1rem;font-weight:500;color:#6b7a8c;margin-right:6px}
-.tier ul{list-style:none;margin:24px 0 28px;display:grid;gap:10px;padding:0}
+.tiers{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px;align-items:stretch;margin-top:44px}
+.tier{background:#fff;border:1px solid #e3e8ef;border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+.tier.hot{background:var(--navy);color:#fff;border:0;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(11,37,64,.25)}
+.tier.hot::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(var(--orange),transparent 70%);opacity:.35;top:-120px;right:-100px}
+.tag{display:inline-block;align-self:flex-start;background:var(--orange);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.tname{font-size:1.25rem;margin-bottom:8px}
+.amt{font-family:Fraunces,serif;font-size:3.2rem;font-weight:900;line-height:1;color:var(--navy)}
+.tier.hot .amt{color:#fff}
+.amt small{font-family:Inter,sans-serif;font-size:1rem;font-weight:500;color:#6b7a8c;margin-right:6px}
+.tier ul{list-style:none;margin:24px 0 28px;display:grid;gap:10px}
 .tier li{display:flex;gap:10px;color:#3c4a5a}
-.tier li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:3px}
-.tier .btn,.tiers .price-card .btn{margin-top:auto;align-self:flex-start}
-.btn-outline{border:2px solid var(--navy);color:var(--navy);background:transparent}
-.price-notes.three{grid-template-columns:repeat(3,1fr);margin-top:22px}
-.opt{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b7a8c;margin-left:6px}
-@media(max-width:900px){.tiers,.price-notes.three{grid-template-columns:1fr}}
+.tier.hot li{color:#dbe3ec}
+.tier li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.tier.hot li::before{background:var(--orange)}
+.tier .btn{margin-top:auto;align-self:flex-start;position:relative;z-index:1}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.note{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.note h3{font-family:Inter,sans-serif;font-size:1.02rem;font-weight:800;margin-bottom:4px}
+.note p{color:var(--muted);font-size:.94rem}
+.opt{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7a8c;margin-left:6px}
+@media(max-width:900px){.tiers,.notes{grid-template-columns:1fr}}
 
+/* reviews */
+.reviews{background:linear-gradient(180deg,var(--cream),#f3ece2)}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px;align-items:start}
+.rv-list{display:grid;gap:16px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.rv .st{color:var(--orange);letter-spacing:2px;font-size:1.1rem}
+.rv q{display:block;font-family:Fraunces,serif;font-size:1.15rem;margin:10px 0 14px;quotes:"“" "”"}
+.rv .who{font-weight:700}.rv .who small{display:block;font-weight:500;color:var(--muted)}
+.rv .site{position:absolute;top:22px;right:22px;font-size:.72rem;font-weight:800;text-decoration:none;background:var(--navy);color:#fff;padding:6px 11px;border-radius:999px}
+.empty{background:#fff;border:2px dashed #d9cfc1;border-radius:var(--radius);padding:40px 30px;text-align:center}
+.empty .big{font-family:Fraunces,serif;font-size:3.4rem;color:var(--orange);line-height:1}
+.empty h3{font-size:1.5rem;margin:10px 0 6px}.empty p{color:var(--muted)}
+form.rf{background:var(--navy);color:#fff;border-radius:24px;padding:34px;display:grid;gap:14px;box-shadow:0 30px 60px rgba(11,37,64,.2)}
+form.rf h3{font-size:1.7rem}
+form.rf label{font-size:.82rem;font-weight:700;color:#c6d1dd;display:grid;gap:6px}
+form.rf input,form.rf select,form.rf textarea{font:inherit;font-size:.98rem;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;width:100%}
+form.rf select option{color:#000}
+form.rf textarea{min-height:110px;resize:vertical}
+form.rf input:focus,form.rf select:focus,form.rf textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rate{display:flex;gap:6px;flex-direction:row-reverse;justify-content:flex-end}
+.rate input{position:absolute;opacity:0;width:0}
+.rate label{font-size:2rem;color:rgba(255,255,255,.25);cursor:pointer;transition:transform .15s,color .15s;display:block}
+.rate label:hover,.rate label:hover~label,.rate input:checked~label{color:var(--sun)}
+.rate label:hover{transform:scale(1.2) rotate(-8deg)}
+.chk{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px!important;font-weight:500!important}
+.chk input{width:18px!important;height:18px;margin-top:3px;accent-color:var(--orange)}
+.fine{font-size:.8rem;color:#9fb0c3}
+.thanks{display:none;background:rgba(255,255,255,.08);border-radius:12px;padding:14px;font-size:.92rem}
+@media(max-width:900px){.rv-grid,.two{grid-template-columns:1fr}}
 
 /* faq */
-.faq{max-width:780px;margin:40px auto 0}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq{max-width:800px;margin:40px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px;transition:box-shadow .2s}
+details[open]{box-shadow:0 12px 30px rgba(11,37,64,.08)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--orange);font-size:1.4rem;line-height:1;font-weight:500}
-details[open] summary::after{content:"–"}
+summary::after{content:"+";color:var(--orange);font-size:1.5rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);margin-top:10px}
+.center{text-align:center}.center .lead{margin:0 auto}.center .eyebrow::before{display:none}
 
 /* cta */
-.cta{background:var(--navy);color:#fff;text-align:center;border-radius:26px;padding:64px 26px;margin:0 22px}
-.cta h2{color:#fff}
-.cta p{color:#c6d1dd;max-width:560px;margin:0 auto 30px;font-size:1.08rem}
+.cta{background:radial-gradient(600px 300px at 80% 0,rgba(242,107,29,.35),transparent 70%),var(--navy);color:#fff;text-align:center;border-radius:32px;padding:80px 26px;margin:0 22px;position:relative;overflow:hidden}
+.cta h2{color:#fff;font-size:clamp(2.2rem,5vw,4rem)}
+.cta p{color:#c6d1dd;max-width:560px;margin:0 auto 32px;font-size:1.1rem}
 .cta .mail{display:block;margin-top:18px;color:#9fb0c3;font-size:.95rem}
 .cta .mail a{color:#fff}
-
-footer{padding:50px 0 40px;color:var(--muted);font-size:.92rem}
+footer{padding:56px 0 44px;color:var(--muted);font-size:.92rem}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 .foot .logo{color:var(--navy)}
 .foot a{color:var(--navy)}
-.center{text-align:center}
-.center .lead{margin:0 auto}
+.cursor-dot{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--orange);pointer-events:none;z-index:99;mix-blend-mode:multiply;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s;opacity:0}
+@media(hover:none){.cursor-dot{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="cursor-dot" aria-hidden="true"></div>
 
-<header>
+<header id="hdr">
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Ferryline Web Studio home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f26b1d"/><path d="M12 40h40l-6 9H18z" fill="#fff"/><rect x="20" y="27" width="24" height="10" rx="2" fill="#0b2540"/><rect x="28" y="19" width="8" height="8" rx="1.5" fill="#0b2540"/></svg>
       Ferryline
     </a>
     <ul>
+      <li><a href="#work">Work</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#reviews">Reviews</a></li>
     </ul>
     <a class="btn btn-primary" href="#contact">Get a free preview</a>
   </div>
@@ -148,58 +286,158 @@ footer{padding:50px 0 40px;color:var(--muted);font-size:.92rem}
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Web design · Based on Staten Island, NY · Serving the US</span>
-      <h1>Your business deserves a website that <em>works as hard as you do.</em></h1>
-      <p>We build fast, modern, phone-friendly websites for local small businesses. And you get to see your new site <strong>before</strong> you pay a dime.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#contact">Get my free preview →</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+    <div class="stars"></div>
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">Web design studio · Staten Island, NY · Serving the US</span>
+        <h1>Websites that make <span class="swap" id="swap"><span>bakeries</span></span> impossible to ignore.</h1>
+        <p class="sub">We design bold, fast, phone-first websites for small businesses, and we build you a <strong>free preview</strong> before you spend a dime.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#contact">Get my free preview →</a>
+          <a class="btn btn-ghost" href="#work">See our work</a>
+        </div>
+        <div class="trust">
+          <span><b>✓</b>Free preview first</span>
+          <span><b>✓</b>Websites from $500</span>
+          <span><b>✓</b>Live in 1–2 weeks</span>
+        </div>
       </div>
-      <div class="trust">
-        <span><b>✓</b> Free preview first</span>
-        <span><b>✓</b> Websites from $500</span>
-        <span><b>✓</b> Live in 1–2 weeks</span>
+      <div>
+        <div class="browser" aria-label="Examples of website styles we design">
+          <div class="bar"><i></i><i></i><i></i><div class="url" id="url">yourbakery.com</div></div>
+          <div class="screen">
+            <div class="demo d1 on"><div class="dn">Harbor Lights Bakery <span>Menu · Order · Visit</span></div><div class="dh">Fresh bread, every morning since 1979.</div><div class="dp">Custom cakes, cannoli and holiday trays, ready when you are.</div><div class="db">Order a cake →</div><div class="cards"><div></div><div></div><div></div></div></div>
+            <div class="demo d2"><div class="dn">NORTHSHORE AUTO BODY <span>Repairs · Estimates · Call</span></div><div class="dh">Back on the road. Looking brand new.</div><div class="dp">Collision repair, paint matching and insurance work handled start to finish.</div><div class="db">Free estimate</div><div class="cards"><div></div><div></div><div></div></div></div>
+            <div class="demo d3"><div class="dn" style="width:100%">studio/sound <span>Music · Book</span></div><div class="dh">your sound, finished.</div><div class="dp">Mixing, mastering and production sessions.</div><div class="db">Book a session</div><div class="eq" aria-hidden="true"><b style="animation-delay:-.1s"></b><b style="animation-delay:-.5s"></b><b style="animation-delay:-.3s"></b><b style="animation-delay:-.8s"></b><b style="animation-delay:-.2s"></b><b style="animation-delay:-.6s"></b><b style="animation-delay:-.4s"></b><b style="animation-delay:-.9s"></b><b style="animation-delay:-.15s"></b><b style="animation-delay:-.7s"></b></div></div>
+            <div class="demo d4"><div class="dn">Greenline Landscaping <span>Services · Gallery · Quote</span></div><div class="dh">Yards you'll want to show off.</div><div class="dp">Design, installation and weekly care. Free estimates.</div><div class="db">Get a quote</div><div class="cards"><div></div><div></div><div></div></div></div>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Pick a style">
+          <button class="on" data-i="0">Bakery</button><button data-i="1">Auto body</button><button data-i="2">Music studio</button><button data-i="3">Landscaping</button>
+        </div>
       </div>
     </div>
-    <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v50H0z" fill="#faf6f0"/></svg>
+    <div class="harbor" aria-hidden="true">
+      <div class="ferry"><svg viewBox="0 0 150 70"><rect x="38" y="6" width="10" height="16" rx="2" fill="#f26b1d"/><rect x="28" y="18" width="80" height="18" rx="4" fill="#fff"/><g fill="#0b2540"><rect x="36" y="24" width="8" height="6" rx="1"/><rect x="50" y="24" width="8" height="6" rx="1"/><rect x="64" y="24" width="8" height="6" rx="1"/><rect x="78" y="24" width="8" height="6" rx="1"/><rect x="92" y="24" width="8" height="6" rx="1"/></g><path d="M6 36h138l-14 20H20z" fill="#f26b1d"/><path d="M6 36h138l-2 4H8z" fill="#ffb347"/></svg></div>
+      <div class="water">
+        <svg class="w2" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 40c120 26 240 26 360 0s240-26 360 0 240 26 360 0 240-26 360 0 240 26 360 0 240-26 360 0 240 26 360 0 240-26 360 0v50H0z" fill="#1d4a77"/></svg>
+        <svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 50c120 22 240 22 360 0s240-22 360 0 240 22 360 0 240-22 360 0 240 22 360 0 240-22 360 0 240 22 360 0 240-22 360 0v40H0z" fill="#faf6f0"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div><span>Bakeries</span><span>Auto body shops</span><span>Landscapers</span><span>Music producers</span><span>Contractors</span><span>Salons</span><span>Plumbers</span><span>Pizzerias</span><span>Bakeries</span><span>Auto body shops</span><span>Landscapers</span><span>Music producers</span><span>Contractors</span><span>Salons</span><span>Plumbers</span><span>Pizzerias</span></div></div>
+
+  <section>
+    <div class="wrap ba-wrap">
+      <div class="reveal">
+        <span class="eyebrow">Drag the slider</span>
+        <h2>From <em>"est. 2009"</em> to impossible to ignore.</h2>
+        <p class="lead">Most small business sites lose customers in seconds: tiny text on phones, "Not secure" warnings, leftover template junk, no phone number up front. We fix all of it.</p>
+        <p class="small">Example shown is a made-up business for illustration.</p>
+      </div>
+      <div class="ba reveal" id="ba" aria-label="Before and after comparison of a website redesign">
+        <div class="pane old">
+          <h4>Welcome to Harbor Lights Bakery!!!</h4>
+          <div class="mq">★ NEW!!! We now have a website ★ Best Viewed in Internet Explorer ★</div>
+          <p>We sell BREAD and CAKES and COOKIES. Call us for prices. Click <u style="color:#00e">here</u> for menu (coming soon).</p>
+          <p>Hours: Mon-Sat 7-6 *Closed on holidays* *Hours may change*</p>
+          <p style="font-family:Arial">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Copyright 2009.</p>
+          <div class="uc">🚧 This page is under construction 🚧</div>
+          <div class="counter">Visitors: 000417</div>
+          <span class="lbl l">Before</span>
+        </div>
+        <div class="pane new" id="baNew">
+          <div class="nn">Harbor Lights Bakery <span>Order a cake</span></div>
+          <h4>Fresh bread, <em>every morning</em> since 1979.</h4>
+          <p>Custom cakes, cannoli and holiday trays. Order online or call (555) 010-2468.</p>
+          <div class="row"><div>🎂 Custom cakes</div><div>🥐 Daily bread</div><div>📍 Visit us</div></div>
+          <span class="lbl r">After</span>
+        </div>
+        <div class="handle" id="baHandle"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Our work</span>
+        <h2 style="color:#fff">Built by Ferryline. <em>Live right now.</em></h2>
+        <p class="lead">Every site is designed from scratch around the business, not pulled from a template.</p>
+      </div>
+      <div class="case reveal">
+        <a href="https://isthxtaj.com" target="_blank" rel="noopener" class="browser" style="text-decoration:none" aria-label="Visit isthxtaj.com">
+          <div class="bar"><i></i><i></i><i></i><div class="url">isthxtaj.com</div></div>
+          <div class="iz">
+            <div class="top">isthxtaj? <span>Book a Session</span></div>
+            <h4>isthxtaj?</h4>
+            <small>MUSIC PRODUCER · MIXING ENGINEER</small>
+            <div class="pill"><i>Spotify</i><i>Apple Music</i><i>SoundCloud</i><i>YouTube</i></div>
+            <div class="eq" aria-hidden="true"><b style="animation-delay:-.2s"></b><b style="animation-delay:-.6s"></b><b style="animation-delay:-.4s"></b><b style="animation-delay:-.9s"></b><b style="animation-delay:-.1s"></b><b style="animation-delay:-.7s"></b><b style="animation-delay:-.3s"></b><b style="animation-delay:-.8s"></b><b style="animation-delay:-.5s"></b><b style="animation-delay:-.25s"></b><b style="animation-delay:-.65s"></b><b style="animation-delay:-.45s"></b></div>
+            <div class="player"><b>▶</b><div>spacecreator<i></i></div></div>
+          </div>
+        </a>
+        <div>
+          <div class="meta">Music producer & mixing engineer</div>
+          <h3>isthxtaj?</h3>
+          <p style="color:#c6d1dd">A moody, music-first site for a producer and mixing engineer, built to turn listeners into booked studio sessions.</p>
+          <ul>
+            <li>Built-in music player with bars that move to the beat</li>
+            <li>Releases, production and mixing credits in one place</li>
+            <li>Studio session booking front and center</li>
+            <li>Dark purple look that matches his brand</li>
+          </ul>
+          <a class="btn btn-primary" href="https://isthxtaj.com" target="_blank" rel="noopener">Visit isthxtaj.com ↗</a>
+        </div>
+      </div>
+      <div class="next reveal">
+        <div><h3>Your business could be next.</h3><p>We'll build a free preview of your new site so you can see it before deciding anything.</p></div>
+        <a class="btn btn-primary" href="#contact">Get my free preview →</a>
+      </div>
+    </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">Sound familiar?</span>
-      <h2>Most local business websites are losing customers.</h2>
-      <p class="lead">Your customers search on their phones. If your site is slow, outdated or hard to use, they call the next business on the list.</p>
-      <div class="problems">
-        <div class="problem"><div class="ic">📱</div><h3>Broken on phones</h3><p>Tiny text, buttons you can't tap, and pages that need pinching and zooming.</p></div>
-        <div class="problem"><div class="ic">⚠️</div><h3>"Not secure" warnings</h3><p>Browsers flag sites without a security certificate, and that scares visitors away.</p></div>
-        <div class="problem"><div class="ic">🕸️</div><h3>Outdated or unfinished</h3><p>Old copyright dates, leftover template text, and info that's no longer right.</p></div>
-        <div class="problem"><div class="ic">☎️</div><h3>Hard to contact</h3><p>No phone number up front and no clear way to request a quote.</p></div>
+      <div class="reveal">
+        <span class="eyebrow">What every site gets</span>
+        <h2>Built to <em>bring in customers.</em></h2>
+      </div>
+      <div class="feats">
+        <div class="feat reveal"><div class="ic">📱</div><h3>Phone-first design</h3><p>Big tap-to-call buttons and pages that look sharp on every screen.</p></div>
+        <div class="feat reveal"><div class="ic">🔒</div><h3>Secure by default</h3><p>HTTPS on every site, with no "Not secure" warnings scaring visitors off.</p></div>
+        <div class="feat reveal"><div class="ic">⚡</div><h3>Fast loading</h3><p>Lightweight pages that open in a blink, even on spotty signal.</p></div>
+        <div class="feat reveal"><div class="ic">🔎</div><h3>Found on Google</h3><p>Search-friendly setup and submission so locals can find you.</p></div>
       </div>
     </div>
   </section>
 
   <section class="how" id="how">
     <div class="wrap">
-      <span class="eyebrow">How it works</span>
-      <h2>See it first. Decide later.</h2>
-      <p class="lead">No sales calls and no pressure. We do the work up front so you can judge the real thing.</p>
+      <div class="reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>See it first. <em>Decide later.</em></h2>
+        <p class="lead">No sales calls, no pressure. We do the work up front so you can judge the real thing.</p>
+      </div>
       <div class="steps">
-        <div class="step"><h3>We build a free preview</h3><p>Using the services and contact info you already have, we design a concept of your new site.</p></div>
-        <div class="step"><h3>You take a look</h3><p>Open it on your phone, share it with your team, and tell us what you'd change. There's no obligation.</p></div>
-        <div class="step"><h3>We make it yours</h3><p>Add your photos, logo and edits. You review everything before anything goes live.</p></div>
-        <div class="step"><h3>You go live</h3><p>We connect your domain, turn on security, and submit your site to Google.</p></div>
+        <div class="step reveal"><div class="n">1</div><h3>We build a free preview</h3><p>Using the services and contact info you already have, we design a concept of your new site.</p></div>
+        <div class="step reveal"><div class="n">2</div><h3>You take a look</h3><p>Open it on your phone, share it with your team, and tell us what you'd change. No obligation.</p></div>
+        <div class="step reveal"><div class="n">3</div><h3>We make it yours</h3><p>Add your photos, logo and edits. You review everything before it goes live.</p></div>
+        <div class="step reveal"><div class="n">4</div><h3>You go live</h3><p>We connect your domain, turn on security, and submit your site to Google.</p></div>
       </div>
     </div>
   </section>
 
   <section id="pricing">
     <div class="wrap">
-      <span class="eyebrow">Pricing</span>
-      <h2>Simple, honest pricing.</h2>
-      <p class="lead" style="margin-bottom:34px">Flat prices with no hidden fees. Half to start and half when you're happy with it.</p>
+      <div class="reveal">
+        <span class="eyebrow">Pricing</span>
+        <h2>Simple, <em>honest</em> pricing.</h2>
+        <p class="lead">Flat prices with no hidden fees. Half to start, half when you're happy with it.</p>
+      </div>
       <div class="tiers">
-        <div class="price-card">
+        <div class="tier hot reveal">
           <span class="tag">Most popular</span>
           <h3 class="tname">Basic</h3>
           <div class="amt">$500</div>
@@ -214,7 +452,7 @@ footer{padding:50px 0 40px;color:var(--muted);font-size:.92rem}
           </ul>
           <a class="btn btn-primary" href="#contact">Start with a free preview</a>
         </div>
-        <div class="tier">
+        <div class="tier reveal">
           <h3 class="tname">Professional</h3>
           <div class="amt">$1,000</div>
           <ul>
@@ -227,9 +465,9 @@ footer{padding:50px 0 40px;color:var(--muted);font-size:.92rem}
           </ul>
           <a class="btn btn-outline" href="#contact">Get a free preview</a>
         </div>
-        <div class="tier">
+        <div class="tier reveal">
           <h3 class="tname">Premium</h3>
-          <div class="amt"><small class="from">from</small>$2,000</div>
+          <div class="amt"><small>from</small>$2,000</div>
           <ul>
             <li>Everything in Professional</li>
             <li>Online booking, menu or small online store</li>
@@ -241,18 +479,59 @@ footer{padding:50px 0 40px;color:var(--muted);font-size:.92rem}
           <a class="btn btn-outline" href="#contact">Tell us what you need</a>
         </div>
       </div>
-      <div class="price-notes three">
-        <div class="note"><h3>50% to start, 50% at launch</h3><p>You only pay the second half once you've approved the finished site.</p></div>
-        <div class="note"><h3>Low running costs</h3><p>Our sites run on fast, reliable free hosting. Your only ongoing cost is your domain name, usually about $10&ndash;20 a year.</p></div>
-        <div class="note"><h3>Care Plan: $25/month <span class="opt">optional</span></h3><p>We keep your site checked, secure and up to date, and handle small edits each month like new hours, prices or photos.</p></div>
+      <div class="notes">
+        <div class="note reveal"><h3>50% to start, 50% at launch</h3><p>You only pay the second half once you've approved the finished site.</p></div>
+        <div class="note reveal"><h3>Low running costs</h3><p>Our sites run on fast, reliable free hosting. Your only ongoing cost is your domain name, usually about $10–20 a year.</p></div>
+        <div class="note reveal"><h3>Care Plan: $25/month <span class="opt">optional</span></h3><p>We keep your site checked, secure and up to date, and handle small edits each month like new hours, prices or photos.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="faq" style="padding-top:20px">
-    <div class="wrap center">
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Client reviews</span>
+        <h2>Straight from <em>our clients.</em></h2>
+        <p class="lead">Real reviews from businesses we've built for, each one tagged with the website it's about.</p>
+      </div>
+      <div class="rv-grid">
+        <div class="rv-list" id="rvList">
+          <div class="empty"><div class="big">★★★★★</div><h3>Our first reviews are on the way.</h3><p>We only post reviews from real clients, linked to the site we built for them. Worked with us? Be the first.</p></div>
+        </div>
+        <form class="rf reveal" id="rf" novalidate>
+          <h3>Leave a review</h3>
+          <p class="fine" style="margin-top:-6px">Worked with Ferryline? Tell people how it went.</p>
+          <div class="two">
+            <label>Your name<input name="name" required autocomplete="name" placeholder="First and last name"></label>
+            <label>Your business<input name="business" required placeholder="Business name"></label>
+          </div>
+          <label>Which website did we build for you?
+            <select name="site" id="siteSel" required><option value="">Choose your website</option></select>
+          </label>
+          <div>
+            <span style="font-size:.82rem;font-weight:700;color:#c6d1dd">Your rating</span>
+            <div class="rate" role="radiogroup" aria-label="Rating">
+              <input type="radio" id="r5" name="rating" value="5"><label for="r5" title="5 stars">★</label>
+              <input type="radio" id="r4" name="rating" value="4"><label for="r4" title="4 stars">★</label>
+              <input type="radio" id="r3" name="rating" value="3"><label for="r3" title="3 stars">★</label>
+              <input type="radio" id="r2" name="rating" value="2"><label for="r2" title="2 stars">★</label>
+              <input type="radio" id="r1" name="rating" value="1"><label for="r1" title="1 star">★</label>
+            </div>
+          </div>
+          <label>Your review<textarea name="review" required placeholder="How was working with us? How's the new site doing?"></textarea></label>
+          <label class="chk"><input type="checkbox" name="ok" required> You can post my review, name and business on this website.</label>
+          <button class="btn btn-primary" type="submit">Send my review →</button>
+          <div class="thanks" id="thanks">Thanks! Your email app should now be open with your review filled in. Just hit send. We'll post it here once we confirm it's from a client.</div>
+          <p class="fine">Reviews are posted after we confirm they come from a real client, so you'll always know they're genuine.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:40px">
+    <div class="wrap center reveal">
       <span class="eyebrow">Questions</span>
-      <h2>Good to know.</h2>
+      <h2>Good to <em>know.</em></h2>
     </div>
     <div class="wrap faq">
       <details><summary>Is the preview really free?</summary><p>Yes. We build it at no cost and with no obligation. If you don't love it, you don't pay anything.</p></details>
@@ -260,14 +539,14 @@ footer{padding:50px 0 40px;color:var(--muted);font-size:.92rem}
       <details><summary>I already have a domain. Can I keep it?</summary><p>Absolutely. We'll point your existing domain to the new site and walk you through the quick settings change.</p></details>
       <details><summary>Do I have to get on a call?</summary><p>No. Everything can be done by email, on your schedule.</p></details>
       <details><summary>What areas do you serve?</summary><p>We're based on Staten Island, NY, and work with small businesses all across the United States. Everything happens online, so we can build your site wherever you are.</p></details>
-      <details><summary>What if I need changes after launch?</summary><p>Just email us. Small updates are quick, and we'll always tell you the cost before doing any paid work.</p></details>
+      <details><summary>What if I need changes after launch?</summary><p>Just email us. Small updates are quick, and we'll always tell you the cost before doing any paid work. Or join the $25/month Care Plan and we'll handle small edits for you.</p></details>
     </div>
   </section>
 
   <section id="contact" style="padding-top:40px">
-    <div class="cta">
-      <span class="eyebrow">Free, no obligation</span>
-      <h2>Want to see your new website?</h2>
+    <div class="cta reveal">
+      <span class="eyebrow" style="justify-content:center">Free, no obligation</span>
+      <h2>Want to see your <em>new website?</em></h2>
       <p>Email us your business name and current website (if you have one). We'll send back a free preview of what your new site could look like.</p>
       <a class="btn btn-primary" href="mailto:ferrylinewebstudio@gmail.com?subject=Free%20website%20preview%20request&body=Business%20name%3A%0ACurrent%20website%20(if%20any)%3A%0APhone%3A%0AAnything%20you'd%20like%20on%20the%20site%3A">Request my free preview</a>
       <span class="mail">or email <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></span>
@@ -286,5 +565,62 @@ footer{padding:50px 0 40px;color:var(--muted);font-size:.92rem}
   </div>
 </footer>
 
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // header
+  var hdr=document.getElementById('hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('solid',scrollY>40)},{passive:true});
+
+  // rotating word
+  var words=['bakeries','body shops','landscapers','producers','contractors','salons','plumbers'],wi=0,sw=document.getElementById('swap');
+  if(!reduce)setInterval(function(){wi=(wi+1)%words.length;sw.innerHTML='<span>'+words[wi]+'</span>'},2200);
+
+  // morphing browser
+  var demos=document.querySelectorAll('.demo'),tabs=document.querySelectorAll('.tabs button'),url=document.getElementById('url'),cur=0,timer;
+  var urls=['harborlightsbakery.com','northshoreautobody.com','studiosound.com','greenlinelandscaping.com'];
+  function show(i){cur=i;demos.forEach(function(d,k){d.classList.toggle('on',k===i)});tabs.forEach(function(t,k){t.classList.toggle('on',k===i)});url.textContent=urls[i]}
+  function auto(){clearInterval(timer);if(!reduce)timer=setInterval(function(){show((cur+1)%demos.length)},3800)}
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i);auto()})});
+  show(0);auto();
+
+  // before / after
+  var ba=document.getElementById('ba'),nw=document.getElementById('baNew'),hd=document.getElementById('baHandle'),drag=false;
+  function setPos(x){var r=ba.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-r.left)/r.width));nw.style.clipPath='inset(0 0 0 '+(p*100)+'%)';hd.style.left=(p*100)+'%'}
+  ba.addEventListener('pointerdown',function(e){drag=true;ba.setPointerCapture(e.pointerId);setPos(e.clientX)});
+  ba.addEventListener('pointermove',function(e){if(drag)setPos(e.clientX)});
+  ba.addEventListener('pointerup',function(){drag=false});
+  if(!reduce){var t0=null;function intro(ts){if(!t0)t0=ts;var k=(ts-t0)/2200;if(k<1&&!drag){var r=ba.getBoundingClientRect();setPos(r.left+r.width*(.5+.32*Math.sin(k*Math.PI*2)));requestAnimationFrame(intro)}}
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){requestAnimationFrame(intro);o.disconnect()}})},{threshold:.5}).observe(ba)}
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4*80)+'ms';io.observe(el)});
+
+  // cursor dot
+  var dot=document.querySelector('.cursor-dot');
+  addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;dot.style.opacity=1;dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'});
+  document.querySelectorAll('a,button,.ba,label').forEach(function(el){el.addEventListener('mouseenter',function(){dot.style.width=dot.style.height='38px';dot.style.opacity=.35});el.addEventListener('mouseleave',function(){dot.style.width=dot.style.height='14px';dot.style.opacity=1})});
+
+  // reviews + projects
+  var sel=document.getElementById('siteSel'),list=document.getElementById('rvList');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  fetch('reviews.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+    var byId={};
+    (d.projects||[]).forEach(function(p){byId[p.id]=p;var o=document.createElement('option');o.value=p.name+' ('+p.url.replace(/^https?:\/\//,'')+')';o.textContent=p.name+' · '+p.url.replace(/^https?:\/\//,'');sel.appendChild(o)});
+    var other=document.createElement('option');other.value='Another website';other.textContent='Another website we built';sel.appendChild(other);
+    var rv=d.reviews||[];
+    if(rv.length){list.innerHTML=rv.map(function(x){var p=byId[x.project]||{};return '<article class="rv">'+(p.url?'<a class="site" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.url.replace(/^https?:\/\//,''))+' ↗</a>':'')+'<div class="st">'+'★★★★★'.slice(0,x.rating||5)+'</div><q>'+esc(x.text)+'</q><div class="who">'+esc(x.name)+'<small>'+esc(x.business||'')+'</small></div></article>'}).join('')}
+  }).catch(function(){var o=document.createElement('option');o.value='isthxtaj? (isthxtaj.com)';o.textContent='isthxtaj? · isthxtaj.com';sel.appendChild(o)});
+
+  document.getElementById('rf').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,fd=new FormData(f);
+    if(!f.checkValidity()||!fd.get('rating')){f.reportValidity();if(!fd.get('rating'))alert('Please pick a star rating.');return}
+    var body='Name: '+fd.get('name')+'\nBusiness: '+fd.get('business')+'\nWebsite: '+fd.get('site')+'\nRating: '+fd.get('rating')+' / 5\n\nReview:\n'+fd.get('review')+'\n\nI agree that Ferryline Web Studio can post this review, my name and business on its website.';
+    location.href='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent('Ferryline review from '+fd.get('business'))+'&body='+encodeURIComponent(body);
+    document.getElementById('thanks').style.display='block';
+  });
+})();
+</script>
 </body>
 </html>
