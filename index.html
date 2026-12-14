@@ -813,7 +813,7 @@ ba.addEventListener('pointerup',function(){drag=false});ba.addEventListener('poi
 bb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){setP(pos-.05);e.preventDefault()}if(e.key==='ArrowRight'){setP(pos+.05);e.preventDefault()}});
 
 /* ---------- reviews ---------- */
-var ENDPOINT='';/* Google Apps Script web app URL; when empty, reviews are sent by email */
+var ENDPOINT='https://script.google.com/macros/s/AKfycbwFqOOlAMbE0lwvaMs8CIgzEzZBNJsDaGHwHkopFp-qmKh-HQ9jZ1SmN20xGrIrUw2l/exec';/* Google Apps Script web app URL; when empty, reviews are sent by email */
 var sel=document.getElementById('siteSel'),list=document.getElementById('rvList'),form=document.getElementById('rf');
 var DATA={projects:[],reviews:[]};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
