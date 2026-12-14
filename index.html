@@ -277,6 +277,9 @@ form.rf .btn{justify-self:start}
 @media(max-width:900px){.rv-grid,.two{grid-template-columns:1fr}form.rf{padding:26px}}
 
 [hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{border:1px solid rgba(64,255,122,.4);background:rgba(64,255,122,.06);border-radius:14px;padding:18px 20px;display:grid;gap:8px}.done:focus{outline:none}.done p{color:var(--mist);font-size:.95rem}
+.ver{font-size:.8rem;border:1px solid rgba(64,255,122,.4);color:#8dffb0;border-radius:999px;padding:6px 12px}
 form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ferr{display:block;color:#ff9f8a;font-size:.85rem;font-weight:500;min-height:0}
@@ -550,6 +553,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
         </div>
         <form class="rf" id="rf" novalidate>
           <h3>Leave a review</h3>
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
           <p class="fine" style="margin-top:-8px">For businesses we've built a website for. Every honest review gets posted, good or bad.</p>
           <div class="two">
             <label for="f-name">Your name<input id="f-name" name="name" required autocomplete="name" maxlength="60" aria-describedby="e-name"><span class="ferr" id="e-name"></span></label>
@@ -589,7 +593,8 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
             </div>
             <p class="fine">If you copy it, paste it into an email to <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a>. We'll post it within a couple of days, once we've confirmed we built your site.</p>
           </div>
-          <p class="fine">Reviews only appear after we confirm we built the reviewer's website. We never edit reviews or hide bad ones.</p>
+          <p class="fine" id="rvNote">Reviews only appear after we confirm we built the reviewer's website. We never edit reviews or hide bad ones.</p>
+          <div class="done" id="done" role="status" tabindex="-1" hidden><h4>Thanks, your review is live.</h4><p>You can see it on the left. If anything looks wrong, email <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a>.</p></div>
         </form>
       </div>
     </div>
@@ -808,27 +813,31 @@ ba.addEventListener('pointerup',function(){drag=false});ba.addEventListener('poi
 bb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){setP(pos-.05);e.preventDefault()}if(e.key==='ArrowRight'){setP(pos+.05);e.preventDefault()}});
 
 /* ---------- reviews ---------- */
+var ENDPOINT='';/* Google Apps Script web app URL; when empty, reviews are sent by email */
 var sel=document.getElementById('siteSel'),list=document.getElementById('rvList'),form=document.getElementById('rf');
+var DATA={projects:[],reviews:[]};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function bare(u){return String(u).replace(/^https?:\/\//,'').replace(/\/$/,'')}
-function addOpt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)}
+function addOpt(v,t,id){var o=document.createElement('option');o.value=v;o.textContent=t;if(id)o.dataset.id=id;sel.appendChild(o)}
 function stars(n){return '<span class="st" role="img" aria-label="'+n+' out of 5 stars">'+'&#9733;'.repeat(n)+'<span class="off">'+'&#9733;'.repeat(5-n)+'</span></span>'}
 function fmtDate(d){var t=Date.parse(d);return isNaN(t)?'':new Date(t).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}
-function render(d){
-  var byId={};(d.projects||[]).forEach(function(p){byId[p.id]=p});
-  var rv=(d.reviews||[]).filter(function(x){return x&&x.text&&x.name}).sort(function(a,b){return (Date.parse(b.date)||0)-(Date.parse(a.date)||0)});
+function render(){
+  var byId={};(DATA.projects||[]).forEach(function(p){byId[p.id]=p});
+  var rv=(DATA.reviews||[]).filter(function(x){return x&&x.text&&x.name}).sort(function(a,b){return (Date.parse(b.date)||0)-(Date.parse(a.date)||0)});
   if(!rv.length)return;
   var sum=0;rv.forEach(function(x){sum+=Math.max(1,Math.min(5,Math.round(x.rating)||5))});
   var avg=sum/rv.length;
   list.innerHTML='<div class="rv-sum"><b>'+avg.toFixed(1)+'</b>'+stars(Math.round(avg))+'<span>'+rv.length+' review'+(rv.length>1?'s':'')+' from clients</span></div>'+rv.map(function(x){
-    var p=byId[x.project]||null,n=Math.max(1,Math.min(5,Math.round(x.rating)||5));
+    var p=byId[x.project]||null,n=Math.max(1,Math.min(5,Math.round(x.rating)||5)),siteUrl=p&&p.url?p.url:(x.site&&/\./.test(x.site)?'https://'+bare(String(x.site).replace(/^.*\(|\)$/g,'')):'');
     return '<article class="rv">'+stars(n)+'<q>'+esc(x.text)+'</q><div class="who">'+esc(x.name)+'<small>'+esc(x.business)+(x.date?' &middot; '+esc(fmtDate(x.date)):'')+'</small></div>'+
-      '<div class="rv-tags">'+(p&&p.url?'<a class="site" href="'+esc(p.url)+'" target="_blank" rel="noopener">Review of '+esc(bare(p.url))+'</a>':'')+(x.connection?'<span class="disc">'+esc(x.connection)+'</span>':'')+'</div></article>'}).join('');
+      '<div class="rv-tags">'+(siteUrl?'<a class="site" href="'+esc(siteUrl)+'" target="_blank" rel="noopener nofollow">Review of '+esc(bare(siteUrl))+'</a>':'')+(x.verified?'<span class="ver">Confirmed client</span>':'')+(x.connection?'<span class="disc">'+esc(x.connection)+'</span>':'')+'</div></article>'}).join('');
 }
-function fillSites(d){(d.projects||[]).forEach(function(p){addOpt(p.name+' ('+bare(p.url)+')',p.name+', '+bare(p.url))});addOpt('other','Another website we built')}
-fetch('reviews.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){fillSites(d);render(d)})
-  .catch(function(){fillSites({projects:[{id:'isthxtaj',name:'isthxtaj?',url:'https://isthxtaj.com'}]})});
-
+function fillSites(){(DATA.projects||[]).forEach(function(p){addOpt(p.name+' ('+bare(p.url)+')',p.name+', '+bare(p.url),p.id)});addOpt('other','Another website we built')}
+fetch('reviews.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return{projects:[{id:'isthxtaj',name:'isthxtaj?',url:'https://isthxtaj.com'}],reviews:[]}})
+  .then(function(d){DATA.projects=d.projects||[];DATA.reviews=d.reviews||[];fillSites();render();
+    if(ENDPOINT){fetch(ENDPOINT).then(function(r){return r.json()}).then(function(x){DATA.reviews=DATA.reviews.concat(x.reviews||[]);render()}).catch(function(){})}});
+if(ENDPOINT){document.getElementById('rvNote').textContent='Reviews go live right away. We only remove spam or fake reviews, never honest ones, good or bad.';
+  document.querySelector('#rf .fine').textContent='For businesses we\'ve built a website for. Your review shows up here as soon as you send it.'}
 var otherWrap=document.getElementById('otherWrap'),other=document.getElementById('f-other');
 sel.addEventListener('change',function(){otherWrap.hidden=sel.value!=='other';if(!otherWrap.hidden)other.focus();save()});
 var words={1:'Bad',2:'Poor',3:'Okay',4:'Good',5:'Excellent'},rateWord=document.getElementById('rateWord');
@@ -860,6 +869,19 @@ form.addEventListener('submit',function(e){
   need(!!fd.get('ok'),'e-ok','Check the box so we can post your review.',form.elements.ok);
   if(first){first.focus();return}
   var siteText=site==='other'?oth:site;
+  if(fd.get('website_url'))return;
+  if(ENDPOINT&&!form.dataset.mail){
+    var btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Posting...';
+    var opt=sel.options[sel.selectedIndex],payload={name:name,business:biz,site:siteText,project:(opt&&opt.dataset.id)||'',rating:Number(rating),text:text,related:!!fd.get('related'),consent:true,website_url:''};
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(r){return r.json()}).then(function(res){
+      if(!res||!res.ok)throw new Error(res&&res.error||'failed');
+      if(!res.duplicate){DATA.reviews.push({name:name,business:biz,site:siteText,project:payload.project,rating:payload.rating,text:text,date:new Date().toISOString().slice(0,10),connection:payload.related?'Relative, friend or employee of Ferryline':''});render()}
+      form.reset();otherWrap.hidden=true;rateWord.textContent='';count();try{localStorage.removeItem(KEY)}catch(e){}
+      btn.disabled=false;btn.textContent='Send my review';var dn=document.getElementById('done');dn.hidden=false;dn.focus();
+    }).catch(function(){btn.disabled=false;btn.textContent='Send my review by email';form.dataset.mail='1';
+      setErr('e-ok','We couldn\'t post it just now. Press the button again to send it by email instead.')});
+    return;
+  }
   lastSubject='Ferryline review from '+biz;
   lastBody='Name: '+name+'\nBusiness: '+biz+'\nWebsite: '+siteText+'\nRating: '+rating+' / 5'+(fd.get('related')?'\nConnection: I am a relative, friend or employee of someone at Ferryline.':'')+'\n\nReview:\n'+text+'\n\nI agree that Ferryline Web Studio can post this review, my name and business on its website.';
   document.getElementById('gmailLink').href='https://mail.google.com/mail/?view=cm&fs=1&to=ferrylinewebstudio@gmail.com&su='+encodeURIComponent(lastSubject)+'&body='+encodeURIComponent(lastBody);
