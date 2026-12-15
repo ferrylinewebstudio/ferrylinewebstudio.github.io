@@ -319,11 +319,7 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 .mode .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#e9e4d2;box-shadow:inset -4px -2px 0 #b9b39c;transition:transform .4s var(--ease),background .4s,box-shadow .4s}
 .hero.sunset .mode .sw{background:#c8603c}
 .hero.sunset .mode .sw::after{transform:translateX(16px);background:#ffd27a;box-shadow:0 0 10px 2px rgba(255,190,90,.8)}
-.tap-hint{display:flex;align-items:center;gap:8px;color:var(--mist);font-size:.88rem;margin-left:auto;transition:opacity .6s}
-.tap-hint i{width:14px;height:14px;border-radius:50%;border:2px solid var(--amber);animation:ping 1.8s ease-out infinite}
-@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
-.tap-hint.gone{opacity:0}
-@media(max-width:860px){.mode{top:84px;right:16px;font-size:0;padding:8px}.mode .sw{margin:0}.hero .facts .tap-hint{display:none}}
+@media(max-width:860px){.mode{top:84px;right:16px;font-size:0;padding:8px}.mode .sw{margin:0}}
 .hero .facts ul{align-items:center}
 /* try-it builder */
 .try{margin-top:18px;background:linear-gradient(180deg,#0B1432,#081029);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
@@ -396,7 +392,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
         <a class="btn btn-ghost" href="#work">See a site we built</a>
       </div>
     </div>
-    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $499.99</li><li>Live in 1 to 2 weeks</li><li class="tap-hint" id="tapHint" aria-hidden="true"><i></i>Tap the water</li></ul></div></div>
+    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $499.99</li><li>Live in 1 to 2 weeks</li></ul></div></div>
   </section>
 
   <section class="sec" aria-labelledby="dep-h">
@@ -794,16 +790,6 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   var fogN=[20/255,34/255,78/255],fogS=[150/255,82/255,98/255],moonN=norm([.42,.2,-1]),moonS=norm([.42,.055,-1]);
   window.__harbor={setMode:function(m){mode=m;if(reduce||!visible)requestAnimationFrame(frame)}};
   var hero=cv.parentNode;
-  hero.addEventListener('pointerdown',function(e){
-    if(e.target.closest('a,button,input,label')||!cam)return;
-    var r=cv.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width*2-1,ny=1-(e.clientY-r.top)/r.height*2;
-    var f=norm(sub(cam.tgt,cam.eye)),rt=norm(cross(f,[0,1,0])),up=cross(rt,f),th=Math.tan(cam.fov/2);
-    var d=norm([f[0]+rt[0]*nx*th*cam.asp+up[0]*ny*th,f[1]+rt[1]*nx*th*cam.asp+up[1]*ny*th,f[2]+rt[2]*nx*th*cam.asp+up[2]*ny*th]);
-    if(d[1]>=-.01)return;var s=-cam.eye[1]/d[1],hx=cam.eye[0]+d[0]*s,hz=cam.eye[2]+d[2]*s;if(hz<-200)return;
-    ripA[ripI*4]=hx;ripA[ripI*4+1]=hz;ripA[ripI*4+2]=lastT;ripA[ripI*4+3]=1;ripI=(ripI+1)%4;
-    var th2=document.getElementById('tapHint');if(th2)th2.classList.add('gone');
-    if(reduce){var k=0;(function anim(){lastT+=1/30;frame(performance.now());if(++k<150)requestAnimationFrame(anim)})()}
-  });
   function frame(now){
     var t=reduce?(lastT||6):(now-t0)/1000;lastT=t;
     mmv+=(mode-mmv)*(reduce?1:.03);
