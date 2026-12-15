@@ -58,7 +58,7 @@ h3{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .moon{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffdf4,#e9e4d2 60%,#cfc8b4);box-shadow:0 0 40px 10px rgba(255,248,225,.25),0 0 140px 40px rgba(180,200,255,.12);left:78%;top:24%}
 #harbor{position:absolute;inset:0;width:100%;height:100%}
 .hero .copy{position:relative;z-index:2;padding-top:150px}
-.hero h1{font-size:clamp(2.7rem,6.4vw,5.9rem);max-width:13ch;text-shadow:0 4px 40px rgba(7,13,36,.6)}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.9rem);max-width:13ch;filter:drop-shadow(0 4px 24px rgba(7,13,36,.45))}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
 .hero h1 .ln:nth-child(2) span{animation-delay:.12s}
@@ -305,6 +305,41 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 .rv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .rv-tags .site{margin-top:0}
 .disc{font-size:.8rem;border:1px dashed var(--line);border-radius:999px;padding:6px 12px;color:var(--mist)}
+
+/* sunset mode */
+.sky-sunset{position:absolute;inset:0;background:linear-gradient(180deg,#1b1640 0%,#4a2a63 32%,#a8506a 58%,#f08a5a 74%,#ffc27a 86%);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.hero.sunset .sky-sunset{opacity:1}
+.hero.sunset .stars{opacity:.08;transition:opacity 1.6s}
+.stars{transition:opacity 1.6s}
+.moon{transition:background 1.6s,box-shadow 1.6s,width 1.6s,height 1.6s}
+.hero.sunset .moon{background:radial-gradient(circle,#fff5d6,#ffcf7a 55%,#ff9a4d);box-shadow:0 0 60px 20px rgba(255,170,90,.55),0 0 200px 80px rgba(255,120,70,.25)}
+.mode{position:absolute;z-index:4;top:92px;right:28px;display:inline-flex;align-items:center;gap:10px;padding:9px 14px 9px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(7,13,36,.45);backdrop-filter:blur(8px);color:var(--white);font:600 .85rem var(--font);cursor:pointer;transition:background .2s,border-color .2s}
+.mode:hover{border-color:var(--amber)}
+.mode .sw{position:relative;width:38px;height:22px;border-radius:999px;background:#1a2654;transition:background .4s}
+.mode .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#e9e4d2;box-shadow:inset -4px -2px 0 #b9b39c;transition:transform .4s var(--ease),background .4s,box-shadow .4s}
+.hero.sunset .mode .sw{background:#c8603c}
+.hero.sunset .mode .sw::after{transform:translateX(16px);background:#ffd27a;box-shadow:0 0 10px 2px rgba(255,190,90,.8)}
+.tap-hint{display:flex;align-items:center;gap:8px;color:var(--mist);font-size:.88rem;margin-left:auto;transition:opacity .6s}
+.tap-hint i{width:14px;height:14px;border-radius:50%;border:2px solid var(--amber);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.tap-hint.gone{opacity:0}
+@media(max-width:860px){.mode{top:84px;right:16px;font-size:0;padding:8px}.mode .sw{margin:0}.hero .facts .tap-hint{display:none}}
+.hero .facts ul{align-items:center}
+/* try-it builder */
+.try{margin-top:18px;background:linear-gradient(180deg,#0B1432,#081029);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.try label{display:block;font-weight:700;margin-bottom:10px}
+.try-row{display:flex;gap:10px;flex-wrap:wrap}
+.try input{flex:1 1 200px;min-width:0;font:inherit;font-size:1rem;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#091231;color:var(--white)}
+.try input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,181,71,.15)}
+.try input::placeholder{color:#5d6a98}
+.try .fine{margin-top:10px}
+/* route boat */
+.boat{position:absolute;z-index:2;top:-8px;left:0;width:46px;height:32px;transition:left .15s linear,top .15s linear;filter:drop-shadow(0 0 10px rgba(255,181,71,.6))}
+.stop.lit::before{background:var(--amber);box-shadow:0 0 22px 6px rgba(255,181,71,.55)}
+.stop::before{transition:background .4s,box-shadow .4s}
+@media(max-width:860px){.boat{left:-11px;top:0}}
+.speed{color:var(--dim);font-size:.85rem}
+.speed b{color:var(--amber)}
 /* faq */
 .qs{max-width:860px;margin-top:40px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line);padding:22px 4px}
@@ -347,10 +382,12 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
 
 <main id="top">
   <section class="hero" aria-label="Introduction">
+    <div class="sky-sunset" aria-hidden="true"></div>
     <div class="stars" aria-hidden="true"></div>
     <div class="moon" id="moon" aria-hidden="true"></div>
     <div class="fallback" id="fallback" hidden></div>
     <canvas id="harbor" aria-hidden="true"></canvas>
+    <button class="mode" id="modeBtn" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span class="ml">Sunset</span></button>
     <div class="wrap copy">
       <h1><span class="ln"><span>We build your</span></span> <span class="ln"><span>new website first.</span></span> <span class="ln"><span>You decide after.</span></span></h1>
       <p>Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p>
@@ -359,7 +396,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
         <a class="btn btn-ghost" href="#work">See a site we built</a>
       </div>
     </div>
-    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $499.99</li><li>Live in 1 to 2 weeks</li></ul></div></div>
+    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $499.99</li><li>Live in 1 to 2 weeks</li><li class="tap-hint" id="tapHint" aria-hidden="true"><i></i>Tap the water</li></ul></div></div>
   </section>
 
   <section class="sec" aria-labelledby="dep-h">
@@ -367,7 +404,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
       <h2 id="dep-h">Every business gets its own look.</h2>
       <p class="intro">No templates. Pick a business on the board to see how differently we'd design for it. These are made-up examples.</p>
       <div class="dep-grid">
-        <div class="board" role="group" aria-label="Choose a business type">
+        <div class="left-col"><div class="board" role="group" aria-label="Choose a business type">
           <div class="board-head"><b>Departures</b><span>Pick one</span></div>
           <button class="row" data-word="BAKERY"><span class="flaps"></span><span class="st">Showing</span></button>
           <button class="row" data-word="AUTO BODY"><span class="flaps"></span><span class="st">On time</span></button>
@@ -375,6 +412,11 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
           <button class="row" data-word="LANDSCAPING"><span class="flaps"></span><span class="st">On time</span></button>
           <button class="row" data-word="YOUR BUSINESS"><span class="flaps"></span><span class="st">Free preview</span></button>
         </div>
+        <div class="try">
+          <label for="bizName">Try it with your business name</label>
+          <div class="try-row"><input id="bizName" maxlength="32" autocomplete="organization" placeholder="Your business name"><a class="btn btn-amber" id="tryCta" href="#contact">Get this for real</a></div>
+          <p class="fine">Type your name, then pick a style on the board. The preview on the right updates as you go.</p>
+        </div></div>
         <div class="stage">
           <div class="browser tilt" aria-live="polite">
             <div class="glare"></div>
@@ -472,6 +514,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
       <h2 id="route-h">How it works</h2>
       <p class="intro">Four stops from your old site to your new one. No sales calls, everything by email.</p>
       <div class="line">
+        <svg class="boat" id="boat" viewBox="0 0 46 32" aria-hidden="true"><rect x="20" y="2" width="5" height="9" fill="#0A1029"/><rect x="19" y="1" width="7" height="2" fill="#FF6A1A"/><rect x="7" y="10" width="32" height="8" rx="1.5" fill="#26335E"/><rect x="9" y="12.5" width="28" height="2.4" fill="#FFB547"/><path d="M1 18h44l-5 9H6z" fill="#FF6A1A"/><path d="M1 18h44l-.6 1.6H1.6z" fill="#FFD9A8"/></svg>
         <div class="stop"><h3>Free preview</h3><p>We design a preview of your new site using the services and contact details you already have.</p></div>
         <div class="stop"><h3>You look it over</h3><p>Open it on your phone, show your team, and tell us what to change. No obligation.</p></div>
         <div class="stop"><h3>We make it yours</h3><p>We add your photos, logo and edits. You approve everything before launch.</p></div>
@@ -632,7 +675,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
   <div class="wrap foot">
     <span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" width="30" height="30"><rect width="64" height="64" rx="14" fill="#111E45"/><path d="M8 38h48l-6 10H14z" fill="#FF6A1A"/><rect x="14" y="27" width="36" height="11" rx="2" fill="#1d2b5e"/><rect x="17" y="30" width="30" height="3" fill="#FFB547"/><rect x="29" y="18" width="6" height="9" fill="#FFB547"/></svg>Ferryline Web Studio</span>
     <p>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></p>
-    <p>&copy; 2026 Ferryline Web Studio</p>
+    <p>&copy; 2026 Ferryline Web Studio<br><span class="speed" id="speed"></span></p>
   </div>
 </footer>
 
@@ -652,26 +695,26 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
   function prog(vs,fs){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p}
   var COMMON='uniform vec3 fogC;uniform vec3 eye;float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float fogf(vec3 p){return smoothstep(35.,240.,distance(eye,p));}';
-  var WAVE='float h(vec2 q,float t){return .30*sin(q.x*.21+t*.7)+.22*sin(q.y*.29-t*.9)+.11*sin((q.x+q.y)*.55+t*1.4)+.06*sin((q.x-q.y)*1.25-t*2.)+.03*sin(q.x*2.7+q.y*1.9+t*2.8);}';
+  var WAVE='uniform vec4 rip[4];float rp(vec2 q,float t){float y=0.;for(int i=0;i<4;i++){vec4 R=rip[i];float age=t-R.z;if(age>0.&&age<7.){float d=distance(q,R.xy);float front=age*7.;y+=R.w*exp(-age*.5)*exp(-d*.03)*smoothstep(front+2.5,front-1.5,d)*sin(d*1.2-age*9.)*1.3;}}return y;}float h(vec2 q,float t){float y=.30*sin(q.x*.21+t*.7)+.22*sin(q.y*.29-t*.9)+.11*sin((q.x+q.y)*.55+t*1.4)+.06*sin((q.x-q.y)*1.25-t*2.)+.03*sin(q.x*2.7+q.y*1.9+t*2.8);return y+rp(q,t);}';
   var water=prog(
-    'precision highp float;attribute vec2 a;uniform mat4 vp;uniform float t;varying vec3 wp;varying vec3 n;'+WAVE+
-    'void main(){vec2 q=a;float y=h(q,t);float e=.12;n=normalize(vec3(h(q-vec2(e,0.),t)-h(q+vec2(e,0.),t),2.*e,h(q-vec2(0.,e),t)-h(q+vec2(0.,e),t)));wp=vec3(q.x,y,q.y);gl_Position=vp*vec4(wp,1.);}',
-    'precision highp float;varying vec3 wp;varying vec3 n;uniform vec3 moon;uniform vec3 fpos;uniform float t;'+COMMON+
+    'precision highp float;attribute vec2 a;uniform mat4 vp;uniform float t;varying vec3 wp;varying vec3 n;varying float rg;'+WAVE+
+    'void main(){vec2 q=a;float y=h(q,t);rg=rp(q,t);float e=.12;n=normalize(vec3(h(q-vec2(e,0.),t)-h(q+vec2(e,0.),t),2.*e,h(q-vec2(0.,e),t)-h(q+vec2(0.,e),t)));wp=vec3(q.x,y,q.y);gl_Position=vp*vec4(wp,1.);}',
+    'precision highp float;varying vec3 wp;varying vec3 n;varying float rg;uniform vec3 moon;uniform vec3 fpos;uniform float t;uniform float mm;'+COMMON+
     'void main(){vec3 N=normalize(n);vec3 V=normalize(eye-wp);vec3 R=reflect(-V,N);float fr=pow(1.-max(dot(N,V),0.),3.);'+
-    'vec3 deep=vec3(.012,.025,.075);vec3 sky=mix(vec3(.13,.2,.42),vec3(.03,.06,.16),smoothstep(0.,.35,R.y));vec3 c=mix(deep,sky,.15+fr*.85);'+
-    'float m=max(dot(R,moon),0.);c+=vec3(.95,.95,1.)*(pow(m,900.)*2.2+pow(m,90.)*.18);'+
-    'float az=atan(R.x,-R.z);float band=smoothstep(-.005,.012,R.y)*(1.-smoothstep(.02,.07,R.y));float cell=floor(az*160.);float lit=step(.55,hash(vec2(cell,3.)));float shim=.5+.5*sin(wp.z*2.3+t*3.+cell);float cityMask=smoothstep(-.35,-.25,az)*(1.-smoothstep(.85,.95,az));c+=vec3(1.,.7,.32)*lit*band*shim*cityMask*1.4;'+
+    'vec3 deep=mix(vec3(.012,.025,.075),vec3(.09,.04,.09),mm);vec3 sky=mix(mix(vec3(.13,.2,.42),vec3(.03,.06,.16),smoothstep(0.,.35,R.y)),mix(vec3(1.,.55,.34),vec3(.32,.16,.36),smoothstep(0.,.35,R.y)),mm);vec3 c=mix(deep,sky,.15+fr*.85);'+
+    'float m=max(dot(R,moon),0.);c+=mix(vec3(.95,.95,1.),vec3(1.,.72,.4),mm)*(pow(m,900.)*2.2+pow(m,90.)*(.18+.5*mm)+pow(m,12.)*.25*mm);'+
+    'float az=atan(R.x,-R.z);float band=smoothstep(-.005,.012,R.y)*(1.-smoothstep(.02,.07,R.y));float cell=floor(az*160.);float lit=step(.55,hash(vec2(cell,3.)));float shim=.5+.5*sin(wp.z*2.3+t*3.+cell);float cityMask=smoothstep(-.35,-.25,az)*(1.-smoothstep(.85,.95,az));c+=vec3(1.,.7,.32)*lit*band*shim*cityMask*1.4*(1.-.75*mm);'+
     'float dx=wp.x-fpos.x;float behind=wp.z-fpos.z;float streak=exp(-dx*dx/26.)*smoothstep(-1.,2.,behind)*exp(-max(behind,0.)/22.);float rip=.35+.65*smoothstep(.2,1.,sin(wp.z*4.+N.x*30.+t*2.));c+=vec3(1.,.62,.25)*streak*rip*.9;'+
-    'float f=fogf(wp);c=mix(c,fogC,f);gl_FragColor=vec4(c,1.);}'
+    'c+=mix(vec3(.55,.75,1.),vec3(1.,.8,.55),mm)*smoothstep(.15,.9,rg)*.55;float f=fogf(wp);c=mix(c,fogC,f);gl_FragColor=vec4(c,1.);}'
   );
   var solid=prog(
     'precision highp float;attribute vec3 p;attribute vec3 nm;attribute vec4 col;uniform mat4 vp;uniform mat4 m;varying vec4 c;varying vec3 n;varying vec3 wp;varying vec3 lp;void main(){vec4 w=m*vec4(p,1.);wp=w.xyz;lp=p;n=mat3(m)*nm;c=col;gl_Position=vp*w;}',
-    'precision highp float;varying vec4 c;varying vec3 n;varying vec3 wp;varying vec3 lp;uniform vec3 moon;'+COMMON+
-    'void main(){vec3 N=normalize(n);float d=max(dot(N,normalize(moon+vec3(0.,.6,0.))),0.);vec3 base=c.rgb*(.16+.10*(.5+.5*N.y)+.38*d);vec3 em=vec3(0.);'+
+    'precision highp float;varying vec4 c;varying vec3 n;varying vec3 wp;varying vec3 lp;uniform vec3 moon;uniform float mm;'+COMMON+
+    'void main(){vec3 N=normalize(n);float d=max(dot(N,normalize(moon+vec3(0.,.6,0.))),0.);vec3 base=c.rgb*(.16+.22*mm+.10*(.5+.5*N.y)+(.38+.35*mm)*d)*mix(vec3(1.),vec3(1.2,.92,.85),mm);vec3 em=vec3(0.);'+
     'if(c.a>.5&&c.a<1.5){vec2 g=vec2((lp.x+lp.z)*1.15,lp.y*1.7);vec2 f=fract(g);float win=step(.3,f.x)*step(f.x,.75)*step(.3,f.y)*step(f.y,.75);float on=step(.58,hash(floor(g)+floor(lp.z)));em=mix(vec3(1.,.72,.38),vec3(.75,.85,1.),step(.85,hash(floor(g)*1.7)))*win*on*.95*(abs(N.y)<.5?1.:0.);}'+
     'if(c.a>1.5&&c.a<2.5){float f=fract(lp.x*2.6);float v=fract(lp.y*4.);float win=step(.22,f)*step(f,.78);float flick=.75+.25*hash(vec2(floor(lp.x*2.6),floor(lp.y*4.)));em=vec3(1.,.74,.42)*win*flick*.95;}'+
     'if(c.a>2.5&&c.a<3.5){em=c.rgb*1.6;base=vec3(0.);}if(c.a>3.5){em=c.rgb*.32;}'+
-    'float fo=fogf(wp);vec3 col=mix(base,fogC,fo)+em*(1.-fo*.55);gl_FragColor=vec4(col,1.);}'
+    'float fo=fogf(wp);vec3 col=mix(base,fogC,fo)+em*(1.-fo*.55)*(1.-.55*mm);gl_FragColor=vec4(col,1.);}'
   );
 
   var G=150,S=340,verts=[],idx=[];
@@ -734,8 +777,8 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   var fogC=[20/255,34/255,78/255],moonD=norm([.42,.2,-1]);
   function U(p,names){var o={};names.forEach(function(n){o[n]=gl.getUniformLocation(p,n)});return o}
-  var wu=U(water,['vp','t','moon','fogC','eye','fpos']),wa=gl.getAttribLocation(water,'a');
-  var su=U(solid,['vp','m','moon','fogC','eye']),sa={p:gl.getAttribLocation(solid,'p'),nm:gl.getAttribLocation(solid,'nm'),col:gl.getAttribLocation(solid,'col')};
+  var wu=U(water,['vp','t','moon','fogC','eye','fpos','mm','rip']),wa=gl.getAttribLocation(water,'a');
+  var su=U(solid,['vp','m','moon','fogC','eye','mm']),sa={p:gl.getAttribLocation(solid,'p'),nm:gl.getAttribLocation(solid,'nm'),col:gl.getAttribLocation(solid,'col')};
   var I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
   function drawMesh(mesh,m){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.b);
     gl.vertexAttribPointer(sa.p,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(sa.nm,3,gl.FLOAT,false,40,12);gl.vertexAttribPointer(sa.col,4,gl.FLOAT,false,40,24);
@@ -746,25 +789,42 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   function size(){var dpr=Math.min(devicePixelRatio||1,1.75);W0=cv.clientWidth||1;H0=cv.clientHeight||1;cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr)}
   addEventListener('resize',size);size();
 
-  var t0=performance.now(),visible=true,raf=0;
+  var t0=performance.now(),visible=true,raf=0,lastT=0,cam=null,mode=0,mmv=0,ripA=new Float32Array(16),ripI=0;
+  for(var ri=0;ri<4;ri++)ripA[ri*4+2]=-99;
+  var fogN=[20/255,34/255,78/255],fogS=[150/255,82/255,98/255],moonN=norm([.42,.2,-1]),moonS=norm([.42,.055,-1]);
+  window.__harbor={setMode:function(m){mode=m;if(reduce||!visible)requestAnimationFrame(frame)}};
+  var hero=cv.parentNode;
+  hero.addEventListener('pointerdown',function(e){
+    if(e.target.closest('a,button,input,label')||!cam)return;
+    var r=cv.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width*2-1,ny=1-(e.clientY-r.top)/r.height*2;
+    var f=norm(sub(cam.tgt,cam.eye)),rt=norm(cross(f,[0,1,0])),up=cross(rt,f),th=Math.tan(cam.fov/2);
+    var d=norm([f[0]+rt[0]*nx*th*cam.asp+up[0]*ny*th,f[1]+rt[1]*nx*th*cam.asp+up[1]*ny*th,f[2]+rt[2]*nx*th*cam.asp+up[2]*ny*th]);
+    if(d[1]>=-.01)return;var s=-cam.eye[1]/d[1],hx=cam.eye[0]+d[0]*s,hz=cam.eye[2]+d[2]*s;if(hz<-200)return;
+    ripA[ripI*4]=hx;ripA[ripI*4+1]=hz;ripA[ripI*4+2]=lastT;ripA[ripI*4+3]=1;ripI=(ripI+1)%4;
+    var th2=document.getElementById('tapHint');if(th2)th2.classList.add('gone');
+    if(reduce){var k=0;(function anim(){lastT+=1/30;frame(performance.now());if(++k<150)requestAnimationFrame(anim)})()}
+  });
   function frame(now){
-    var t=reduce?6:(now-t0)/1000;
+    var t=reduce?(lastT||6):(now-t0)/1000;lastT=t;
+    mmv+=(mode-mmv)*(reduce?1:.03);
+    for(var ci=0;ci<3;ci++){fogC[ci]=fogN[ci]+(fogS[ci]-fogN[ci])*mmv;moonD[ci]=moonN[ci]+(moonS[ci]-moonN[ci])*mmv}
     px+=(tx-px)*.03;py+=(ty-py)*.03;sy+=(Math.min(scrollY,H0)/H0-sy)*.08;
     var asp=W0/H0,mob=asp<1,dist=mob?20/Math.max(asp,.42):30;
     var ey=(mob?4.4:3.6)-py*1.2+sy*3,eye=[px*5,ey,dist];
     var tgt=[px*2,ey+Math.tan(mob?.13:.17)*(dist+20)-sy*6,-20];
-    var vp=mul(persp(mob?.9:.72,asp,.5,500),look(eye,tgt));
+    var fov=mob?.9:.72;cam={eye:eye,tgt:tgt,fov:fov,asp:asp};
+    var vp=mul(persp(fov,asp,.5,500),look(eye,tgt));
     gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
 
     var span=mob?80:110,fx=reduce?(mob?2:12):((t*1.7+span*(mob?.45:.6))%span)-span/2,fz=-16;
     gl.useProgram(water);gl.bindBuffer(gl.ARRAY_BUFFER,wb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
     gl.enableVertexAttribArray(wa);gl.vertexAttribPointer(wa,2,gl.FLOAT,false,0,0);
-    gl.uniformMatrix4fv(wu.vp,false,vp);gl.uniform1f(wu.t,t);gl.uniform3fv(wu.moon,moonD);gl.uniform3fv(wu.fogC,fogC);gl.uniform3fv(wu.eye,eye);gl.uniform3fv(wu.fpos,[fx,0,fz]);
+    gl.uniformMatrix4fv(wu.vp,false,vp);gl.uniform1f(wu.t,t);gl.uniform3fv(wu.moon,moonD);gl.uniform3fv(wu.fogC,fogC);gl.uniform3fv(wu.eye,eye);gl.uniform3fv(wu.fpos,[fx,0,fz]);gl.uniform1f(wu.mm,mmv);gl.uniform4fv(wu.rip,ripA);
     gl.drawElements(gl.TRIANGLES,icount,ext?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);
     gl.disableVertexAttribArray(wa);
 
     gl.useProgram(solid);[sa.p,sa.nm,sa.col].forEach(function(l){gl.enableVertexAttribArray(l)});
-    gl.uniformMatrix4fv(su.vp,false,vp);gl.uniform3fv(su.moon,moonD);gl.uniform3fv(su.fogC,fogC);gl.uniform3fv(su.eye,eye);
+    gl.uniformMatrix4fv(su.vp,false,vp);gl.uniform3fv(su.moon,moonD);gl.uniform3fv(su.fogC,fogC);gl.uniform3fv(su.eye,eye);gl.uniform1f(su.mm,mmv);
     drawMesh(city,I);
     var fy=H(fx,fz,t)*.5,roll=(H(fx+4,fz,t)-H(fx-4,fz,t))*.04,pitch=(H(fx,fz+1.5,t)-H(fx,fz-1.5,t))*.1;
     drawMesh(ferry,model(fx,fy-.25,fz,roll,pitch));
@@ -802,10 +862,43 @@ function flap(row,delay){if(reduce)return;var cells=row.querySelectorAll('.cell'
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){rows.forEach(function(r,k){flap(r,k*160)});o.disconnect()}},{threshold:.4}).observe(document.querySelector('.board'));
 var demos=document.querySelectorAll('.demo'),url=document.getElementById('url');
 var urls=['harborlightsbakery.com','northshoreautobody.com','lowendstudios.com','greenlinelandscaping.com','yourbusiness.com'];
-function pick(i){rows.forEach(function(r,k){var on=k===i;r.classList.toggle('sel',on);r.setAttribute('aria-pressed',on);r.querySelector('.st').textContent=on?'Showing':(k===4?'Free preview':'On time')});
+window.__urls=urls;function pick(i){window.__sel=i;rows.forEach(function(r,k){var on=k===i;r.classList.toggle('sel',on);r.setAttribute('aria-pressed',on);r.querySelector('.st').textContent=on?'Showing':(k===4?'Free preview':'On time')});
   demos.forEach(function(d,k){d.classList.toggle('on',k===i)});url.textContent=urls[i]}
 rows.forEach(function(r,k){r.addEventListener('click',function(){pick(k);flap(r,0)})});
 pick(0);
+
+
+/* ---------- night / sunset ---------- */
+(function(){var b=document.getElementById('modeBtn'),hero=document.querySelector('.hero'),lab=b.querySelector('.ml');
+  b.addEventListener('click',function(){var on=!hero.classList.contains('sunset');hero.classList.toggle('sunset',on);b.setAttribute('aria-pressed',on);lab.textContent=on?'Night':'Sunset';b.setAttribute('aria-label',on?'Switch to night':'Switch to sunset');if(window.__harbor)window.__harbor.setMode(on?1:0)});
+  b.setAttribute('aria-label','Switch to sunset');})();
+
+/* ---------- try it with your name ---------- */
+(function(){var inp=document.getElementById('bizName'),cta=document.getElementById('tryCta');
+  var dns=[].slice.call(document.querySelectorAll('.demo .dn'));dns.forEach(function(d){d.dataset.orig=d.firstChild.nodeValue});
+  var d5=document.querySelector('.d5 .dh');var d5o=d5.textContent;
+  function slug(v){return v.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'')}
+  function cur(){var s=document.querySelector('.row.sel');return s?s.dataset.word:'BAKERY'}
+  function apply(){var v=inp.value.trim();
+    dns.forEach(function(d){var o=d.dataset.orig;var name=v?(o===o.toUpperCase()?v.toUpperCase():v):o.trim();d.firstChild.nodeValue=name+' '});
+    d5.textContent=v?(v+', next.'):d5o;
+    window.__urls&&(document.getElementById('url').textContent=v?(slug(v)||'yourbusiness')+'.com':window.__urls[window.__sel||0]);
+    var style=cur();style=style==='YOUR BUSINESS'?'whatever fits best':style.toLowerCase()+' style';
+    cta.href='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent('Free website preview request'+(v?' for '+v:''))+'&body='+encodeURIComponent('Business name: '+(v||'')+'\nStyle I liked on your site: '+style+'\nCurrent website (if any):\nPhone:\n');
+  }
+  inp.addEventListener('input',apply);document.querySelectorAll('.row').forEach(function(r){r.addEventListener('click',function(){setTimeout(apply,0)})});
+  window.__applyName=apply;apply();})();
+
+/* ---------- ferry on the route ---------- */
+(function(){var line=document.querySelector('.line'),boat=document.getElementById('boat'),stops=[].slice.call(line.querySelectorAll('.stop'));
+  function upd(){var r=line.getBoundingClientRect(),vert=innerWidth<=860;
+    var p=Math.max(0,Math.min(1,(innerHeight*.7-r.top)/(r.height+innerHeight*.15)));
+    if(vert){var h=r.height-30;boat.style.top=(p*h)+'px';boat.style.left='-11px'}else{var w=r.width-46;boat.style.left=(p*w)+'px';boat.style.top='-8px'}
+    stops.forEach(function(s){var sr=s.getBoundingClientRect();var pos=vert?(sr.top-r.top)/(r.height-30):(sr.left-r.left)/(r.width-46);s.classList.toggle('lit',p>=pos-.01)})}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+
+/* ---------- real load time ---------- */
+addEventListener('load',function(){setTimeout(function(){try{var n=performance.getEntriesByType('navigation')[0];var ms=n?n.loadEventEnd-n.startTime:0;if(ms>0)document.getElementById('speed').innerHTML='This page loaded in <b>'+(ms/1000).toFixed(2)+'s</b> on your connection.'}catch(e){}},0)});
 
 /* ---------- before / after ---------- */
 var ba=document.getElementById('ba'),nw=document.getElementById('baNew'),hd=document.getElementById('baHandle'),bb=document.getElementById('baBtn'),pos=.5,drag=false;
