@@ -309,6 +309,8 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 /* sunset mode */
 .sky-sunset{position:absolute;inset:0;background:linear-gradient(180deg,#1b1640 0%,#4a2a63 32%,#a8506a 58%,#f08a5a 74%,#ffc27a 86%);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .hero.sunset .sky-sunset{opacity:1}
+.hero p,.hero .facts li{transition:color 1.6s}
+.hero.sunset p,.hero.sunset .facts li{color:#FBF1F4;text-shadow:0 1px 16px rgba(45,18,52,.75)}
 .hero.sunset .stars{opacity:.08;transition:opacity 1.6s}
 .stars{transition:opacity 1.6s}
 .moon{transition:background 1.6s,box-shadow 1.6s,width 1.6s,height 1.6s}
@@ -417,13 +419,13 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
 </header>
 
 <main id="top">
-  <section class="hero" aria-label="Introduction">
+  <section class="hero sunset" aria-label="Introduction">
     <div class="sky-sunset" aria-hidden="true"></div>
     <div class="stars" aria-hidden="true"></div>
     <div class="moon" id="moon" aria-hidden="true"></div>
     <div class="fallback" id="fallback" hidden></div>
     <canvas id="harbor" aria-hidden="true"></canvas>
-    <button class="mode" id="modeBtn" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span class="ml">Sunset</span></button>
+    <button class="mode" id="modeBtn" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span class="ml">Night</span></button>
     <div class="wrap copy">
       <h1><span class="ln"><span>We build your</span></span> <span class="ln"><span>new website first.</span></span> <span class="ln"><span>You decide after.</span></span></h1>
       <p>Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p>
@@ -690,7 +692,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
         <div class="badge" aria-hidden="true"><span class="mono">Z</span><div class="cap"><span><b>Zachary</b>Founder</span><span>Staten Island, NY</span></div></div>
         <div class="about-copy">
           <p><strong>Ferryline is Zachary's studio, run from his home on Staten Island, New York.</strong> It's small on purpose: one point of contact, plain prices, and a real preview of your site before you spend anything.</p>
-          <p>Our first site was isthxtaj.com, for a music producer who also happens to be Zachary's brother. Every site we make is designed around the business it's for, and you see it before you decide.</p>
+          <p>Our first site was isthxtaj.com, for a music producer and mixing engineer. Every site we make is designed around the business it's for, and you see it before you decide.</p>
           <ul class="facts3"><li>Based on Staten Island</li><li>Working with businesses across the US</li><li>Everything by email, no sales calls</li></ul>
         </div>
       </div>
@@ -855,7 +857,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   function size(){var dpr=Math.min(devicePixelRatio||1,1.75);W0=cv.clientWidth||1;H0=cv.clientHeight||1;cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr)}
   addEventListener('resize',size);size();
 
-  var t0=performance.now(),visible=true,raf=0,lastT=0,cam=null,mode=0,mmv=0,ripA=new Float32Array(16),ripI=0;
+  var t0=performance.now(),visible=true,raf=0,lastT=0,cam=null,mode=1,mmv=1,ripA=new Float32Array(16),ripI=0;
   for(var ri=0;ri<4;ri++)ripA[ri*4+2]=-99;
   var fogN=[20/255,34/255,78/255],fogS=[150/255,82/255,98/255],moonN=norm([.42,.2,-1]),moonS=norm([.42,.055,-1]);
   window.__harbor={setMode:function(m){mode=m;if(reduce||!visible)requestAnimationFrame(frame)}};
@@ -927,7 +929,7 @@ pick(0);
 /* ---------- night / sunset ---------- */
 (function(){var b=document.getElementById('modeBtn'),hero=document.querySelector('.hero'),lab=b.querySelector('.ml');
   b.addEventListener('click',function(){var on=!hero.classList.contains('sunset');hero.classList.toggle('sunset',on);b.setAttribute('aria-pressed',on);lab.textContent=on?'Night':'Sunset';b.setAttribute('aria-label',on?'Switch to night':'Switch to sunset');if(window.__harbor)window.__harbor.setMode(on?1:0)});
-  b.setAttribute('aria-label','Switch to sunset');})();
+  b.setAttribute('aria-label','Switch to night');})();
 
 /* ---------- try it with your name ---------- */
 (function(){var inp=document.getElementById('bizName'),cta=document.getElementById('tryCta');
