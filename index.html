@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferryline Web Studio | Websites for Small Businesses Across the US</title>
-<meta name="description" content="Ferryline Web Studio is a small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after. Websites from $500 for small businesses across the US.">
+<meta name="description" content="Ferryline Web Studio is a small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after. Websites from $499.99 for small businesses across the US.">
 <meta property="og:title" content="Ferryline Web Studio">
-<meta property="og:description" content="We build your new website first. You decide after. Websites from $500.">
+<meta property="og:description" content="We build your new website first. You decide after. Websites from $499.99.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ferrylinewebstudio.com/">
 <meta name="theme-color" content="#070D24">
@@ -75,7 +75,7 @@ h3{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .fallback{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,#132457,#070D24)}
 
 section{position:relative}
-.sec{padding:130px 0}
+.sec{padding:100px 0}
 
 /* departures */
 .dep-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center;margin-top:50px}
@@ -153,7 +153,7 @@ section{position:relative}
 .case ul{list-style:none;display:grid;gap:12px;margin:24px 0 32px;color:var(--white)}
 .case li{padding-left:22px;position:relative}
 .case li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:#a084b7;box-shadow:0 0 10px 2px rgba(160,132,183,.7)}
-.yours{margin-top:90px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:36px 40px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(255,181,71,.12),rgba(255,255,255,.02) 50%)}
+.yours{margin-top:64px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:36px 40px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(255,181,71,.12),rgba(255,255,255,.02) 50%)}
 .yours h3{font-size:2rem;font-stretch:125%;letter-spacing:-.035em}.yours p{color:var(--mist);margin-top:6px}
 @media(max-width:900px){.case{grid-template-columns:1fr}.case .browser{transform:none}.yours{padding:28px}}
 
@@ -205,7 +205,7 @@ section{position:relative}
 
 /* tickets */
 .rack{display:grid;gap:24px;margin-top:54px}
-.ticket{position:relative;display:grid;grid-template-columns:1fr 290px;background:linear-gradient(135deg,#121f49,#0c1638);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 70px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.ticket{position:relative;display:grid;grid-template-columns:1fr 310px;background:linear-gradient(135deg,#121f49,#0c1638);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 70px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
 .ticket.lead{background:linear-gradient(135deg,#ffc463,#ffa62e);color:var(--night);border-color:#ffcf80;box-shadow:0 40px 80px -40px rgba(255,166,46,.6),inset 0 1px 0 rgba(255,255,255,.5)}
 .t-main{padding:34px 38px}
 .t-main h3{font-size:2.3rem;font-stretch:125%;font-weight:800;letter-spacing:-.04em}
@@ -220,6 +220,7 @@ section{position:relative}
 .t-stub::before{top:-15px}
 .t-stub::after{bottom:-15px}
 .price{font-weight:800;font-stretch:125%;font-size:3.6rem;letter-spacing:-.05em;line-height:.9}
+.price .c{font-size:.42em;vertical-align:.95em;letter-spacing:-.01em;margin-left:.03em;font-weight:700}
 .price small{display:block;font-size:.85rem;font-weight:500;font-stretch:100%;letter-spacing:0;margin-bottom:8px;opacity:.75}
 .split{font-size:.88rem;color:var(--mist)}
 .ticket.lead .split{color:#3a2a10}
@@ -235,7 +236,9 @@ section{position:relative}
   .ticket{grid-template-columns:1fr}
   .t-main{padding:28px}
   .t-main ul{grid-template-columns:1fr}
-  .t-stub{border-left:0;border-top:2px dashed rgba(174,185,221,.3);flex-direction:row;align-items:flex-end;flex-wrap:wrap;padding:26px 28px}
+  .t-stub{border-left:0;border-top:2px dashed rgba(174,185,221,.3);display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 20px;padding:26px 28px}
+  .t-stub .split{grid-column:1}
+  .t-stub .btn{grid-column:2;grid-row:1 / span 2}
   .ticket.lead .t-stub{border-top-color:rgba(7,13,36,.35)}
   .t-stub::before{left:-15px;top:-15px}
   .t-stub::after{left:auto;right:-15px;top:-15px;bottom:auto}
@@ -320,6 +323,7 @@ details p{color:var(--mist);margin-top:12px;max-width:64ch}
 footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-size:.92rem}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
 .foot a{color:var(--mist)}
+@media(max-width:560px){.t-stub{grid-template-columns:1fr}.t-stub .btn{grid-column:1;grid-row:auto;justify-self:start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ln span{transform:none}.hero p,.hero .ctas{opacity:1}}
 </style>
 </head>
@@ -355,7 +359,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
         <a class="btn btn-ghost" href="#work">See a site we built</a>
       </div>
     </div>
-    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $500</li><li>Live in 1 to 2 weeks</li></ul></div></div>
+    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $499.99</li><li>Live in 1 to 2 weeks</li></ul></div></div>
   </section>
 
   <section class="sec" aria-labelledby="dep-h">
@@ -496,7 +500,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
               <li>You own the site once it's paid</li>
             </ul>
           </div>
-          <div class="t-stub"><div class="price"><small>One time</small>$500</div><div class="split">$250 to start, $250 at launch</div><a class="btn btn-amber" href="#contact">Start with a preview</a></div>
+          <div class="t-stub"><div class="price"><small>One time</small>$499<span class="c">.99</span></div><div class="split">$250 to start, $249.99 at launch</div><a class="btn btn-amber" href="#contact">Start with a preview</a></div>
         </article>
         <article class="ticket tilt">
           <div class="glare"></div>
@@ -512,7 +516,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
               <li>Three rounds of changes</li>
             </ul>
           </div>
-          <div class="t-stub"><div class="price"><small>One time</small>$1,000</div><div class="split">$500 to start, $500 at launch</div><a class="btn btn-ghost" href="#contact">Start with a preview</a></div>
+          <div class="t-stub"><div class="price"><small>One time</small>$999<span class="c">.99</span></div><div class="split">$500 to start, $499.99 at launch</div><a class="btn btn-ghost" href="#contact">Start with a preview</a></div>
         </article>
         <article class="ticket tilt">
           <div class="glare"></div>
@@ -528,11 +532,11 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
               <li>Quoted up front</li>
             </ul>
           </div>
-          <div class="t-stub"><div class="price"><small>Starting at</small>$2,000</div><div class="split">Half to start, half at launch</div><a class="btn btn-ghost" href="#contact">Tell us what you need</a></div>
+          <div class="t-stub"><div class="price"><small>Starting at</small>$1,999<span class="c">.99</span></div><div class="split">Half to start, half at launch</div><a class="btn btn-ghost" href="#contact">Tell us what you need</a></div>
         </article>
       </div>
       <div class="pass">
-        <div class="price"><small>Optional</small>$25/mo</div>
+        <div class="price"><small>Optional</small>$25<span class="c">/mo</span></div>
         <div><h3>Care Plan</h3><p>We keep your site checked, secure and up to date, and make small changes each month, like new hours, prices or photos.</p></div>
         <a class="btn btn-ghost" href="#contact">Ask about the Care Plan</a>
       </div>
