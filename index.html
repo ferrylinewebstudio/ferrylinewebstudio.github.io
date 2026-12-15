@@ -336,6 +336,45 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 @media(max-width:860px){.boat{left:-11px;top:0}}
 .speed{color:var(--dim);font-size:.85rem}
 .speed b{color:var(--amber)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:center;margin-top:44px}
+.badge{position:relative;aspect-ratio:4/5;border-radius:22px;background:radial-gradient(120% 80% at 30% 10%,#24376F,#0B1432 70%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.badge .mono{font-size:9rem;font-weight:900;font-stretch:125%;line-height:1;color:var(--amber);text-shadow:0 0 50px rgba(255,181,71,.35)}
+.badge .cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:end;color:var(--mist);font-size:.9rem}
+.badge .cap b{color:var(--white);font-size:1.05rem;display:block}
+.badge::after{content:"";position:absolute;left:0;right:0;bottom:64px;height:28px;background:repeating-linear-gradient(90deg,rgba(255,181,71,.0) 0 18px,rgba(255,181,71,.18) 18px 30px);opacity:.6}
+.about-copy p{color:var(--mist);font-size:1.12rem;max-width:58ch;margin:0 0 18px}
+.about-copy p strong{color:var(--white)}
+.facts3{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.facts3 li{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#0B1432;color:var(--white);font-weight:600;font-size:.95rem}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:32px}.badge{max-width:260px}}
+/* lead form */
+.cta .promise{max-width:none;color:var(--amber);font-weight:700;margin:-14px auto 34px;font-size:1.05rem}
+form.lf{max-width:760px;margin:0 auto;text-align:left;background:rgba(9,16,42,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.lf .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.lf .full{grid-column:1/-1}
+.lf label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+.lf label small{color:var(--dim);font-weight:500}
+.lf input,.lf select,.lf textarea{font:inherit;font-size:1rem;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#091231;color:var(--white);width:100%}
+.lf textarea{min-height:96px;resize:vertical}
+.lf input:focus,.lf select:focus,.lf textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,181,71,.15)}
+.lf input::placeholder,.lf textarea::placeholder{color:#5d6a98}
+.lf [aria-invalid=true]{border-color:#ff7a6b}
+.lf .msg{color:#ff9b8f;font-size:.88rem;margin-top:6px;min-height:0}
+.lf .send{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px}
+.lf .send .btn{border:0;cursor:pointer;font:inherit;font-weight:800}
+.lf .send .btn[disabled]{opacity:.6;cursor:wait}
+.lf .fine{color:var(--dim);font-size:.88rem;margin:0}
+.lf .fine a{color:var(--mist)}
+.lf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-done{max-width:640px;margin:0 auto;text-align:center;background:rgba(9,16,42,.82);border:1px solid var(--amber);border-radius:20px;padding:36px 28px}
+.lead-done h3{font-size:1.8rem;margin:0 0 10px}
+.lead-done p{margin:0 auto;color:var(--mist)}
+.lead-err{margin-top:14px;color:#ff9b8f}
+.lead-err a{color:var(--white)}
+@media(max-width:640px){.lf .grid{grid-template-columns:1fr}form.lf{padding:22px 18px}}
+footer .foot a.pv{color:var(--mist)}
 /* faq */
 .qs{max-width:860px;margin-top:40px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line);padding:22px 4px}
@@ -371,6 +410,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
       <li><a href="#route">How it works</a></li>
       <li><a href="#prices">Prices</a></li>
       <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
     <a class="btn btn-amber" href="#contact">Get a free preview</a>
   </div>
@@ -522,7 +562,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
   <section class="sec" id="prices" aria-labelledby="prices-h">
     <div class="wrap">
       <h2 id="prices-h">Prices</h2>
-      <p class="intro">Flat prices with nothing hidden. Pay half to start and the other half once you've approved the finished site.</p>
+      <p class="intro">Flat prices with nothing hidden. Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p>
       <div class="rack">
         <article class="ticket lead tilt">
           <div class="glare"></div>
@@ -643,6 +683,20 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
     </div>
   </section>
 
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">Who's behind Ferryline</h2>
+      <div class="about-grid">
+        <div class="badge" aria-hidden="true"><span class="mono">Z</span><div class="cap"><span><b>Zachary</b>Founder</span><span>Staten Island, NY</span></div></div>
+        <div class="about-copy">
+          <p><strong>Ferryline is Zachary's studio, run from his home on Staten Island, New York.</strong> It's small on purpose: one point of contact, plain prices, and a real preview of your site before you spend anything.</p>
+          <p>Our first site was isthxtaj.com, for a music producer who also happens to be Zachary's brother. Every site we make is designed around the business it's for, and you see it before you decide.</p>
+          <ul class="facts3"><li>Based on Staten Island</li><li>Working with businesses across the US</li><li>Everything by email, no sales calls</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" aria-labelledby="faq-h" style="padding-top:40px">
     <div class="wrap">
       <h2 id="faq-h">Questions</h2>
@@ -660,9 +714,25 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
   <section class="cta" id="contact" aria-labelledby="cta-h">
     <div class="wrap">
       <h2 id="cta-h">Want to see your new website?</h2>
-      <p>Email us your business name and your current website, if you have one. We'll send back a free preview of your new site.</p>
-      <a class="btn btn-amber" href="mailto:ferrylinewebstudio@gmail.com?subject=Free%20website%20preview%20request&amp;body=Business%20name%3A%0ACurrent%20website%20(if%20any)%3A%0APhone%3A%0AAnything%20you'd%20like%20on%20the%20site%3A">Request a free preview</a>
-      <span class="mail">Or write to <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></span>
+      <p>Tell us about your business. We'll design a free preview of your new site and email you the link.</p>
+      <p class="promise">No card, no contract. Don't love the preview? You owe nothing.</p>
+      <form class="lf" id="leadForm" novalidate>
+        <div class="grid">
+          <div><label for="lf-name">Your name</label><input id="lf-name" name="name" autocomplete="name" maxlength="60" required><div class="msg" id="lf-name-m"></div></div>
+          <div><label for="lf-biz">Business name</label><input id="lf-biz" name="business" autocomplete="organization" maxlength="80" required><div class="msg" id="lf-biz-m"></div></div>
+          <div><label for="lf-email">Email</label><input id="lf-email" name="email" type="email" autocomplete="email" maxlength="120" required><div class="msg" id="lf-email-m"></div></div>
+          <div><label for="lf-phone">Phone <small>(optional)</small></label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+          <div><label for="lf-site">Current website <small>(if you have one)</small></label><input id="lf-site" name="site" inputmode="url" maxlength="160" placeholder="yourbusiness.com"></div>
+          <div><label for="lf-city">City and state</label><input id="lf-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="Staten Island, NY"></div>
+          <div class="full"><label for="lf-style">A look you liked <small>(optional)</small></label><select id="lf-style" name="style"><option value="">Let us choose what fits</option><option>Bakery: warm and friendly</option><option>Auto Body: bold and direct</option><option>Music Studio: cream and red</option><option>Landscaping: fresh and natural</option></select></div>
+          <div class="full"><label for="lf-notes">Anything we should know <small>(optional)</small></label><textarea id="lf-notes" name="notes" maxlength="1500" placeholder="Services you offer, what you'd like customers to do, sites you like..."></textarea></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="lf-hp">Leave this empty</label><input id="lf-hp" name="website_url" tabindex="-1" autocomplete="off"></div>
+        <div class="send"><button class="btn btn-amber" type="submit" id="lf-go">Request my free preview</button><p class="fine">We only use this to make and send your preview. <a href="/privacy/">Privacy policy</a></p></div>
+        <div class="lead-err" id="lf-err" role="alert" hidden></div>
+      </form>
+      <div class="lead-done" id="lf-done" role="status" tabindex="-1" hidden><h3>Request sent.</h3><p id="lf-done-p">We'll email your preview link. Keep an eye on your spam folder too, just in case.</p></div>
+      <span class="mail">Rather email? Write to <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></span>
     </div>
   </section>
 </main>
@@ -671,7 +741,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
   <div class="wrap foot">
     <span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" width="30" height="30"><rect width="64" height="64" rx="14" fill="#111E45"/><path d="M8 38h48l-6 10H14z" fill="#FF6A1A"/><rect x="14" y="27" width="36" height="11" rx="2" fill="#1d2b5e"/><rect x="17" y="30" width="30" height="3" fill="#FFB547"/><rect x="29" y="18" width="6" height="9" fill="#FFB547"/></svg>Ferryline Web Studio</span>
     <p>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></p>
-    <p>&copy; 2026 Ferryline Web Studio<br><span class="speed" id="speed"></span></p>
+    <p>&copy; 2026 Ferryline Web Studio &nbsp;<a class="pv" href="/privacy/">Privacy</a><br><span class="speed" id="speed"></span></p>
   </div>
 </footer>
 
@@ -870,7 +940,7 @@ pick(0);
     d5.textContent=v?(v+', next.'):d5o;
     window.__urls&&(document.getElementById('url').textContent=v?(slug(v)||'yourbusiness')+'.com':window.__urls[window.__sel||0]);
     var style=cur();style=style==='YOUR BUSINESS'?'whatever fits best':style.toLowerCase()+' style';
-    cta.href='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent('Free website preview request'+(v?' for '+v:''))+'&body='+encodeURIComponent('Business name: '+(v||'')+'\nStyle I liked on your site: '+style+'\nCurrent website (if any):\nPhone:\n');
+    cta.dataset.biz=v;cta.dataset.style=cur();
   }
   inp.addEventListener('input',apply);document.querySelectorAll('.row').forEach(function(r){r.addEventListener('click',function(){setTimeout(apply,0)})});
   window.__applyName=apply;apply();})();
@@ -885,6 +955,33 @@ pick(0);
 
 /* ---------- real load time ---------- */
 addEventListener('load',function(){setTimeout(function(){try{var n=performance.getEntriesByType('navigation')[0];var ms=n?n.loadEventEnd-n.startTime:0;if(ms>0)document.getElementById('speed').innerHTML='This page loaded in <b>'+(ms/1000).toFixed(2)+'s</b> on your connection.'}catch(e){}},0)});
+
+
+/* ---------- preview request form ---------- */
+(function(){var EP='https://script.google.com/macros/s/AKfycbwFqOOlAMbE0lwvaMs8CIgzEzZBNJsDaGHwHkopFp-qmKh-HQ9jZ1SmN20xGrIrUw2l/exec';
+  var f=document.getElementById('leadForm'),go=document.getElementById('lf-go'),err=document.getElementById('lf-err'),done=document.getElementById('lf-done');
+  var styleMap={'BAKERY':'Bakery: warm and friendly','AUTO BODY':'Auto Body: bold and direct','MUSIC STUDIO':'Music Studio: cream and red','LANDSCAPING':'Landscaping: fresh and natural'};
+  var cta=document.getElementById('tryCta');
+  if(cta)cta.addEventListener('click',function(){var b=cta.dataset.biz||'';if(b&&!f.business.value)f.business.value=b;var st=styleMap[cta.dataset.style];if(st)f.style.value=st;
+    setTimeout(function(){(b?f.name:f.business).focus({preventScroll:true})},700)});
+  function setErr(id,msg){var el=document.getElementById(id);el.setAttribute('aria-invalid',msg?'true':'false');var m=document.getElementById(id+'-m');if(m)m.textContent=msg||''}
+  function check(){var ok=true,first=null;
+    [['lf-name',f.name.value.trim().length>=2,'Add your name.'],['lf-biz',f.business.value.trim().length>=2,'Add your business name.'],
+     ['lf-email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()),'Add an email we can send your preview to.']].forEach(function(c){setErr(c[0],c[1]?'':c[2]);if(!c[1]){ok=false;first=first||c[0]}});
+    if(first)document.getElementById(first).focus();return ok}
+  ['lf-name','lf-biz','lf-email'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')setErr(id,'')})});
+  function mailto(d){return 'mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent('Free website preview request for '+d.business)+'&body='+encodeURIComponent('Name: '+d.name+'\nBusiness: '+d.business+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nCurrent website: '+d.site+'\nCity and state: '+d.city+'\nLook I liked: '+d.style+'\n\n'+d.notes)}
+  f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;if(!check())return;
+    var src='';try{src=sessionStorage.getItem('fl_src')||''}catch(x){}
+    var d={type:'lead',name:f.name.value.trim(),business:f.business.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),site:f.site.value.trim(),city:f.city.value.trim(),style:f.style.value,notes:f.notes.value.trim(),source:src,website_url:f.website_url.value};
+    go.disabled=true;go.textContent='Sending...';
+    var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},15000);
+    fetch(EP,{method:'POST',body:JSON.stringify(d),signal:ctl.signal}).then(function(r){return r.json()}).then(function(r){clearTimeout(tm);
+      if(!r.ok)throw new Error(r.error||'failed');
+      f.hidden=true;document.getElementById('lf-done-p').textContent="We'll email your preview link to "+d.email+". Keep an eye on your spam folder too, just in case.";done.hidden=false;done.focus()
+    }).catch(function(){clearTimeout(tm);go.disabled=false;go.textContent='Request my free preview';
+      err.innerHTML='That didn\'t go through. Your details are still here, so you can try again, or <a id="lf-mail">send them by email instead</a>.';err.querySelector('a').href=mailto(d);err.hidden=false})
+  })})();
 
 /* ---------- before / after ---------- */
 var ba=document.getElementById('ba'),nw=document.getElementById('baNew'),hd=document.getElementById('baHandle'),bb=document.getElementById('baBtn'),pos=.5,drag=false;
@@ -978,5 +1075,6 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
 });
 })();
 </script>
+<script src="/fl-count.js" defer></script>
 </body>
 </html>
