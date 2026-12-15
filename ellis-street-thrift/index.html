@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ellis Street Thrift Shop | Website concept preview</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept preview by Ferryline Web Studio for Ellis Street Thrift Shop, 61 Ellis Street, Tottenville, Staten Island.">
+<meta name="theme-color" content="#1d1a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1a2b; --paper:#fbf7ef; --sun:#f5c242; --mint:#bfe3d0; --pink:#f29bb3; --sky:#a9c8f2; --line:#e6dfd0; --mute:#5d5868;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);line-height:1.02;margin:0;letter-spacing:-.02em}
+.concept{background:var(--ink);color:#fff;font-size:.82rem;text-align:center;padding:9px 16px}
+.concept a{color:var(--sun)}
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:1.25rem;font-stretch:90%}
+.logo svg{width:38px;height:38px;flex:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 22px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s;font-family:var(--body);font-size:1rem;cursor:pointer;background:none;color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-sun{background:var(--sun)}
+.btn svg{width:18px;height:18px}
+@media(max-width:820px){nav{display:none}header .btn{padding:10px 16px;font-size:.92rem}header .btn .num{display:none}header .btn .cl{display:inline}}
+.cl{display:none}
+
+/* hero */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.open{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px 7px 10px;font-weight:700;font-size:.92rem;margin-bottom:22px}
+.open i{width:12px;height:12px;border-radius:50%;background:#bbb;box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+.open.is-open i{background:#2fa36b;box-shadow:0 0 0 4px rgba(47,163,107,.18)}
+.hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);font-weight:800;font-stretch:88%}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%)}
+.hero p.lead{font-size:1.2rem;color:var(--mute);max-width:34ch;margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.tags{position:relative;height:460px}
+.tag{position:absolute;width:190px;padding:22px 18px 18px 40px;border:2px solid var(--ink);border-radius:10px 22px 22px 10px;font-family:var(--disp);font-weight:800;font-size:1.35rem;line-height:1.05;box-shadow:5px 5px 0 var(--ink);transform-origin:top left;animation:sway 5s ease-in-out infinite}
+.tag::before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tag small{display:block;font-family:var(--body);font-weight:600;font-size:.82rem;margin-top:6px;opacity:.75}
+
+.t1{background:var(--sun);top:10px;left:8%;--r:-6deg;transform:rotate(-6deg)}
+.t2{background:var(--pink);top:120px;left:46%;--r:5deg;transform:rotate(5deg);animation-delay:-1.4s}
+.t3{background:var(--mint);top:235px;left:4%;--r:-3deg;transform:rotate(-3deg);animation-delay:-2.6s}
+.t4{background:var(--sky);top:330px;left:44%;--r:7deg;transform:rotate(7deg);animation-delay:-3.4s}
+@keyframes sway{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) + 2.5deg))}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.tags{height:300px}.tag{width:160px;font-size:1.12rem;padding:16px 14px 14px 36px}.t1{top:0;left:0}.t2{top:40px;left:52%}.t3{top:150px;left:6%}.t4{top:175px;left:54%}}
+.strip{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
+.strip div{display:inline-block;padding:14px 0;font-family:var(--disp);font-weight:700;font-size:1.15rem;animation:marq 40s linear infinite}
+.strip span{margin:0 22px}.strip b{color:var(--sun);margin:0 22px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:90px 0}
+.eyebrow{font-weight:700;color:var(--mute);margin:0 0 10px}
+h2{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:800;font-stretch:90%;max-width:18ch}
+.sub{color:var(--mute);max-width:56ch;margin:16px 0 0;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.cat{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:24px;position:relative;transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.cat .ic{width:52px;height:52px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;margin-bottom:16px}
+.cat .ic svg{width:28px;height:28px}
+.cat h3{font-size:1.45rem;font-weight:800;font-stretch:92%}
+.cat p{margin:8px 0 0;color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}section{padding:64px 0}}
+
+/* donate */
+.donate{background:var(--mint);border-block:2px solid var(--ink)}
+.donate .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:16px}
+.steps b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);font-family:var(--disp);font-size:1.3rem}
+.steps strong{display:block;font-family:var(--disp);font-size:1.2rem}
+.steps span{color:var(--mute)}
+.note{margin-top:18px;font-size:.95rem}
+form{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:28px;box-shadow:8px 8px 0 var(--ink)}
+form h3{font-size:1.7rem;font-weight:800;margin-bottom:6px}
+form .hint{color:var(--mute);margin:0 0 20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;font-size:.95rem;margin:0 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.field{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);cursor:pointer;font-size:.92rem;user-select:none}
+.chips input:checked+span{background:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.sent{display:none;background:var(--sun);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600}
+.sent.show{display:block}
+@media(max-width:900px){.donate .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}form{padding:22px;box-shadow:5px 5px 0 var(--ink)}}
+
+/* facebook */
+.fb{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:26px;padding:34px;margin-top:6px}
+.fb .badge{width:86px;height:86px;border-radius:24px;background:#1877f2;display:grid;place-items:center;border:2px solid var(--ink)}
+.fb .badge svg{width:46px;height:46px;fill:#fff}
+.fb h2{font-size:clamp(1.8rem,3.6vw,2.6rem);max-width:none}
+.fb p{margin:8px 0 0;color:var(--mute)}
+@media(max-width:820px){.fb{grid-template-columns:1fr;text-align:left;padding:26px}}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{border:2px solid var(--ink);border-radius:22px;padding:28px;background:#fff}
+.card.sun{background:var(--sun)}
+.card h3{font-size:1.6rem;font-weight:800;margin-bottom:14px}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:2px dashed rgba(29,26,43,.25);font-weight:600}
+.hours li:last-child{border:0}
+.hours li.today{font-weight:800}
+.hours li.today span:first-child::after{content:"Today";margin-left:8px;font-size:.72rem;background:var(--ink);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.big{font-family:var(--disp);font-size:2rem;font-weight:800;text-decoration:none;display:inline-block;margin:4px 0 10px}
+.addr{font-size:1.15rem;margin:0 0 18px}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#d8d4e0;padding:42px 0 110px;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:#fff}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:10px}
+.mbar a{flex:1;justify-content:center}
+@media(max-width:820px){.mbar{display:flex}}
+</style>
+</head>
+<body>
+
+<div class="concept">Concept preview made by <strong>Ferryline Web Studio</strong> for Ellis Street Thrift Shop. This is not their official website and is not affiliated with them. <a href="https://ferrylinewebstudio.com">About this preview</a></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ellis Street Thrift Shop home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12a4 4 0 0 1 4-4h18l10 12-10 12H8a4 4 0 0 1-4-4z" fill="#f5c242" stroke="#1d1a2b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="20" r="3" fill="#fbf7ef" stroke="#1d1a2b" stroke-width="2.5"/><path d="M10 16h8M10 20h6M10 24h8" stroke="#1d1a2b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      Ellis Street Thrift
+    </a>
+    <nav aria-label="Main"><ul><li><a href="#shop">What we carry</a></li><li><a href="#donate">Donate</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+    <a class="btn btn-dark" href="tel:+13475624003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="num">(347) 562-4003</span><span class="cl">Call</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1" style="padding-bottom:40px">
+    <div class="wrap">
+      <div>
+        <div class="open" id="openNow"><i aria-hidden="true"></i><span>Open Mon–Sat, 9 AM–5 PM</span></div>
+        <h1 id="h1">New-to-you finds on <span class="hl">Ellis Street.</span></h1>
+        <p class="lead">Clothing, shoes, furniture, records, glassware, toys and vintage pieces at 61 Ellis Street in Tottenville. Family-owned, with something new coming in all the time.</p>
+        <div class="ctas">
+          <a class="btn btn-sun" href="#donate">Donate your items</a>
+          <a class="btn" href="#visit">Hours &amp; directions</a>
+        </div>
+      </div>
+      <div class="tags" aria-hidden="true">
+        <div class="tag t1">Vintage &amp; antiques<small>One-of-a-kind finds</small></div>
+        <div class="tag t2">Records<small>Dig through the crates</small></div>
+        <div class="tag t3">Furniture<small>Pieces for every room</small></div>
+        <div class="tag t4">Just in!<small>New arrivals on Facebook</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div>
+    <span>Clothing</span><b>✦</b><span>Shoes</span><b>✦</b><span>Furniture</span><b>✦</b><span>Records</span><b>✦</b><span>Glassware</span><b>✦</b><span>Toys</span><b>✦</b><span>Home decor</span><b>✦</b><span>Vintage</span><b>✦</b><span>Holiday finds</span><b>✦</b>
+    <span>Clothing</span><b>✦</b><span>Shoes</span><b>✦</b><span>Furniture</span><b>✦</b><span>Records</span><b>✦</b><span>Glassware</span><b>✦</b><span>Toys</span><b>✦</b><span>Home decor</span><b>✦</b><span>Vintage</span><b>✦</b><span>Holiday finds</span><b>✦</b>
+  </div></div>
+
+  <section id="shop" aria-labelledby="shop-h">
+    <div class="wrap">
+      <p class="eyebrow">What we carry</p>
+      <h2 id="shop-h">A little bit of everything, and it&rsquo;s always changing.</h2>
+      <p class="sub">Every visit is different. Stop in to see what's new, or follow along on Facebook for the latest arrivals.</p>
+      <div class="grid">
+        <div class="cat"><div class="ic" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a2b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></div><h3>Clothing &amp; shoes</h3><p>Clothing, shoes and accessories for the whole family.</p></div>
+        <div class="cat"><div class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a2b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 11h18v5H3zM5 16v3M19 16v3"/></svg></div><h3>Furniture</h3><p>Pieces with character you won't find in a big-box store.</p></div>
+        <div class="cat"><div class="ic" style="background:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a2b" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke-dasharray="2 3"/></svg></div><h3>Records</h3><p>Crates of vinyl to flip through. You never know what turns up.</p></div>
+        <div class="cat"><div class="ic" style="background:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a2b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0z"/><path d="M12 15v5M8 21h8"/></svg></div><h3>Glassware &amp; home</h3><p>Glassware, dishes and home decor to make a place feel like yours.</p></div>
+        <div class="cat"><div class="ic" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a2b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V7a4 4 0 0 1 8 0v2M9 14h.01M15 14h.01"/></svg></div><h3>Toys &amp; vintage</h3><p>Toys for the kids and vintage pieces for the collectors.</p></div>
+        <div class="cat"><div class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a2b" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6H9zM12 7l4.5 7h-9zM12 12l6 8H6zM12 20v2"/></svg></div><h3>Holiday finds</h3><p>Seasonal decor and gifts that don't cost a fortune.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="donate" id="donate" aria-labelledby="don-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Donate</p>
+        <h2 id="don-h">Give your stuff a second life.</h2>
+        <p class="sub">Cleaning out a closet, a garage or a whole house? Tell us what you have and we'll let you know what we can take.</p>
+        <ol class="steps">
+          <li><b>1</b><div><strong>Tell us what you have</strong><span>Fill in the form or call the shop. Photos help.</span></div></li>
+          <li><b>2</b><div><strong>We'll get back to you</strong><span>We'll let you know what we can take and the best time to bring it.</span></div></li>
+          <li><b>3</b><div><strong>Bring it by</strong><span>Drop off during store hours, Monday to Saturday, 9 AM to 5 PM.</span></div></li>
+        </ol>
+        <p class="note"><strong>Got furniture or a lot of items?</strong> Call first at <a href="tel:+13475624003">(347) 562-4003</a> so we can make room.</p>
+      </div>
+      <form id="donForm" novalidate>
+        <h3>Donation form</h3>
+        <p class="hint">Takes a minute. We'll call or text you back.</p>
+        <div class="row">
+          <div class="field"><label for="d-name">Your name</label><input id="d-name" autocomplete="name" required></div>
+          <div class="field"><label for="d-phone">Phone</label><input id="d-phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label id="d-what">What are you donating?</label>
+          <div class="chips" role="group" aria-labelledby="d-what">
+            <label><input type="checkbox" name="what" value="Clothing & shoes"><span>Clothing &amp; shoes</span></label>
+            <label><input type="checkbox" name="what" value="Furniture"><span>Furniture</span></label>
+            <label><input type="checkbox" name="what" value="Records"><span>Records</span></label>
+            <label><input type="checkbox" name="what" value="Glassware & home"><span>Glassware &amp; home</span></label>
+            <label><input type="checkbox" name="what" value="Toys"><span>Toys</span></label>
+            <label><input type="checkbox" name="what" value="Vintage & antiques"><span>Vintage &amp; antiques</span></label>
+            <label><input type="checkbox" name="what" value="Other"><span>Something else</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="d-desc">Tell us a little about it</label><textarea id="d-desc" placeholder="For example: 3 bags of kids' clothes, a wooden dresser, a box of records"></textarea></div>
+        <div class="row">
+          <div class="field"><label for="d-photo">Photos (optional)</label><input id="d-photo" type="file" accept="image/*" multiple></div>
+          <div class="field"><label for="d-when">Best day to bring it</label><select id="d-when"><option>Any day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+        </div>
+        <button class="btn btn-dark" type="submit">Send donation details</button>
+        <div class="sent" id="donSent" role="status">Thanks! In the finished site, this goes straight to the shop, and we'll reach out about your donation. (This preview doesn't send anything.)</div>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="fb-h" style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="fb">
+        <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.1A22 22 0 0 0 14.6 2C12.2 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.6l.4-3.2z"/></svg></div>
+        <div><h2 id="fb-h">See what's new before you come in.</h2><p>We post fresh finds on Facebook all the time. Follow along with thousands of neighbors so you don't miss the good stuff.</p></div>
+        <a class="btn btn-sun" href="https://www.facebook.com/p/Ellis-Street-ThriftShop-61573665656170/" target="_blank" rel="noopener">Follow on Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="card sun">
+        <h2 id="visit-h" style="font-size:2.3rem;margin-bottom:16px">Come say hi.</h2>
+        <p class="addr">61 Ellis Street<br>Tottenville, Staten Island, NY 10307</p>
+        <a class="big" href="tel:+13475624003">(347) 562-4003</a>
+        <div class="ctas">
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=61+Ellis+St+Staten+Island+NY+10307" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn" href="https://www.facebook.com/p/Ellis-Street-ThriftShop-61573665656170/" target="_blank" rel="noopener">Message us on Facebook</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Store hours</h3>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Monday</span><span>9 AM – 5 PM</span></li>
+          <li data-d="2"><span>Tuesday</span><span>9 AM – 5 PM</span></li>
+          <li data-d="3"><span>Wednesday</span><span>9 AM – 5 PM</span></li>
+          <li data-d="4"><span>Thursday</span><span>9 AM – 5 PM</span></li>
+          <li data-d="5"><span>Friday</span><span>9 AM – 5 PM</span></li>
+          <li data-d="6"><span>Saturday</span><span>9 AM – 5 PM</span></li>
+          <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ellis Street Thrift Shop · 61 Ellis Street, Staten Island, NY 10307 · (347) 562-4003</span>
+    <span>Concept preview by <a href="https://ferrylinewebstudio.com">Ferryline Web Studio</a></span>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-dark" href="tel:+13475624003">Call</a><a class="btn btn-sun" href="#donate">Donate</a></div>
+
+<script>
+(function(){
+  // Open / closed now, in New York time
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+    var wd=p.find(function(x){return x.type==='weekday'}).value, h=parseInt(p.find(function(x){return x.type==='hour'}).value,10)%24;
+    var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd);
+    var open=d>=1&&d<=6&&h>=9&&h<17, el=document.getElementById('openNow');
+    el.classList.toggle('is-open',open);
+    el.querySelector('span').textContent=open?'Open now · until 5 PM':(d===0?'Closed today · open Monday 9 AM':(h<9&&d>=1?'Opens today at 9 AM':(d===6?'Closed now · open Monday 9 AM':'Closed now · open tomorrow 9 AM')));
+    var li=document.querySelector('#hours li[data-d="'+d+'"]'); if(li) li.classList.add('today');
+  }catch(e){}
+  document.getElementById('donForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('d-name'),ph=document.getElementById('d-phone');if(!n.value.trim()){n.focus();return}if(!ph.value.trim()){ph.focus();return}document.getElementById('donSent').classList.add('show')});
+})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>
