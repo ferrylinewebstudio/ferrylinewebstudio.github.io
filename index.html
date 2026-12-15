@@ -339,18 +339,6 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 .speed{color:var(--dim);font-size:.85rem}
 .speed b{color:var(--amber)}
 
-/* about */
-.about-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:center;margin-top:44px}
-.badge{position:relative;aspect-ratio:4/5;border-radius:22px;background:radial-gradient(120% 80% at 30% 10%,#24376F,#0B1432 70%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.badge .mono{font-size:9rem;font-weight:900;font-stretch:125%;line-height:1;color:var(--amber);text-shadow:0 0 50px rgba(255,181,71,.35)}
-.badge .cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:end;color:var(--mist);font-size:.9rem}
-.badge .cap b{color:var(--white);font-size:1.05rem;display:block}
-.badge::after{content:"";position:absolute;left:0;right:0;bottom:64px;height:28px;background:repeating-linear-gradient(90deg,rgba(255,181,71,.0) 0 18px,rgba(255,181,71,.18) 18px 30px);opacity:.6}
-.about-copy p{color:var(--mist);font-size:1.12rem;max-width:58ch;margin:0 0 18px}
-.about-copy p strong{color:var(--white)}
-.facts3{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px}
-.facts3 li{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#0B1432;color:var(--white);font-weight:600;font-size:.95rem}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:32px}.badge{max-width:260px}}
 /* lead form */
 .cta .promise{max-width:none;color:var(--amber);font-weight:700;margin:-14px auto 34px;font-size:1.05rem}
 form.lf{max-width:760px;margin:0 auto;text-align:left;background:rgba(9,16,42,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
@@ -412,7 +400,6 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
       <li><a href="#route">How it works</a></li>
       <li><a href="#prices">Prices</a></li>
       <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#about">About</a></li>
     </ul>
     <a class="btn btn-amber" href="#contact">Get a free preview</a>
   </div>
@@ -681,20 +668,6 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
           <p class="fine" id="rvNote">Reviews only appear after we confirm we built the reviewer's website. We never edit reviews or hide bad ones.</p>
           <div class="done" id="done" role="status" tabindex="-1" hidden><h4>Thanks, your review is live.</h4><p>You can see it on the left. If anything looks wrong, email <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a>.</p></div>
         </form>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="about" aria-labelledby="about-h">
-    <div class="wrap">
-      <h2 id="about-h">Who's behind Ferryline</h2>
-      <div class="about-grid">
-        <div class="badge" aria-hidden="true"><span class="mono">Z</span><div class="cap"><span><b>Zachary</b>Founder</span><span>Staten Island, NY</span></div></div>
-        <div class="about-copy">
-          <p><strong>Ferryline is Zachary's studio, run from his home on Staten Island, New York.</strong> It's small on purpose: one point of contact, plain prices, and a real preview of your site before you spend anything.</p>
-          <p>Our first site was isthxtaj.com, for a music producer and mixing engineer. Every site we make is designed around the business it's for, and you see it before you decide.</p>
-          <ul class="facts3"><li>Based on Staten Island</li><li>Working with businesses across the US</li><li>Everything by email, no sales calls</li></ul>
-        </div>
       </div>
     </div>
   </section>
