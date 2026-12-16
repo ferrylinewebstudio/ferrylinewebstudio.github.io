@@ -499,7 +499,7 @@ main section.donate{background-color:var(--blush)}
         el.style.top=(6+r()*86)+'%';el.style[left?'left':'right']=(r()*5)+'%';el.style.transform='rotate('+Math.round(r()*80-40)+'deg)';
         sec.appendChild(el);
       }
-      ['tl','br',i%2?'tr':'bl'].forEach(function(c){var sv=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#cluster');sv.appendChild(u);sv.setAttribute('class','corner '+c);sv.setAttribute('aria-hidden','true');sec.appendChild(sv)});
+      ['bl','br'].forEach(function(c){var sv=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#cluster');sv.appendChild(u);sv.setAttribute('class','corner '+c);sv.setAttribute('aria-hidden','true');sec.appendChild(sv)});
       if(i%2===1){var n=document.createElement('span');n.className='doodle deco hide-sm';n.setAttribute('aria-hidden','true');n.textContent=notes[i%notes.length];n.style.top='18px';n.style.right='6%';sec.appendChild(n)}
     });
   })();
