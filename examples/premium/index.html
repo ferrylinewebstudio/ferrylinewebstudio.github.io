@@ -117,6 +117,15 @@ section.s{padding:120px 0;position:relative;overflow-x:clip}
 .cap b{font-weight:500;color:var(--acc)}
 .drink .th{display:none}
 @media(max-width:860px){.menu-grid{grid-template-columns:1fr;gap:0}.stage{display:none}.drink{grid-template-columns:76px 1fr auto;gap:2px 14px}.drink .th{display:block;grid-row:1/4;width:76px;height:96px;border-radius:12px;object-fit:cover;background:#0E1D1D}.drink p,.drink .tags{grid-column:2/-1}}
+@supports (animation-timeline: view()){
+@media(prefers-reduced-motion:no-preference){
+.hero-media{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+@keyframes heroOut{to{transform:translate3d(0,28vh,0) scale(1.12);opacity:.3}}
+.giant{animation:giantOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+@keyframes giantOut{from{transform:translate(-46%,-50%)}to{transform:translate(-72%,calc(-50% + 12vh))}}
+@media(min-width:861px){.stack [data-d]{animation:depth linear both;animation-timeline:view()}}
+@keyframes depth{from{transform:translate3d(0,calc(var(--d) * 260px),0)}to{transform:translate3d(0,calc(var(--d) * -260px),0)}}
+}}
 /* room: layered parallax cards */
 .stack{position:relative;height:640px;margin-top:40px}
 .stack figure{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);border:1px solid rgba(241,234,219,.12);will-change:transform;background:var(--sup)}
@@ -531,11 +540,15 @@ document.addEventListener('click',e=>{if(!e.target.closest('.feat')){$('#fpanel'
 
 /* reveals + layered parallax */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.reveal').forEach(el=>io.observe(el));
+const SDA=CSS.supports('animation-timeline: view()')&&!reduce;
 const stack=$('#stack'),layers=$$('#stack [data-d]');let mx=0,my=0,tick=false;
+layers.forEach(el=>el.style.setProperty('--d',el.dataset.d));
 const reqPar=()=>{if(!tick){tick=true;requestAnimationFrame(par)}};
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;reqPar()},{passive:true});addEventListener('scroll',reqPar,{passive:true});addEventListener('resize',reqPar);
-function par(){tick=false;if(reduce||innerWidth<860){layers.forEach(el=>el.style.transform='');return}const r=stack.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;const c=(r.top+r.height/2-innerHeight/2)/innerHeight;
-  layers.forEach(el=>{const d=+el.dataset.d;el.style.transform=`translate3d(${(-mx*d*60).toFixed(1)}px,${(c*d*-260-my*d*40).toFixed(1)}px,0) rotate(${(mx*d*6).toFixed(2)}deg)`})}
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;reqPar()},{passive:true});if(!SDA)addEventListener('scroll',reqPar,{passive:true});addEventListener('resize',reqPar);
+/* scroll depth runs on the compositor via CSS where the browser supports it; pointer depth uses the separate translate property so both combine */
+function par(){tick=false;if(reduce||innerWidth<860){layers.forEach(el=>{el.style.transform='';el.style.translate=''});return}const r=stack.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+  layers.forEach(el=>{const d=+el.dataset.d;el.style.translate=`${(-mx*d*60).toFixed(1)}px ${(-my*d*40).toFixed(1)}px`;el.style.rotate=`${(mx*d*6).toFixed(2)}deg`;
+    if(!SDA){const c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translate3d(0,${(c*d*-260).toFixed(1)}px,0)`}})}
 par();
 
 /* hero: real footage that loops without a seam (two copies crossfade), smooth scroll depth */
@@ -545,12 +558,12 @@ if(!reduce){hv[0].src=vidSrc;hv[0].addEventListener('playing',()=>{hv[0].classLi
   new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;if(heroVis)hv[act].play().catch(()=>{});else hv.forEach(v=>v.pause())}).observe(hero);
 }else{hv[0].src=vidSrc;hv[0].addEventListener('loadeddata',()=>{hv[0].currentTime=24;hv[0].classList.add('on');$('#sig').classList.add('in')},{once:true});hv[0].preload='auto';hv[0].load()}
 /* eased scroll + pointer so the depth moves like butter, not in steps */
-let cy=scrollY,ty=scrollY,cmx=0,tmx=0,cmy=0,tmy=0,hraf=0;
-function hframe(){hraf=0;cy+=(ty-cy)*.12;cmx+=(tmx-cmx)*.08;cmy+=(tmy-cmy)*.08;const h=hero.offsetHeight,p=Math.min(1.2,cy/h);
-  if(p<1.15){hm.style.transform=`translate3d(${(cmx*-18).toFixed(2)}px,${(p*h*.28+cmy*-12).toFixed(2)}px,0) scale(${(1+p*.12).toFixed(4)})`;hm.style.opacity=(1-p*.7).toFixed(3);giant.style.transform=`translate3d(calc(-50% + ${(4-26*p+cmx*2).toFixed(3)}vw),calc(-50% + ${(p*h*.12).toFixed(1)}px),0)`}
-  if(Math.abs(ty-cy)>.3||Math.abs(tmx-cmx)>.001||Math.abs(tmy-cmy)>.001)hraf=requestAnimationFrame(hframe)}
+let cmx=0,tmx=0,cmy=0,tmy=0,hraf=0;
+function hframe(){hraf=0;cmx+=(tmx-cmx)*.08;cmy+=(tmy-cmy)*.08;hm.style.translate=`${(cmx*-18).toFixed(2)}px ${(cmy*-12).toFixed(2)}px`;giant.style.translate=`${(cmx*2).toFixed(3)}vw 0`;
+  if(!SDA){const h=hero.offsetHeight,p=Math.min(1.2,scrollY/h);if(p<1.15){hm.style.transform=`translate3d(0,${(p*h*.28).toFixed(1)}px,0) scale(${(1+p*.12).toFixed(4)})`;hm.style.opacity=(1-p*.7).toFixed(3);giant.style.transform=`translate3d(calc(-50% + ${(4-26*p).toFixed(3)}vw),calc(-50% + ${(p*h*.12).toFixed(1)}px),0)`}}
+  if(Math.abs(tmx-cmx)>.001||Math.abs(tmy-cmy)>.001)hraf=requestAnimationFrame(hframe)}
 const hkick=()=>{if(!hraf&&!reduce)hraf=requestAnimationFrame(hframe)};
-addEventListener('scroll',()=>{ty=scrollY;hkick()},{passive:true});
+if(!SDA)addEventListener('scroll',hkick,{passive:true});
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{if(scrollY>hero.offsetHeight)return;tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;hkick()},{passive:true});
 hframe();
 }
