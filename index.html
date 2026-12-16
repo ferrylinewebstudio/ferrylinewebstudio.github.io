@@ -1629,7 +1629,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
     go.disabled=true;go.textContent='Checking...';loading(host);
     var slow=setTimeout(function(){var st=document.getElementById('chkStep');if(st&&!P&&!Q)st.textContent='Still working. Slow sites can take up to 2 minutes.'},30000);
     function fixesFrom(){var fixes=[];
-      if(P){var A=P.audits;(P.categories.performance.auditRefs||[]).forEach(function(r){var a=A[r.id];if(!a||a.score===null||a.score>=.9)return;var sv=(a.details&&a.details.overallSavingsMs)||0;
+      if(P){var A=P.audits;(P.categories.performance.auditRefs||[]).forEach(function(r){var a=A[r.id];if(!a||a.score===null||a.score>=.9||r.group==='metrics'||/^(first-contentful-paint|largest-contentful-paint|total-blocking-time|cumulative-layout-shift|speed-index|interactive|max-potential-fid)$/.test(r.id))return;var sv=(a.details&&a.details.overallSavingsMs)||0;
         if(a.scoreDisplayMode==='informative'&&sv<300)return;if(a.details&&a.details.type==='opportunity'&&sv<150)return;fixes.push({id:r.id,t:a.title,w:sv||r.weight*100||1})});
         if(!/^https:/.test(P.finalDisplayedUrl||P.finalUrl||url))fixes.unshift({id:'is-on-https',w:9999})}
       if(Q){['seo','accessibility','best-practices'].forEach(function(k){var c=Q.categories[k];if(!c)return;(c.auditRefs||[]).forEach(function(r){var a=Q.audits[r.id];if(a&&a.score===0&&r.weight>0)fixes.push({id:r.id,t:a.title,w:r.weight*40})})})}
