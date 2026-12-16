@@ -801,7 +801,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
   </section>
 
 
-  <section class="sec" id="check" aria-labelledby="check-h">
+  <section class="sec" id="check" aria-labelledby="check-h" hidden>
     <div class="wrap chk-grid">
       <div>
         <h2 id="check-h">How does your current site score?</h2>
@@ -1580,7 +1580,9 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
 <script>
 /* ---------- free website check (Google PageSpeed Insights) ---------- */
 (function(){
-  var f=document.getElementById('chkForm');if(!f)return;var inp=document.getElementById('chkUrl'),go=document.getElementById('chkGo'),card=document.getElementById('chkCard');
+  var KEY='';/* free Google PageSpeed API key goes here; the section stays hidden until it is set */
+  var f=document.getElementById('chkForm');if(!f)return;
+  if(!KEY){var sec=document.getElementById('check');if(sec)sec.hidden=true;var nl=document.querySelector('.nav a[href="#check"]');if(nl)nl.parentNode.remove();return}var inp=document.getElementById('chkUrl'),go=document.getElementById('chkGo'),card=document.getElementById('chkCard');
   var PLAIN={'render-blocking-resources':'Files that stop the page from showing right away','unused-javascript':'Extra code that slows the page down','unused-css-rules':'Unused styling code that adds weight','uses-optimized-images':'Photos that are heavier than they need to be','modern-image-formats':'Photos in old, heavy formats','uses-responsive-images':'Photos sized for big screens, even on phones','offscreen-images':'Photos loading before anyone scrolls to them','unminified-javascript':'Code that isn\'t compressed','unminified-css':'Styling that isn\'t compressed','server-response-time':'The server is slow to respond','redirects':'Extra redirects before the page loads','uses-text-compression':'Text files sent without compression','uses-long-cache-ttl':'Files that browsers have to download again every visit','total-byte-weight':'The page is very heavy to download','dom-size':'The page is built with too many parts','font-display':'Text stays invisible while fonts load','viewport':'Not set up for phone screens','document-title':'Missing a page title for Google','meta-description':'Missing a description for Google results','is-crawlable':'Google is blocked from reading the page','image-alt':'Images without descriptions for screen readers','color-contrast':'Text that\'s hard to read against its background','tap-targets':'Buttons and links too small to tap','link-name':'Links without readable names','button-name':'Buttons without readable names','is-on-https':'Not fully secure (HTTPS)','errors-in-console':'Errors happening on the page','largest-contentful-paint-element':'The main content shows up late','layout-shift-elements':'Things jump around while the page loads','third-party-summary':'Outside scripts slowing the page down','bootup-time':'Too much code to run on a phone','mainthread-work-breakdown':'The phone has too much work to do'};
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function norm(v){v=v.trim();if(!v)return'';if(!/^https?:\/\//i.test(v))v='https://'+v;try{var u=new URL(v);if(!/\./.test(u.hostname))return'';return u.href}catch(e){return''}}
@@ -1594,7 +1596,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
   f.addEventListener('submit',function(e){e.preventDefault();var url=norm(inp.value);
     if(!url){inp.setAttribute('aria-invalid','true');inp.focus();fail('That doesn\'t look like a website address. Try something like yourbusiness.com.');return}
     inp.removeAttribute('aria-invalid');var host=new URL(url).hostname;go.disabled=true;go.textContent='Checking...';loading(host);
-    var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=accessibility&category=best-practices&category=seo&url='+encodeURIComponent(url);
+    var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?key='+KEY+'&strategy=mobile&category=performance&category=accessibility&category=best-practices&category=seo&url='+encodeURIComponent(url);
     var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},90000);
     fetch(api,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})}).then(function(res){clearTimeout(to);
       if(!res.ok){var m=(res.j&&res.j.error&&res.j.error.message)||'';fail(res.status===429?'Google\'s checker is busy right now. Please try again in a minute.':/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|unreachable/i.test(m)?'Google couldn\'t load that site. Check the address and try again.':'Please try again in a minute.');return}
