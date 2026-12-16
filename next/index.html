@@ -38,6 +38,7 @@ window.mkAdapt=function(){var prev=null,locked=false,o={get locked(){return lock
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" href="img/harbor.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -620,7 +621,7 @@ body{background:none}
 .gl-on #world{opacity:1}
 .nogl #world{display:none}
 #scrim{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;background:#070D24;opacity:0}
-.nogl #scrim{opacity:.6!important}
+.nogl #scrim{opacity:.2}
 .nogl .cx-hint{display:none}
 main,footer{position:relative;z-index:2}
 .top.solid{background:rgba(7,13,36,.9)}
@@ -693,7 +694,7 @@ main,footer{position:relative;z-index:2}
   .dep-grid .try label{order:-6;margin:0 0 -8px;font-size:1.05rem;text-shadow:0 2px 18px rgba(7,13,36,.6)}
   .dep-grid .try input{order:-5;flex:none;width:100%;background:rgba(9,18,49,.92)}
   .dep-grid .stage{order:-4}
-  .dep-grid .try .fine{order:-3;margin:0}
+  .dep-grid .try .fine{display:none}
   .dep-grid .board{order:-2}
   .dep-grid #tryCta{order:-1;width:100%}
   .gl .dep-grid .stage{min-height:0}
@@ -1460,9 +1461,14 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
 var FW=window.FW=window.FW||{};FW.base='./';
 var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var narrow=function(){return innerWidth<=860};
-FW.fail=function(){root.classList.add('nogl');root.classList.remove('gl')};
-root.classList.add('gl');
-(function wait(){setTimeout(function(){if(FW.ready)return;if(document.hidden)wait();else FW.fail()},25000)})();
+var scrim0=document.getElementById('scrim');
+function stillScroll(){if(scrim0)scrim0.style.opacity=Math.min(.74,.2+scrollY/innerHeight*.6)}
+FW.fail=function(){if(root.classList.contains('nogl'))return;root.classList.add('nogl');root.classList.remove('gl','gl-on');addEventListener('scroll',stillScroll,{passive:true});stillScroll()};
+/* 3D only where it will run well: a real graphics chip, motion allowed, data saver off */
+FW.want=(function(){if(/[?&]3d=1/.test(location.search))return true;if(reduce)return false;try{if(navigator.connection&&navigator.connection.saveData)return false}catch(e){}
+  try{var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');if(!g)return false;var e=g.getExtension('WEBGL_debug_renderer_info'),r=String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER));var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)}catch(e){return false}})();
+if(FW.want)root.classList.add('gl');else FW.fail();
+if(FW.want)(function wait(){setTimeout(function(){if(FW.ready)return;if(document.hidden)wait();else FW.fail()},25000)})();
 
 /* ----- the made-up sites on the phones ----- */
 var DS=[
@@ -1566,7 +1572,7 @@ function byK(k){for(var i=0;i<keys.length;i++)if(keys[i].k===k)return keys[i]}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce)addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
 function fitH1(){var h=document.querySelector('.hero3 h1');if(!h)return;h.style.fontSize='';var c=h.parentNode.clientWidth,m=0;[].forEach.call(h.querySelectorAll('.ln span'),function(s){m=Math.max(m,s.scrollWidth)});if(m>c){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*c/m*.985)+'px'}}
 FW.fitH1=fitH1;fitH1();
-FW.onready=function(){root.classList.remove('nogl');root.classList.add('gl');loadArt();measure();paintAll();FW.snap=1;root.classList.add('gl-on');
+FW.onready=function(){removeEventListener('scroll',stillScroll);root.classList.remove('nogl');root.classList.add('gl');loadArt();measure();paintAll();FW.snap=1;root.classList.add('gl-on');
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){dirty=true;fitH1();measure()})};
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){fitH1();measure();FW.kick&&FW.kick()},120)});
 addEventListener('load',function(){measure()});
@@ -1578,6 +1584,6 @@ if(window.ResizeObserver){var roT,lastH=0;new ResizeObserver(function(){var h=do
 FW.measure=measure;FW.keys=function(){return keys};
 })();
 </script>
-<script type="module">addEventListener("load",function(){setTimeout(function(){import("./world.js").catch(function(){window.FW&&FW.fail&&FW.fail()})},80)});if(document.readyState==="complete")import("./world.js");</script>
+<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
 </body>
 </html>

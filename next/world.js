@@ -207,7 +207,7 @@ function apply(dt){
     const open=e1>.01||e2>.01||wv>.01;p.sheen.visible=!open;p.isl.visible=true});
   rig.position.set(0,HOVER.y+C.depart*C.depart*2.2,-C.depart*C.depart*C.depart*420);
 }
-let drops=0,acc=0,fr=0,warm=14,lite=0;
+let drops=0,acc=0,fr=0,warm=14,lite=0,slowN=0,dead=0;const force=/[?&]3d=1/.test(location.search);
 function frame(now){
   raf=0;const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;T+=dt;
   if(FW.tick)FW.tick(dt,S);
@@ -215,13 +215,16 @@ function frame(now){
   WU.time.value+=dt*(reduce?0:.42);SU.time.value=T*(reduce?0:1);
   apply(dt);renderer.render(scene,cam);
   /* stay smooth: if frames run long, lower the sharpness first, then drop the clouds */
-  if(warm>0)warm--;else{acc+=dt;fr++;if(fr===24){const avg=acc/24;
-    if(avg>.0215){if(dpr>1&&drops<4){dpr=Math.max(1,dpr-(avg>.03?.6:.3));drops++;size(true)}else if(!lite){lite=1;SU.cloudCoverage.value=0}}
+  if(warm>0)warm--;else if(!force){acc+=dt;fr++;if(fr===24){const avg=acc/24;
+    if(avg>.0215){slowN++;if(slowN>=2){
+      if(dpr>1&&drops<4){dpr=Math.max(1,dpr-(avg>.03?.6:.3));drops++;slowN=0;size(true)}
+      else if(!lite){lite=1;slowN=0;SU.cloudCoverage.value=0}
+      else if(avg>.036&&slowN>=4){dead=1;FW.fail&&FW.fail('slow');return} /* still too slow for this device: show the still harbor instead of a laggy one */}}else slowN=0;
     acc=0;fr=0}}
   if(!FW.ready){FW.ready=1;FW.onready&&FW.onready()}
   if(!FW.manual&&vis)raf=requestAnimationFrame(frame)}
 let raf=0,vis=true;
-function kick(){if(!raf&&vis&&!FW.manual)raf=requestAnimationFrame(frame)}
+function kick(){if(!raf&&vis&&!dead&&!FW.manual)raf=requestAnimationFrame(frame)}
 FW.draw=o=>{if(o&&o.dbg)FW.dbg=o.dbg;Object.assign(S,o||{});Object.assign(C,S);T=(o&&o.T)||T;WU.time.value=T*.42;size();apply(0);renderer.render(scene,cam)};
 FW.size=size;
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;frame.l=0;kick()});
