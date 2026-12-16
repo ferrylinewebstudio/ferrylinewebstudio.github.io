@@ -38,8 +38,8 @@ h3{font-family:var(--hand);font-size:1.6rem}
 
 /* logo */
 .frame{position:relative;display:inline-block;background:#fff;border:7px solid var(--gold);outline:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--ink),0 10px 30px -14px rgba(0,0,0,.35);padding:.35em .55em .3em;text-align:left}
-.ellis{font-family:var(--logo);color:var(--ink);font-size:.62em;line-height:1;letter-spacing:.02em;-webkit-text-stroke:.07em var(--red);paint-order:stroke fill;text-shadow:0 0 0 var(--ink)}
-.ellis small{font-size:.42em;vertical-align:.95em;margin-left:.2em}
+.ellis{font-family:var(--logo);color:var(--ink);font-size:.78em;line-height:1;letter-spacing:.03em;-webkit-text-stroke:.09em var(--red);paint-order:stroke fill;text-shadow:0 0 0 var(--ink)}
+.ellis small{font-size:.45em;vertical-align:.85em;margin-left:.25em}
 .thrift{font-family:var(--logo);font-size:1em;line-height:.95;letter-spacing:.01em;white-space:nowrap}
 .frame .no{position:absolute;left:.35em;bottom:.2em;font-family:var(--logo);color:var(--red);font-size:.2em}
 .frame .vine{position:absolute;right:-.15em;top:-.2em;width:2.2em;height:1.35em;pointer-events:none}
@@ -113,8 +113,8 @@ section{padding:84px 0}
 .cause.paw{--w:var(--peach)}
 .cause svg{width:70px;height:70px}
 .pets{position:relative;justify-self:center}
-.pets img{width:min(460px,100%);aspect-ratio:440/296;object-fit:cover;object-position:top;border-radius:46% 46% 18px 18px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--pink)}
-.hbadge{position:absolute;right:-18px;bottom:-26px;width:150px;height:140px;display:grid;place-items:center;text-align:center;font-family:var(--brush);font-size:1.45rem;line-height:1.05;color:#8d1d3a;padding:18px 14px 30px}
+.pets img{width:min(460px,100%);aspect-ratio:440/262;object-fit:cover;object-position:top;border-radius:46% 46% 18px 18px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--pink)}
+.hbadge{isolation:isolate;position:absolute;right:-18px;bottom:-26px;width:150px;height:140px;display:grid;place-items:center;text-align:center;font-family:var(--brush);font-size:1.45rem;line-height:1.05;color:#8d1d3a;padding:18px 14px 30px}
 .hbadge svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hbadge span{position:relative}
 @media(max-width:860px){.give .wrap{grid-template-columns:1fr}.hbadge{right:0}}
@@ -181,7 +181,7 @@ footer a{color:#fff}
 
 <!-- shared drawings: watercolor edge filter, vine, 4-petal flower, heart -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+  <filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
   <symbol id="leaf" viewBox="0 0 20 10"><path d="M0 5C5-1 14-1 20 5 14 11 5 11 0 5z" fill="#4c9a3f"/><path d="M1 5h18" stroke="#2f6b2a" stroke-width=".8"/></symbol>
   <symbol id="flower" viewBox="0 0 20 20"><path d="M10 0c2 4 2 6 0 10-2-4-2-6 0-10zM10 20c-2-4-2-6 0-10 2 4 2 6 0 10zM0 10c4-2 6-2 10 0-4 2-6 2-10 0zM20 10c-4 2-6 2-10 0 4-2 6-2 10 0z" fill="currentColor" stroke="#1c1a1a" stroke-width=".6"/><circle cx="10" cy="10" r="1.8" fill="#f6c85a"/></symbol>
   <symbol id="vine" viewBox="0 0 220 130">
