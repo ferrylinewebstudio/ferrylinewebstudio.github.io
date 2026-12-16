@@ -152,9 +152,11 @@ section.s{padding:120px 0;position:relative;overflow-x:clip}
 /* menu: real photo stage */
 .menu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:56px;align-items:start}
 .stage{position:sticky;top:100px;perspective:1100px}
-.frame{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#0E1D1D;box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(241,234,219,.08);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.frame{position:relative;aspect-ratio:4/5;max-height:calc(100vh - 150px);max-height:calc(100svh - 150px);border-radius:22px;overflow:hidden;background:#0E1D1D;box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(241,234,219,.08);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .frame .on{opacity:1;transform:scale(1)}
+.frame video{transform-origin:50% 100%;transform:var(--f,translateY(0)) scale(1.06)}
+.frame video.on{transform:var(--f,translateY(0)) scale(1)}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,22,23,.75));pointer-events:none}
 .cap{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:baseline;font-family:"Bodoni Moda",serif;font-size:1.6rem;z-index:2;pointer-events:none}
 .cap b{font-weight:500;color:var(--acc)}
@@ -488,7 +490,7 @@ const PX=(id,f)=>`https://videos.pexels.com/video-files/${id}/${id}-${f}.mp4`;
 const PXI=(id,name,w)=>`https://images.pexels.com/videos/${id}/${name||'pexels-photo'}-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 const CLIPS={
  rye:{id:7255224,hd:'hd_720_1280_30fps',sd:'sd_540_960_30fps',pn:'alcohol-amber-bar-beer',s:3,len:11,pos:'50% 100%',dt:'translateY(-4%) scale(1.08)',mt:'translateY(-3%)'},
- red:{id:8676922,hd:'hd_720_1280_30fps',sd:'sd_540_960_30fps',s:.3,len:9.5,pos:'50% 100%',dt:'translateY(-13%) scale(1.45)',mt:'translateY(-9%) scale(1.2)'},
+ red:{id:8676922,hd:'hd_720_1280_30fps',sd:'sd_540_960_30fps',s:.3,len:9.5,pos:'50% 100%',dt:'translateY(-13%) scale(1.45)',mt:'translateY(-9%) scale(1.2)',ft:'translateY(-9%) scale(1.5)'},
  gin:{id:5501747,hd:'hd_720_1280_60fps',sd:'sd_540_960_30fps',s:0,len:7.4,pos:'50% 50%'}};
 const clipSrc=(c,small)=>PX(c.id,small||lite?c.sd:c.hd);
 const DRINKS=[
@@ -501,7 +503,7 @@ const DRINKS=[
  {n:'Bay Breeze Highball',p:13,d:'Low-proof vermouth, tonic, cucumber and a basil leaf, poured long.',c:'#BFE3D1',t:'long',s:1,tags:['Low proof','Fresh'],img:'1597960194480-fc6b5e3181fd'},
  {n:'Smoke and Honey',p:17,d:'Mezcal, honey, lemon and ginger, finished with a wisp of smoke.',c:'#E0B34E',t:'shaken',s:4,tags:['Smoky','Spicy'],img:'1762880368455-11b49af8754e'}];
 const frame=$('#frame');
-frame.innerHTML=DRINKS.map((d,i)=>{if(!d.v)return `<img data-i="${i}" alt="" decoding="async" loading="lazy" src="${U(d.img,900,1125)}">`;const c=CLIPS[d.v];return `<video data-i="${i}" data-v="${d.v}" muted playsinline preload="none" poster="${PXI(c.id,c.pn,720)}" style="object-position:${c.pos}"></video>`}).join('');
+frame.innerHTML=DRINKS.map((d,i)=>{if(!d.v)return `<img data-i="${i}" alt="" decoding="async" loading="lazy" src="${U(d.img,900,1125)}">`;const c=CLIPS[d.v];return `<video data-i="${i}" data-v="${d.v}" muted playsinline preload="none" poster="${PXI(c.id,c.pn,720)}" style="object-position:${c.pos}${c.ft?';--f:'+c.ft:''}"></video>`}).join('');
 $('#menuList').innerHTML=DRINKS.map((d,i)=>{const c=d.v&&CLIPS[d.v];return `<div class="drink" role="listitem" data-i="${i}" data-t="${d.t}"><img class="th" alt="${esc(d.n)}" loading="lazy" decoding="async" src="${c?PXI(c.id,c.pn,240):U(d.img,200,250)}"${c?` style="object-position:${c.pos}"`:''}><h3><i style="--c:${d.c}"></i><button type="button" aria-pressed="false">${esc(d.n)}</button></h3><span class="pr">$${d.p}</span><p>${esc(d.d)}</p><div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join('')}<span class="str" role="img" aria-label="Strength ${d.s} of 5">${[1,2,3,4,5].map(k=>`<b class="${k<=d.s?'f':''}"></b>`).join('')}</span></div></div>`}).join('');
 let sel=-1,stageVis=false;const media=[...frame.children];
 /* a drink's clip plays once from the start of the pour and rests on the full glass */
