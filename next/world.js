@@ -27,7 +27,7 @@ SU.turbidity.value=10;SU.rayleigh.value=3.2;SU.mieCoefficient.value=.006;SU.mieD
 SU.cloudCoverage.value=.34;SU.cloudDensity.value=.5;SU.cloudElevation.value=.55;SU.cloudScale.value=.00022;
 const sun=new THREE.Vector3();
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,v)=>{v=cl((v-a)/(b-a),0,1);return v*v*(3-2*v)};
-const AZ=180-(FW.sunAz!==undefined?FW.sunAz:(innerWidth/innerHeight<.8?3.6:9.5));
+const AZ=180-(FW.sunAz!==undefined?FW.sunAz:9.5);
 /* the evening, from sun-on-the-water (0) to night (1) */
 function evening(t,U){const D=FW.dbg||{};
   const el=D.el!==undefined?D.el:lerp(.62,-2.6,ss(0,.4,t));

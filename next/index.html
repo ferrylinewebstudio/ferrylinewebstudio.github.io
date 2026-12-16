@@ -630,7 +630,7 @@ main,footer{position:relative;z-index:2}
 .cx-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center;width:100%}
 .cx-stage{height:min(68svh,640px);min-width:0}
 .cx-copy{min-width:0;text-shadow:0 2px 22px rgba(7,13,36,.55);position:relative;isolation:isolate}
-.cx-copy::before{content:"";position:absolute;inset:-16% -22%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(7,13,36,.46),rgba(7,13,36,0))}
+.cx-copy::before{content:"";position:absolute;inset:-16% -22%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(7,13,36,.52),rgba(7,13,36,.3) 55%,rgba(7,13,36,0))}
 .cx.cx-flip .cx-copy{order:2}
 .cx-copy .cx-num{font-weight:800;font-stretch:125%;font-size:.95rem;letter-spacing:.14em;color:var(--amber);margin-bottom:18px}
 .cx-copy .cx-num b{color:var(--white);opacity:.55;font-weight:600}
@@ -675,6 +675,8 @@ main,footer{position:relative;z-index:2}
   .cx-copy p.cx-lead{font-size:1.05rem}
   .cx-copy .cx-num{margin-bottom:12px}
   .hero3{padding-top:92px}
+  .hero3::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,36,.6),rgba(7,13,36,.34) 55%,rgba(7,13,36,0))}
+  .hero3 .cx-copy::before{display:none}
   .hero3 .cx-grid{grid-template-columns:minmax(0,1fr)}
   .hero3 h1{font-size:clamp(1.7rem,8.2vw,3rem)}
   .hero3 p.cx-lead{display:none}
@@ -1511,7 +1513,7 @@ function paintAll(){if(!FW.phones)return;var b=biz();for(var k=0;k<4;k++){var di
 
 /* ----- where each scene puts the phone ----- */
 var keys=[],secs=[],restY=0,lastSel=0;
-var POSE={hero:{ry:-.42,rx:.05,rz:-.02,ring:0,tod:0,depart:0},b1:{ry:.6,rx:.04,rz:.02,ring:0,tod:.13,depart:0},b2:{ry:0,rx:.02,rz:0,ring:1,tod:.26,depart:0},dep:{ry:0,rx:.02,rz:0,ring:1,tod:.38,depart:0},b3:{ry:-.3,rx:.04,rz:-.015,ring:0,tod:.54,depart:0},b4:{ry:0,rx:.1,rz:0,ring:0,tod:.68,depart:.7}};
+var POSE={hero:{ry:-.42,rx:.05,rz:-.02,ring:0,tod:0,depart:0},b1:{ry:.6,rx:.04,rz:.02,ring:0,tod:.3,depart:0},b2:{ry:0,rx:.02,rz:0,ring:1,tod:.4,depart:0},dep:{ry:0,rx:.02,rz:0,ring:1,tod:.48,depart:0},b3:{ry:-.3,rx:.04,rz:-.015,ring:0,tod:.58,depart:0},b4:{ry:0,rx:.1,rz:0,ring:0,tod:.7,depart:.6}};
 function measure(){var v=FW.view?FW.view():{W:innerWidth,H:innerHeight},VH=innerHeight,max=Math.max(1,root.scrollHeight-VH);keys=[];
   [].forEach.call(document.querySelectorAll('[data-k]'),function(sec){var st=sec.querySelector('.cx-stage');if(!st)return;var r=sec.getBoundingClientRect(),q=st.getBoundingClientRect();
     var top=r.top+scrollY,y=top+r.height/2-VH/2;if(sec.dataset.k==='dep'){var gq=sec.querySelector('.dep-grid').getBoundingClientRect();y=narrow()?gq.top+scrollY-92:gq.top+scrollY+gq.height/2-VH/2+20}y=Math.max(0,Math.min(max,y));if(sec.dataset.k==='hero')y=0;
@@ -1544,7 +1546,7 @@ FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,i=0,A
   var b=biz();if(b!==shownBiz)dirty=true;if(dirty)paintAll();
   /* a little life from the pointer */
   S.ry+=px*.14;S.rx+=py*.07;
-  var sv=Math.round(rest*58)/100;if(sv!==scrimV&&scrim){scrimV=sv;scrim.style.opacity=sv}
+  var sv=Math.round(rest*(narrow()?68:58))/100;if(sv!==scrimV&&scrim){scrimV=sv;scrim.style.opacity=sv}
 };
 function byK(k){for(var i=0;i<keys.length;i++)if(keys[i].k===k)return keys[i]}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce)addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
