@@ -88,14 +88,15 @@ nav.main a{white-space:nowrap;font:500 .72rem/1 var(--mono);letter-spacing:.13em
 /* hero */
 .hero{isolation:isolate;background:var(--ink);margin-top:calc(-1*var(--hh));padding:var(--hh) 0 0;min-height:max(640px,calc(100svh - 38px));display:flex;flex-direction:column;overflow:clip}
 .hv{position:absolute;inset:-3% -2%;z-index:-3;overflow:hidden;transform:translate3d(calc(var(--mx,0)*-16px),calc(var(--my,0)*-10px),0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.hv img,.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hvi{position:absolute;inset:0}
+.hv img,.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.5) brightness(.8)}
 .hv video{opacity:0;transition:opacity 1.3s linear}.hv video.on{opacity:1}
 .hv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,10,.62) 0,rgba(8,9,10,.12) 22%,rgba(8,9,10,.2) 44%,rgba(8,9,10,.9) 86%,var(--ink) 100%),linear-gradient(90deg,rgba(8,9,10,.5),transparent 55%)}
-.sda .hv img,.sda .hv video{animation:hz linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+.sda .hvi{animation:hz linear both;animation-timeline:scroll(root);animation-range:0 100vh}
 @keyframes hz{to{transform:scale(1.12) translateY(4%)}}
 .hgrid{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(236,234,228,.16) 1px,transparent 1px) var(--gx) 0/var(--cw) 100% repeat-x;transform:translate3d(calc(var(--mx,0)*8px),0,0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .hgrid .rule{top:33%}
-.hgrid .tag{position:absolute;top:calc(33% + 14px);font:500 .66rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(236,234,228,.7);left:calc(var(--gx) + var(--cw)*3 + 12px)}
+.hgrid .tag{position:absolute;bottom:calc(67% + 12px);font:500 .66rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(236,234,228,.7);left:calc(var(--gx) + var(--cw)*3 + 12px)}
 .hgrid .tag b{color:var(--acc);font-weight:500}
 .htop{display:flex;justify-content:space-between;align-items:flex-start;padding-top:clamp(18px,3vh,36px)}
 .htop .k{margin:0}
@@ -124,7 +125,7 @@ nav.main a{white-space:nowrap;font:500 .72rem/1 var(--mono);letter-spacing:.13em
  .hero{min-height:0}
  .hv{inset:0 0 auto 0;height:min(66svh,560px)}
  .hv::after{background:linear-gradient(180deg,rgba(8,9,10,.6) 0,rgba(8,9,10,.1) 24%,rgba(8,9,10,.25) 55%,var(--ink) 100%)}
- .hero .hgrid{height:min(66svh,560px);bottom:auto}.hgrid .rule{top:46%}.hgrid .tag{top:calc(46% + 12px);left:calc(var(--gx) + var(--cw) + 10px)}
+ .hero .hgrid{height:min(66svh,560px);bottom:auto}.hgrid .rule{top:46%}.hgrid .tag{bottom:calc(54% + 10px);left:calc(var(--gx) + var(--cw) + 10px)}
  .htop .hnote{display:none}
  .hbody{margin-top:clamp(150px,27svh,250px)}
  #h1{font-size:36vw;line-height:.79}
@@ -139,7 +140,7 @@ nav.main a{white-space:nowrap;font:500 .72rem/1 var(--mono);letter-spacing:.13em
 .lay{--gap:58px;padding-bottom:clamp(60px,8vw,110px)}
 .laygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:center}
 .laytxt{padding-right:clamp(16px,4vw,70px)}
-.lay h2{font-size:clamp(2.7rem,5vw,4.6rem)}
+.lay h2{font-size:clamp(2.9rem,5.6vw,5rem)}
 .laylist{list-style:none;margin:26px 0 20px;position:relative;border-top:1px solid var(--line)}
 .laylist li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
 .laylist b{font:500 .7rem/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
@@ -192,7 +193,7 @@ nav.main a{white-space:nowrap;font:500 .72rem/1 var(--mono);letter-spacing:.13em
  .sda .laylist li p{position:static;height:auto;margin-top:6px;animation:none}
  .sda .lay .fine{display:none}
 }
-@media(min-width:861px) and (max-height:880px){.sda .lay .lead{display:none}.sda .lay h2{font-size:clamp(2.4rem,4.2vw,3.6rem)}}
+@media(min-width:861px) and (max-height:740px){.sda .lay .lead{display:none}.sda .lay h2{font-size:clamp(2.4rem,4.2vw,3.6rem)}}
 
 /* package builder (the 20%: bone) */
 .lt{background:linear-gradient(90deg,rgba(8,9,10,.1) 1px,transparent 1px) var(--gx) 0/var(--cw) 100% repeat-x,var(--bone);color:var(--ink)}
@@ -202,10 +203,10 @@ nav.main a{white-space:nowrap;font:500 .72rem/1 var(--mono);letter-spacing:.13em
 .bhead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;margin-bottom:clamp(30px,4vw,56px)}
 .bhead h2{margin:0}
 .bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:start}
-.rig{position:relative;border-radius:22px;overflow:hidden;background:var(--ink);aspect-ratio:4/3.5;color:var(--bone);margin-right:clamp(14px,3vw,48px);isolation:isolate}
+.rig{position:sticky;top:calc(var(--hh) + 22px);border-radius:22px;overflow:hidden;background:var(--ink);aspect-ratio:4/4.3;color:var(--bone);margin-right:clamp(14px,3vw,48px);isolation:isolate}
 .rig img,.rig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rig img{transition:opacity .5s}
-.rig.bw img,.rig.bw video,.bw-v{filter:grayscale(1) contrast(1.08)}
+.rig img,.rig video{filter:grayscale(1) contrast(1.1)}
 .rig::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,9,10,.55),transparent 30%,transparent 52%,rgba(8,9,10,.88)),linear-gradient(90deg,rgba(236,234,228,.14) 1px,transparent 1px) 0 0/25% 100%}
 .rigtop{position:absolute;z-index:2;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;gap:12px;font:500 .68rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .rigtop span:first-child{color:var(--acc)}
@@ -234,7 +235,7 @@ legend{font:500 .7rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercas
 .mt{height:3px;background:rgba(236,234,228,.16);margin-top:12px;overflow:hidden}
 .mt i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(var(--v,0));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .bcta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-@media(max-width:860px){.bhead,.bgrid{grid-template-columns:minmax(0,1fr)}.bhead{gap:14px}.rig{margin:0 0 22px;aspect-ratio:4/3.3}.stg{grid-template-columns:repeat(2,1fr)}.rigname{font-size:21vw}}
+@media(max-width:860px){.bhead,.bgrid{grid-template-columns:minmax(0,1fr)}.bhead{gap:14px}.rig{position:relative;top:0;margin:0 0 22px;aspect-ratio:4/3.3}.stg{grid-template-columns:repeat(2,1fr)}.rigname{font-size:21vw}}
 
 /* film strip of real clips */
 .bayh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;margin-bottom:clamp(26px,3.4vw,46px)}
@@ -258,11 +259,11 @@ legend{font:500 .7rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercas
 /* footage band */
 .band{isolation:isolate;background:var(--ink);overflow:clip;padding:clamp(90px,13vw,190px) 0 clamp(70px,9vw,130px)}
 .band .bv{position:absolute;inset:0;z-index:-2}
-.band .bv img,.band .bv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band .bv img,.band .bv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.55) brightness(.55)}
 .band .bv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0,rgba(8,9,10,.35) 26%,rgba(8,9,10,.35) 70%,var(--ink) 100%)}
 .sda .band .bv img,.sda .band .bv video{animation:bz linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 @keyframes bz{from{transform:scale(1.16) translateY(-5%)}to{transform:scale(1.02) translateY(5%)}}
-.band .fitx{font:900 13vw/.8 var(--disp);text-transform:uppercase;color:#fff;mix-blend-mode:difference;margin:10px 0 26px}
+.band .fitx{font:900 13vw/.8 var(--disp);text-transform:uppercase;color:var(--bone);margin:10px 0 26px}.band .fitx b{color:var(--acc);font-weight:inherit}
 .band .lead{font-weight:500;color:var(--bone)}
 @media(max-width:860px){.band .fitx{font-size:30vw}}
 
@@ -422,7 +423,7 @@ footer{position:relative;padding:44px 0 110px;font-size:.86rem;color:var(--mute)
 
 <div class="page"><main>
 <section class="hero" id="top">
-  <div class="hv" aria-hidden="true"><img id="hp" alt="" fetchpriority="high"><video id="hvA" muted playsinline preload="none"></video><video id="hvB" muted playsinline preload="none"></video></div>
+  <div class="hv" aria-hidden="true"><div class="hvi"><img id="hp" alt="" fetchpriority="high"><video id="hvA" muted playsinline preload="none"></video><video id="hvB" muted playsinline preload="none"></video></div></div>
   <div class="hgrid" aria-hidden="true"><i class="rule"></i><span class="tag"><b>40.64° N</b> / 74.07° W<br>Staten Island, NY</span></div>
   <div class="w htop"><p class="k">Detailing + ceramic studio</p><p class="hnote">By appointment<br>Monday to Saturday</p></div>
   <div class="w hbody">
@@ -503,10 +504,10 @@ footer{position:relative;padding:44px 0 110px;font-size:.86rem;color:var(--mute)
 </section>
 
 <section class="band" id="rain">
-  <div class="bv" aria-hidden="true"><img id="bandP" alt="" loading="lazy" decoding="async" class="bw-v"><video id="bandV" class="sl bw-v" muted playsinline preload="none"></video></div>
+  <div class="bv" aria-hidden="true"><img id="bandP" alt="" loading="lazy" decoding="async"><video id="bandV" class="sl" muted playsinline preload="none"></video></div>
   <div class="hgrid" aria-hidden="true"></div>
   <div class="w"><p class="k">After the sixth coat</p>
-    <p class="fitx fit" id="fx"><span>Water</span> <span>lets go.</span></p>
+    <p class="fitx fit" id="fx"><span>Water</span> <span>lets go<b>.</b></span></p>
     <p class="lead">A coated panel doesn't hold on to water, so it doesn't hold on to what's in the water either. Washing gets a lot quicker.</p></div>
 </section>
 
@@ -606,7 +607,7 @@ const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* real footage (Pexels, free for commercial use) */
 const PX=(c,q)=>`https://videos.pexels.com/video-files/${c.id}/${c.id}-${({hd:'hd_1280_720',md:'sd_960_540',lo:'sd_640_360'})[lite?'lo':q]}_${c.f||30}fps.mp4`;
 const PXI=(c,w)=>`https://images.pexels.com/videos/${c.id}/${c.n?'auto-brush-car-car-care':'pexels-photo'}-${c.id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
-const V={hood:{id:6159374},lamp:{id:6159208,n:1},grid:{id:6157784},wheel:{id:6872088,f:25},roof:{id:6157968,n:1},pad:{id:6157912},coat:{id:6158072},wipe:{id:6157982},cabin:{id:6158065},handle:{id:6157911},beads:{id:6873154,f:25},polish:{id:6157904}};
+const V={hood:{id:6159374},roof2:{id:6159287},arcs:{id:6159202,n:1},lamp:{id:6159208,n:1},grid:{id:6157784},wheel:{id:6872088,f:25},roof:{id:6157968,n:1},pad:{id:6157912},coat:{id:6158072},wipe:{id:6157982},cabin:{id:6158065},handle:{id:6157911},beads:{id:6873154,f:25},polish:{id:6157904}};
 /* a clip that fades through its loop point, so there is never a visible restart */
 function softLoop(v){v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('timeupdate',()=>{if(v.duration&&v.duration-v.currentTime<.75)v.classList.remove('on')});v.addEventListener('ended',()=>{v.currentTime=0;if(v.dataset.want==='1')v.play().catch(()=>{})})}
 function start(v,url){if(reduce||root.classList.contains('still'))return;v.dataset.want='1';if(v.dataset.u!==url){v.dataset.u=url;v.classList.remove('on');v.preload='auto';v.src=url;v.load()}v.play().catch(()=>{})}
@@ -627,12 +628,12 @@ fit(true);if(document.fonts){document.fonts.ready.then(()=>fit(true));document.f
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;fit()}});
 
 /* hero: three real clips, each handing over to the next before it ends */
-const HC=[{c:V.hood,s:.3,len:9.2,pos:'60% 50%',mpos:'66% 50%',t:'Hood'},{c:V.lamp,s:0,len:9.2,pos:'50% 50%',mpos:'42% 50%',t:'Headlight'},{c:V.grid,s:1,len:11,pos:'50% 50%',mpos:'40% 50%',t:'Light grid'}];
+const HC=[{c:V.hood,s:.3,len:9.2,pos:'60% 50%',mpos:'66% 50%',t:'Hood'},{c:V.roof2,s:.2,len:7.7,pos:'50% 50%',mpos:'24% 50%',tr:'scale(1.32)',to:'0% 100%',t:'Roofline'},{c:V.arcs,s:.2,len:7.8,pos:'50% 50%',mpos:'50% 50%',t:'Reflections'}];
 const hv=[$('#hvA'),$('#hvB')],hp=$('#hp'),hm=$('#hm');let act=0,hi=0,hTok=0,hPaused=reduce,hVis=true,hReady=false;
 hp.src=PXI(V.hood,small()?900:1600);hp.style.objectPosition=small()?HC[0].mpos:HC[0].pos;
 hm.innerHTML=HC.map((h,i)=>`<button class="tk" data-i="${i}" aria-pressed="false" aria-label="Show clip ${i+1}: ${h.t}" style="--d:${h.len-1.3}s"><span>0${i+1} ${h.t}</span><u></u></button>`).join('')+`<button class="ic" id="hPause" aria-label="Pause background video" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="hIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>`;
 const tks=$$('#hm .tk');
-function hLoad(v,i){if(+v.dataset.i===i&&v.src)return;const h=HC[i];v.dataset.i=i;v.style.objectPosition=small()?h.mpos:h.pos;v.preload='auto';v.src=PX(h.c,small()?'md':'hd');v.load()}
+function hLoad(v,i){if(+v.dataset.i===i&&v.src)return;const h=HC[i];v.dataset.i=i;v.style.objectPosition=small()?h.mpos:h.pos;v.style.transformOrigin=h.to||'';v.style.transform=small()?'':(h.tr||'');v.preload='auto';v.src=PX(h.c,small()?'md':'hd');v.load()}
 function hGo(i){i=(i+HC.length)%HC.length;const tok=++hTok,nv=hv[act^1],h=HC[i];hLoad(nv,i);
   const run=()=>{if(tok!==hTok)return;try{nv.currentTime=h.s}catch(e){}nv.play().catch(()=>{})};
   if(nv.readyState>=1)run();else nv.addEventListener('loadedmetadata',run,{once:true});
