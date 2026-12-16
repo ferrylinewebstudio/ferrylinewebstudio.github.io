@@ -53,7 +53,9 @@ h3{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 @media(max-width:860px){.nav ul{display:none}.nav .btn{padding:11px 14px;font-size:.86rem}.brand{font-size:1.1rem}}
 
 /* hero: 3D night harbor */
-.hero{position:relative;height:max(660px,100svh);overflow:hidden;background:radial-gradient(120% 70% at 70% 100%,#24376F 0%,#142453 30%,#0A1433 60%,#070D24 100%)}
+.hero{position:relative;height:max(660px,100svh);overflow:hidden;background:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 70% 100%,#24376F 0%,#142453 30%,#0A1433 60%,#070D24 100%);-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 280px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 280px),transparent)}
+#harbor,.sky-sunset,.fallback{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 280px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 280px),transparent)}
 .stars{position:absolute;inset:0 0 40% 0;opacity:.7;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 27% 9%,#fff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 41% 24%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 58% 12%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 66% 31%,#cfd8ff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 79% 7%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 91% 22%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 6% 35%,#cfd8ff 50%,transparent 52%),radial-gradient(1px 1px at 35% 38%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 86% 40%,#fff 50%,transparent 52%)}
 .moon{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffdf4,#e9e4d2 60%,#cfc8b4);box-shadow:0 0 40px 10px rgba(255,248,225,.25),0 0 140px 40px rgba(180,200,255,.12);left:78%;top:24%}
 #harbor{position:absolute;inset:0;width:100%;height:100%}
@@ -71,7 +73,7 @@ h3{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .hero .facts ul{display:flex;flex-wrap:wrap;gap:10px 34px;list-style:none;color:var(--mist);font-size:.95rem}
 .hero .facts li{display:flex;align-items:center;gap:10px}
 .hero .facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px 2px rgba(255,181,71,.7)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(180deg,transparent,var(--night));pointer-events:none;z-index:1}
+
 .fallback{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,#132457,#070D24)}
 
 section{position:relative}
@@ -382,12 +384,6 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 .try input::placeholder{color:#5d6a98}
 .try .fine{margin-top:10px}
 
-/* boat wake: little waves left behind on the route */
-.wake{position:absolute;z-index:1;left:12px;top:3px;height:18px;width:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2218%22%20viewBox%3D%220%200%2026%2018%22%20fill%3D%22none%22%20stroke%3D%22%23FFB547%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1%205c3-3%206-3%209%200%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M13%2013c3-3%206-3%209%200%22%20opacity%3D%22.6%22/%3E%3C/svg%3E") repeat-x;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%);animation:wakeH 1.6s linear infinite}
-@keyframes wakeH{to{background-position:-26px 0}}
-@keyframes wakeV{to{background-position:0 -26px}}
-@media(max-width:860px){.wake{left:3px;top:12px;width:18px;height:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2226%22%20viewBox%3D%220%200%2018%2026%22%20fill%3D%22none%22%20stroke%3D%22%23FFB547%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%201c-3%203-3%206%200%209%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M13%2013c-3%203-3%206%200%209%22%20opacity%3D%22.6%22/%3E%3C/svg%3E") repeat-y;-webkit-mask:linear-gradient(180deg,transparent,#000 35%);mask:linear-gradient(180deg,transparent,#000 35%);animation-name:wakeV}}
-@media (prefers-reduced-motion:reduce){.wake{animation:none}}
 
 /* mood: slow drifting harbor glows behind the page */
 .glows{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -409,7 +405,7 @@ main,footer{position:relative;z-index:1}
 @media(max-width:700px){.glows i{filter:blur(60px)}.leak{width:60vw}}
 @media (prefers-reduced-motion:reduce){.glows i,.film,.leak{animation:none}.leak{opacity:.25}}
 /* route boat */
-.boat{position:absolute;z-index:2;top:-8px;left:0;width:46px;height:32px;transition:left .15s linear,top .15s linear;filter:drop-shadow(0 0 10px rgba(255,181,71,.6))}
+.boat{position:absolute;z-index:2;top:-8px;left:0;width:46px;height:32px;will-change:transform;transition:transform .15s linear}
 .stop.lit::before{background:var(--amber);box-shadow:0 0 22px 6px rgba(255,181,71,.55)}
 .stop::before{transition:background .4s,box-shadow .4s}
 @media(max-width:860px){.boat{left:-11px;top:0}}
@@ -668,7 +664,6 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
       <h2 id="route-h">How it works</h2>
       <p class="intro">Four stops from your old site to your new one. No sales calls, everything by email.</p>
       <div class="line">
-        <div class="wake" id="wake" aria-hidden="true"></div>
         <svg class="boat" id="boat" viewBox="0 0 46 32" aria-hidden="true"><rect x="20" y="2" width="5" height="9" fill="#0A1029"/><rect x="19" y="1" width="7" height="2" fill="#FF6A1A"/><rect x="7" y="10" width="32" height="8" rx="1.5" fill="#26335E"/><rect x="9" y="12.5" width="28" height="2.4" fill="#FFB547"/><path d="M1 18h44l-5 9H6z" fill="#FF6A1A"/><path d="M1 18h44l-.6 1.6H1.6z" fill="#FFD9A8"/></svg>
         <div class="stop"><h3>Free preview</h3><p>We design a preview of your new site using the services and contact details you already have.</p></div>
         <div class="stop"><h3>You look it over</h3><p>Open it on your phone, show your team, and tell us what to change. No obligation.</p></div>
@@ -1056,7 +1051,7 @@ pick(0);
 (function(){var line=document.querySelector('.line'),boat=document.getElementById('boat'),stops=[].slice.call(line.querySelectorAll('.stop'));
   function upd(){var r=line.getBoundingClientRect(),vert=innerWidth<=860;
     var p=Math.max(0,Math.min(1,(innerHeight*.7-r.top)/(r.height+innerHeight*.15)));
-    var wk=document.getElementById('wake');if(vert){var h=r.height-30;boat.style.top=(p*h)+'px';boat.style.left='-11px';wk.style.width='';wk.style.height=Math.max(0,p*h-6)+'px'}else{var w=r.width-46;boat.style.left=(p*w)+'px';boat.style.top='-8px';wk.style.height='';wk.style.width=Math.max(0,p*w-6)+'px'}
+    if(vert){boat.style.transform='translate3d(0,'+(p*(r.height-30)).toFixed(1)+'px,0)'}else{boat.style.transform='translate3d('+(p*(r.width-46)).toFixed(1)+'px,0,0)'}
     stops.forEach(function(s){var sr=s.getBoundingClientRect();var pos=vert?(sr.top-r.top)/(r.height-30):(sr.left-r.left)/(r.width-46);s.classList.toggle('lit',p>=pos-.01)})}
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 
