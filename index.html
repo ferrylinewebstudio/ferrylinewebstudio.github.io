@@ -388,6 +388,26 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 @keyframes wakeV{to{background-position:0 -26px}}
 @media(max-width:860px){.wake{left:3px;top:12px;width:18px;height:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2226%22%20viewBox%3D%220%200%2018%2026%22%20fill%3D%22none%22%20stroke%3D%22%23FFB547%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%201c-3%203-3%206%200%209%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M13%2013c-3%203-3%206%200%209%22%20opacity%3D%22.6%22/%3E%3C/svg%3E") repeat-y;-webkit-mask:linear-gradient(180deg,transparent,#000 35%);mask:linear-gradient(180deg,transparent,#000 35%);animation-name:wakeV}}
 @media (prefers-reduced-motion:reduce){.wake{animation:none}}
+
+/* underwater: everything below the hero sits "under the water" with the sky's light shining down */
+.under{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;--ray:255,178,110;--glow:255,140,80;--d:0;
+  background:linear-gradient(180deg,#0d3a52 0%,#0a2a48 30%,#081a3a 65%,#070D24 100%)}
+body:not(:has(.hero.sunset)) .under{--ray:190,215,255;--glow:120,160,255}
+.under .glow{position:absolute;left:-10%;right:-10%;top:-30%;height:70%;background:radial-gradient(50% 60% at 65% 30%,rgba(var(--glow),.42),transparent 70%);opacity:calc(1 - var(--d)*.8)}
+.under .ray{position:absolute;top:-20%;height:140%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(var(--ray),.34),rgba(var(--ray),.1) 45%,transparent 80%);filter:blur(12px);mix-blend-mode:screen;opacity:calc(.95 - var(--d)*.65);animation:sway 11s ease-in-out infinite alternate}
+@keyframes sway{0%{transform:rotate(var(--a)) scaleX(1)}50%{transform:rotate(calc(var(--a) + 3deg)) scaleX(1.25)}100%{transform:rotate(calc(var(--a) - 2deg)) scaleX(.85)}}
+.under .caustic{position:absolute;inset:-50%;opacity:calc(.22 - var(--d)*.16);mix-blend-mode:screen;
+  background:radial-gradient(circle at 20% 30%,rgba(var(--ray),.5) 0 2px,transparent 14px),radial-gradient(circle at 70% 60%,rgba(var(--ray),.45) 0 2px,transparent 16px),radial-gradient(circle at 45% 80%,rgba(var(--ray),.4) 0 1px,transparent 12px);
+  background-size:180px 140px,220px 170px,150px 120px;filter:blur(3px);animation:drift 26s linear infinite}
+@keyframes drift{to{transform:translate(90px,60px)}}
+.under .bub{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(220,240,255,.45);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.5),rgba(255,255,255,.05) 60%);animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--x),-110vh)}}
+.under .deep{position:absolute;inset:0;background:#070D24;opacity:calc(var(--d)*.55)}
+main,footer{position:relative;z-index:1}
+.work{background:linear-gradient(180deg,transparent,rgba(11,22,54,.55) 40%,transparent)}
+.route{background:linear-gradient(180deg,transparent,rgba(10,20,51,.6))}
+.hero{z-index:2}
+@media (prefers-reduced-motion:reduce){.under .ray,.under .caustic,.under .bub{animation:none}}
 /* route boat */
 .boat{position:absolute;z-index:2;top:-8px;left:0;width:46px;height:32px;transition:left .15s linear,top .15s linear;filter:drop-shadow(0 0 10px rgba(255,181,71,.6))}
 .stop.lit::before{background:var(--amber);box-shadow:0 0 22px 6px rgba(255,181,71,.55)}
@@ -462,6 +482,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
   </div>
 </header>
 
+<div class="under" id="under" aria-hidden="true"><div class="glow"></div><i class="ray" style="left:8%;width:90px;--a:18deg;animation-duration:12s;animation-delay:-2s"></i><i class="ray" style="left:22%;width:140px;--a:12deg;animation-duration:14s;animation-delay:-5s"></i><i class="ray" style="left:38%;width:70px;--a:8deg;animation-duration:10s;animation-delay:-1s"></i><i class="ray" style="left:52%;width:160px;--a:2deg;animation-duration:16s;animation-delay:-7s"></i><i class="ray" style="left:64%;width:90px;--a:-6deg;animation-duration:12s;animation-delay:-3s"></i><i class="ray" style="left:76%;width:130px;--a:-12deg;animation-duration:15s;animation-delay:-9s"></i><i class="ray" style="left:90%;width:80px;--a:-18deg;animation-duration:11s;animation-delay:-4s"></i><div class="caustic"></div><i class="bub" style="left:6%;width:6px;height:6px;--x:20px;animation-duration:18s;animation-delay:-3s"></i><i class="bub" style="left:14%;width:10px;height:10px;--x:-30px;animation-duration:24s;animation-delay:-12s"></i><i class="bub" style="left:27%;width:5px;height:5px;--x:15px;animation-duration:16s;animation-delay:-8s"></i><i class="bub" style="left:41%;width:8px;height:8px;--x:-10px;animation-duration:22s;animation-delay:-1s"></i><i class="bub" style="left:55%;width:4px;height:4px;--x:25px;animation-duration:14s;animation-delay:-6s"></i><i class="bub" style="left:63%;width:12px;height:12px;--x:-20px;animation-duration:28s;animation-delay:-15s"></i><i class="bub" style="left:72%;width:6px;height:6px;--x:10px;animation-duration:19s;animation-delay:-4s"></i><i class="bub" style="left:84%;width:9px;height:9px;--x:-25px;animation-duration:25s;animation-delay:-10s"></i><i class="bub" style="left:93%;width:5px;height:5px;--x:18px;animation-duration:17s;animation-delay:-2s"></i><i class="bub" style="left:48%;width:7px;height:7px;--x:12px;animation-duration:21s;animation-delay:-18s"></i><div class="deep"></div></div>
 <main id="top">
   <section class="hero sunset" aria-label="Introduction">
     <div class="sky-sunset" aria-hidden="true"></div>
@@ -1030,6 +1051,11 @@ pick(0);
   inp.addEventListener('input',apply);document.querySelectorAll('.row').forEach(function(r){r.addEventListener('click',function(){setTimeout(apply,0)})});
   window.__applyName=apply;apply();})();
 
+
+/* ---------- underwater depth: light fades the deeper you scroll ---------- */
+(function(){var u=document.getElementById('under'),hero=document.querySelector('.hero');
+  function d(){var h=hero.offsetHeight,max=document.documentElement.scrollHeight-innerHeight-h;u.style.setProperty('--d',Math.max(0,Math.min(1,(scrollY-h*.5)/Math.max(1,max))).toFixed(3))}
+  addEventListener('scroll',d,{passive:true});addEventListener('resize',d);d();})();
 /* ---------- ferry on the route ---------- */
 (function(){var line=document.querySelector('.line'),boat=document.getElementById('boat'),stops=[].slice.call(line.querySelectorAll('.stop'));
   function upd(){var r=line.getBoundingClientRect(),vert=innerWidth<=860;
