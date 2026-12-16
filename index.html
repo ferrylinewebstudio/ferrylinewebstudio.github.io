@@ -803,7 +803,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
   </section>
 
 
-  <section class="sec" id="check" aria-labelledby="check-h" hidden>
+  <section class="sec" id="check" aria-labelledby="check-h">
     <div class="wrap chk-grid">
       <div>
         <h2 id="check-h">How does your current site score?</h2>
@@ -1582,7 +1582,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
 <script>
 /* ---------- free website check (Google PageSpeed Insights) ---------- */
 (function(){
-  var KEY='';/* free Google PageSpeed API key goes here; the section stays hidden until it is set */
+  var KEY='AIzaSyCcCqrJA_T962j4qNq6xTRYACu9C9HeA2g';/* browser key: works only on ferrylinewebstudio.com and only for PageSpeed Insights *//* free Google PageSpeed API key goes here; the section stays hidden until it is set */
   var f=document.getElementById('chkForm');if(!f)return;
   if(!KEY){var sec=document.getElementById('check');if(sec)sec.hidden=true;var nl=document.querySelector('.nav a[href="#check"]');if(nl)nl.parentNode.remove();return}
   document.getElementById('check').hidden=false;var inp=document.getElementById('chkUrl'),go=document.getElementById('chkGo'),card=document.getElementById('chkCard');
