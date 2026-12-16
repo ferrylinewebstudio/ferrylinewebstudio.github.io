@@ -77,6 +77,7 @@ header{position:sticky;top:0;z-index:25;background:rgba(11,22,23,.92);border-bot
 .hmedia{position:absolute;left:50%;top:50%;height:min(96%,880px);aspect-ratio:9/16;margin:0;transform:translate(-50%,-50%);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(50% 56% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(50% 56% at 50% 50%,#000 60%,transparent 100%)}
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s linear;transform:var(--t,none);transform-origin:50% 100%}
 .hv.on{opacity:1}
+.hero.lite .hmedia{mix-blend-mode:normal}
 .hero .wrap{z-index:2;width:100%;display:flex;flex-direction:column;align-items:flex-start}
 .hero h1{font-size:clamp(3.2rem,7vw,6.4rem);text-wrap:balance}
 .hero p{color:var(--mute);font-size:1.12rem;max-width:32ch;margin:22px 0 30px}
@@ -376,9 +377,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="stage" id="stage"><div class="frame" id="frame"></div><div class="cap"><span id="capN">Harbor Old Fashioned</span><b id="capP">$16</b></div></div>
 </div></section>
 
-<section class="band" id="citrus">
+<section class="band" id="citrus" aria-label="Behind the bar">
   <video id="bandV" muted playsinline preload="none" aria-hidden="true"></video>
-  <div class="wrap"><div class="kick">Behind the bar</div><h2>Fresh citrus, <em>cut every afternoon.</em></h2><p class="lead">Juice pressed to order, ice cut by hand and syrups made in the back.</p></div>
+  <div class="wrap"><div class="kick">Behind the bar</div><h2>Fresh fruit, <em>cut every afternoon.</em></h2><p class="lead">Juice pressed to order, ice cut by hand and syrups made in the back.</p></div>
 </section>
 
 <section class="s" id="room"><div class="wrap">
@@ -661,7 +662,9 @@ function go(i,user){i=(i+SIG.length)%SIG.length;if(i===cur)return;const first=cu
   if(reduce){if(!v.src){v.preload='metadata';v.src=clipSrc(c);v.addEventListener('loadedmetadata',()=>{try{v.currentTime=c.s+c.len}catch(e){}},{once:true})}return}
   playClip(v,c);watchdog();
   clearTimeout(preT);preT=setTimeout(()=>{const k=(cur+1)%SIG.length,n=hv[k];if(!n.src){n.preload='auto';n.src=clipSrc(CLIPS[SIG[k].k])}},2500)}
-hv.forEach((v,i)=>{v.addEventListener('timeupdate',()=>{if(i!==cur||!auto)return;const c=CLIPS[SIG[i].k];if(v.currentTime>=c.s+c.len)go(cur+1)});v.addEventListener('ended',()=>{if(i===cur&&auto)go(cur+1)})});
+/* if a phone cannot keep up with the blended footage, drop the blend (the costly part) and keep everything else */
+let qChecked=false;
+hv.forEach((v,i)=>{v.addEventListener('timeupdate',()=>{if(!qChecked&&i===cur&&v.getVideoPlaybackQuality&&v.currentTime>CLIPS[SIG[i].k].s+4){qChecked=true;const q=v.getVideoPlaybackQuality();if(q.totalVideoFrames>60&&q.droppedVideoFrames/q.totalVideoFrames>.25)hero.classList.add('lite')}if(i!==cur||!auto)return;const c=CLIPS[SIG[i].k];if(v.currentTime>=c.s+c.len)go(cur+1)});v.addEventListener('ended',()=>{if(i===cur&&auto)go(cur+1)})});
 function setAuto(on){auto=on;sig.classList.toggle('paused',!on);const b=$('#sigPause');b.setAttribute('aria-pressed',!on);b.setAttribute('aria-label',on?'Pause the slideshow':'Play the slideshow');if(on){const v=hv[cur],c=CLIPS[SIG[cur].k];if(v.ended||v.currentTime>=c.s+c.len)go(cur+1);else watchdog()}else clearTimeout(dogT)}
 $('#sigPrev').onclick=()=>go(cur-1,true);$('#sigNext').onclick=()=>go(cur+1,true);$('#sigPause').onclick=()=>setAuto(!auto);
 sig.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}else if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)}});
