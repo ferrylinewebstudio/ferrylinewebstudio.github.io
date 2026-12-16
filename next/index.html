@@ -1529,19 +1529,19 @@ function measure(){var v=FW.view?FW.view():{W:innerWidth,H:innerHeight},VH=inner
     var top=r.top+scrollY,y=top+r.height/2-VH/2;if(sec.dataset.k==='dep'){var gq=sec.querySelector('.dep-grid').getBoundingClientRect();y=narrow()?gq.top+scrollY-92:gq.top+scrollY+gq.height/2-VH/2+20}y=Math.max(0,Math.min(max,y));if(sec.dataset.k==='hero')y=0;
     var cy=q.top+scrollY+q.height/2-y,cx=q.left+q.width/2,k=sec.dataset.k,ringy=POSE[k].ring>0;
     var ph=Math.min(q.height*(ringy?.86:.94),q.width/(k==='dep'?(narrow()?.62:1.55):ringy&&!narrow()?2.9:.5));if(k==='b4')ph=Math.min(ph,v.H*.36);
-    keys.push({k:k,y:y,el:st,sx:cx/v.W,sy:cy/v.H,kk:(ph/v.H)/.4,top:top,h:r.height,p:POSE[k]})});
+    var sTop=q.top+scrollY;keys.push({k:k,y:y,cx:cx,cyDoc:sTop+q.height/2,sTop:sTop,sH:q.height,rest:sTop-y,kk:(ph/v.H)/.4,top:top,h:r.height,p:POSE[k]})});
   keys.sort(function(a,b){return a.y-b.y});restY=keys.length?keys[keys.length-1].y+VH*.9:0;
   FW.ringR=narrow()?3.3:4.7;FW.ringX=narrow()?.82:1.04}
 function ss(a,b,v){v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
 function lerp(a,b,t){return a+(b-a)*t}
 var px=0,py=0,scrim=document.getElementById('scrim'),scrimV=-1,hint=document.querySelector('.cx-hint'),hintV=-1;
-function live(K,v){var q=K.el.getBoundingClientRect();K.lx=(q.left+q.width/2)/v.W;K.ly=(q.top+q.height/2)/v.H}
-FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.view(),i=0,A,B,t;
-  while(i<keys.length-1&&y>=keys[i+1].y)i++;A=keys[i];B=keys[Math.min(i+1,keys.length-1)];
-  /* the phone stays in its own scene's box until the next scene is nearly here, then crosses over */
-  if(B===A)t=0;else{var span=Math.min(B.y-A.y,VH*.92);t=ss(.08,.9,(y-(B.y-span))/span)}
-  live(A,v);if(B!==A)live(B,v);else{B.lx=A.lx;B.ly=A.ly}
-  S.sx=lerp(A.lx,B.lx,t);S.sy=lerp(A.ly,B.ly,t);S.k=lerp(A.kk,B.kk,t);
+FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.view(),i,A,B,t=0,K,u;
+  /* each scene has a box for the phone. The phone crosses to the next box while that box scrolls into view,
+     and is fully there once the whole box is on screen, wherever the page is stopped after that */
+  A=keys[0];B=A;
+  for(i=1;i<keys.length;i++){K=keys[i];var top=K.sTop-y;if(top>=VH)break;var end=Math.max(VH-K.sH-16,K.rest);u=end>=VH?1:(VH-top)/(VH-end);
+    if(u>=1){A=K;B=K;t=0}else{B=K;t=ss(.06,.94,u);break}}
+  S.sx=lerp(A.cx,B.cx,t)/v.W;S.sy=lerp(A.cyDoc-y,B.cyDoc-y,t)/v.H;S.k=lerp(A.kk,B.kk,t);
   for(var n in A.p)S[n]=lerp(A.p[n],B.p[n],t);
   /* after the story: the phone has left for the city, night falls, the camera settles */
   var rest=ss(keys[keys.length-1].y,restY,y);
@@ -1571,9 +1571,10 @@ FW.onready=function(){root.classList.remove('nogl');root.classList.add('gl');loa
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){fitH1();measure();FW.kick&&FW.kick()},120)});
 addEventListener('load',function(){measure()});
 (function(){var inp=document.getElementById('bizName'),box=document.querySelector('label[for="bizName"]');if(!inp||!box)return;
-  function up(){if(!narrow()||document.activeElement!==inp)return;var top=box.getBoundingClientRect().top+scrollY-86;if(Math.abs(scrollY-top)>6)scrollTo({top:top,behavior:reduce?'auto':'smooth'})}
+  function up(){if(!narrow()||document.activeElement!==inp)return;var top=box.getBoundingClientRect().top+scrollY-86;if(Math.abs(scrollY-top)>6)scrollTo({top:top,behavior:'auto'})}
   inp.addEventListener('focus',function(){setTimeout(up,380)});
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(up,60)})})();
+if(window.ResizeObserver){var roT,lastH=0;new ResizeObserver(function(){var h=document.body.offsetHeight;if(h===lastH)return;lastH=h;clearTimeout(roT);roT=setTimeout(measure,90)}).observe(document.body)}
 FW.measure=measure;FW.keys=function(){return keys};
 })();
 </script>
