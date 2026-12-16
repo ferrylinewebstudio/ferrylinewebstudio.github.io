@@ -582,6 +582,16 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
 .q-out .btn{margin-top:20px;background:var(--night);color:var(--white);width:100%}
 .q-out .btn:hover{box-shadow:0 0 0 6px rgba(7,13,36,.15)}
 @media (max-width:860px){.quote{grid-template-columns:1fr}.q-out{position:relative;top:0}}
+
+/* ---------- performance: same look, far less work for the browser ---------- */
+.glows i{display:none}
+.glows{background:radial-gradient(46vmax 46vmax at 8% 32%,rgba(255,181,71,.10),transparent 60%),radial-gradient(52vmax 52vmax at 96% 55%,rgba(59,91,217,.14),transparent 60%),radial-gradient(36vmax 36vmax at 45% 108%,rgba(255,106,26,.08),transparent 60%),radial-gradient(30vmax 30vmax at 70% -8%,rgba(120,90,200,.10),transparent 60%)}
+.film{inset:0!important;animation:none!important}
+.leak{display:none!important}
+.top.solid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(7,13,36,.94)!important}
+.hs span{backdrop-filter:none!important;background:rgba(7,13,36,.9)!important}
+@media (max-width:820px){.film{display:none!important}}
+.gauge .spin{transform-origin:46px 46px;animation:gspin 1s linear infinite}@keyframes gspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -815,7 +825,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
           <input id="chkUrl" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" maxlength="200" required>
           <button class="btn btn-amber" type="submit" id="chkGo">Check my site</button>
         </form>
-        <p class="chk-note">Results come from Google PageSpeed Insights, tested like a phone on a mobile connection. It takes about 20 to 40 seconds. Nothing is stored.</p>
+        <p class="chk-note">Results come from Google PageSpeed Insights, tested like a phone on a mobile connection. Your speed score shows up in about 15 seconds. Nothing is stored.</p>
       </div>
       <div class="chk-card" id="chkCard" aria-live="polite">
         <div class="chk-empty"><div><b>Your score shows up here.</b>Speed on phones, accessibility, best practices and Google basics, each out of 100.</div></div>
@@ -1061,6 +1071,10 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   var cv=document.getElementById('harbor'),gl=null,moonEl=document.getElementById('moon');
   try{gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})}catch(e){}
   if(!gl){cv.remove();document.getElementById('fallback').hidden=false;return}
+  /* weak or software graphics get a still scene instead of a laggy one */
+  var dbgI=gl.getExtension('WEBGL_debug_renderer_info'),rnd0=dbgI?String(gl.getParameter(dbgI.UNMASKED_RENDERER_WEBGL)):'';
+  var hr=reduce||/SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rnd0);if(hr&&!reduce)window.__lowGfx=1;
+  var dprCap=innerWidth<820?1.15:1.35,ftS=0,ftN=0,ftL=0;
   function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
   function prog(vs,fs){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p}
   var COMMON='uniform vec3 fogC;uniform vec3 eye;float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float fogf(vec3 p){return smoothstep(35.,240.,distance(eye,p));}';
@@ -1086,7 +1100,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
     'float fo=fogf(wp);vec3 col=mix(base,fogC,fo)+em*(1.-fo*.55)*(1.-.55*mm);gl_FragColor=vec4(col,1.);}'
   );
 
-  var G=150,S=340,verts=[],idx=[];
+  var G=innerWidth<820?100:130,S=340,verts=[],idx=[];
   for(var j=0;j<=G;j++)for(var i=0;i<=G;i++)verts.push(-S/2+S*i/G,-215+250*j/G);
   for(j=0;j<G;j++)for(i=0;i<G;i++){var k=j*(G+1)+i;idx.push(k,k+1,k+G+1,k+1,k+G+2,k+G+1)}
   var ext=gl.getExtension('OES_element_index_uint');
@@ -1155,17 +1169,17 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   var px=0,py=0,tx=0,ty=0,W0=1,H0=1,sy=0;
   addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-  function size(){var dpr=Math.min(devicePixelRatio||1,1.75);W0=cv.clientWidth||1;H0=cv.clientHeight||1;cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr)}
+  function size(){var dpr=Math.min(devicePixelRatio||1,dprCap);W0=cv.clientWidth||1;H0=cv.clientHeight||1;cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr)}
   addEventListener('resize',size);size();
 
   var t0=performance.now(),visible=true,raf=0,lastT=0,cam=null,mode=1,mmv=1,ripA=new Float32Array(16),ripI=0;
   for(var ri=0;ri<4;ri++)ripA[ri*4+2]=-99;
   var fogN=[20/255,34/255,78/255],fogS=[150/255,82/255,98/255],moonN=norm([.42,.2,-1]),moonS=norm([.42,.055,-1]);
-  window.__harbor={setMode:function(m){mode=m;if(reduce||!visible)requestAnimationFrame(frame)}};
+  window.__harbor={setMode:function(m){mode=m;if(hr||!visible)requestAnimationFrame(frame)}};
   var hero=cv.parentNode;
   function frame(now){
-    var t=reduce?(lastT||6):(now-t0)/1000;lastT=t;
-    mmv+=(mode-mmv)*(reduce?1:.03);
+    raf=0;var t=hr?(lastT||6):(now-t0)/1000;lastT=t;
+    mmv+=(mode-mmv)*(hr?1:.03);
     for(var ci=0;ci<3;ci++){fogC[ci]=fogN[ci]+(fogS[ci]-fogN[ci])*mmv;moonD[ci]=moonN[ci]+(moonS[ci]-moonN[ci])*mmv}
     px+=(tx-px)*.03;py+=(ty-py)*.03;sy+=(Math.min(scrollY,H0)/H0-sy)*.08;
     var asp=W0/H0,mob=asp<1,dist=mob?20/Math.max(asp,.42):30;
@@ -1175,7 +1189,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
     var vp=mul(persp(fov,asp,.5,500),look(eye,tgt));
     gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
 
-    var span=mob?80:110,fx=reduce?(mob?2:12):((t*1.7+span*(mob?.45:.6))%span)-span/2,fz=-16;
+    var span=mob?80:110,fx=hr?(mob?2:12):((t*1.7+span*(mob?.45:.6))%span)-span/2,fz=-16;
     gl.useProgram(water);gl.bindBuffer(gl.ARRAY_BUFFER,wb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
     gl.enableVertexAttribArray(wa);gl.vertexAttribPointer(wa,2,gl.FLOAT,false,0,0);
     gl.uniformMatrix4fv(wu.vp,false,vp);gl.uniform1f(wu.t,t);gl.uniform3fv(wu.moon,moonD);gl.uniform3fv(wu.fogC,fogC);gl.uniform3fv(wu.eye,eye);gl.uniform3fv(wu.fpos,[fx,0,fz]);gl.uniform1f(wu.mm,mmv);gl.uniform4fv(wu.rip,ripA);
@@ -1193,11 +1207,11 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
     var mp=[eye[0]+moonD[0]*400,eye[1]+moonD[1]*400,eye[2]+moonD[2]*400],cl=[0,0,0,0];
     for(var r=0;r<4;r++)cl[r]=vp[r]*mp[0]+vp[4+r]*mp[1]+vp[8+r]*mp[2]+vp[12+r];
     if(cl[3]>0){moonEl.style.left=((cl[0]/cl[3]*.5+.5)*100)+'%';moonEl.style.top=((1-(cl[1]/cl[3]*.5+.5))*100)+'%'}
-    if(!reduce&&visible)raf=requestAnimationFrame(frame);
+    if(!hr&&visible){if(ftL){ftS+=now-ftL;ftN++}ftL=now;if(ftN>=60){var avg=ftS/ftN;ftS=ftN=0;if(avg>40){if(dprCap>1){dprCap=1;size()}else{hr=true;window.__lowGfx=1}}}raf=requestAnimationFrame(frame)}else ftL=0;
   }
-  new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!reduce){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}}).observe(cv);
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!hr){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}}).observe(cv);
   raf=requestAnimationFrame(frame);
-  if(reduce)addEventListener('resize',function(){requestAnimationFrame(frame)});
+  addEventListener('resize',function(){if(hr)requestAnimationFrame(frame)});addEventListener('scroll',function(){if(hr&&visible&&!raf)raf=requestAnimationFrame(frame)},{passive:true});
 })();
 
 /* ---------- 3D tilt that follows the pointer ---------- */
@@ -1520,7 +1534,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
     'vec3 bg=vec3(.027,.05,.14);c=mix(bg,c,edge);gl_FragColor=vec4(c,edge);}'));
   gl.linkProgram(WP);
   var WU={vp:gl.getUniformLocation(WP,'vp'),wm:gl.getUniformLocation(WP,'wm'),t:gl.getUniformLocation(WP,'t'),eye:gl.getUniformLocation(WP,'eye')},WA=gl.getAttribLocation(WP,'a');
-  var GW=mob0?110:150,SW=120,wv=[],wi=[];for(var j=0;j<=GW;j++)for(var i=0;i<=GW;i++)wv.push(-SW/2+SW*i/GW,-SW/2+SW*j/GW);
+  var GW=mob0?80:110,SW=120,wv=[],wi=[];for(var j=0;j<=GW;j++)for(var i=0;i<=GW;i++)wv.push(-SW/2+SW*i/GW,-SW/2+SW*j/GW);
   for(j=0;j<GW;j++)for(i=0;i<GW;i++){var kk=j*(GW+1)+i;wi.push(kk,kk+1,kk+GW+1,kk+1,kk+GW+2,kk+GW+1)}
   var wext=gl.getExtension('OES_element_index_uint');
   var wbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,wbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(wv),gl.STATIC_DRAW);
@@ -1545,13 +1559,13 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
   function key(p){for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1];if(p<=b[0]){var f=ss(a[0],b[0],p);return a.map(function(v,k){return v+(b[k]-v)*f})}}return K[K.length-1]}
 
   var W0=1,H0=1,dpr=1,visible=false,raf=0,t0=performance.now(),sp=0,px=0,tx=0;
-  function size(){dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.5:1.75);W0=cv.clientWidth||1;H0=cv.clientHeight||1;cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr)}
+  function size(){dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.15:1.35);W0=cv.clientWidth||1;H0=cv.clientHeight||1;cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr)}
   addEventListener('resize',function(){size();kick()});size();
   addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;kick()},{passive:true});
   var hp=[[2.2,1.95,2.1],[0,5.9,0],[5.9,4.4,1.3]];
 
   function frame(now){
-    raf=0;var t=(now-t0)/1000,target=progress();
+    raf=0;if(window.__lowGfx)reduce=true;var t=(now-t0)/1000,target=progress();
     sp+=(target-sp)*(reduce?1:.12);px+=(tx-px)*.05;
     copyFrame(target);
     var k=key(sp),mob=W0<820,asp=W0/H0;
@@ -1598,28 +1612,43 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
     var bar=document.getElementById('chkBar'),st=document.getElementById('chkStep'),p=4;clearInterval(timer);
     timer=setInterval(function(){p=Math.min(92,p+(92-p)*.07);bar.style.width=p+'%';var k=Math.min(steps.length-1,Math.floor(p/24));st.textContent=steps[k]},700)}
   function fail(msg){clearInterval(timer);card.innerHTML='<div class="chk-empty"><div><b>We couldn\'t finish that check.</b><span class="chk-err">'+esc(msg)+'</span></div></div>';go.disabled=false;go.textContent='Check my site'}
+  function pending(label){return '<div class="gauge"><svg viewBox="0 0 92 92" role="img" aria-label="'+esc(label)+': still checking"><circle cx="46" cy="46" r="36" fill="none" stroke="#16234D" stroke-width="8"/><circle class="spin" cx="46" cy="46" r="36" fill="none" stroke="#FFB547" stroke-width="8" stroke-linecap="round" stroke-dasharray="40 200"/><text x="46" y="53" text-anchor="middle" font-size="16" fill="#AEB9DD" font-family="Archivo,Arial,sans-serif">...</text></svg><b>'+esc(label)+'</b></div>'}
+  function na(label){return '<div class="gauge"><svg viewBox="0 0 92 92" role="img" aria-label="'+esc(label)+': not available"><circle cx="46" cy="46" r="36" fill="none" stroke="#16234D" stroke-width="8"/><text x="46" y="53" text-anchor="middle" font-size="18" fill="#7C88B3" font-family="Archivo,Arial,sans-serif">n/a</text></svg><b>'+esc(label)+'</b></div>'}
+  /* one Google run; retried once if Google hiccups */
+  function run(url,cats,tries){var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?key='+KEY+'&strategy=mobile&'+cats.map(function(c){return'category='+c}).join('&')+'&url='+encodeURIComponent(url);
+    var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},150000);
+    return fetch(api,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json().then(function(j){clearTimeout(to);
+      if(r.ok&&j.lighthouseResult)return j.lighthouseResult;var m=(j.error&&j.error.message)||'';
+      if((r.status>=500||r.status===429)&&tries>0)return new Promise(function(ok){setTimeout(ok,2500)}).then(function(){return run(url,cats,tries-1)});
+      throw{msg:r.status===429?'Google\'s checker is busy right now. Please try again in a minute.':/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|unreachable|NO_FCP|NOT_HTML/i.test(m)?'Google couldn\'t load that site. Check the address and try again.':'Google couldn\'t finish testing that site. Please try again.'}})},
+    function(err){clearTimeout(to);if(err&&err.name==='AbortError')throw{msg:'That site took too long to load for Google to test it.'};if(tries>0)return run(url,cats,tries-1);throw{msg:'We couldn\'t reach Google\'s checker. Check your connection and try again.'}})}
+  var job=0;
   f.addEventListener('submit',function(e){e.preventDefault();var url=norm(inp.value);
     if(!url){inp.setAttribute('aria-invalid','true');inp.focus();fail('That doesn\'t look like a website address. Try something like yourbusiness.com.');return}
-    inp.removeAttribute('aria-invalid');var host=new URL(url).hostname;go.disabled=true;go.textContent='Checking...';loading(host);
-    var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?key='+KEY+'&strategy=mobile&category=performance&category=accessibility&category=best-practices&category=seo&url='+encodeURIComponent(url);
-    var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},90000);
-    fetch(api,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})}).then(function(res){clearTimeout(to);
-      if(!res.ok){var m=(res.j&&res.j.error&&res.j.error.message)||'';fail(res.status===429?'Google\'s checker is busy right now. Please try again in a minute.':/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|unreachable/i.test(m)?'Google couldn\'t load that site. Check the address and try again.':'Please try again in a minute.');return}
-      var L=res.j.lighthouseResult,C=L.categories,A=L.audits;clearInterval(timer);
-      var fixes=[];
-      (C.performance.auditRefs||[]).forEach(function(r){var a=A[r.id];if(!a||a.score===null||a.score>=.9||a.scoreDisplayMode==='informative'&&!(a.details&&a.details.overallSavingsMs>300))return;
-        if(a.details&&a.details.type==='opportunity'&&(a.details.overallSavingsMs||0)<150)return;fixes.push({id:r.id,w:(a.details&&a.details.overallSavingsMs)||r.weight*100||1})});
-      ['seo','accessibility','best-practices'].forEach(function(k){(C[k].auditRefs||[]).forEach(function(r){var a=A[r.id];if(a&&a.score===0&&r.weight>0)fixes.push({id:r.id,w:r.weight*40})})});
-      if(!/^https:/.test(L.finalDisplayedUrl||L.finalUrl||url))fixes.unshift({id:'is-on-https',w:9999});
-      fixes.sort(function(a,b){return b.w-a.w});var seen={},list=[];fixes.forEach(function(x){var t=PLAIN[x.id]||(A[x.id]&&A[x.id].title);if(t&&!seen[t]&&list.length<5){seen[t]=1;list.push(t)}});
-      function dv(id){return(A[id]&&A[id].displayValue)||'n/a'}
-      var html='<div class="chk-site">Results for '+esc(host)+', tested as a phone</div><div class="gauges">'+gauge(C.performance.score||0,'Speed on phones')+gauge(C.accessibility.score||0,'Accessibility')+gauge(C['best-practices'].score||0,'Best practices')+gauge(C.seo.score||0,'Google basics')+'</div>'+
-        '<div class="metrics"><div><small>Main content shows in</small><strong>'+esc(dv('largest-contentful-paint'))+'</strong></div><div><small>Page fully visible in</small><strong>'+esc(dv('speed-index'))+'</strong></div><div><small>Things jumping around</small><strong>'+esc(dv('cumulative-layout-shift'))+'</strong></div></div>'+
-        (list.length?'<h3 style="font-size:1.1rem;margin-bottom:12px">'+((C.performance.score||0)>=.9?'Small things we\'d still fix':'What we\'d fix first')+'</h3><ul class="fixes">'+list.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul>':'<p style="color:var(--mist);margin-bottom:22px">Nice work, this site is in good shape. If it still doesn\'t bring in customers, the design and wording may be the problem, and that\'s what a free preview shows.</p>')+
+    inp.removeAttribute('aria-invalid');var host=new URL(url).hostname,me=++job,P=null,Q=null,pErr=null,qErr=null,t0=Date.now();
+    go.disabled=true;go.textContent='Checking...';loading(host);
+    var slow=setTimeout(function(){var st=document.getElementById('chkStep');if(st&&!P&&!Q)st.textContent='Still working. Slow sites can take up to 2 minutes.'},30000);
+    function fixesFrom(){var fixes=[];
+      if(P){var A=P.audits;(P.categories.performance.auditRefs||[]).forEach(function(r){var a=A[r.id];if(!a||a.score===null||a.score>=.9)return;var sv=(a.details&&a.details.overallSavingsMs)||0;
+        if(a.scoreDisplayMode==='informative'&&sv<300)return;if(a.details&&a.details.type==='opportunity'&&sv<150)return;fixes.push({id:r.id,t:a.title,w:sv||r.weight*100||1})});
+        if(!/^https:/.test(P.finalDisplayedUrl||P.finalUrl||url))fixes.unshift({id:'is-on-https',w:9999})}
+      if(Q){['seo','accessibility','best-practices'].forEach(function(k){var c=Q.categories[k];if(!c)return;(c.auditRefs||[]).forEach(function(r){var a=Q.audits[r.id];if(a&&a.score===0&&r.weight>0)fixes.push({id:r.id,t:a.title,w:r.weight*40})})})}
+      fixes.sort(function(a,b){return b.w-a.w});var seen={},list=[];fixes.forEach(function(x){var t=PLAIN[x.id]||x.t;if(t&&!seen[t]&&list.length<5){seen[t]=1;list.push(t)}});return list}
+    function score(L,k){return L&&L.categories[k]?L.categories[k].score||0:null}
+    function draw(){if(me!==job)return;clearInterval(timer);clearTimeout(slow);var done=(P||pErr)&&(Q||qErr);
+      function g(L,err,k,label){var v=score(L,k);return v!==null?gauge(v,label):err?na(label):pending(label)}
+      function dv(id){return(P&&P.audits[id]&&P.audits[id].displayValue)||'...'}
+      var list=fixesFrom(),hi=(score(P,'performance')||0)>=.9;
+      var html='<div class="chk-site">Results for '+esc(host)+', tested as a phone'+(done?'':' <span style="color:var(--amber)">(finishing the rest...)</span>')+'</div><div class="gauges">'+g(P,pErr,'performance','Speed on phones')+g(Q,qErr,'accessibility','Accessibility')+g(Q,qErr,'best-practices','Best practices')+g(Q,qErr,'seo','Google basics')+'</div>'+
+        (P?'<div class="metrics"><div><small>Main content shows in</small><strong>'+esc(dv('largest-contentful-paint'))+'</strong></div><div><small>Page fully visible in</small><strong>'+esc(dv('speed-index'))+'</strong></div><div><small>Things jumping around</small><strong>'+esc(dv('cumulative-layout-shift'))+'</strong></div></div>':(pErr?'<p class="chk-err" style="margin:18px 0">We couldn\'t measure speed: '+esc(pErr.msg)+'</p>':''))+
+        (list.length?'<h3 style="font-size:1.1rem;margin:18px 0 12px">'+(hi?'Small things we\'d still fix':'What we\'d fix first')+'</h3><ul class="fixes">'+list.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul>':(done&&P?'<p style="color:var(--mist);margin:18px 0 22px">Nice work, this site is in good shape. If it still doesn\'t bring in customers, the design and wording may be the problem, and that\'s what a free preview shows.</p>':''))+
         '<a class="btn btn-amber" href="#contact" id="chkCta">Get a free preview that fixes this</a>';
-      card.innerHTML=html;go.disabled=false;go.textContent='Check another site';
-      document.getElementById('chkCta').addEventListener('click',function(){var s=document.getElementById('lf-site');if(s&&!s.value)s.value=host;var n=document.getElementById('lf-notes');if(n&&!n.value)n.value='From the free site check: speed '+Math.round((C.performance.score||0)*100)+', accessibility '+Math.round((C.accessibility.score||0)*100)+', Google basics '+Math.round((C.seo.score||0)*100)+'.'});
-    }).catch(function(err){clearTimeout(to);fail(err&&err.name==='AbortError'?'That site took too long to load. Please try again.':'We couldn\'t reach Google\'s checker. Check your connection and try again.')})});
+      card.innerHTML=html;if(done){go.disabled=false;go.textContent='Check another site'}
+      document.getElementById('chkCta').addEventListener('click',function(){var s2=document.getElementById('lf-site');if(s2&&!s2.value)s2.value=host;var n=document.getElementById('lf-notes');if(n&&!n.value){var parts=[];[['performance','speed'],['accessibility','accessibility'],['seo','Google basics']].forEach(function(c){var v=score(c[0]==='performance'?P:Q,c[0]);if(v!==null)parts.push(c[1]+' '+Math.round(v*100))});if(parts.length)n.value='From the free site check: '+parts.join(', ')+'.'}})}
+    function after(){if(me!==job)return;if(pErr&&qErr){clearTimeout(slow);fail(pErr.msg);return}if(P||Q)draw()}
+    run(url,['performance'],1).then(function(L){P=L;after()},function(er){pErr=er;after()});
+    run(url,['accessibility','best-practices','seo'],1).then(function(L){Q=L;after()},function(er){qErr=er;after()});
+  });
 })();
 
 /* ---------- instant quote ---------- */
