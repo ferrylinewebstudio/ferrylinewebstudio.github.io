@@ -7,15 +7,20 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Example of a Ferryline Premium website for a made-up cocktail bar: a 3D glass that pours your drink, table booking, events, private parties, gift cards and a shop.">
 <meta name="theme-color" content="#0B1617">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://videos.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* 70 / 20 / 10: deep harbor teal sets the mood, a lighter teal supports it, one vermilion accent for what matters */
 :root{--base:#0B1617;--base2:#0F1F1F;--sup:#1B3633;--sup2:#2A4C48;--acc:#FF5B3A;--cream:#F1EADB;--mute:#93A8A2;--line:rgba(241,234,219,.10);--tint:#B8641E}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--base)}
+html{scroll-behavior:smooth;background:var(--base);scroll-padding-top:84px}
+button,a,input,select,textarea,label{touch-action:manipulation}
+h2{text-wrap:balance}
 body{font-family:"Manrope",system-ui,sans-serif;color:var(--cream);background:var(--base);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -44,7 +49,7 @@ main,footer{position:relative;z-index:1}
 .ex a{color:var(--base);font-weight:800}
 header{position:sticky;top:0;z-index:25;background:rgba(11,22,23,.92);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-.logo{font-family:"Bodoni Moda",serif;font-size:1.45rem;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{font-family:"Bodoni Moda",serif;font-size:1.45rem;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap;min-height:44px}
 .logo svg{width:28px;height:28px}
 .nav nav{display:flex;gap:22px;font-size:.9rem;color:var(--mute)}
 .nav nav a{text-decoration:none;transition:color .2s}
@@ -53,31 +58,69 @@ header{position:sticky;top:0;z-index:25;background:rgba(11,22,23,.92);border-bot
 .status{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap}
 .status i{width:8px;height:8px;border-radius:50%;background:#5E7D77;flex:none}
 .status.open i{background:#5EE0A0;box-shadow:0 0 10px #5EE0A0}
-.cartbtn{background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 14px;font:800 .88rem "Manrope";cursor:pointer;display:flex;gap:8px;align-items:center}
+.cartbtn{background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;min-height:44px;padding:9px 14px;font:800 .88rem "Manrope";cursor:pointer;display:flex;gap:8px;align-items:center}
 .cartbtn b{background:var(--acc);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.72rem}
 @media(max-width:1060px){.nav nav{display:none}}
 @media(max-width:560px){.status span{display:none}.status{padding:9px}.logo{font-size:1.25rem}}
 
-/* hero: real footage, feathered into the page */
-.hero{position:relative;min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;align-items:center;overflow:hidden;background:var(--base)}
-.hero-media{position:absolute;right:-2vw;top:50%;margin-top:calc(min(72vw,1180px) * -.28);width:min(72vw,1180px);aspect-ratio:16/9;-webkit-mask-image:radial-gradient(50% 52% at 62% 46%,#000 58%,transparent 100%);mask-image:radial-gradient(50% 52% at 62% 46%,#000 58%,transparent 100%);will-change:transform;z-index:0}
-.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:0;transition:opacity 1.4s linear}
+/* hero: signature drinks. Real pour footage in front of one giant word; the color follows the drink */
+@property --ht{syntax:'<color>';inherits:true;initial-value:#E8A040}
+.hero{position:relative;min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;align-items:center;overflow:hidden;background:var(--base);isolation:isolate;--ht:#E8A040;transition:--ht 1.2s linear}
+.hstage{position:absolute;top:0;bottom:0;right:max(0px,calc(50vw - 600px));width:min(50vw,600px);z-index:0;will-change:transform}
+.hglow{position:absolute;inset:-6% -34%;background:radial-gradient(46% 44% at 50% 58%,rgba(232,160,64,.2),transparent 72%);background:radial-gradient(46% 44% at 50% 58%,color-mix(in srgb,var(--ht) 24%,transparent),transparent 72%)}
+.hword{position:absolute;inset:0;font-family:"Bodoni Moda",serif;font-weight:700;font-size:min(24vw,330px);line-height:.8;letter-spacing:-.04em;white-space:nowrap;color:var(--ht);pointer-events:none}
+.hword span{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);opacity:.26;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.hword span.in{transform:translate(-50%,-22%);opacity:0}
+.hword span.out{transform:translate(-50%,-78%);opacity:0}
+.hmedia{position:absolute;left:50%;top:50%;height:min(96%,880px);aspect-ratio:9/16;margin:0;transform:translate(-50%,-50%);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(64% 54% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(64% 54% at 50% 52%,#000 66%,transparent 100%)}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s linear}
 .hv.on{opacity:1}
-.giant{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Bodoni Moda",serif;font-weight:700;font-size:20vw;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(241,234,219,.13);pointer-events:none;z-index:1;will-change:transform}
-.hero .wrap{z-index:2;width:100%}
-.hero h1{font-size:clamp(3.2rem,7vw,6.4rem)}
+.hero .wrap{z-index:2;width:100%;display:flex;flex-direction:column;align-items:flex-start}
+.hero h1{font-size:clamp(3.2rem,7vw,6.4rem);text-wrap:balance}
 .hero p{color:var(--mute);font-size:1.12rem;max-width:32ch;margin:22px 0 30px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
-.meta{display:flex;gap:28px;margin-top:40px;color:var(--mute);font-size:.88rem;flex-wrap:wrap}
-.meta b{display:block;color:var(--cream);font-size:.98rem}
-.sig{position:absolute;right:24px;bottom:7vh;z-index:2;display:flex;align-items:center;gap:12px;background:rgba(11,22,23,.72);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-size:.85rem;color:var(--mute);opacity:0;transform:translateY(10px);transition:opacity 1s .6s,transform 1s .6s}
-.sig.in{opacity:1;transform:none}
-.sig i{width:30px;height:30px;border-radius:50%;background:#9BD43A;box-shadow:0 0 18px rgba(155,212,58,.6);flex:none}
-.sig b{color:var(--cream);display:block;font-size:.92rem}
+.sig{margin-top:44px;width:min(430px,100%);display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center}
+.sig-txt b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:1.35rem;line-height:1.15}
+.sig-txt span{color:var(--mute);font-size:.9rem;font-variant-numeric:tabular-nums}
+.sig-ctl{display:flex;gap:8px}
+.sig-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(241,234,219,.24);background:rgba(11,22,23,.6);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.sig-ctl button:hover{border-color:var(--cream)}
+.sig-ctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sig-ctl .ic-play{display:none}.sig.paused .ic-play{display:block}.sig.paused .ic-pause{display:none}
+.sig-bars{grid-column:1/-1;display:flex;gap:6px}
+.sig-bars i{flex:1;height:2px;border-radius:2px;background:rgba(241,234,219,.16);overflow:hidden}
+.sig-bars b{display:block;height:100%;background:var(--ht);transform:scaleX(0);transform-origin:left}
+.sig-bars i.done b{transform:none}
+.sig-bars i.on b{animation:bar var(--dur,10s) linear forwards}
+.sig.paused .sig-bars b,.sig.off .sig-bars b{animation-play-state:paused}
+@keyframes bar{to{transform:none}}
 .hero .fadein{opacity:0;transform:translateY(18px);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 .hero .fadein:nth-child(2){animation-delay:.08s}.hero .fadein:nth-child(3){animation-delay:.16s}.hero .fadein:nth-child(4){animation-delay:.24s}.hero .fadein:nth-child(5){animation-delay:.32s}
 @keyframes up{to{opacity:1;transform:none}}
-@media(max-width:860px){.hero{align-items:flex-end;min-height:calc(100svh - 70px)}.hero-media{right:auto;left:50%;top:0;margin:0 0 0 -93vw;width:150vw;-webkit-mask-image:radial-gradient(40% 50% at 62% 44%,#000 55%,transparent 100%);mask-image:radial-gradient(40% 50% at 62% 44%,#000 55%,transparent 100%)}.hv{object-position:50% 50%}.hero .wrap{padding-bottom:calc(5vh + 64px)}.hero h1{font-size:clamp(2.5rem,11.5vw,4.2rem)}.hero p{margin:14px 0 20px;font-size:1.02rem}.giant{top:24%;font-size:34vw}.meta{display:none}.sig{display:none}}
+@media(max-width:860px){
+.hero{display:block;min-height:0}
+.hstage{position:relative;right:auto;width:100%;height:clamp(280px,44svh,430px)}
+.hmedia{left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none;-webkit-mask-image:radial-gradient(78% 64% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(78% 64% at 50% 52%,#000 62%,transparent 100%)}
+.hword{font-size:46vw}
+.hero .wrap{padding-top:6px;padding-bottom:40px}
+.hero h1{font-size:clamp(2.5rem,11.5vw,4.2rem)}
+.hero p{margin:14px 0 22px;font-size:1.02rem}
+.sig{order:-1;margin:0 0 22px;width:100%}
+}
+/* marquee */
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;position:relative;z-index:1}
+.mq-t{display:flex;width:max-content;animation:mq 40s linear infinite;font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.2;color:transparent;-webkit-text-stroke:1px rgba(241,234,219,.42);will-change:transform}
+.mq-t span{display:flex;align-items:center;white-space:nowrap}
+.mq-t span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);margin:0 38px}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+/* citrus band: full-bleed real footage, feathered top and bottom so there is no seam */
+.band{position:relative;min-height:min(78vh,640px);display:flex;align-items:center;overflow:hidden;background:#000}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s linear}
+.band video.on{opacity:.9}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--base) 0%,rgba(11,22,23,0) 22%,rgba(11,22,23,0) 78%,var(--base) 100%),linear-gradient(90deg,rgba(11,22,23,.88) 0%,rgba(11,22,23,.5) 42%,rgba(11,22,23,0) 70%)}
+.band .wrap{z-index:2;width:100%}
+.band h2{max-width:11ch}
+@media(max-width:860px){.band{min-height:520px;align-items:flex-end;padding-bottom:56px}.band::before{background:linear-gradient(180deg,var(--base) 0%,rgba(11,22,23,0) 20%,rgba(11,22,23,.2) 45%,rgba(11,22,23,.92) 78%,var(--base) 100%)}}
 
 section.s{padding:120px 0;position:relative;overflow-x:clip}
 .half{max-width:560px}
@@ -87,7 +130,7 @@ section.s{padding:120px 0;position:relative;overflow-x:clip}
 /* menu: flavor switch */
 .menu-bg{position:absolute;right:0;top:90px;font-family:"Bodoni Moda",serif;font-style:italic;font-size:11vw;line-height:.9;color:var(--tint);opacity:.09;pointer-events:none;white-space:nowrap;transition:color .6s}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 10px}
-.filters button{font:700 .86rem "Manrope";color:var(--cream);background:none;border:1px solid var(--line);padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
+.filters button{font:700 .86rem "Manrope";color:var(--cream);background:none;border:1px solid var(--line);min-height:44px;padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
 .filters button[aria-pressed=true]{background:var(--cream);color:var(--base);border-color:var(--cream)}
 .drink{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:20px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .35s cubic-bezier(.2,.8,.2,1);position:relative}
 .drink:last-child{border-bottom:1px solid var(--line)}
@@ -111,7 +154,6 @@ section.s{padding:120px 0;position:relative;overflow-x:clip}
 .frame{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#0E1D1D;box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(241,234,219,.08);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .frame .on{opacity:1;transform:scale(1)}
-.frame video,.drink video.th{object-position:64% 45%}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,22,23,.75));pointer-events:none}
 .cap{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:baseline;font-family:"Bodoni Moda",serif;font-size:1.6rem;z-index:2;pointer-events:none}
 .cap b{font-weight:500;color:var(--acc)}
@@ -119,10 +161,9 @@ section.s{padding:120px 0;position:relative;overflow-x:clip}
 @media(max-width:860px){.menu-grid{grid-template-columns:1fr;gap:0}.stage{display:none}.drink{grid-template-columns:76px 1fr auto;gap:2px 14px}.drink .th{display:block;grid-row:1/4;width:76px;height:96px;border-radius:12px;object-fit:cover;background:#0E1D1D}.drink p,.drink .tags{grid-column:2/-1}}
 @supports (animation-timeline: view()){
 @media(prefers-reduced-motion:no-preference){
-.hero-media{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-@keyframes heroOut{to{transform:translate3d(0,28vh,0) scale(1.12);opacity:.3}}
-.giant{animation:giantOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-@keyframes giantOut{from{transform:translate(-46%,-50%)}to{transform:translate(-72%,calc(-50% + 12vh))}}
+.hstage{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+@keyframes heroOut{to{transform:translate3d(0,22vh,0) scale(1.08);opacity:.25}}
+@media(max-width:860px){@keyframes heroOut{to{transform:translate3d(0,9vh,0) scale(1.04);opacity:.35}}}
 @media(min-width:861px){.stack [data-d]{animation:depth linear both;animation-timeline:view()}}
 @keyframes depth{from{transform:translate3d(0,calc(var(--d) * 260px),0)}to{transform:translate3d(0,calc(var(--d) * -260px),0)}}
 }}
@@ -149,7 +190,7 @@ section.s{padding:120px 0;position:relative;overflow-x:clip}
 .ev h3{font-size:1.5rem}
 .ev p{color:var(--mute);font-size:.9rem;flex:1}
 .ev .acts{display:flex;gap:8px;flex-wrap:wrap}
-.ev .acts button{font:700 .8rem "Manrope";padding:10px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
+.ev .acts button{font:700 .8rem "Manrope";min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
 .ev .acts button.rsvp[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 @media(max-width:1060px){.events{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.events{grid-template-columns:1fr}}
@@ -186,7 +227,7 @@ input[aria-invalid=true]{border-color:var(--acc)}
 @media(max-width:560px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.fields{grid-template-columns:1fr}}
 .est{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin:4px 0 18px}
 .est b{font-family:"Bodoni Moda",serif;font-size:2.1rem}
-input[type=range]{padding:0;height:6px;-webkit-appearance:none;appearance:none;background:var(--sup2);border:0;border-radius:6px}
+input[type=range]{padding:19px 0;height:44px;-webkit-appearance:none;appearance:none;background:var(--sup2);background-clip:content-box;border:0;border-radius:6px;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--cream);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--cream);border:0}
 .split2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
@@ -211,7 +252,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .item p{color:var(--mute);font-size:.88rem;flex:1}
 .item .buy{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .item .buy b{font-family:"Bodoni Moda",serif;font-size:1.3rem}
-.item .buy button{font:800 .82rem "Manrope";background:var(--cream);color:var(--base);border:0;border-radius:999px;padding:12px 16px;cursor:pointer}
+.item .buy button{min-height:44px;font:800 .82rem "Manrope";background:var(--cream);color:var(--base);border:0;border-radius:999px;padding:12px 16px;cursor:pointer}
 @media(max-width:860px){.gift{grid-template-columns:1fr}.items{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.items{grid-template-columns:1fr}}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#0E1D1D;border-left:1px solid var(--line);z-index:60;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:24px;visibility:hidden}
@@ -222,10 +263,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .line{display:grid;grid-template-columns:1fr auto;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
 .line small{color:var(--mute)}
 .q{display:flex;gap:10px;align-items:center;color:var(--mute)}
-.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
+.q button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
 .promo{display:flex;gap:8px;margin:14px 0 4px}
 .promo input{padding:11px 12px}
-.promo button{font:800 .85rem "Manrope";border-radius:12px;border:1px solid var(--line);background:none;color:var(--cream);padding:0 14px;cursor:pointer}
+.promo button{min-height:44px;font:800 .85rem "Manrope";border-radius:12px;border:1px solid var(--line);background:none;color:var(--cream);padding:0 14px;cursor:pointer}
 .sum{padding:12px 0;display:grid;gap:4px;font-size:.95rem}
 .sum div{display:flex;justify-content:space-between}
 .sum .t{font-family:"Bodoni Moda",serif;font-size:1.5rem;margin-top:6px}
@@ -286,28 +327,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <main id="top">
 <section class="hero" id="hero">
-  <div class="hero-media" id="heroMedia" aria-hidden="true"><video class="hv" muted playsinline preload="auto"></video><video class="hv" muted playsinline preload="none"></video></div>
-  <div class="giant" id="giant" aria-hidden="true">Night Heron</div>
+  <div class="hstage" id="hstage" aria-hidden="true">
+    <div class="hglow"></div>
+    <div class="hword" id="hword"><span class="cur">Rye</span></div>
+    <div class="hmedia" id="hmedia"><video class="hv" muted playsinline preload="none"></video><video class="hv" muted playsinline preload="none"></video><video class="hv" muted playsinline preload="none"></video></div>
+  </div>
   <div class="wrap">
     <div class="kick fadein">Cocktail bar · St. George, Staten Island</div>
     <h1 class="fadein">Late light,<br><em>slow</em> pours.</h1>
     <p class="fadein">A small bar two minutes from the ferry. Stirred drinks, low music and the harbor lights through the window.</p>
     <div class="row fadein"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
-    <div class="meta fadein"><div><b>Tue to Sun</b>from 5 pm</div><div><b>Walk-ins</b>at the bar</div><div><b>40 seats</b>one long bar</div></div>
+    <div class="sig fadein" id="sig" role="group" aria-roledescription="carousel" aria-label="Signature drinks">
+      <div class="sig-txt" id="sigTxt" aria-live="off"><b id="sigN">Harbor Old Fashioned</b><span id="sigD">Rye, demerara and a long orange peel · $16</span></div>
+      <div class="sig-ctl"><button id="sigPrev" type="button" aria-label="Previous drink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="sigPause" type="button" aria-label="Pause the slideshow" aria-pressed="false"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><button id="sigNext" type="button" aria-label="Next drink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="sig-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
   </div>
-  <div class="sig" id="sig"><i></i><span><b>Harbor Fog</b>our signature, served under a cloud</span></div>
 </section>
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Stirred</span><span>Shaken</span><span>Poured slow</span><span>Open late</span><span>Hand-cut ice</span><span>Two minutes from the ferry</span><span>Stirred</span><span>Shaken</span><span>Poured slow</span><span>Open late</span><span>Hand-cut ice</span><span>Two minutes from the ferry</span></div></div>
 
-<section class="s" id="menu"><div class="menu-bg" id="menuBg" aria-hidden="true">Harbor Fog</div><div class="wrap menu-grid"><div>
+<section class="s" id="menu"><div class="menu-bg" id="menuBg" aria-hidden="true">Old Fashioned</div><div class="wrap menu-grid"><div>
   <div class="kick">The menu</div>
   <h2>Pick a drink. <em>We'll pour it.</em></h2>
-  <p class="lead">Eight drinks we make well. Pick one to see it.</p>
-  <div class="filters" role="group" aria-label="Filter drinks"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="stirred">Stirred</button><button aria-pressed="false" data-f="shaken">Shaken</button><button aria-pressed="false" data-f="low">Low proof</button></div>
+  <p class="lead">Eight drinks we make well. Pick one to see it poured.</p>
+  <div class="filters" role="group" aria-label="Filter drinks"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="stirred">Stirred</button><button aria-pressed="false" data-f="shaken">Shaken</button><button aria-pressed="false" data-f="long">Long drinks</button></div>
   <div id="menuList" role="list"></div>
   <p style="margin-top:14px;color:var(--mute);font-size:.82rem">Sample drinks and prices for this example.</p>
 </div>
-<div class="stage" id="stage"><div class="frame" id="frame"></div><div class="cap"><span id="capN">Harbor Fog</span><b id="capP">$17</b></div></div>
+<div class="stage" id="stage"><div class="frame" id="frame"></div><div class="cap"><span id="capN">Harbor Old Fashioned</span><b id="capP">$16</b></div></div>
 </div></section>
+
+<section class="band" id="citrus">
+  <video id="bandV" muted playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap"><div class="kick">Behind the bar</div><h2>Fresh citrus, <em>cut every afternoon.</em></h2><p class="lead">Juice pressed to order, ice cut by hand and syrups made in the back.</p></div>
+</section>
 
 <section class="s" id="room"><div class="wrap">
   <div class="half reveal"><div class="kick">The room</div><h2>One long bar. <em>A window on the harbor.</em></h2><p class="lead">Brass, low lamps and records on Thursdays. Grab a stool, or ask for the window table.</p></div>
@@ -319,7 +372,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <figure class="f5" data-d="0.26"><img decoding="async" src="https://images.unsplash.com/photo-1761019362913-9cf17b5a0101?w=600&q=70&auto=format&fit=crop" alt="A band playing in a dim room" loading="lazy"><figcaption>Thursday music</figcaption></figure>
     <div class="glassy" data-d="0.36"><b>2 min</b><span>walk from the St. George ferry, which runs all night.</span></div>
   </div>
-  <p style="margin-top:20px;color:var(--mute);font-size:.82rem">Photos and video are free stock from Unsplash and Mixkit. A real site uses the bar's own photos and footage.</p>
+  <p style="margin-top:20px;color:var(--mute);font-size:.82rem">Photos and video on this page are free stock from Unsplash and Pexels. A real site uses the bar's own photos and footage.</p>
 </div></section>
 
 <section class="s" id="events"><div class="wrap">
@@ -348,7 +401,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="reveal"><div class="kick">Private events</div><h2>The back room <em>is yours.</em></h2><p class="lead">Birthdays, work nights and rehearsal dinners for 10 to 60 guests. Slide to see a starting price, then send us the details.</p></div>
   <form class="card" id="pf" novalidate>
     <span class="lbl" id="lPk">Package</span><div class="seg" id="pkg" role="group" aria-labelledby="lPk"><button type="button" aria-pressed="true" data-r="38">Cocktail hour</button><button type="button" aria-pressed="false" data-r="62">Cocktails and bites</button><button type="button" aria-pressed="false" data-r="0">Full buyout</button></div>
-    <label class="lbl" for="pg">Guests: <output id="pgv">24</output></label><input id="pg" type="range" min="10" max="60" value="24" style="margin:8px 0 20px">
+    <label class="lbl" for="pg">Guests: <output id="pgv">24</output></label><input id="pg" type="range" min="10" max="60" value="24" style="margin:0 0 6px">
     <div class="fields"><label class="sr" for="pdn">Name</label><input id="pdn" placeholder="Name" autocomplete="name"><label class="sr" for="pde">Email</label><input id="pde" type="email" placeholder="Email" autocomplete="email"><label class="sr" for="pdd">Date</label><input id="pdd" type="date" class="full"><label class="sr" for="pdm">Details</label><textarea id="pdm" class="full" placeholder="Tell us about the night (optional)"></textarea></div>
     <div class="est"><span style="color:var(--mute)" id="pestL">Starts at</span><b id="pest">$912</b></div>
     <button class="btn" type="submit" style="width:100%">Send my request</button>
@@ -392,9 +445,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="soc"><a href="#top" aria-label="Instagram (example link)"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C3.6 2.3 2.3 3.6 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 4.3 1.5 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c4.3-.2 5.6-1.5 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1C21.7 3.6 20.4 2.3 16.1 2.1 15 2 14.7 2 12 2z"/></svg></a><a href="#top" aria-label="Facebook (example link)"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.4 2 10.5 3.6 10.5 6.2V8H8v3.2h2.5V22H14V11.2h2.6L17 8z"/></svg></a></div>
 </div></footer>
 
-<div class="feat"><button id="featBtn" aria-expanded="false" aria-controls="fpanel"><i>11</i><span>Premium features on this page</span></button>
+<div class="feat"><button id="featBtn" aria-expanded="false" aria-controls="fpanel"><i id="featN">14</i><span>Premium features on this page</span></button>
   <div class="fpanel" id="fpanel"><h3>What's on this page</h3><p>Everything here comes with the Ferryline Premium plan, designed from scratch for your business.</p>
-    <a href="#hero">Cinematic video opening that loops seamlessly</a><a href="#menu">Menu with a photo of every drink and 3D tilt</a><a href="#room">Layered 3D photo gallery that moves as you scroll</a><a href="#events">Events with RSVP and add to calendar</a><a href="#book">Online table booking with confirmation</a><a href="#private">Private event request with live pricing</a><a href="#shop">Gift card designer</a><a href="#shop">Shop with cart and promo codes</a><a href="#visit">Live open or closed status and hours</a><a href="#visit">One-tap directions and call</a><a href="#news">Email list signup</a>
+    <a href="#hero">Signature drinks slider with real pour videos</a><a href="#hero">Colors and giant type that follow each drink</a><a href="#menu">Menu with a photo or video of every drink</a><a href="#citrus">Full-screen video section</a><a href="#room">Layered 3D photo gallery that moves as you scroll</a><a href="#events">Events with RSVP and add to calendar</a><a href="#book">Online table booking with confirmation</a><a href="#private">Private event request with live pricing</a><a href="#shop">Gift card designer</a><a href="#shop">Shop with cart and promo codes</a><a href="#visit">Live open or closed status and hours</a><a href="#visit">One-tap directions and call</a><a href="#news">Email list signup</a>
   </div></div>
 
 <div class="scrim" id="scrim"></div>
@@ -428,30 +481,45 @@ $('#hours').innerHTML=[2,3,4,5,6,0,1].map(d=>`<div class="${d===today?'today':''
 
 /* menu */
 const U=(id,w,h)=>`https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&q=72&auto=format&fit=crop`;
-const vidSrc=`https://assets.mixkit.co/videos/22850/22850-${innerWidth<860?360:720}.mp4`;
+/* real footage (Pexels, free for commercial use). hd for normal connections, sd when the visitor is saving data */
+const conn=navigator.connection||{},lite=!!conn.saveData||/2g|3g/.test(conn.effectiveType||'');
+const PX=(id,f)=>`https://videos.pexels.com/video-files/${id}/${id}-${f}.mp4`;
+const PXI=(id,name,w)=>`https://images.pexels.com/videos/${id}/${name||'pexels-photo'}-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const CLIPS={
+ rye:{id:7255224,hd:'hd_720_1280_30fps',sd:'sd_540_960_30fps',pn:'alcohol-amber-bar-beer',s:3,len:11,pos:'50% 100%'},
+ red:{id:8676922,hd:'hd_720_1280_30fps',sd:'sd_540_960_30fps',s:.3,len:9.5,pos:'50% 100%'},
+ gin:{id:5501747,hd:'hd_720_1280_60fps',sd:'sd_540_960_30fps',s:0,len:7.4,pos:'50% 50%'}};
+const clipSrc=(c,small)=>PX(c.id,small||lite?c.sd:c.hd);
 const DRINKS=[
- {n:'Harbor Fog',p:17,d:'Green apple, gin and dry vermouth, served under a cloud of dry ice. Our signature.',c:'#9BD43A',t:'shaken',s:3,tags:['Crisp','Theatrical'],v:1},
- {n:'Harbor Old Fashioned',p:16,d:'Rye, demerara, angostura and a long orange peel, over one big cube.',c:'#C46A22',t:'stirred',s:4,tags:['Rich','Citrus peel'],img:'1621873495884-845a939892d1'},
- {n:'Negroni',p:15,d:'Gin, sweet vermouth and bitter aperitivo, stirred and lit by an orange twist.',c:'#E0582A',t:'stirred',s:4,tags:['Bitter','Herbal'],img:'1586338211598-e2d64cf97e28'},
+ {n:'Harbor Old Fashioned',p:16,d:'Rye, demerara, angostura and a long orange peel, over one big cube.',c:'#E8A040',t:'stirred',s:4,tags:['Rich','Citrus peel'],v:'rye'},
+ {n:'Negroni',p:15,d:'Gin, sweet vermouth and bitter aperitivo, stirred over ice until it glows.',c:'#FF5470',t:'stirred',s:4,tags:['Bitter','Herbal'],v:'red'},
+ {n:'Garden Gin and Tonic',p:14,d:'Dry gin, tonic, fresh lime and a sprig of rosemary, built tall.',c:'#CFE58A',t:'long',s:2,tags:['Fresh','Herbal'],v:'gin'},
  {n:'Midnight Margarita',p:15,d:'Blanco tequila, fresh lime and agave on the rocks, with a dried lime wheel.',c:'#D9E3B0',t:'shaken',s:3,tags:['Tart','Bright'],img:'1601887573188-79fb3c767157'},
- {n:'Espresso Martini',p:16,d:'Vodka, fresh espresso and coffee liqueur, shaken hard for a thick crema.',c:'#6B4428',t:'shaken',s:3,tags:['Coffee','Velvety'],img:'1607687633950-c745bdb4da70'},
- {n:'Heron Spritz',p:14,d:'Bitter orange aperitivo, prosecco and soda with an orange wheel.',c:'#FF7A3D',t:'low',s:1,tags:['Bitter','Bubbly'],img:'1607687332053-ef831d0775ad'},
- {n:'Bay Breeze Highball',p:13,d:'Low-proof vermouth, tonic, cucumber and a basil leaf, poured long.',c:'#BFE3D1',t:'low',s:1,tags:['Fresh','Long'],img:'1597960194480-fc6b5e3181fd'},
+ {n:'Espresso Martini',p:16,d:'Vodka, fresh espresso and coffee liqueur, shaken hard for a thick crema.',c:'#A8744A',t:'shaken',s:3,tags:['Coffee','Velvety'],img:'1607687633950-c745bdb4da70'},
+ {n:'Heron Spritz',p:14,d:'Bitter orange aperitivo, prosecco and soda with an orange wheel.',c:'#FF7A3D',t:'long',s:1,tags:['Bitter','Bubbly'],img:'1607687332053-ef831d0775ad'},
+ {n:'Bay Breeze Highball',p:13,d:'Low-proof vermouth, tonic, cucumber and a basil leaf, poured long.',c:'#BFE3D1',t:'long',s:1,tags:['Low proof','Fresh'],img:'1597960194480-fc6b5e3181fd'},
  {n:'Smoke and Honey',p:17,d:'Mezcal, honey, lemon and ginger, finished with a wisp of smoke.',c:'#E0B34E',t:'shaken',s:4,tags:['Smoky','Spicy'],img:'1762880368455-11b49af8754e'}];
 const frame=$('#frame');
-frame.innerHTML=DRINKS.map((d,i)=>d.v?`<video data-i="${i}" muted playsinline loop preload="none"></video>`:`<img data-i="${i}" alt="" decoding="async" ${i<2?'':'loading="lazy"'} src="${U(d.img,900,1125)}">`).join('');
-$('#menuList').innerHTML=DRINKS.map((d,i)=>`<div class="drink" role="listitem" data-i="${i}" data-t="${d.t}">${d.v?`<video class="th" muted playsinline loop preload="none" aria-hidden="true"></video>`:`<img class="th" alt="${esc(d.n)}" loading="lazy" decoding="async" src="${U(d.img,200,250)}">`}<h3><i style="--c:${d.c}"></i><button aria-pressed="false">${esc(d.n)}</button></h3><span class="pr">$${d.p}</span><p>${esc(d.d)}</p><div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join('')}<span class="str" role="img" aria-label="Strength ${d.s} of 5">${[1,2,3,4,5].map(k=>`<b class="${k<=d.s?'f':''}"></b>`).join('')}</span></div></div>`).join('');
-let sel=-1;const media=[...frame.children];
-function wake(v){if(v&&!v.src){v.src=vidSrc;v.currentTime=8}if(v)v.play().catch(()=>{})}
+frame.innerHTML=DRINKS.map((d,i)=>{if(!d.v)return `<img data-i="${i}" alt="" decoding="async" loading="lazy" src="${U(d.img,900,1125)}">`;const c=CLIPS[d.v];return `<video data-i="${i}" data-v="${d.v}" muted playsinline preload="none" poster="${PXI(c.id,c.pn,720)}" style="object-position:${c.pos}"></video>`}).join('');
+$('#menuList').innerHTML=DRINKS.map((d,i)=>{const c=d.v&&CLIPS[d.v];return `<div class="drink" role="listitem" data-i="${i}" data-t="${d.t}"><img class="th" alt="${esc(d.n)}" loading="lazy" decoding="async" src="${c?PXI(c.id,c.pn,240):U(d.img,200,250)}"${c?` style="object-position:${c.pos}"`:''}><h3><i style="--c:${d.c}"></i><button type="button" aria-pressed="false">${esc(d.n)}</button></h3><span class="pr">$${d.p}</span><p>${esc(d.d)}</p><div class="tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join('')}<span class="str" role="img" aria-label="Strength ${d.s} of 5">${[1,2,3,4,5].map(k=>`<b class="${k<=d.s?'f':''}"></b>`).join('')}</span></div></div>`}).join('');
+let sel=-1,stageVis=false;const media=[...frame.children];
+/* a drink's clip plays once from the start of the pour and rests on the full glass */
+function pour(v){const c=CLIPS[v.dataset.v],run=()=>{try{v.currentTime=c.s}catch(e){}v.play().catch(()=>{})};if(reduce)return;if(!v.src){v.src=clipSrc(c,true);v.addEventListener('loadedmetadata',run,{once:true})}else if(v.readyState>=1)run();else v.addEventListener('loadedmetadata',run,{once:true})}
 function pick(i){if(i===sel)return;sel=i;$$('.drink').forEach(x=>{const on=+x.dataset.i===i;x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-pressed',on)});const d=DRINKS[i];
-  media.forEach(m=>{const on=+m.dataset.i===i;m.classList.toggle('on',on);if(m.tagName==='VIDEO'){if(on&&stageVis)wake(m);else if(!on)m.pause()}});
-  $('#capN').textContent=d.n;$('#capP').textContent='$'+d.p;$('#menuBg').textContent=d.n.replace(/^(Harbor|Heron|Midnight|Bay) /,'');document.documentElement.style.setProperty('--tint',d.c)}
-let stageVis=false;new IntersectionObserver(es=>{stageVis=es[0].isIntersecting;const v=frame.querySelector('video');if(stageVis&&v.classList.contains('on'))wake(v);else v.pause();const tv=$('#menuList video.th');if(tv){if(stageVis&&innerWidth<860){if(!tv.src){tv.src=vidSrc;tv.currentTime=8}tv.play().catch(()=>{})}else tv.pause()}}).observe($('#menu'));
+  media.forEach(m=>{const on=+m.dataset.i===i;m.classList.toggle('on',on);if(m.tagName==='VIDEO'){if(on&&stageVis)pour(m);else if(!on)m.pause()}});
+  $('#capN').textContent=d.n;$('#capP').textContent='$'+d.p;$('#menuBg').textContent=d.n.replace(/^(Harbor|Heron|Midnight|Bay|Garden) /,'');document.documentElement.style.setProperty('--tint',d.c)}
+new IntersectionObserver(es=>{const was=stageVis;stageVis=es[0].isIntersecting&&innerWidth>860;const v=media[sel];if(!v||v.tagName!=='VIDEO')return;if(stageVis&&!was)pour(v);else if(!stageVis)v.pause()},{threshold:.25}).observe($('#stage'));
 $('#menuList').addEventListener('click',e=>{const d=e.target.closest('.drink');if(d)pick(+d.dataset.i)});
 if(matchMedia('(hover:hover)').matches)$('#menuList').addEventListener('mouseover',e=>{const d=e.target.closest('.drink');if(d)pick(+d.dataset.i)});
 /* warm the photos once the page is idle so switching never waits */
 (window.requestIdleCallback||setTimeout)(()=>DRINKS.forEach(d=>{if(d.img){const im=new Image();im.decoding='async';im.src=U(d.img,900,1125)}}),{timeout:2500});
 const st3=$('#stage');if(!reduce&&matchMedia('(hover:hover)').matches){st3.addEventListener('pointermove',e=>{const r=st3.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;frame.style.transform=`rotateY(${x*9}deg) rotateX(${-y*7}deg)`});st3.addEventListener('pointerleave',()=>frame.style.transform='')}
+/* full-bleed citrus clip: loads when near, plays only while on screen, fades through its loop point */
+{const bv=$('#bandV'),bs=PX(8212559,innerWidth<860||lite?'sd_960_540_25fps':'hd_1280_720_25fps');bv.poster=PXI(8212559,null,innerWidth<860?800:1400);let near=false;
+ bv.addEventListener('playing',()=>bv.classList.add('on'));
+ bv.addEventListener('timeupdate',()=>{if(bv.duration&&bv.duration-bv.currentTime<.8)bv.classList.remove('on')});
+ bv.addEventListener('ended',()=>{bv.currentTime=0;if(near)bv.play().catch(()=>{})});
+ if(reduce){bv.classList.add('on')}else new IntersectionObserver(es=>{near=es[0].isIntersecting;if(near){if(!bv.src)bv.src=bs;bv.play().catch(()=>{})}else bv.pause()},{rootMargin:'200px'}).observe(bv)}
 pick(0);
 $$('.filters button').forEach(b=>b.addEventListener('click',()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.drink').forEach(d=>d.hidden=!(f==='all'||d.dataset.t===f))}));
 
@@ -534,6 +602,7 @@ $('#nf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ne').value
 
 /* features panel */
 const featEl=$('.feat'),featChk=()=>featEl.classList.toggle('show',scrollY>innerHeight*.5);addEventListener('scroll',featChk,{passive:true});featChk();
+$('#featN').textContent=$$('#fpanel a').length;
 $('#featBtn').onclick=()=>{const o=$('#fpanel').classList.toggle('on');$('#featBtn').setAttribute('aria-expanded',o)};
 $('#fpanel').addEventListener('click',e=>{if(e.target.closest('a')){$('#fpanel').classList.remove('on');$('#featBtn').setAttribute('aria-expanded',false)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.feat')){$('#fpanel').classList.remove('on');$('#featBtn').setAttribute('aria-expanded',false)}});
@@ -551,21 +620,41 @@ function par(){tick=false;if(reduce||innerWidth<860){layers.forEach(el=>{el.styl
     if(!SDA){const c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translate3d(0,${(c*d*-260).toFixed(1)}px,0)`}})}
 par();
 
-/* hero: real footage that loops without a seam (two copies crossfade), smooth scroll depth */
-const hero=$('#hero'),giant=$('#giant'),hm=$('#heroMedia'),hv=$$('.hv');let act=0,swapping=false,heroVis=true;
-if(!reduce){hv[0].src=vidSrc;hv[0].addEventListener('playing',()=>{hv[0].classList.add('on');$('#sig').classList.add('in')},{once:true});hv[0].play().catch(()=>{});
-  hv.forEach((v,k)=>v.addEventListener('timeupdate',()=>{if(k!==act||swapping||!v.duration)return;if(v.duration-v.currentTime<1.6){swapping=true;const o=hv[1-k];if(!o.src)o.src=vidSrc;o.currentTime=.3;o.play().then(()=>{o.style.zIndex=2;v.style.zIndex=1;o.classList.add('on');act=1-k;setTimeout(()=>{v.classList.remove('on');v.pause();swapping=false},1550)}).catch(()=>{swapping=false})}}));
-  new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;if(heroVis)hv[act].play().catch(()=>{});else hv.forEach(v=>v.pause())}).observe(hero);
-}else{hv[0].src=vidSrc;hv[0].addEventListener('loadeddata',()=>{hv[0].currentTime=24;hv[0].classList.add('on');$('#sig').classList.add('in')},{once:true});hv[0].preload='auto';hv[0].load()}
-/* eased scroll + pointer so the depth moves like butter, not in steps */
+/* hero: signature drinks. Each slide plays a real pour, then hands over to the next before the clip ends, so there is never a visible loop */
+const hero=$('#hero'),hst=$('#hstage'),hw=$('#hword'),hmed=$('#hmedia'),hv=$$('.hv'),sig=$('#sig'),bars=$$('.sig-bars i');
+const SIG=[{w:'Rye',n:'Harbor Old Fashioned',d:'Rye, demerara and a long orange peel',p:16,c:'#E8A040',k:'rye'},
+ {w:'Red',n:'Negroni',d:'Gin, sweet vermouth and bitter aperitivo',p:15,c:'#FF5470',k:'red'},
+ {w:'Gin',n:'Garden Gin and Tonic',d:'Dry gin, tonic, lime and rosemary',p:14,c:'#CFE58A',k:'gin'}];
+let cur=-1,auto=!reduce,heroVis=true,preT=0,dogT=0,swapT=0;
+hv.forEach((v,i)=>{const c=CLIPS[SIG[i].k];v.poster=PXI(c.id,c.pn,innerWidth<860?640:900);v.style.objectPosition=c.pos});
+function setWord(t){const old=hw.querySelector('.cur'),n=document.createElement('span');n.textContent=t;n.className='in';hw.appendChild(n);n.getBoundingClientRect();n.className='cur';if(old){old.className='out';setTimeout(()=>old.remove(),1000)}}
+function playClip(v,c){const run=()=>{try{v.currentTime=c.s}catch(e){}if(heroVis&&!document.hidden)v.play().catch(()=>{})};if(!v.src){v.preload='auto';v.src=clipSrc(c);v.addEventListener('loadedmetadata',run,{once:true})}else if(v.readyState>=1)run();else v.addEventListener('loadedmetadata',run,{once:true})}
+function watchdog(){clearTimeout(dogT);if(!auto)return;const c=CLIPS[SIG[cur].k];dogT=setTimeout(()=>{if(!auto)return;if(heroVis&&!document.hidden)go(cur+1);else watchdog()},(c.len+7)*1000)}
+function go(i,user){i=(i+SIG.length)%SIG.length;if(i===cur)return;const first=cur<0,s=SIG[i],c=CLIPS[s.k],v=hv[i];cur=i;
+  hero.style.setProperty('--ht',s.c);if(!first)setWord(s.w);$('#sigN').textContent=s.n;$('#sigD').textContent=s.d+' · $'+s.p;$('#sigTxt').setAttribute('aria-live',user?'polite':'off');
+  bars.forEach((b,k)=>{b.className='';b.style.setProperty('--dur',c.len+'s')});bars[i].getBoundingClientRect();bars.forEach((b,k)=>{b.className=k<i?'done':k===i?'on':''});
+  hv.forEach((x,k)=>x.style.zIndex=k===i?2:1);v.classList.add('on');clearTimeout(swapT);swapT=setTimeout(()=>hv.forEach((x,k)=>{if(k!==cur){x.classList.remove('on');x.pause()}}),1200);
+  if(reduce){if(!v.src){v.preload='metadata';v.src=clipSrc(c);v.addEventListener('loadedmetadata',()=>{try{v.currentTime=c.s+c.len}catch(e){}},{once:true})}return}
+  playClip(v,c);watchdog();
+  clearTimeout(preT);preT=setTimeout(()=>{const k=(cur+1)%SIG.length,n=hv[k];if(!n.src){n.preload='auto';n.src=clipSrc(CLIPS[SIG[k].k])}},2500)}
+hv.forEach((v,i)=>{v.addEventListener('timeupdate',()=>{if(i!==cur||!auto)return;const c=CLIPS[SIG[i].k];if(v.currentTime>=c.s+c.len)go(cur+1)});v.addEventListener('ended',()=>{if(i===cur&&auto)go(cur+1)})});
+function setAuto(on){auto=on;sig.classList.toggle('paused',!on);const b=$('#sigPause');b.setAttribute('aria-pressed',!on);b.setAttribute('aria-label',on?'Pause the slideshow':'Play the slideshow');if(on){const v=hv[cur],c=CLIPS[SIG[cur].k];if(v.ended||v.currentTime>=c.s+c.len)go(cur+1);else watchdog()}else clearTimeout(dogT)}
+$('#sigPrev').onclick=()=>go(cur-1,true);$('#sigNext').onclick=()=>go(cur+1,true);$('#sigPause').onclick=()=>setAuto(!auto);
+sig.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}else if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)}});
+{let sx=0,sy=0;hst.parentNode.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});hst.parentNode.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6&&sy<hst.getBoundingClientRect().bottom)go(cur+(dx<0?1:-1),true)},{passive:true})}
+function heroLive(){const live=heroVis&&!document.hidden;sig.classList.toggle('off',!live);const v=hv[cur];if(!v||reduce)return;if(live){if(v.src&&!v.ended)v.play().catch(()=>{})}else v.pause()}
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;heroLive()},{threshold:.15}).observe(hero);document.addEventListener('visibilitychange',heroLive);
+if(reduce)setAuto(false);
+go(0);
+/* pointer depth: the glass and the word drift in opposite directions; scroll depth is CSS where supported */
 let cmx=0,tmx=0,cmy=0,tmy=0,hraf=0;
-function hframe(){hraf=0;cmx+=(tmx-cmx)*.08;cmy+=(tmy-cmy)*.08;hm.style.translate=`${(cmx*-18).toFixed(2)}px ${(cmy*-12).toFixed(2)}px`;giant.style.translate=`${(cmx*2).toFixed(3)}vw 0`;
-  if(!SDA){const h=hero.offsetHeight,p=Math.min(1.2,scrollY/h);if(p<1.15){hm.style.transform=`translate3d(0,${(p*h*.28).toFixed(1)}px,0) scale(${(1+p*.12).toFixed(4)})`;hm.style.opacity=(1-p*.7).toFixed(3);giant.style.transform=`translate3d(calc(-50% + ${(4-26*p).toFixed(3)}vw),calc(-50% + ${(p*h*.12).toFixed(1)}px),0)`}}
+function hframe(){hraf=0;cmx+=(tmx-cmx)*.08;cmy+=(tmy-cmy)*.08;hmed.style.translate=`${(cmx*-22).toFixed(2)}px ${(cmy*-12).toFixed(2)}px`;hw.style.translate=`${(cmx*30).toFixed(2)}px ${(cmy*14).toFixed(2)}px`;
+  if(!SDA){const h=hero.offsetHeight,p=Math.min(1.2,scrollY/h);if(p<1.15){hst.style.transform=`translate3d(0,${(p*h*(innerWidth<860?.1:.22)).toFixed(1)}px,0) scale(${(1+p*.08).toFixed(4)})`;hst.style.opacity=(1-p*.75).toFixed(3)}}
   if(Math.abs(tmx-cmx)>.001||Math.abs(tmy-cmy)>.001)hraf=requestAnimationFrame(hframe)}
 const hkick=()=>{if(!hraf&&!reduce)hraf=requestAnimationFrame(hframe)};
 if(!SDA)addEventListener('scroll',hkick,{passive:true});
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{if(scrollY>hero.offsetHeight)return;tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;hkick()},{passive:true});
-hframe();
+if(!reduce)hframe();
 }
 </script>
 </body>
