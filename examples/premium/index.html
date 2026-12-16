@@ -174,7 +174,7 @@ section.s{padding:120px 0;position:relative;overflow-x:clip}
 .cap{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;align-items:baseline;font-family:"Bodoni Moda",serif;font-size:1.6rem;z-index:2;pointer-events:none}
 .cap b{font-weight:500;color:var(--acc)}
 .drink .th{display:none}
-@media(max-width:860px){.menu-grid{grid-template-columns:1fr;gap:0}.stage{display:none}.drink{grid-template-columns:76px 1fr auto;gap:2px 14px}.drink .th{display:block;grid-row:1/4;width:76px;height:96px;border-radius:12px;object-fit:cover;background:#0E1D1D}.drink p,.drink .tags{grid-column:2/-1}}
+@media(max-width:860px){.menu-grid{grid-template-columns:1fr;gap:0}.stage{display:none}.drink{grid-template-columns:auto 1fr auto;gap:2px 14px}.drink .th{display:block;grid-row:1/4;width:76px;height:96px;border-radius:12px;object-fit:cover;background:#0E1D1D;transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}.drink.on .th{width:112px;height:150px}.drink .th[hidden]{display:none}.drink p,.drink .tags{grid-column:2/-1}}
 @supports (animation-timeline: view()){
 @media(prefers-reduced-motion:no-preference){
 .hstage{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
@@ -365,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="s" id="menu"><div class="menu-bg" id="menuBg" aria-hidden="true">Old Fashioned</div><div class="wrap menu-grid"><div>
   <div class="kick">The menu</div>
   <h2>Pick a drink. <em>We'll pour it.</em></h2>
-  <p class="lead">Eight drinks we make well. Pick one to see it poured.</p>
+  <p class="lead">Eight drinks we make well. Pick one for a closer look.</p>
   <div class="filters" role="group" aria-label="Filter drinks"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="stirred">Stirred</button><button aria-pressed="false" data-f="shaken">Shaken</button><button aria-pressed="false" data-f="long">Long drinks</button></div>
   <div id="menuList" role="list"></div>
   <p style="margin-top:14px;color:var(--mute);font-size:.82rem">Sample drinks and prices for this example.</p>
@@ -521,11 +521,15 @@ $('#menuList').innerHTML=DRINKS.map((d,i)=>{const c=d.v&&CLIPS[d.v];return `<div
 let sel=-1,stageVis=false;const media=[...frame.children];
 /* a drink's clip plays once from the start of the pour and rests on the full glass */
 function pour(v){const c=CLIPS[v.dataset.v],run=()=>{try{v.currentTime=c.s}catch(e){}v.play().catch(()=>{})};if(reduce)return;if(!v.src){v.preload='auto';v.src=clipSrc(c,true);v.addEventListener('loadedmetadata',run,{once:true});v.load()}else if(v.readyState>=1)run();else v.addEventListener('loadedmetadata',run,{once:true})}
+/* phones have no side stage, so the chosen drink's own thumbnail grows and plays its pour */
+function thumbPour(i){$$('#menuList video.th').forEach(v=>{v.pause();v.hidden=true;v.previousElementSibling.hidden=false});const d=DRINKS[i];if(!d.v||reduce||!menuSeen)return;const row=$$('.drink')[i],img=row.querySelector('img.th');let v=row.querySelector('video.th');if(!v){v=document.createElement('video');v.className='th';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.dataset.v=d.v;v.poster=img.src;v.style.objectPosition=CLIPS[d.v].pos;img.after(v)}img.hidden=true;v.hidden=false;pour(v)}
+let menuSeen=false;
 function pick(i){if(i===sel)return;sel=i;$$('.drink').forEach(x=>{const on=+x.dataset.i===i;x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-pressed',on)});const d=DRINKS[i];
   media.forEach(m=>{const on=+m.dataset.i===i;m.classList.toggle('on',on);if(m.tagName==='VIDEO'){if(on&&stageVis)pour(m);else if(!on)m.pause()}});
+  if(innerWidth<=860)thumbPour(i);
   $('#capN').textContent=d.n;$('#capP').textContent='$'+d.p;$('#menuBg').textContent=d.n.replace(/^(Harbor|Heron|Midnight|Bay|Garden) /,'');document.documentElement.style.setProperty('--tint',d.c)}
 new IntersectionObserver(es=>{const was=stageVis;stageVis=es[0].isIntersecting&&innerWidth>860;const v=media[sel];if(!v||v.tagName!=='VIDEO')return;if(stageVis&&!was)pour(v);else if(!stageVis)v.pause()},{threshold:.25}).observe($('#stage'));
-$('#menuList').addEventListener('click',e=>{const d=e.target.closest('.drink');if(d)pick(+d.dataset.i)});
+$('#menuList').addEventListener('click',e=>{const d=e.target.closest('.drink');if(d){menuSeen=true;if(+d.dataset.i===sel&&innerWidth<=860)thumbPour(sel);else pick(+d.dataset.i)}});
 if(matchMedia('(hover:hover)').matches)$('#menuList').addEventListener('mouseover',e=>{const d=e.target.closest('.drink');if(d)pick(+d.dataset.i)});
 /* warm the photos once the page is idle so switching never waits */
 (window.requestIdleCallback||setTimeout)(()=>DRINKS.forEach(d=>{if(d.img){const im=new Image();im.decoding='async';im.src=U(d.img,900,1125)}}),{timeout:2500});
