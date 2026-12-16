@@ -37,19 +37,11 @@ h3{font-family:var(--hand);font-size:1.6rem}
 .wash::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--w,var(--blush));border-radius:14px;filter:url(#wc)}
 
 /* logo */
-.frame{position:relative;display:inline-block;background:#fff;border:7px solid var(--gold);outline:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--ink),0 10px 30px -14px rgba(0,0,0,.35);padding:.35em .55em .3em;text-align:left}
-.ellis{font-family:var(--logo);color:var(--ink);font-size:.78em;line-height:1;letter-spacing:.03em;-webkit-text-stroke:.09em var(--red);paint-order:stroke fill;text-shadow:0 0 0 var(--ink)}
-.ellis small{font-size:.45em;vertical-align:.85em;margin-left:.25em}
-.thrift{font-family:var(--logo);font-size:1em;line-height:.95;letter-spacing:.01em;white-space:nowrap}
-.frame .no{position:absolute;left:.35em;bottom:.2em;font-family:var(--logo);color:var(--red);font-size:.2em}
-.frame .vine{position:absolute;right:-.15em;top:-.2em;width:2.2em;height:1.35em;pointer-events:none}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--pink)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
-.logo{text-decoration:none;font-size:1.55rem}
-.logo .frame{border-width:4px;padding:.25em .45em .2em;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.logo .no,.logo .vine{display:none}
+.logo{text-decoration:none;display:block}.logo img{height:62px;width:auto;border-radius:4px}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;font-family:var(--hand);font-size:1.3rem}
 nav a:hover{color:var(--red)}
@@ -63,11 +55,6 @@ nav a:hover{color:var(--red)}
 
 /* hero */
 .hero{padding:56px 0 34px;position:relative;overflow:hidden;text-align:center}
-.hero .big{font-size:clamp(3.2rem,10vw,7.4rem)}
-.side{position:absolute;top:70px;font-family:var(--hand);font-size:1.45rem;line-height:1.15;color:var(--ink);transform:rotate(-8deg)}
-.side.l{left:3%}.side.r{right:3%;transform:rotate(8deg);text-align:right}
-.side .heart{display:block;font-size:1.3rem}
-@media(max-width:1100px){.side{display:none}}
 .tag{display:inline-block;margin:30px auto 0;padding:14px 34px;font-family:var(--hand);font-size:clamp(1.7rem,3.6vw,2.5rem);--w:var(--pink)}
 .cats{font-family:var(--hand);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 0}
 .cats .heart{margin:0 .4em}
@@ -82,9 +69,6 @@ nav a:hover{color:var(--red)}
 /* book stack + values */
 .values{padding:40px 0 70px}
 .values .wrap{display:grid;grid-template-columns:auto 1fr;gap:46px;align-items:center}
-.books{display:grid;gap:6px;width:270px}
-.books span{display:block;font-family:var(--hand);font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 18px;border:2px solid var(--ink);border-radius:6px 10px 10px 6px;box-shadow:inset -10px 0 0 rgba(0,0,0,.08)}
-.books span:nth-child(1){background:var(--teal);margin-left:10px}.books span:nth-child(2){background:#f6b3b8}.books span:nth-child(3){background:var(--sun);margin-left:16px}.books span:nth-child(4){background:var(--mint);margin-left:4px}.books span:nth-child(5){background:var(--orange);margin-left:12px}
 .chalk{background:var(--chalk);color:#f4f1ea;border:10px solid var(--wood);border-radius:8px;padding:26px 30px;font-family:var(--hand);box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
 .chalk h2{color:#fff}
 .chalk p{font-size:1.3rem;margin:12px 0 0;color:#e9e4dc}
@@ -107,24 +91,12 @@ section{padding:84px 0}
 /* give back */
 .give{background:linear-gradient(#fff6f9,#fffdf8)}
 .give .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.causes{display:grid;gap:18px;margin-top:28px}
-.cause{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:center;padding:20px 22px;font-family:var(--hand);font-size:1.35rem;line-height:1.2;text-transform:uppercase;letter-spacing:.03em}
-.cause strong{display:block;color:var(--red);font-size:1.7rem;font-weight:400}
-.cause.paw{--w:var(--peach)}
-.cause svg{width:70px;height:70px}
 .pets{position:relative;justify-self:center}
-.pets img{width:min(460px,100%);aspect-ratio:440/262;object-fit:cover;object-position:top;border-radius:46% 46% 18px 18px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--pink)}
-.hbadge{isolation:isolate;position:absolute;right:-18px;bottom:-26px;width:150px;height:140px;display:grid;place-items:center;text-align:center;font-family:var(--brush);font-size:1.45rem;line-height:1.05;color:#8d1d3a;padding:18px 14px 30px}
-.hbadge svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hbadge span{position:relative}
-@media(max-width:860px){.give .wrap{grid-template-columns:1fr}.hbadge{right:0}}
+@media(max-width:860px){.give .wrap{grid-template-columns:1fr}}
 
 /* donate */
 .donate{background:var(--blush);border-block:3px solid var(--pink)}
 .donate .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-.signs{display:grid;gap:8px;margin:28px 0 0;max-width:300px}
-.signs span{display:block;background:#f6ead0;border:2px solid #6b4520;border-radius:3px;padding:6px 16px;font-family:var(--hand);font-size:1.45rem;text-transform:uppercase;letter-spacing:.05em;box-shadow:3px 3px 0 #6b4520}
-.signs span:nth-child(odd){transform:rotate(-2deg)}.signs span:nth-child(even){transform:rotate(1.5deg);margin-left:14px}
 .steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
 .steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
 .steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rose);color:#fff;font-family:var(--logo);font-size:1.25rem;font-weight:400}
@@ -155,8 +127,6 @@ textarea{min-height:96px;resize:vertical}
 @media(max-width:820px){.fb{grid-template-columns:1fr}}
 
 /* visit */
-.welcome{display:block;width:max-content;max-width:100%;margin:0 auto 40px;padding:12px 46px;font-family:var(--brush);font-size:clamp(2.2rem,5vw,3.4rem);--w:var(--pink);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
-.welcome::before{border-radius:0}
 .visit .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .card{border:2px solid var(--ink);border-radius:22px;padding:28px;background:#fff}
 .card.pinkc{--w:var(--blush);border:2px solid var(--ink)}
@@ -175,6 +145,33 @@ footer a{color:#fff}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:10px}
 .mbar a{flex:1;justify-content:center}
 @media(max-width:820px){.mbar{display:flex}}
+
+/* flyer-based layout */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{text-align:left;padding:40px 0 30px}
+.herogrid{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:44px;align-items:center;position:relative;z-index:1}
+.flyer{width:100%;height:auto;border-radius:6px;box-shadow:0 24px 50px -22px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);transform:rotate(-1.2deg)}
+.herotext{position:relative}
+.herotext h1{font-weight:400}
+.herotext .tag{margin:0;display:inline-block;line-height:1.15}
+.herotext .cats{text-align:left}
+.addrline{font-family:var(--hand);font-size:1.4rem;margin:18px 0 0;letter-spacing:.08em;text-transform:uppercase}
+.herotext .phone{margin:0 0 6px}
+.herotext .ctas{justify-content:flex-start}
+.heartimg{position:absolute;right:-10px;top:-70px;width:120px;transform:rotate(8deg);mix-blend-mode:multiply}
+@media(max-width:900px){.herogrid{grid-template-columns:1fr}.heartimg{display:none}.flyer{transform:none}}
+.art2{display:flex;gap:14px;align-items:flex-end}
+.art2 img{mix-blend-mode:multiply;height:auto}
+.art2 img:first-child{width:150px}.art2 img:last-child{width:180px}
+.causes2{display:flex;gap:16px;align-items:flex-start;margin-top:26px;flex-wrap:wrap}
+.causes2 img{mix-blend-mode:multiply;height:auto;width:200px}
+.pets{position:relative}
+.pets img:first-child{width:min(460px,100%);height:auto;border-radius:20px;mix-blend-mode:multiply}
+.pets .brighter{position:absolute;right:-6px;bottom:-30px;width:130px;transform:rotate(6deg);mix-blend-mode:multiply}
+.signsimg{width:230px;height:auto;margin:22px 0 0;mix-blend-mode:multiply}
+.welcomeimg{text-align:center;margin:0 0 40px}
+.welcomeimg img{display:inline-block;width:min(620px,100%);height:auto;mix-blend-mode:multiply}
+footer .motto.small{font-size:1.15rem;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -207,7 +204,7 @@ footer a{color:#fff}
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Ellis St Thrift Shop home">
-      <span class="frame" aria-hidden="true"><span class="ellis">ELLIS<small>ST</small></span><span class="thrift" style="display:block">THRIFT SHOP</span></span>
+      <img src="logo.jpg" alt="" width="1012" height="576">
     </a>
     <nav aria-label="Main"><ul><li><a href="#shop">What we carry</a></li><li><a href="#give">Giving back</a></li><li><a href="#donate">Donate</a></li><li><a href="#visit">Visit</a></li></ul></nav>
     <a class="btn btn-pink" href="tel:+13475624003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="num">347 562 4003</span><span class="cl">Call</span></a>
@@ -218,26 +215,29 @@ footer a{color:#fff}
   <section class="hero" aria-labelledby="h1">
     <svg class="garland tl" aria-hidden="true"><use href="#garland"/></svg>
     <svg class="garland br" aria-hidden="true"><use href="#garland"/></svg>
-    <p class="side l" aria-hidden="true">Shop local<br>Shop sustainable<br>Shop good<span class="heart">♥</span></p>
-    <p class="side r" aria-hidden="true">Great finds<br>Brighter days<span class="heart">♥</span></p>
-    <div class="wrap">
-      <h1 id="h1" class="big"><span class="frame"><span class="ellis">ELLIS<small>ST</small></span><span class="thrift" style="display:block">THRIFT SHOP</span><span class="no" aria-hidden="true">61</span><svg class="vine" aria-hidden="true"><use href="#vine"/></svg></span></h1>
-      <p class="tag wash">Preloved Finds, New Favorite Stories <span class="heart">♥</span></p>
-      <p class="cats">Clothes<span class="heart">♥</span>Shoes<span class="heart">♥</span>Accessories<span class="heart">♥</span>Home decor<span class="heart">♥</span>Books<span class="heart">♥</span>&amp; more!</p>
-      <div class="open" id="openNow"><i aria-hidden="true"></i><span>Open Mon–Sat, 9 AM–5 PM</span></div>
-      <div class="ctas">
-        <a class="btn btn-pink" href="#visit">Hours &amp; directions</a>
-        <a class="btn" href="#donate">Donate your items</a>
+    <div class="wrap herogrid">
+      <img class="flyer" src="flyer.jpg" width="1000" height="1379" alt="The Ellis St Thrift Shop flyer: Preloved finds, new favorite stories. Clothes, shoes, accessories, home decor, books and more. A portion of proceeds goes to breast cancer research and supports a local animal rescue. Everyone's welcome. 61 Ellis Street, 347 562 4003.">
+      <div class="herotext">
+        <h1 id="h1"><span class="sr">Ellis St Thrift Shop. </span><span class="tag wash">Preloved Finds<br>New Favorite Stories <span class="heart">♥</span></span></h1>
+        <p class="cats">Clothes<span class="heart">♥</span>Shoes<span class="heart">♥</span>Accessories<span class="heart">♥</span>Home decor<span class="heart">♥</span>Books<span class="heart">♥</span>&amp; more!</p>
+        <div class="open" id="openNow"><i aria-hidden="true"></i><span>Open Mon–Sat, 9 AM–5 PM</span></div>
+        <p class="addrline">61 Ellis Street · Tottenville, Staten Island</p>
+        <a class="phone" href="tel:+13475624003">347 562 4003</a>
+        <div class="ctas">
+          <a class="btn btn-pink" href="#visit">Hours &amp; directions</a>
+          <a class="btn" href="#donate">Donate your items</a>
+        </div>
+        <img class="heartimg" src="lives.jpg" width="196" height="260" alt="Clothes change lives">
       </div>
     </div>
   </section>
 
   <div class="values">
     <div class="wrap">
-      <div class="books" aria-label="Vintage, unique, affordable, sustainable, meaningful"><span>Vintage</span><span>♥ Unique</span><span>Affordable</span><span>Sustainable</span><span>Meaningful ♥</span></div>
+      <div class="art2"><img src="chalk.jpg" width="268" height="416" alt="Chalkboard sign: Good people, great finds"><img src="books.jpg" width="292" height="272" alt="Stack of books labeled vintage, unique, affordable, sustainable, meaningful"></div>
       <div class="chalk">
         <h2>Good People, Great Finds <span class="heart">♥</span></h2>
-        <p>A neighborhood thrift shop at 61 Ellis Street in Tottenville. New pieces come in all the time, so every visit is a little different. Everyone's welcome.</p>
+        <p>Vintage <span class="heart">♥</span> Unique <span class="heart">♥</span> Affordable <span class="heart">♥</span> Sustainable <span class="heart">♥</span> Meaningful</p><p>Shop local. Shop sustainable. Shop good. Great finds, brighter days.</p>
       </div>
     </div>
   </div>
@@ -263,15 +263,15 @@ footer a{color:#fff}
       <div>
         <p class="eyebrow">Shop for a brighter tomorrow</p>
         <h2 id="give-h">Clothes change lives <span class="heart">♥</span></h2>
-        <p class="sub">Small purchases, big impact. Every time you shop here, part of it goes to good causes.</p>
-        <div class="causes">
-          <div class="cause wash"><svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4c-10 0-16 8-16 16 0 9 6 18 16 30 10-12 16-21 16-30 0-8-6-16-16-16zm0 8c4 0 7 3 7 8 0 5-3 11-7 16-4-5-7-11-7-16 0-5 3-8 7-8z" fill="#e8749b" stroke="#a23a5e" stroke-width="1.5"/><path d="M24 44 8 76l10-2 6 8 12-30M36 44l16 32-10-2-6 8-12-30" fill="#e8749b" stroke="#a23a5e" stroke-width="1.5" stroke-linejoin="round"/></svg><span>A portion of our proceeds goes to<strong>Breast cancer research</strong></span></div>
-          <div class="cause wash paw"><svg viewBox="0 0 64 64" aria-hidden="true" fill="#1c1a1a"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="25" cy="14" rx="6" ry="8"/><ellipse cx="39" cy="14" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/></svg><span>A portion of our proceeds also supports<strong>A local animal rescue</strong></span></div>
+        <p class="sub">Small purchases, big impact. A portion of our proceeds goes to breast cancer research and also supports a local animal rescue.</p>
+        <div class="causes2">
+          <img src="ribbon.jpg" width="304" height="400" alt="Pink ribbon: A portion of our proceeds goes to breast cancer research">
+          <img src="paw.jpg" width="268" height="264" alt="Paw print: A portion of our proceeds also supports a local animal rescue">
         </div>
       </div>
       <div class="pets">
-        <img src="dog-cat.jpg" alt="Illustration of a smiling golden retriever and a gray tabby cat cuddled together, from the Ellis St Thrift Shop flyer" width="440" height="296" loading="lazy">
-        <div class="hbadge"><svg viewBox="0 0 100 90" aria-hidden="true" fill="#f6b6c9" stroke="#e2678f" stroke-width="2"><use href="#hrt"/></svg><span>Same stuff, brighter futures</span></div>
+        <img src="pets.jpg" width="440" height="356" alt="A smiling golden retriever and a gray tabby cat cuddled together">
+        <img class="brighter" src="brighter.jpg" width="212" height="236" alt="Shop for a brighter tomorrow">
       </div>
     </div>
   </section>
@@ -282,7 +282,7 @@ footer a{color:#fff}
         <p class="eyebrow">Donate</p>
         <h2 id="don-h">Give your stuff a second chance.</h2>
         <p class="sub">Cleaning out a closet, a garage or a whole house? Tell us what you have and we'll let you know what we can take.</p>
-        <div class="signs" aria-hidden="true"><span>Reduce</span><span>Reuse</span><span>Relove</span><span>Make a difference ♥</span></div>
+        <img class="signsimg" src="signs.jpg" width="292" height="260" alt="Wooden signs: Reduce, reuse, relove, make a difference">
         <ol class="steps">
           <li><b>1</b><div><strong>Tell us what you have</strong><span>Fill in the form or call the shop. Photos help.</span></div></li>
           <li><b>2</b><div><strong>We'll get back to you</strong><span>We'll let you know what we can take and the best time to bring it.</span></div></li>
@@ -330,7 +330,7 @@ footer a{color:#fff}
 
   <section class="visit" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
-      <h2 id="visit-h" class="welcome wash"><span class="heart">♥</span> Everyone's Welcome! <span class="heart">♥</span></h2>
+      <h2 id="visit-h" class="welcomeimg"><img src="welcome.jpg" width="776" height="132" alt="Everyone's Welcome!"></h2>
       <div class="grid2">
         <div class="card pinkc wash">
           <h3>Come say hi</h3>
@@ -360,7 +360,7 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <p class="motto">Community<span class="heart">♥</span>Kindness<span class="heart">♥</span>Second chances</p>
+    <p class="motto">Community<span class="heart">♥</span>Kindness<span class="heart">♥</span>Second chances</p><p class="motto small">Small purchases, big impact <span class="heart">♥</span></p>
     <p>Ellis St Thrift Shop · 61 Ellis Street, Staten Island, NY 10307 · <a href="tel:+13475624003">347 562 4003</a></p>
     <p>Concept preview by <a href="https://ferrylinewebstudio.com">Ferryline Web Studio</a></p>
   </div>
