@@ -1394,7 +1394,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
     sp+=(target-sp)*(reduce?1:.12);px+=(tx-px)*.05;
     copyFrame(target);
     var k=key(sp),mob=W0<820,asp=W0/H0;
-    var yaw=(k[1]+px*10)*Math.PI/180,el=k[2]*Math.PI/180,dist=k[3]*(mob?Math.max(1.15,1.9/asp*.55):1);
+    var yaw=(k[1]+px*10)*Math.PI/180,el=k[2]*Math.PI/180,dist=k[3]*(mob?Math.max(1.15,1.9/asp*.55):Math.max(1,Math.pow(1280/W0,.85)));
     var bob=reduce?0:Math.sin(t*1.1)*.12,roll=reduce?0:Math.sin(t*.8)*.012;
     var M=rotY(yaw,k[5],bob,0,roll);
     var tgt=[0,mob?2.6:2.3,0],eye=[Math.sin(.0)*0,tgt[1]+Math.sin(el)*dist,Math.cos(el)*dist];
