@@ -595,8 +595,8 @@ function frame(now){raf=0;const t=still?3:now/1000,dt=still?1:Math.min(.05,(now-
   fill+=(target-fill)*(still?1:Math.min(1,dt*(inHero?6:1.6)));slosh=Math.max(.25,slosh-dt*.6);mx+=(tmx-mx)*.05;
   spin=still?.6:spin+dt*.22;const heroSpin=inHero?hp*Math.PI*1.2:0;
   const asp=W/H,sx=mob?0:cur.x,dist=mob?13.5:12;
-  const eye=[0,3.6,dist],VP=mul(persp(.5,asp,.5,100,-sx,mob&&inHero?-.3:mob?-.3:-.1),look(eye,[0,1.05,0]));
-  const sc=cur.s*(mob?(inHero?.62:.78):1),bob=still?0:Math.sin(t*.9)*.06;
+  const eye=[0,3.6,dist],VP=mul(persp(.5,asp,.5,100,-sx,mob&&inHero?-.52:mob?-.3:-.1),look(eye,[0,1.05,0]));
+  const sc=cur.s*(mob?(inHero?.55:.78):1),bob=still?0:Math.sin(t*.9)*.06;
   const M=mul(T(0,bob,0),mul(RZ(cur.tilt),mul(RY(spin+heroSpin+mx*.5),Sc(sc,sc,sc))));
   const op=mob&&!inHero?Math.min(cur.a,.3):cur.a;cv.style.opacity=op.toFixed(3);
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
