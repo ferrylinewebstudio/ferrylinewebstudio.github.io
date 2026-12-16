@@ -19,6 +19,8 @@ const cam=new THREE.PerspectiveCamera(38.2,1,.5,40000);
 const EYE=new THREE.Vector3(0,2.3,18),HOVER=new THREE.Vector3(0,2.72,0);
 cam.position.copy(EYE);cam.lookAt(HOVER);
 
+const pause=()=>new Promise(r=>setTimeout(r,0)); /* setup is split into short steps so the page never freezes while it loads */
+
 /* ---------- sky ---------- */
 const sky=new Sky();sky.scale.setScalar(30000);scene.add(sky);
 sky.onBeforeRender=(r,sc,c)=>{sky.material.uniforms.showSunDisc.value=c===cam?1:0}; /* no mirrored sun disc: the water shows a glitter path instead */
@@ -106,6 +108,8 @@ const city=(()=>{
   m.uniforms.uSunU.value=.5-(Math.tan((AZ-180)*-1*Math.PI/180)*6400-1756)/6800;
   const o=new THREE.Mesh(new THREE.PlaneGeometry(6800,850),m);o.position.set(1756,425-6,-6400);o.scale.x=-1; /* bridge to the right of downtown, open water to the left */o.renderOrder=-1;scene.add(o);return o})();
 
+await pause();
+
 /* ---------- the phone ---------- */
 const PH={w:2.44,h:5,t:.27,r:.42};
 function rr(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s}
@@ -150,7 +154,8 @@ const phones=[mkPhone(),mkPhone(),mkPhone(),mkPhone()];
 const rig=new THREE.Group();scene.add(rig);phones.forEach(p=>rig.add(p.g));
 FW.phones=phones;FW.SW=SW;FW.SH=SH;
 FW.paint=i=>{phones[i].tx.forEach(t=>t.needsUpdate=true)};
-FW.view=()=>({W,H,dpr});
+
+await pause();
 
 /* ---------- light ---------- */
 const sunL=new THREE.DirectionalLight(0xffffff,1);scene.add(sunL);
@@ -159,8 +164,9 @@ const fill=new THREE.DirectionalLight(0xbfd0ff,.5);fill.position.set(-4,5,12);sc
 /* sky-lit reflections for four times of the evening */
 const pm=new THREE.PMREMGenerator(renderer),envScene=new THREE.Scene();
 const envs=[];
-(()=>{const sk=new Sky();sk.scale.setScalar(1000);const u=sk.material.uniforms;['turbidity','rayleigh','mieCoefficient','mieDirectionalG','cloudCoverage','cloudDensity','cloudElevation','cloudScale'].forEach(k=>u[k].value=SU[k].value);envScene.add(sk);const gd=new THREE.Mesh(new THREE.CircleGeometry(900,24),new THREE.MeshBasicMaterial());gd.rotation.x=-Math.PI/2;gd.position.y=-6;envScene.add(gd);
-  [[0,[1.5,.62,.24]],[.3,[.5,.2,.22]],[.55,[.1,.07,.2]],[1,[.02,.03,.08]]].forEach(([t,c])=>{gd.material.color.setRGB(c[0],c[1],c[2]);evening(t,u);envs.push(pm.fromScene(envScene,0,.1,2000).texture)});sk.material.dispose();sk.geometry.dispose();gd.geometry.dispose()})();
+{const sk=new Sky();sk.scale.setScalar(1000);const u=sk.material.uniforms;['turbidity','rayleigh','mieCoefficient','mieDirectionalG','cloudCoverage','cloudDensity','cloudElevation','cloudScale'].forEach(k=>u[k].value=SU[k].value);envScene.add(sk);const gd=new THREE.Mesh(new THREE.CircleGeometry(900,24),new THREE.MeshBasicMaterial());gd.rotation.x=-Math.PI/2;gd.position.y=-6;envScene.add(gd);
+  for(const [t,c] of [[0,[1.5,.62,.24]],[.3,[.5,.2,.22]],[.55,[.1,.07,.2]],[1,[.02,.03,.08]]]){gd.material.color.setRGB(c[0],c[1],c[2]);evening(t,u);envs.push(pm.fromScene(envScene,0,.1,2000).texture);await pause()}
+  sk.material.dispose();sk.geometry.dispose();gd.geometry.dispose()}
 let envI=-1;
 
 /* ---------- state ---------- */
@@ -201,15 +207,17 @@ function apply(dt){
     const open=e1>.01||e2>.01||wv>.01;p.sheen.visible=!open;p.isl.visible=true});
   rig.position.set(0,HOVER.y+C.depart*C.depart*2.2,-C.depart*C.depart*C.depart*420);
 }
-let slow=0,drops=0,acc=0,fr=0;
+let drops=0,acc=0,fr=0,warm=14,lite=0;
 function frame(now){
   raf=0;const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;T+=dt;
   if(FW.tick)FW.tick(dt,S);
   const q=1-Math.exp(-dt*(FW.snap?60:5.5));for(const k in S)C[k]+=(S[k]-C[k])*q;FW.snap=0;
   WU.time.value+=dt*(reduce?0:.42);SU.time.value=T*(reduce?0:1);
   apply(dt);renderer.render(scene,cam);
-  /* stay smooth: drop resolution if frames run long */
-  acc+=dt;fr++;if(fr===50){const avg=acc/50;if(avg>.0215&&drops<3&&dpr>1){dpr=Math.max(1,dpr-.35);drops++;size(true)}acc=0;fr=0}
+  /* stay smooth: if frames run long, lower the sharpness first, then drop the clouds */
+  if(warm>0)warm--;else{acc+=dt;fr++;if(fr===24){const avg=acc/24;
+    if(avg>.0215){if(dpr>1&&drops<4){dpr=Math.max(1,dpr-(avg>.03?.6:.3));drops++;size(true)}else if(!lite){lite=1;SU.cloudCoverage.value=0}}
+    acc=0;fr=0}}
   if(!FW.ready){FW.ready=1;FW.onready&&FW.onready()}
   if(!FW.manual&&vis)raf=requestAnimationFrame(frame)}
 let raf=0,vis=true;
@@ -219,5 +227,6 @@ FW.size=size;
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;frame.l=0;kick()});
 addEventListener('resize',()=>{size();kick()});
 dpr=Math.min(devicePixelRatio||1,coarse?2:2);size(true);
+FW.view=()=>({W,H,dpr,lite});
 FW.kick=kick;
 if(FW.manual){FW.draw();FW.ready=1;FW.onready&&FW.onready()}else kick();
