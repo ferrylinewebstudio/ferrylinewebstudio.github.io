@@ -47,6 +47,7 @@ main,footer{position:relative;z-index:1}
 
 .ex{position:relative;z-index:30;background:var(--cream);color:var(--base);font-size:.84rem;text-align:center;padding:9px 16px;font-weight:500}
 .ex a{color:var(--base);font-weight:800}
+.ex .short{display:none}
 header{position:sticky;top:0;z-index:25;background:rgba(11,22,23,.92);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .logo{font-family:"Bodoni Moda",serif;font-size:1.45rem;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap;min-height:44px}
@@ -99,14 +100,25 @@ header{position:sticky;top:0;z-index:25;background:rgba(11,22,23,.92);border-bot
 .hero .fadein:nth-child(2){animation-delay:.08s}.hero .fadein:nth-child(3){animation-delay:.16s}.hero .fadein:nth-child(4){animation-delay:.24s}.hero .fadein:nth-child(5){animation-delay:.32s}
 @keyframes up{to{opacity:1;transform:none}}
 @media(max-width:860px){
-.hero{display:block;min-height:0}
-.hstage{position:relative;right:auto;width:100%;height:clamp(280px,44svh,430px)}
+.hero{display:block;min-height:0;--sh:clamp(230px,33svh,340px)}
+.hstage{position:relative;right:auto;width:100%;height:var(--sh)}
 .hmedia{left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none;-webkit-mask-image:radial-gradient(62% 52% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(62% 52% at 50% 48%,#000 62%,transparent 100%)}
-.hword{font-size:46vw}
-.hero .wrap{padding-top:6px;padding-bottom:40px}
+.hword{font-size:42vw}
+.hero .wrap{padding-top:4px;padding-bottom:36px}
+.hero .kick{margin-bottom:10px}
 .hero h1{font-size:clamp(2.5rem,11.5vw,4.2rem)}
-.hero p{margin:14px 0 22px;font-size:1.02rem}
-.sig{order:-1;margin:0 0 22px;width:100%}
+.hero .row{order:3;margin-top:20px}
+.hero p{order:4;margin:18px 0 0;font-size:1.02rem}
+.sig{order:-1;margin:0 0 20px;width:100%;display:block;position:relative}
+.sig-txt{text-align:center}
+.sig-txt b{font-size:1.25rem}
+.sig-bars{margin-top:12px}
+/* on phones the arrows sit on the footage itself, so the drink name gets the full width */
+.sig-ctl{display:contents}
+.sig-ctl button{position:absolute;top:calc(var(--sh) * -.5 - 26px);background:rgba(11,22,23,.55)}
+#sigPrev{left:-14px}#sigNext{right:-14px}
+#sigPause{top:calc(var(--sh) * -1 + 4px);right:-14px;width:44px;height:44px;border-color:transparent;background:none;opacity:.8}
+.ex .long{display:none}.ex .short{display:inline}
 }
 /* marquee */
 .mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;position:relative;z-index:1}
@@ -321,7 +333,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </head>
 <body>
 <div class="atmo" aria-hidden="true"></div><div class="streak" aria-hidden="true"></div><div class="grid" aria-hidden="true"></div>
-<div class="ex">Example of a <a href="/#prices">Ferryline Premium site</a> (from $1,999.99). Night Heron is a made-up bar. <a href="/#contact">Get your own free preview</a></div>
+<div class="ex">Example of a <a href="/#prices">Ferryline Premium site</a><span class="long"> (from $1,999.99). Night Heron is</span><span class="short"> for</span> a made-up bar. <a href="/#contact">Get your own free preview</a></div>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27c6-2 9-8 9-14 0-4 2-7 6-8-2 3-1 6 1 7-3 0-4 2-4 5 0 6-5 10-12 10z" fill="#F1EADB"/><circle cx="21.5" cy="7.5" r="1.2" fill="#FF5B3A"/></svg>Night Heron</a>
   <nav aria-label="Main"><a href="#menu">Menu</a><a href="#room">The room</a><a href="#events">This week</a><a href="#book">Book</a><a href="#private">Private events</a><a href="#shop">Gift cards</a><a href="#visit">Visit</a></nav>
@@ -336,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="hmedia" id="hmedia"><video class="hv" muted playsinline preload="none"></video><video class="hv" muted playsinline preload="none"></video><video class="hv" muted playsinline preload="none"></video></div>
   </div>
   <div class="wrap">
-    <div class="kick fadein">Cocktail bar · St. George, Staten Island</div>
+    <div class="kick fadein">Cocktail bar · Staten Island</div>
     <h1 class="fadein">Late light,<br><em>slow</em> pours.</h1>
     <p class="fadein">A small bar two minutes from the ferry. Stirred drinks, low music and the harbor lights through the window.</p>
     <div class="row fadein"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#menu">See the menu</a></div>
