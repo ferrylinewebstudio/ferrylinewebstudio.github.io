@@ -393,10 +393,10 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 .under{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;--ray:255,178,110;--glow:255,140,80;--d:0;
   background:linear-gradient(180deg,#0d3a52 0%,#0a2a48 30%,#081a3a 65%,#070D24 100%)}
 body:not(:has(.hero.sunset)) .under{--ray:190,215,255;--glow:120,160,255}
-.under .glow{position:absolute;left:-10%;right:-10%;top:-30%;height:70%;background:radial-gradient(50% 60% at 65% 30%,rgba(var(--glow),.42),transparent 70%);opacity:calc(1 - var(--d)*.8)}
-.under .ray{position:absolute;top:-20%;height:140%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(var(--ray),.34),rgba(var(--ray),.1) 45%,transparent 80%);filter:blur(12px);mix-blend-mode:screen;opacity:calc(.95 - var(--d)*.65);animation:sway 11s ease-in-out infinite alternate}
+.under .glow{position:absolute;left:-10%;right:-10%;top:-30%;height:70%;background:radial-gradient(50% 60% at 65% 30%,rgba(var(--glow),.62),transparent 72%);opacity:calc(1 - var(--d)*.8)}
+.under .ray{position:absolute;top:-20%;height:140%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(var(--ray),.6),rgba(var(--ray),.2) 45%,transparent 80%);filter:blur(10px);mix-blend-mode:screen;opacity:calc(.95 - var(--d)*.65);animation:sway 11s ease-in-out infinite alternate}
 @keyframes sway{0%{transform:rotate(var(--a)) scaleX(1)}50%{transform:rotate(calc(var(--a) + 3deg)) scaleX(1.25)}100%{transform:rotate(calc(var(--a) - 2deg)) scaleX(.85)}}
-.under .caustic{position:absolute;inset:-50%;opacity:calc(.22 - var(--d)*.16);mix-blend-mode:screen;
+.under .caustic{position:absolute;inset:-50%;opacity:calc(.34 - var(--d)*.22);mix-blend-mode:screen;
   background:radial-gradient(circle at 20% 30%,rgba(var(--ray),.5) 0 2px,transparent 14px),radial-gradient(circle at 70% 60%,rgba(var(--ray),.45) 0 2px,transparent 16px),radial-gradient(circle at 45% 80%,rgba(var(--ray),.4) 0 1px,transparent 12px);
   background-size:180px 140px,220px 170px,150px 120px;filter:blur(3px);animation:drift 26s linear infinite}
 @keyframes drift{to{transform:translate(90px,60px)}}
