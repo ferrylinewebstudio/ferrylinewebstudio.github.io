@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="street">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavelo · The One (example site)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example of a Ferryline Premium website for a made-up sneaker brand: a real-looking 3D shoe that turns, changes colour and breaks apart as you scroll, with a size picker, bag and fitting bookings.">
+<meta name="theme-color" content="#F4D51C">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="./vendor/three.module.js"><link rel="modulepreload" href="./vendor/three.core.js">
+<link rel="preload" href="./model/shoe.gltf" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>
+/* each colourway is its own world: one base colour, one ink, one accent saved for what matters */
+:root{--bg:#F4D51C;--ink:#121212;--soft:rgba(18,18,18,.66);--line:rgba(18,18,18,.18);--acc:#FF4F64;--onacc:#121212;--word:#FFFDF2;--panel:rgba(18,18,18,.07);
+--gx:clamp(18px,4.6vw,68px);--hh:64px;--disp:"Unbounded","Arial Black",Impact,sans-serif}
+[data-theme=beach]{--bg:#F0C5BD;--ink:#2A191C;--soft:rgba(42,25,28,.68);--line:rgba(42,25,28,.18);--acc:#0C7F82;--onacc:#FFFFFF;--word:#FFF6F3;--panel:rgba(42,25,28,.07)}
+[data-theme=midnight]{--bg:#0C2343;--ink:#EEF5FF;--soft:rgba(238,245,255,.7);--line:rgba(238,245,255,.2);--acc:#FFC53D;--onacc:#0C2343;--word:#1D4A84;--panel:rgba(238,245,255,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bgnow,#F4D51C);scroll-behavior:smooth;scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%}
+body{font:400 1.02rem/1.5 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:color .5s}
+button,a,input,select,textarea,label{touch-action:manipulation}
+button{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the world behind everything: the next colour sweeps in sideways when the shoe changes */
+#wipe{position:fixed;inset:-5% -40%;z-index:-1;background:var(--next,transparent);transform:translate3d(-130%,0,0) skewX(-14deg);pointer-events:none}
+#wipe.go{transition:transform .75s cubic-bezier(.7,0,.2,1);transform:translate3d(0,0,0) skewX(-14deg)}
+/* the shoe: one fixed 3D canvas over the page; clicks pass through it */
+#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:5;pointer-events:none;display:block}
+.nogl #gl{display:none}
+.still{display:none}
+.nogl .still{display:block;position:absolute;left:50%;top:46%;width:min(92vw,820px);transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+
+.ex{background:#121212;color:#B9B9B9;font-size:.8rem;text-align:center;padding:9px 14px;line-height:1.35;position:relative;z-index:21}
+.ex a{color:#fff}.ex .short{display:none}
+@media(max-width:640px){.ex .long{display:none}.ex .short{display:inline}}
+header{position:sticky;top:0;z-index:20;height:var(--hh);display:flex;align-items:center;gap:26px;padding:0 var(--gx)}
+.logo{font:900 1.25rem/1 var(--disp);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:9px;min-height:44px}
+.logo i{width:22px;height:22px;background:var(--ink);border-radius:50%;position:relative;transition:background-color .5s}
+.logo i::after{content:"";position:absolute;left:5px;right:5px;top:9px;height:4px;background:var(--acc);transform:rotate(-28deg);transition:background-color .5s}
+header nav{display:flex;gap:26px;margin-left:auto}
+header nav a{font-weight:600;font-size:.92rem;text-decoration:none;padding:14px 0;white-space:nowrap}
+.bag{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap;transition:background-color .5s,color .5s}
+.ic{width:44px;height:44px;border-radius:50%;border:0;background:none;box-shadow:inset 0 0 0 1.5px var(--line);display:none;place-items:center;cursor:pointer}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+@media(max-width:860px){header nav{display:none}#menuBtn{display:grid}header{gap:8px}.bag{margin-left:auto}}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--ink);color:var(--bg);padding:90px var(--gx) 30px;display:flex;flex-direction:column;gap:2px;transform:translateY(-102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet a{font:900 2.5rem/1.1 var(--disp);letter-spacing:-.03em;text-decoration:none;padding:9px 0}
+.sheet .ic{display:grid;position:absolute;top:22px;right:var(--gx);box-shadow:inset 0 0 0 1.5px currentColor}
+
+h1,h2,.d{font-family:var(--disp);font-weight:900;letter-spacing:-.045em;line-height:.86}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--acc);color:var(--onacc);font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .5s,color .5s,transform .2s}
+.btn.k{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+@media(hover:hover){.btn:not(:disabled):hover{transform:translateY(-2px)}}
+.kick{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.kick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc);transition:background-color .5s}
+
+/* sections sit under the shoe; each one says one thing */
+.sc{position:relative;min-height:100vh;min-height:100svh;padding:0 var(--gx);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.tx{max-width:30rem;position:relative;min-width:0;width:100%}
+.tx.r{grid-column:2;justify-self:end}
+.tx h2{font-size:clamp(4rem,10.4vw,10.5rem);margin:0 0 20px -.04em;white-space:nowrap}
+.tx.r h2{margin-left:0}
+.tx p{font-size:clamp(1.05rem,1.45vw,1.3rem);font-weight:500;max-width:22em;color:var(--soft);transition:color .5s}
+.tx .n{font:900 .8rem/1 var(--disp);letter-spacing:0;display:block;margin-bottom:18px}
+
+.hero{margin-top:calc(-1*var(--hh));display:block;overflow:clip;min-height:calc(100vh - 38px);min-height:calc(100svh - 38px)}
+.word{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;font:900 20vw/.8 var(--disp);letter-spacing:-.06em;color:var(--word);white-space:nowrap;user-select:none;transition:color .5s,opacity .25s}
+.word.chg{opacity:0}
+.hbar{position:absolute;left:var(--gx);right:var(--gx);bottom:clamp(22px,4.5vh,46px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hbar h1{font-size:clamp(2rem,3.6vw,3.3rem);letter-spacing:-.04em;line-height:.95;margin-bottom:10px}
+.hbar p{font-weight:500;max-width:21em;color:var(--soft);transition:color .5s}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.price{font:900 1.5rem/1 var(--disp);letter-spacing:-.03em}
+.sws{display:flex;gap:6px;align-items:center}
+.sws span{font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-right:6px;min-width:6.2em;text-align:right}
+.sw{width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.sw::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);border:1px solid rgba(128,128,128,.5);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px transparent;transition:box-shadow .3s}
+.sw[aria-pressed=true]::before{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--ink)}
+.spin{position:absolute;left:18%;right:18%;top:22%;bottom:30%;touch-action:pan-y;cursor:grab;z-index:2}
+.spin:active{cursor:grabbing}
+.hint{position:absolute;left:50%;bottom:clamp(22px,4.5vh,46px);transform:translateX(-50%);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+
+.light{min-height:260vh;display:block}
+.cap{position:sticky;top:calc(100vh - 9.5rem);top:calc(100svh - 9.5rem);text-align:center;padding-bottom:3rem}
+.cap p{font:900 clamp(1.3rem,2.6vw,2.2rem)/1.05 var(--disp);letter-spacing:-.04em}
+.cap span{display:block;margin-top:10px;font-weight:500;color:var(--soft)}
+
+.shop .tx{max-width:31rem}
+.shop h2,.fitting h2,.visit h2{font-size:clamp(2.6rem,5.4vw,5rem);white-space:normal;margin-bottom:24px}
+.lab{font-weight:700;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;display:block;margin:0 0 10px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.col{min-height:60px;border-radius:14px;border:0;background:var(--panel);cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 14px;font-weight:700;font-size:.92rem;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .3s,background-color .5s}
+.col i{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
+.col[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:22px}
+.sizes button,.chips button{min-height:48px;border-radius:12px;border:0;background:var(--panel);cursor:pointer;font-weight:700;transition:background-color .3s,color .3s}
+.sizes button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.fine{font-size:.84rem;color:var(--soft);margin-top:14px}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f label{display:block;font-weight:700;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:var(--soft)}
+.f input{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--panel);padding:0 16px;font:500 1rem "Hanken Grotesk",sans-serif;color:var(--ink);-webkit-appearance:none}
+.f input::placeholder{color:var(--soft);opacity:.7}
+.f [aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips.days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips.days::-webkit-scrollbar{display:none}
+.chips.days button{flex:0 0 58px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.chips.days small{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.chips.days b{font:900 1.15rem/1 var(--disp)}
+.chips.t button{padding:0 18px}
+.conf{display:none;border-radius:14px;background:var(--panel);padding:16px 18px;font-weight:500}
+.conf.on{display:block}
+.conf b{display:block;margin-bottom:6px}
+.linkbtn{background:none;border:0;text-decoration:underline;font-weight:700;cursor:pointer;min-height:44px;padding:0 2px}
+.hours{border-top:1.5px solid var(--line);margin-bottom:22px}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1.5px solid var(--line);font-weight:500}
+.hours .today{font-weight:700}
+.status{display:inline-flex;align-items:center;gap:9px;font-weight:700;margin-bottom:18px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--soft)}.status.open i{background:var(--acc)}
+.end{min-height:100vh;min-height:100svh;position:relative;overflow:clip;display:block}
+.end .word{top:42%}
+.foot{position:absolute;left:var(--gx);right:var(--gx);bottom:92px;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;font-size:.86rem;color:var(--soft)}
+.foot div{max-width:34em}
+
+@media(max-width:860px){
+ .sc{grid-template-columns:minmax(0,1fr);align-items:end;padding-bottom:clamp(30px,7vh,64px)}
+ .tx.r{grid-column:1;justify-self:start}
+ .tx h2{font-size:22vw}
+ .word{top:25%}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .hbar{flex-direction:column;align-items:stretch;gap:14px}
+ .hr{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .sws span{display:none}
+ .hero{min-height:calc(100svh - 54px)}.hero .price{display:none}.hbar p:not(.kick){display:none}.hr .btn{min-height:50px;padding:0 22px}
+ .end .word{top:24%}
+ .hint{display:none}
+ .spin{left:0;right:0;top:14%;bottom:44%}
+ .shop,.fitting,.visit{align-items:start;padding-top:calc(var(--hh) + 46vh);padding-bottom:70px}
+ .fitting,.visit{padding-top:calc(var(--hh) + 30px)}
+ .shop h2,.fitting h2,.visit h2{font-size:12.5vw}
+ .cols{grid-template-columns:minmax(0,1fr)}.col{min-height:52px}
+ .foot{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+/* loader, bag, features, toast */
+#load{position:fixed;inset:0;z-index:60;background:#F4D51C;color:#121212;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#load.off{opacity:0;visibility:hidden}
+#load b{font:900 clamp(5rem,22vw,17rem)/.8 var(--disp);letter-spacing:-.06em}
+#load span{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:44}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#121212;color:#F4F4F0;z-index:45;transform:translateX(102%);transition:transform .4s cubic-bezier(.2,.8,.2,1);padding:22px;display:flex;flex-direction:column;gap:14px;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer h3{font:900 1.6rem/1 var(--disp);letter-spacing:-.04em;display:flex;justify-content:space-between;align-items:center}
+.drawer .ic{display:grid;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.lines{flex:1;overflow:auto}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.line small{color:#A9A9A4}
+.line .q{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.line .q button{width:44px;height:44px;border-radius:50%;border:0;background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);cursor:pointer;font-size:1.1rem}
+.promo{display:flex;gap:8px}
+.promo input{flex:1;min-width:0;min-height:48px;border:0;border-radius:12px;background:#222;padding:0 14px;font:500 1rem "Hanken Grotesk",sans-serif;color:#fff}
+.promo button{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:#2C2C2C;font-weight:700;cursor:pointer}
+.sum div{display:flex;justify-content:space-between;padding:4px 0;color:#CFCFCA}
+.sum .t{font-weight:700;font-size:1.1rem;color:#fff;border-top:1px solid rgba(255,255,255,.14);margin-top:8px;padding-top:12px}
+.drawer .btn{background:#F4D51C;color:#121212}
+.co{display:none;font-size:.9rem;background:#1E1E1E;border-radius:12px;padding:12px 14px;color:#CFCFCA}.co.on{display:block}
+.feat{position:fixed;right:16px;bottom:16px;z-index:30;transition:opacity .4s,transform .4s}
+.feat:not(.show){opacity:0;transform:translateY(14px);pointer-events:none}
+.feat>button{display:flex;align-items:center;gap:10px;min-height:48px;background:#121212;color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;font-weight:700;font-size:.86rem;cursor:pointer}
+.feat>button i{width:32px;height:32px;border-radius:50%;background:#F4D51C;color:#121212;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem}
+.fpanel{position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:#121212;color:#F4F4F0;border-radius:18px;padding:20px;display:none}
+.fpanel.on{display:block}
+.fpanel h3{font:900 1.25rem/1.1 var(--disp);letter-spacing:-.04em;margin-bottom:8px}
+.fpanel p{font-size:.86rem;color:#B9B9B4;margin-bottom:10px}
+.fpanel a{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);text-decoration:none;font-size:.92rem;min-height:44px}
+.fpanel a::before{content:"";width:7px;height:7px;border-radius:50%;background:#F4D51C;flex:none}
+@media(max-width:560px){.feat>button span{display:none}.feat>button{padding:8px}}
+.toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(160px);background:#121212;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:.92rem;z-index:70;transition:transform .3s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="load" aria-hidden="true"><b id="loadN">0</b><span>Lacing up</span></div>
+<div id="wipe" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="ex">Example of a <a href="/#prices">Ferryline Premium site</a><span class="long"> (from $1,999.99). Pavelo is</span><span class="short"> for</span> a made-up sneaker brand. <a href="/#contact">Get your own free preview</a></div>
+<header>
+  <a class="logo" href="#top" aria-label="Pavelo, home"><i></i>Pavelo</a>
+  <nav aria-label="Main"><a href="#grip">The shoe</a><a href="#shop">Colours</a><a href="#fit">Get fitted</a><a href="#visit">Visit</a></nav>
+  <button class="bag" id="cartBtn" aria-label="Open bag, 0 items">Bag · <span id="cartN">0</span></button>
+  <button class="ic" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</header>
+<div class="sheet" id="sheet"><button class="ic" id="menuX" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#grip">The shoe</a><a href="#shop">Colours</a><a href="#fit">Get fitted</a><a href="#visit">Visit</a></div>
+
+<main>
+<section class="sc hero" id="top" data-k="hero">
+  <div class="word fit" id="word" aria-hidden="true">STREET</div>
+  <img class="still" id="still" alt="Pavelo One sneaker" src="./still-street.webp" loading="lazy">
+  <div class="spin" data-spin aria-hidden="true"></div>
+  <div class="hbar">
+    <div><p class="kick">The One · <span id="cwName">Street</span></p><h1>One shoe.<br>Three moods.</h1><p>Knit upper, foam sole, fitted by hand on Staten Island.</p></div>
+    <div class="hr"><div class="sws" role="group" aria-label="Colour"><span id="swLab">Street</span>
+        <button class="sw" data-t="street" style="--c:#1B1B1B" aria-pressed="true" aria-label="Street, black and coral"></button>
+        <button class="sw" data-t="beach" style="--c:#E3AFA8" aria-pressed="false" aria-label="Beach, blush pink"></button>
+        <button class="sw" data-t="midnight" style="--c:#1C8FD0" aria-pressed="false" aria-label="Midnight, blue"></button></div>
+      <div style="display:flex;align-items:center;gap:16px"><span class="price">$148</span><a class="btn" href="#shop">Pick your pair</a></div></div>
+  </div>
+  <div class="hint" aria-hidden="true">Drag to spin · scroll to explore</div>
+</section>
+
+<section class="sc" id="grip" data-k="grip"><div class="tx"><span class="n">01</span><h2>Grip.</h2><p>A full-length foam sole. Soft when you land, steady on wet pavement.</p></div></section>
+<section class="sc" id="air" data-k="air"><div class="tx r"><span class="n">02</span><h2>Air.</h2><p>Open-knit mesh lets the heat out, so your feet stay dry on long days.</p></div></section>
+<section class="sc" id="lock" data-k="lock"><div class="tx"><span class="n">03</span><h2>Lock.</h2><p>A padded heel cup and two pull tabs. On in seconds, and it stays on.</p></div></section>
+
+<section class="sc light" id="light" data-k="light"><div class="cap"><p>That's all it weighs.</p><span>One shoe, men's size 9.</span></div></section>
+
+<section class="sc shop" id="shop" data-k="shop">
+  <div class="spin" data-spin aria-hidden="true" style="left:4%;right:52%"></div>
+  <div class="tx r"><h2>Pick your pair.</h2>
+    <span class="lab" id="cl">Colour</span>
+    <div class="cols" role="group" aria-labelledby="cl">
+      <button class="col" data-t="street" style="--c:#1B1B1B" aria-pressed="true"><i></i>Street</button>
+      <button class="col" data-t="beach" style="--c:#E3AFA8" aria-pressed="false"><i></i>Beach</button>
+      <button class="col" data-t="midnight" style="--c:#1C8FD0" aria-pressed="false"><i></i>Midnight</button></div>
+    <span class="lab" id="sl">Size (US men's)</span>
+    <div class="sizes" id="sizes" role="group" aria-labelledby="sl"></div>
+    <div class="buy"><button class="btn" id="addBtn" disabled>Pick a size</button><span class="price">$148</span></div>
+    <p class="fine">Sample product and price for this example.</p></div>
+</section>
+
+<section class="sc fitting" id="fit" data-k="fit">
+  <div class="tx"><h2>Get fitted.</h2>
+    <form class="form" id="bform" novalidate>
+      <div><span class="lab" id="dl">Day</span><div class="chips days" id="days" role="group" aria-labelledby="dl"></div></div>
+      <div><span class="lab" id="tl">Time</span><div class="chips t" id="slots" role="group" aria-labelledby="tl"></div></div>
+      <div class="two"><div class="f"><label for="bn">Name</label><input id="bn" autocomplete="name"></div><div class="f"><label for="bp">Mobile</label><input id="bp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+      <div><button class="btn k" type="submit">Book my fitting</button></div>
+      <div class="conf" id="conf" role="status" tabindex="-1"></div>
+    </form>
+    <p class="fine">Fifteen minutes, free, and you leave knowing your size.</p></div>
+</section>
+
+<section class="sc visit" id="visit" data-k="visit">
+  <div class="tx r"><h2>The workshop.</h2>
+    <span class="status" id="status"><i></i><span id="statusT">Checking hours</span></span>
+    <div class="hours" id="hours"></div>
+    <p style="margin-bottom:18px">1 Example Pl, Staten Island, NY (example address)</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn k" id="dirBtn" type="button">Get directions</button><a class="btn" href="tel:+17185550164" style="background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)">(718) 555-0164</a></div></div>
+</section>
+
+<section class="sc end" id="end" data-k="end">
+  <div class="word fit" aria-hidden="true">PAVELO</div>
+  <div class="spin" data-spin aria-hidden="true"></div>
+  <div class="foot"><div>Pavelo is a made-up brand for this example. 3D shoe model by Shopify, CC BY 4.0, from the Khronos glTF sample assets, with its textures resized and its logo removed. A real site uses a 3D scan or photos of your own product.</div>
+    <div>Example site by <a href="/">Ferryline Web Studio</a> · <a href="/#contact">Get your own free preview</a></div></div>
+</section>
+</main>
+
+<div class="feat"><button id="featBtn" aria-expanded="false" aria-controls="fpanel"><i id="featN">9</i><span>Premium features on this page</span></button>
+  <div class="fpanel" id="fpanel"><h3>What's on this page</h3><p>Everything here comes with the Ferryline Premium plan, built around your own product.</p>
+    <a href="#top">A real-looking 3D product that stays on screen</a><a href="#top">Drag it to spin it</a><a href="#grip">It turns to show each detail as you scroll</a><a href="#shop">Colours that repaint the whole site</a><a href="#light">It bursts into dots that spell a number</a><a href="#shop">Size picker and bag with promo codes</a><a href="#fit">Fitting bookings with a calendar file</a><a href="#visit">Live open or closed hours</a><a href="#top">Loading counter and mobile menu</a></div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+  <h3>Your bag <button class="ic" id="closeCart" aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+  <div class="lines" id="lines"></div>
+  <div class="promo"><label class="sr" for="promo">Promo code</label><input id="promo" placeholder="Promo code (try FIRSTPAIR)"><button id="promoBtn">Apply</button></div>
+  <div class="sum" id="sum"></div>
+  <button class="btn" id="checkout">Checkout</button>
+  <div class="co" id="co" role="status"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* page logic (works even if 3D can't start) */
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+
+/* colourways: the shoe, the word and the whole world change together */
+const TH={street:{n:'Street',bg:'#F4D51C',ink:[.07,.07,.07]},beach:{n:'Beach',bg:'#F0C5BD',ink:[.16,.1,.11]},midnight:{n:'Midnight',bg:'#0C2343',ink:[.93,.96,1]}};
+const PV=window.PV={theme:'street',TH,subs:[],busy:false};
+root.style.setProperty('--bgnow',TH.street.bg);
+PV.set=function(t){if(t===PV.theme||PV.busy||!TH[t])return;PV.busy=true;PV.theme=t;const w=$('#wipe'),word=$('#word');
+  $$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('#swLab').textContent=$('#cwName').textContent=TH[t].n;
+  PV.subs.forEach(f=>f(t));
+  if(reduce){root.dataset.theme=t;root.style.setProperty('--bgnow',TH[t].bg);word.textContent=TH[t].n.toUpperCase();fit(true);PV.busy=false;return}
+  w.style.setProperty('--next',TH[t].bg);w.classList.add('go');word.classList.add('chg');
+  setTimeout(()=>{root.dataset.theme=t;word.textContent=TH[t].n.toUpperCase();fit(true);word.classList.remove('chg');document.querySelector('meta[name=theme-color]').content=TH[t].bg},330);
+  setTimeout(()=>{root.style.setProperty('--bgnow',TH[t].bg);w.classList.remove('go');PV.busy=false},800)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)PV.set(b.dataset.t)});
+
+/* giant words sized to span the screen */
+function fit(force){$$('.fit').forEach(el=>{const aw=el.clientWidth*.94;if(!aw||(!force&&aw===el._w))return;el._w=aw;el.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(el);const tw=r.getBoundingClientRect().width;if(tw>10)el.style.fontSize=Math.min(innerHeight*.5,Math.floor(aw/tw*9900)/100)+'px'})}
+fit(true);if(document.fonts){document.fonts.ready.then(()=>fit(true))}
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;fit(true)}});
+
+/* hours */
+const HOURS=[[11,17],[10,19],[10,19],[10,19],[10,20],[10,20],[10,18]],NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fh=h=>{const m=h%1?':30':'';h=Math.floor(h);return h===12?'noon':h<12?h+m+' am':(h-12)+m+' pm'};
+{const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,t=HOURS[day],o=h>=t[0]&&h<t[1];let txt=o?'Open now until '+fh(t[1]):'Closed · opens '+(h<t[0]?'today':'tomorrow')+' at '+fh((h<t[0]?t:HOURS[(day+1)%7])[0]);
+ $('#status').classList.toggle('open',o);$('#statusT').textContent=txt;
+ $('#hours').innerHTML=[1,2,3,4,5,6,0].map(x=>`<div class="${x===day?'today':''}"><span>${NAMES[x]}${x===day?' (today)':''}</span><span>${fh(HOURS[x][0])} to ${fh(HOURS[x][1])}</span></div>`).join('')}
+$('#dirBtn').onclick=()=>toast('On a real site this opens directions in Maps');
+
+/* sizes + bag */
+let size=null;const cart=[];let promo=0;
+$('#sizes').innerHTML=[7,8,9,10,11,12,13].map(s=>`<button type="button" aria-pressed="false" data-s="${s}" aria-label="Size ${s}">${s}</button>`).join('');
+$('#sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=+b.dataset.s;$$('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b));const a=$('#addBtn');a.disabled=false;a.textContent='Add to bag'});
+function render(){const n=cart.reduce((a,c)=>a+c.q,0),sub=cart.reduce((a,c)=>a+c.q*c.p,0),disc=Math.round(sub*promo*100)/100;
+  $('#cartN').textContent=n;$('#cartBtn').setAttribute('aria-label','Open bag, '+n+' item'+(n===1?'':'s'));
+  $('#lines').innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><span>${esc(c.n)}<br><small>${esc(c.note)}</small></span><span>$${(c.q*c.p).toFixed(2)}</span><div class="q"><button data-i="${i}" data-d="-1" aria-label="One less">&minus;</button>${c.q}<button data-i="${i}" data-d="1" aria-label="One more">+</button></div></div>`).join(''):'<p style="color:#A9A9A4;padding:14px 0">Your bag is empty.</p>';
+  $('#sum').innerHTML=`<div><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div>${disc?`<div><span>FIRSTPAIR</span><span>-$${disc.toFixed(2)}</span></div>`:''}<div class="t"><span>Total</span><span>$${(sub-disc).toFixed(2)}</span></div>`;$('#checkout').disabled=!cart.length}
+$('#addBtn').onclick=()=>{if(!size)return;const key=PV.theme+size,ex=cart.find(c=>c.key===key);if(ex)ex.q++;else cart.push({key,n:'Pavelo One',note:TH[PV.theme].n+' · US '+size,p:148,q:1});render();openCart(true)};
+$('#lines').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const c=cart[+b.dataset.i];c.q+=+b.dataset.d;if(c.q<=0)cart.splice(+b.dataset.i,1);render()});
+$('#promoBtn').onclick=()=>{promo=$('#promo').value.trim().toUpperCase()==='FIRSTPAIR'?.1:0;toast(promo?'10% off applied':"That code isn't valid");render()};
+let lastFocus=null;
+function openCart(o){const d=$('#drawer');if(o===d.classList.contains('on'))return;d.classList.toggle('on',o);$('#scrim').classList.toggle('on',o);d.setAttribute('aria-hidden',!o);if(o){lastFocus=document.activeElement;setTimeout(()=>$('#closeCart').focus(),60)}else if(lastFocus)lastFocus.focus();$('#co').className='co'}
+$('#cartBtn').onclick=()=>openCart(true);$('#closeCart').onclick=()=>openCart(false);$('#scrim').onclick=()=>openCart(false);
+$('#checkout').onclick=()=>{const c=$('#co');c.className='co on';c.textContent='On a real site, this opens a secure checkout (like Stripe) with Apple Pay and cards. This is an example, so no payment is taken.'};
+render();
+
+/* fitting bookings */
+const pad=n=>String(n).padStart(2,'0');
+function ics(title,startD,mins){const end=new Date(startD.getTime()+mins*60000),f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pavelo example//EN','BEGIN:VEVENT','UID:'+Date.now()+'@pavelo.example','DTSTAMP:'+f(new Date()),'DTSTART:'+f(startD),'DTEND:'+f(end),'SUMMARY:'+title,'LOCATION:Pavelo workshop (example)\\, Staten Island NY','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='pavelo-fitting.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('Calendar file ready')}
+const now=new Date(),dlist=[];for(let i=1;dlist.length<10;i++)dlist.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
+let bDay=dlist[0],bTime=null;
+$('#days').innerHTML=dlist.map((d,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}" aria-label="${d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}"><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${d.getDate()}</b></button>`).join('');
+const rnd=n=>{const x=Math.sin(n)*10000;return x-Math.floor(x)};
+function drawSlots(){const k=bDay.getDate()*31+bDay.getMonth();$('#slots').innerHTML=[11,12.5,14,15.5,17].map((h,i)=>{const full=rnd(k*7+i)<.3;return `<button type="button" ${full?'disabled':''} aria-pressed="false" data-h="${h}" aria-label="${fh(h)}${full?', taken':''}">${fh(h)}</button>`}).join('');bTime=null}
+drawSlots();
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));bDay=dlist[+b.dataset.i];drawSlots()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$$('#slots button').forEach(x=>x.setAttribute('aria-pressed',x===b));bTime=+b.dataset.h});
+$('#bform').addEventListener('submit',e=>{e.preventDefault();const c=$('#conf'),nm=$('#bn').value.trim(),ph=$('#bp').value.replace(/\D/g,'');c.className='conf on';
+  $('#bn').setAttribute('aria-invalid',!nm);$('#bp').setAttribute('aria-invalid',ph.length<10);
+  if(!nm||ph.length<10){c.textContent='Add your name and a mobile number so we can text you.';return}if(bTime===null){c.textContent='Pick a time.';return}
+  const when=new Date(bDay);when.setHours(Math.floor(bTime),bTime%1?30:0,0,0);
+  c.innerHTML=`<b>You're in: ${esc(when.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))} at ${fh(bTime)}.</b>Thanks, ${esc(nm)}. On a real site you'd get a text to confirm. This is an example, so nothing was booked. <button class="linkbtn" type="button" id="bcal">Add to calendar</button>`;
+  $('#bcal').onclick=()=>ics('Pavelo fitting',when,15);c.focus()});
+
+/* menu, features, keys */
+const sheet=$('#sheet'),mb=$('#menuBtn');function menu(o){sheet.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);if(o)$('#menuX').focus();else mb.focus()}
+mb.onclick=()=>menu(true);$('#menuX').onclick=()=>menu(false);sheet.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+const featEl=$('.feat'),fp=$('#fpanel'),fb=$('#featBtn'),fClose=()=>{fp.classList.remove('on');fb.setAttribute('aria-expanded',false)};
+const featChk=()=>featEl.classList.toggle('show',scrollY>innerHeight*.6);addEventListener('scroll',featChk,{passive:true});featChk();
+$('#featN').textContent=$$('#fpanel a').length;fb.onclick=()=>fb.setAttribute('aria-expanded',fp.classList.toggle('on'));
+fp.addEventListener('click',e=>{if(e.target.closest('a'))fClose()});document.addEventListener('click',e=>{if(!e.target.closest('.feat'))fClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);fClose();if(sheet.classList.contains('on'))menu(false)}});
+
+/* if 3D can't start, show a still of the shoe instead */
+PV.fail=function(){root.classList.add('nogl');$('#load').classList.add('off');PV.subs.push(t=>{$('#still').src='./still-'+t+'.webp'})};
+PV.loadTimer=setTimeout(()=>{if(!PV.ready)PV.fail()},20000);
+if(!('noModule' in HTMLScriptElement.prototype))PV.fail();
+})();
+</script>
+
+<script type="module">
+/* the 3D shoe */
+import * as THREE from 'three';
+import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
+import {RoomEnvironment} from './vendor/addons/RoomEnvironment.js';
+import {MeshSurfaceSampler} from './vendor/addons/MeshSurfaceSampler.js';
+const PV=window.PV,root=document.documentElement,cv=document.getElementById('gl');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover:hover)').matches;
+const small=()=>innerWidth<861,TEX=small()?'1k':'2k';
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){PV.fail();throw e}
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+let dpr=Math.min(devicePixelRatio||1,2);
+const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-3,5,6);scene.add(key);
+const CZ=8,cam=new THREE.PerspectiveCamera(30,1,.1,60);cam.position.z=CZ;
+let W=0,visW=1,visH=1,fitK=1;
+function size(force){const w=cv.clientWidth,h=cv.clientHeight;if(!force&&w===W)return;W=w;renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();visH=2*CZ*Math.tan(15*Math.PI/180);visW=visH*cam.aspect;fitK=Math.min(1,visW*.84/2.4);if(pts)textTargets()}
+
+/* where the shoe sits for each section: x,y are fractions of the screen, r* are turns in radians */
+const K={
+ hero:{d:{x:0,y:.04,s:1.42,rx:.2,ry:-.62,rz:-.1,sh:1},m:{x:0,y:.1,s:1.12,rx:.2,ry:-.62,rz:-.12,sh:1}},
+ grip:{d:{x:.2,y:0,s:1.42,rx:-1.12,ry:.5,rz:.28,sh:0},m:{x:0,y:.17,s:1.05,rx:-1.1,ry:.4,rz:.3,sh:0}},
+ air:{d:{x:-.2,y:-.02,s:2.35,rx:.1,ry:6.1,rz:-.05,sh:0},m:{x:-.1,y:.16,s:2.3,rx:.1,ry:6.1,rz:-.05,sh:0}},
+ lock:{d:{x:.2,y:0,s:1.6,rx:.16,ry:8.2,rz:.04,sh:0},m:{x:.05,y:.17,s:1.5,rx:.16,ry:8.2,rz:.04,sh:0}},
+ light:{d:{x:0,y:.04,s:1.1,rx:.2,ry:12.0,rz:-.08,sh:0},m:{x:0,y:.08,s:1.05,rx:.2,ry:12.0,rz:-.08,sh:0}},
+ shop:{d:{x:-.21,y:0,s:1.28,rx:.22,ry:11.85,rz:-.1,sh:1},m:{x:0,y:.2,s:1.02,rx:.22,ry:11.9,rz:-.1,sh:1}},
+ fit:{d:{x:.24,y:0,s:1.05,rx:.3,ry:15.2,rz:.06,sh:1},m:{x:0,y:.3,s:0,rx:.3,ry:15.2,rz:.06,sh:0}},
+ visit:{d:{x:-.24,y:0,s:1.05,rx:.9,ry:17.9,rz:0,sh:.5},m:{x:0,y:.3,s:0,rx:.9,ry:17.9,rz:0,sh:0}},
+ end:{d:{x:0,y:.05,s:1.42,rx:.2,ry:18.23,rz:-.1,sh:1},m:{x:0,y:.06,s:1.12,rx:.2,ry:18.23,rz:-.1,sh:1}}};
+const secs=[...document.querySelectorAll('[data-k]')];let anchors=[];
+function measure(){const vh=innerHeight;anchors=secs.map(s=>{const r=s.getBoundingClientRect(),top=r.top+scrollY;return{k:s.dataset.k,y:Math.max(0,top+r.height/2-vh/2),top,h:r.height}})}
+const F=['x','y','s','rx','ry','rz','sh'],cur={},tgt={};
+const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+function target(y){const md=small()?'m':'d';let i=0;while(i<anchors.length-2&&y>=anchors[i+1].y)i++;const a=anchors[i],b=anchors[i+1],t=sm(.14,.86,(y-a.y)/Math.max(1,b.y-a.y)),A=K[a.k][md],B=K[b.k][md];F.forEach(f=>tgt[f]=A[f]+(B[f]-A[f])*t)}
+
+const rig=new THREE.Group();scene.add(rig);let mesh,mat,pts,pU,sampleUV,N=small()?9000:16000;
+/* soft ground shadow */
+const shC=document.createElement('canvas');shC.width=shC.height=128;{const g=shC.getContext('2d'),gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shC),transparent:true,depthWrite:false,opacity:0}));shadow.renderOrder=-1;scene.add(shadow);
+
+const texCache={},tl=new THREE.TextureLoader();
+function loadTex(n){return texCache[n]||(texCache[n]=new Promise((res,rej)=>tl.load(`./model/${n}-${TEX}.jpg`,t=>{t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;res(t)},undefined,rej)))}
+/* dots take their colours from the shoe itself */
+function recolor(tex){if(!pts)return;const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(tex.image,0,0,256,256);const d=g.getImageData(0,0,256,256).data,col=pts.geometry.attributes.color;for(let i=0;i<N;i++){const u=Math.min(255,Math.max(0,Math.floor((sampleUV[i*2]%1+1)%1*256))),v=Math.min(255,Math.max(0,Math.floor((sampleUV[i*2+1]%1+1)%1*256))),o=(v*256+u)*4;col.setXYZ(i,d[o]/255,d[o+1]/255,d[o+2]/255)}col.needsUpdate=true}
+function textTargets(){const c=document.createElement('canvas');c.width=900;c.height=300;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';g.textAlign='center';g.textBaseline='middle';g.font='900 190px Unbounded, "Arial Black", Impact, sans-serif';g.fillText('248g',450,158);const d=g.getImageData(0,0,900,300).data,list=[];for(let y=0;y<300;y+=2)for(let x=0;x<900;x+=2)if(d[(y*900+x)*4+3]>128)list.push(x,y);
+  let minX=900,maxX=0;for(let i=0;i<list.length;i+=2){minX=Math.min(minX,list[i]);maxX=Math.max(maxX,list[i])}const tw=Math.max(1,maxX-minX),wWorld=Math.min(visW*.82,6.2),k=wWorld/tw,a=pts.geometry.attributes.aText,cx=(minX+maxX)/2;
+  for(let i=0;i<N;i++){const j=Math.floor(Math.random()*list.length/2)*2;a.setXYZ(i,(list[j]-cx+Math.random()*2)*k,(158-list[j+1]+Math.random()*2)*k+visH*(small()?.08:.03),(Math.random()-.5)*.12)}a.needsUpdate=true}
+function buildDots(){const s=new MeshSurfaceSampler(mesh).build(),P=new Float32Array(N*3),R=new Float32Array(N*3),C=new Float32Array(N*3),T=new Float32Array(N*3);sampleUV=new Float32Array(N*2);const p=new THREE.Vector3(),n=new THREE.Vector3(),c=new THREE.Color(),uv=new THREE.Vector2();
+  for(let i=0;i<N;i++){s.sample(p,n,c,uv);P.set([p.x,p.y,p.z],i*3);sampleUV.set([uv.x,uv.y],i*2);R.set([Math.random(),Math.random(),Math.random()],i*3)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aText',new THREE.BufferAttribute(T,3));g.setAttribute('aRand',new THREE.BufferAttribute(R,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));
+  pU={uRig:{value:new THREE.Matrix4()},uM:{value:0},uIntro:{value:0},uSize:{value:2.6},uInk:{value:new THREE.Vector3(.07,.07,.07)}};
+  pts=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:pU,vertexColors:true,vertexShader:`attribute vec3 aText;attribute vec3 aRand;uniform mat4 uRig;uniform float uM,uIntro,uSize;uniform vec3 uInk;varying vec3 vC;
+   void main(){vec3 ps=(uRig*vec4(position,1.)).xyz;float m=clamp((uM-aRand.x*.3)/.7,0.,1.);m=m*m*(3.-2.*m);vec3 p=mix(ps,aText,m);float b=sin(3.14159*m);vec3 dir=aRand-.5;
+   p+=dir*b*2.4;p+=vec3(dir.x*16.,dir.y*10.,dir.z*8.)*uIntro*uIntro;vC=mix(color,uInk,smoothstep(.35,.95,m));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);gl_PointSize=uSize*(1.+b*.5+m*.25);}`,
+   fragmentShader:`varying vec3 vC;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(vC,1.);}`}));
+  pts.frustumCulled=false;pts.visible=false;scene.add(pts);textTargets()}
+
+/* load: count up, then the shoe assembles */
+const mgr=new THREE.LoadingManager(),loadN=document.getElementById('loadN');let prog=0,shown=0;
+mgr.onProgress=(u,a,b)=>{prog=Math.max(prog,a/Math.max(b,4))};mgr.setURLModifier(u=>u.replace('-2k.jpg','-'+TEX+'.jpg'));
+(function tick(){shown+=(prog*100-shown)*.12;loadN.textContent=Math.round(shown);if(!PV.ready||shown<99.4)requestAnimationFrame(tick);else loadN.textContent='100'})();
+let intro=0,introT0=0;
+new GLTFLoader(mgr).load('./model/shoe.gltf',g=>{const m=g.scene,box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());m.position.sub(c);const inner=new THREE.Group();inner.add(m);inner.scale.setScalar(2.4/sz.x);rig.add(inner);
+  m.traverse(o=>{if(o.isMesh){mesh=o;mat=o.material}});mat.map.anisotropy=4;if(mat.normalMap)mat.normalMap.anisotropy=4;mat.envMapIntensity=1.05;texCache.street=Promise.resolve(mat.map);
+  size(true);measure();target(scrollY);Object.assign(cur,tgt);buildDots();recolor(mat.map);
+  prog=1;PV.ready=true;clearTimeout(PV.loadTimer);
+  setTimeout(()=>{document.getElementById('load').classList.add('off');if(!reduce){intro=1;introT0=performance.now();mesh.visible=false;pts.visible=true}start()},reduce?50:450);
+  if(PV.theme!=='street')swap(PV.theme,true);
+  setTimeout(()=>{loadTex('beach');loadTex('midnight')},2500)},undefined,()=>PV.fail());
+
+/* colour change: one full spin, new upper halfway round */
+let spin=0,spinA=null;
+function swap(t,now){const ink=PV.TH[t].ink;loadTex(t).then(tex=>{const apply=()=>{mat.map=tex;mat.needsUpdate=true;recolor(tex);pU.uInk.value.set(ink[0],ink[1],ink[2])};if(now||reduce)apply();else{spinA={t0:performance.now(),from:spin,done:false,apply}}})}
+PV.subs.push(t=>{if(mat)swap(t)});
+
+/* pointer: tilt on desktop, drag to spin anywhere marked */
+let mx=0,my=0,pmx=0,pmy=0,drag=null,userSpin=0,vel=0;
+if(hover)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+document.querySelectorAll('[data-spin]').forEach(z=>{z.addEventListener('pointerdown',e=>{drag={x:e.clientX,id:e.pointerId};vel=0;z.setPointerCapture(e.pointerId)});
+ z.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x;drag.x=e.clientX;userSpin+=dx*.012;vel=dx*.012});
+ const up=()=>{drag=null};z.addEventListener('pointerup',up);z.addEventListener('pointercancel',up)});
+
+let running=false,last=0,acc=0,frames=0,drops=0,blank=false;
+function start(){if(running||document.hidden)return;running=true;last=performance.now();requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)running=false;else if(PV.ready)start()});
+addEventListener('resize',()=>{size();measure()});if('ResizeObserver' in window)new ResizeObserver(()=>measure()).observe(document.body);
+const light=document.getElementById('light');
+function frame(now){if(!running)return;requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;const y=scrollY,time=now/1000;
+  target(y);const kf=1-Math.exp(-dt*7);F.forEach(f=>cur[f]+=(tgt[f]-cur[f])*kf);
+  pmx+=(mx-pmx)*kf;pmy+=(my-pmy)*kf;if(!drag){userSpin+=vel;vel*=Math.pow(.02,dt)}
+  if(spinA){const t=Math.min(1,(now-spinA.t0)/950),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;spin=spinA.from+e*Math.PI*2;if(t>=.5&&!spinA.done){spinA.done=true;spinA.apply()}if(t>=1)spinA=null}
+  const idle=reduce?0:1,s=cur.s*fitK;
+  rig.visible=s>.02;
+  if(!rig.visible&&!(pts&&pts.visible&&pU.uM.value>.01)){if(!blank){renderer.clear();blank=true}return}blank=false;
+  rig.position.set(cur.x*visW,cur.y*visH+Math.sin(time*1.15)*.035*idle,0);rig.scale.setScalar(s);
+  rig.rotation.set(cur.rx+pmy*.22+Math.sin(time*.8)*.025*idle,cur.ry+spin+userSpin+pmx*.5+Math.sin(time*.55)*.07*idle,cur.rz);
+  shadow.position.set(rig.position.x,cur.y*visH-.74*s,-.6);shadow.scale.set(3.3*s,.62*s,1);shadow.material.opacity=cur.sh*.62;
+  /* burst into dots that spell the weight, then back */
+  const A=anchors.find(a=>a.k==='light');let m=0;if(A){const p=(y+innerHeight/2-A.top)/A.h;m=sm(.2,.42,p)-sm(.6,.82,p)}
+  if(intro>0){const t=Math.min(1,(now-introT0)/1500);intro=1-(1-Math.pow(1-t,3));if(t>=1)intro=0}
+  const dots=m>.004||intro>0;if(pts){pts.visible=dots;if(mesh)mesh.visible=!(m>.05||intro>0);if(dots){rig.updateMatrixWorld(true);pU.uRig.value.copy(mesh.matrixWorld);pU.uM.value=m;pU.uIntro.value=intro;pU.uSize.value=(small()?2.3:2.7)*dpr*Math.max(.8,s/1.1)}}
+  if(m>.05)shadow.material.opacity=0;
+  renderer.render(scene,cam);
+  /* ease the resolution down once if this device can't hold a smooth frame rate */
+  if(!intro&&dpr>1){acc+=dt;frames++;if(frames>=50){if(acc/frames>.0215&&drops<3){dpr=Math.max(1,dpr-.4);drops++;size(true)}acc=0;frames=0}}
+}
+window.__pv={cur,tgt,K,get dpr(){return dpr},render:()=>renderer.render(scene,cam)};
+</script>
+</body>
+</html>
