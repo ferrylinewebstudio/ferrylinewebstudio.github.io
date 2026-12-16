@@ -388,6 +388,26 @@ form.rf input,form.rf select,form.rf textarea{scroll-margin-top:120px}
 @keyframes wakeV{to{background-position:0 -26px}}
 @media(max-width:860px){.wake{left:3px;top:12px;width:18px;height:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2226%22%20viewBox%3D%220%200%2018%2026%22%20fill%3D%22none%22%20stroke%3D%22%23FFB547%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%201c-3%203-3%206%200%209%22%20opacity%3D%22.9%22/%3E%3Cpath%20d%3D%22M13%2013c-3%203-3%206%200%209%22%20opacity%3D%22.6%22/%3E%3C/svg%3E") repeat-y;-webkit-mask:linear-gradient(180deg,transparent,#000 35%);mask:linear-gradient(180deg,transparent,#000 35%);animation-name:wakeV}}
 @media (prefers-reduced-motion:reduce){.wake{animation:none}}
+
+/* mood: slow drifting harbor glows behind the page */
+.glows{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.glows i{position:absolute;border-radius:50%;filter:blur(90px);animation:roam ease-in-out infinite alternate}
+.glows .g1{width:46vmax;height:46vmax;left:-12vmax;top:10vh;background:rgba(255,181,71,.16);animation-duration:38s}
+.glows .g2{width:52vmax;height:52vmax;right:-16vmax;top:30vh;background:rgba(59,91,217,.22);animation-duration:46s;animation-delay:-12s}
+.glows .g3{width:36vmax;height:36vmax;left:30vw;bottom:-14vmax;background:rgba(255,106,26,.13);animation-duration:52s;animation-delay:-20s}
+.glows .g4{width:30vmax;height:30vmax;left:55vw;top:-10vmax;background:rgba(120,90,200,.15);animation-duration:44s;animation-delay:-6s}
+@keyframes roam{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.9)}}
+/* film: fine grain over everything, warm light leaks drifting in at the edges */
+.film{position:fixed;inset:-50%;z-index:60;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%20.9%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:overlay;animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(3%,2%)}}
+.leak{position:fixed;z-index:59;pointer-events:none;mix-blend-mode:screen;filter:blur(40px);opacity:0;animation:leak ease-in-out infinite}
+.leak.l{left:-14vw;top:-10vh;width:34vw;height:70vh;background:radial-gradient(closest-side,rgba(255,140,60,.55),rgba(255,90,60,.2) 55%,transparent);animation-duration:17s}
+.leak.r{right:-16vw;bottom:-12vh;width:38vw;height:70vh;background:radial-gradient(closest-side,rgba(255,190,110,.5),rgba(255,120,80,.18) 55%,transparent);animation-duration:23s;animation-delay:-9s}
+@keyframes leak{0%,100%{opacity:0}40%{opacity:.55}60%{opacity:.35}}
+main,footer{position:relative;z-index:1}
+.work,.route{background:none}
+@media(max-width:700px){.glows i{filter:blur(60px)}.leak{width:60vw}}
+@media (prefers-reduced-motion:reduce){.glows i,.film,.leak{animation:none}.leak{opacity:.25}}
 /* route boat */
 .boat{position:absolute;z-index:2;top:-8px;left:0;width:46px;height:32px;transition:left .15s linear,top .15s linear;filter:drop-shadow(0 0 10px rgba(255,181,71,.6))}
 .stop.lit::before{background:var(--amber);box-shadow:0 0 22px 6px rgba(255,181,71,.55)}
@@ -432,7 +452,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--mist);margin-top:12px;max-width:64ch}
 
 /* cta */
-.cta{padding:150px 0 160px;overflow:hidden;text-align:center;background:linear-gradient(180deg,transparent 75%,var(--night)),radial-gradient(60% 60% at 50% 80%,rgba(255,106,26,.24),transparent 70%),radial-gradient(90% 70% at 50% 90%,#1d2f63,var(--night) 70%)}
+.cta{padding:150px 0 160px;overflow:hidden;text-align:center;background:radial-gradient(60% 60% at 50% 85%,rgba(255,106,26,.2),transparent 70%),radial-gradient(80% 60% at 50% 100%,rgba(36,55,111,.5),transparent 70%)}
 .cta h2{font-size:clamp(2.8rem,7.5vw,6.6rem);max-width:14ch;margin:0 auto 24px}
 .cta p{color:var(--mist);max-width:50ch;margin:0 auto 36px;font-size:1.15rem}
 .cta .mail{display:block;margin-top:22px;color:var(--dim)}
@@ -462,6 +482,8 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
   </div>
 </header>
 
+<div class="glows" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
+<div class="film" aria-hidden="true"></div><div class="leak l" aria-hidden="true"></div><div class="leak r" aria-hidden="true"></div>
 <main id="top">
   <section class="hero sunset" aria-label="Introduction">
     <div class="sky-sunset" aria-hidden="true"></div>
