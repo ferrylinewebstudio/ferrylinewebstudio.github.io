@@ -956,16 +956,25 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
   function prog(vs,fs){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p}
   var COMMON='uniform vec3 fogC;uniform vec3 eye;float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float fogf(vec3 p){return smoothstep(40.,300.,distance(eye,p));}';
-  var WAVE='float h(vec2 q,float t){return .30*sin(q.x*.21+t*.7)+.22*sin(q.y*.29-t*.9)+.11*sin((q.x+q.y)*.55+t*1.4)+.06*sin((q.x-q.y)*1.25-t*2.)+.03*sin(q.x*2.7+q.y*1.9+t*2.8);}';
+  /* realistic water: layered directional swell + fine ripples, Fresnel reflection, sun glitter */
+  var WAVES=[[20,38,.30],[-15,23,.20],[47,14,.11],[-38,9.5,.065]],DET=[[68,6.2,.04],[5,4.3,.028],[-62,3.1,.02],[31,2.2,.014],[-12,1.45,.009],[82,1.0,.006],[-45,.7,.004]];
+  function wglsl(list,name,withY){var s='';list.forEach(function(w){var a=w[0]*Math.PI/180,k=2*Math.PI/w[1],om=Math.sqrt(9.8*k)*.55;
+    var dx=(Math.cos(a)*k).toFixed(4),dz=(Math.sin(a)*k).toFixed(4),A=w[2].toFixed(4),o=om.toFixed(4);
+    s+='ph=q.x*'+dx+'+q.y*'+dz+'-t*'+o+';'+(withY?'y+='+A+'*sin(ph);':'')+'gx+='+A+'*'+dx+'*cos(ph);gz+='+A+'*'+dz+'*cos(ph);'});return s}
+  var WAVE='float h(vec2 q,float t){float ph,y=0.,gx=0.,gz=0.;'+wglsl(WAVES,'',true)+'return y;}'+
+    'vec3 wn(vec2 q,float t,float det){float ph,y=0.,gx=0.,gz=0.;'+wglsl(WAVES,'',false)+'float bx=gx,bz=gz;gx=0.;gz=0.;'+wglsl(DET,'',false)+'gx=bx+gx*det;gz=bz+gz*det;return normalize(vec3(-gx,1.,-gz));}';
   var water=prog(
     'precision highp float;attribute vec2 a;uniform mat4 vp;uniform float t;uniform vec2 off;varying vec3 wp;varying vec3 n;'+WAVE+
-    'void main(){vec2 q=a+off;float y=h(q,t);float e=.12;n=normalize(vec3(h(q-vec2(e,0.),t)-h(q+vec2(e,0.),t),2.*e,h(q-vec2(0.,e),t)-h(q+vec2(0.,e),t)));wp=vec3(q.x,y,q.y);gl_Position=vp*vec4(wp,1.);}',
+    'void main(){vec2 q=a+off;float y=h(q,t);n=vec3(0.,1.,0.);wp=vec3(q.x,y,q.y);gl_Position=vp*vec4(wp,1.);}',
     'precision highp float;varying vec3 wp;varying vec3 n;uniform vec3 moon;uniform vec3 fpos;uniform float t;uniform float mm;'+COMMON+WAVE+
-    'void main(){vec2 q=wp.xz;float e=.1;vec3 N=normalize(vec3(h(q-vec2(e,0.),t)-h(q+vec2(e,0.),t),2.*e,h(q-vec2(0.,e),t)-h(q+vec2(0.,e),t)));vec3 V=normalize(eye-wp);vec3 R=reflect(-V,N);float fr=pow(1.-max(dot(N,V),0.),3.);'+
-    'vec3 deep=mix(vec3(.012,.025,.075),vec3(.09,.04,.09),mm);vec3 sky=mix(mix(vec3(.13,.2,.42),vec3(.03,.06,.16),smoothstep(0.,.35,R.y)),mix(vec3(1.,.55,.34),vec3(.32,.16,.36),smoothstep(0.,.35,R.y)),mm);vec3 c=mix(deep,sky,.15+fr*.85);'+
-    'float m=max(dot(R,moon),0.);c+=mix(vec3(.95,.95,1.),vec3(1.,.72,.4),mm)*(pow(m,900.)*2.2+pow(m,90.)*(.18+.5*mm)+pow(m,12.)*.25*mm);'+
-    'float az=atan(R.x,-R.z);float band=smoothstep(-.005,.012,R.y)*(1.-smoothstep(.02,.07,R.y));float cell=floor(az*160.);float lit=step(.55,hash(vec2(cell,3.)));float shim=.5+.5*sin(wp.z*2.3+t*3.+cell);float cityMask=smoothstep(-.35,-.25,az)*(1.-smoothstep(.85,.95,az));c+=vec3(1.,.7,.32)*lit*band*shim*cityMask*1.4*(1.-.75*mm);'+
-    'float dx=wp.x-fpos.x;float behind=wp.z-fpos.z;float streak=exp(-dx*dx/26.)*smoothstep(-1.,2.,behind)*exp(-max(behind,0.)/22.);float rip=.35+.65*smoothstep(.2,1.,sin(wp.z*4.+N.x*30.+t*2.));c+=vec3(1.,.62,.25)*streak*rip*.9;'+
+    'void main(){vec3 V=normalize(eye-wp);float dist=distance(eye,wp);float det=1.-smoothstep(25.,140.,dist);vec3 N=wn(wp.xz,t,det);N=normalize(mix(N,vec3(0.,1.,0.),smoothstep(120.,300.,dist)*.7));'+
+    'if(dot(N,V)<.02)N=normalize(N+V*(.02-dot(N,V)));vec3 R=reflect(-V,N);R.y=abs(R.y);float fr=.02+.98*pow(1.-max(dot(N,V),0.),5.);'+
+    'vec3 skyN=mix(vec3(.16,.23,.46),vec3(.03,.06,.16),smoothstep(0.,.4,R.y));vec3 skyS=mix(mix(vec3(1.,.62,.40),vec3(.86,.42,.42),smoothstep(0.,.12,R.y)),vec3(.30,.16,.38),smoothstep(.1,.45,R.y));vec3 sky=mix(skyN,skyS,mm);'+
+    'vec3 deep=mix(vec3(.01,.03,.07),vec3(.07,.035,.08),mm);float crest=clamp(h(wp.xz,t)*1.6+.3,0.,1.);vec3 body=deep+mix(vec3(.02,.06,.09),vec3(.16,.07,.08),mm)*crest*max(dot(normalize(vec3(moon.x,.2,moon.z)),-V)*.5+.5,0.);'+
+    'vec3 c=mix(body,sky,fr);'+
+    'float m=max(dot(R,moon),0.);vec3 sc=mix(vec3(.95,.95,1.),vec3(1.,.72,.42),mm);c+=sc*(pow(m,1400.)*4.*det+pow(m,220.)*(.5+.6*mm)+pow(m,24.)*.22*mm);'+
+    'float az=atan(R.x,-R.z);float band=smoothstep(-.005,.012,R.y)*(1.-smoothstep(.03,.09,R.y));float cell=floor(az*220.);float lit=step(.5,hash(vec2(cell,3.)));float shim=.5+.5*sin(wp.z*2.3+t*3.+cell);float cityMask=smoothstep(-.35,-.25,az)*(1.-smoothstep(.85,.95,az));c+=vec3(1.,.7,.32)*lit*band*shim*cityMask*1.3*(1.-.75*mm);'+
+    'float dx=wp.x-fpos.x;float behind=wp.z-fpos.z;float streak=exp(-dx*dx/26.)*smoothstep(-1.,2.,behind)*exp(-max(behind,0.)/22.);float rip=.45+.55*pow(max(dot(R,normalize(vec3(fpos.x-wp.x,6.,fpos.z-wp.z))),0.),3.);c+=vec3(1.,.62,.25)*streak*rip*.7;'+
     'float f=fogf(wp);c=mix(c,fogC,f);gl_FragColor=vec4(c,1.);}'
   );
   var solid=prog(
@@ -974,7 +983,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
     'void main(){vec3 N=normalize(n);float d=max(dot(N,normalize(moon+vec3(0.,.6,0.))),0.);vec3 base=c.rgb*(.16+.22*mm+.10*(.5+.5*N.y)+(.38+.35*mm)*d)*mix(vec3(1.),vec3(1.2,.92,.85),mm);vec3 em=vec3(0.);'+
     'if(c.a>.5&&c.a<1.5){vec2 g=vec2((lp.x+lp.z)*1.15,lp.y*1.7);vec2 f=fract(g);float win=step(.3,f.x)*step(f.x,.75)*step(.3,f.y)*step(f.y,.75);float on=step(.58,hash(floor(g)+floor(lp.z)));em=mix(vec3(1.,.72,.38),vec3(.75,.85,1.),step(.85,hash(floor(g)*1.7)))*win*on*.95*(abs(N.y)<.5?1.:0.);}'+
     'if(c.a>2.5&&c.a<3.5){em=c.rgb*1.6;base=vec3(0.);}if(c.a>3.5){em=c.rgb*.32;}'+
-    'float fo=fogf(wp);vec3 col=mix(base,fogC,fo)+em*(1.-fo*.55)*(1.-.55*mm);gl_FragColor=vec4(col,1.);}'
+    'float fo=smoothstep(60.,460.,distance(eye,wp))*.85;vec3 col=mix(base,fogC,fo)+em*(1.-fo*.5)*(1.-.55*mm);gl_FragColor=vec4(col,1.);}'
   );
   /* detailed ferry: same colors as before (orange hull, navy decks, pale wheelhouses) */
   var fprog=prog(
@@ -1018,14 +1027,38 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   Mesh.prototype.upload=function(){this.b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.d),gl.STATIC_DRAW);this.n=this.d.length/10;this.d=null;return this};
 
   var K='#0A1029';
+  /* Manhattan skyline: Lower Manhattan up front, Midtown behind, Brooklyn and Jersey City low on the sides */
+  Mesh.prototype.frus=function(cx,cy,cz,sx,sy,sz,top,color,em){var c=hex(color),x=sx/2,y=sy/2,z=sz/2,tx=x*top,tz=z*top,d=this.d,e=em||0;
+    var P=[[-x,-y,-z],[x,-y,-z],[tx,y,-tz],[-tx,y,-tz],[-x,-y,z],[x,-y,z],[tx,y,tz],[-tx,y,tz]];
+    var sl=(1-top)*x/sy;var F=[[0,1,2,3,0,sl,-1],[5,4,7,6,0,sl,1],[4,0,3,7,-1,sl,0],[1,5,6,2,1,sl,0],[3,2,6,7,0,1,0]];
+    F.forEach(function(f){[f[0],f[1],f[2],f[0],f[2],f[3]].forEach(function(v){var a=P[v];d.push(a[0]+cx,a[1]+cy,a[2]+cz,f[4],f[5],f[6],c[0],c[1],c[2],e)})});return this};
   var city=new Mesh(),seed=11;
   function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  for(var b=-150;b<170;b+=3+rnd()*3.2){
-    var left=b<-20,hgt=left?2+rnd()*6:4+rnd()*rnd()*30;
-    if(Math.abs(b-36)<10)hgt+=10+rnd()*10;
-    city.box(b,hgt/2-1,-150-rnd()*14,2.6+rnd()*3.2,hgt,4+rnd()*3,rnd()>.5?'#1A2650':'#202D5C',1);
-  }
-  city.box(36,24,-148,4.6,50,4.6,'#1E2A58',1).box(36,50.5,-148,3,3,3,'#1E2A58',1).box(36,56,-148,.25,9,.25,'#2a3768').box(36,60.6,-148,.5,.5,.5,'#FF3B30',3);
+  var CA=['#1A2650','#202D5C','#1C2A55','#243263','#18234A'];
+  function col(){return CA[Math.floor(rnd()*CA.length)]}
+  function tower(x,z,w,d,h,opt){opt=opt||0;var c=col(),y0=-1;
+    if(opt===1){city.box(x,y0+h*.35,z,w,h*.7,d,c,1).box(x,y0+h*.7+h*.12,z,w*.78,h*.24,d*.78,c,1).box(x,y0+h*.94+h*.04,z,w*.55,h*.08,d*.55,c,1);return}
+    if(opt===2){city.box(x,y0+h*.4,z,w,h*.8,d,c,1).frus(x,y0+h*.9,z,w,h*.2,d,.35,c,1);return}
+    city.box(x,y0+h/2,z,w,h,d,c,1);if(h>14&&rnd()>.6)city.box(x,y0+h+.6,z,w*.5,1.2,d*.5,'#141E40',0)}
+  /* Jersey City (left) and Brooklyn (right), lower and farther */
+  for(var b=-190;b<-40;b+=2.2+rnd()*2.5){tower(b,-152-rnd()*10,2+rnd()*2.5,3+rnd()*2,3+rnd()*rnd()*16,rnd()>.8?2:0)}
+  [[-120,26],[-108,22],[-96,30],[-84,18]].forEach(function(p){tower(p[0],-158,4,4,p[1],2)});
+  for(b=85;b<220;b+=2.2+rnd()*2.4){tower(b,-140-rnd()*14,2+rnd()*2.6,3+rnd()*2,2+rnd()*rnd()*12,rnd()>.85?2:0)}
+  /* Midtown, behind */
+  for(var r=0;r<3;r++)for(b=-60;b<95;b+=1.8+rnd()*2){var mh=8+rnd()*22*(1-Math.abs(b-15)/90);tower(b,-196-r*8-rnd()*5,2+rnd()*2.4,3+rnd()*2,mh,rnd()>.75?(rnd()>.5?1:2):0)}
+  /* Empire State, Chrysler, 432 Park, Central Park Tower, One Vanderbilt, Hudson Yards */
+  city.box(-6,10,-206,6,22,5,'#222F60',1).box(-6,24.5,-206,4.6,7,3.8,'#222F60',1).box(-6,30.5,-206,3.2,5,2.8,'#222F60',1).box(-6,34.5,-206,1.8,3,1.8,'#2a3768',1).box(-6,38.5,-206,.7,5,.7,'#2a3768',0).box(-6,41.3,-206,.35,.35,.35,'#FF3B30',3);
+  city.box(10,12,-210,3.4,26,3.4,'#27346A',1).frus(10,27,-210,3.4,4,3.4,.7,'#9AA6D0',4).frus(10,31,-210,2.4,4,2.4,.55,'#9AA6D0',4).frus(10,35,-210,1.3,4,1.3,.3,'#9AA6D0',4).box(10,39,-210,.2,5,.2,'#9AA6D0',0);
+  city.box(22,23,-214,2.3,50,2.3,'#1E2A58',1);
+  city.box(30,24,-218,3,52,3,'#202C5A',1).box(30,50.8,-218,.2,2,.2,'#FF3B30',3);
+  city.box(3,15,-202,3.6,32,3.6,'#202D5C',1).frus(3,35,-202,3.6,8,3.6,.35,'#202D5C',1).box(3,40,-202,.18,3,.18,'#2a3768',0);
+  [[-34,34],[-40,30],[-29,27],[-45,22]].forEach(function(p){city.frus(p[0],p[1]/2-1,-200,4,p[1],4,.82,'#1E2A58',1)});
+  /* Lower Manhattan, in front */
+  for(r=0;r<2;r++)for(b=-26;b<84;b+=1.6+rnd()*1.8){var lh=6+rnd()*rnd()*24*(1-Math.abs(b-34)/80);tower(b,-145-r*6-rnd()*4,2+rnd()*2.6,3+rnd()*2,lh,rnd()>.7?(rnd()>.5?1:2):0)}
+  [[14,26,2],[20,30,1],[50,32,2],[58,28,0],[64,24,1],[72,20,0],[6,22,0],[44,36,1]].forEach(function(p){tower(p[0],-150,3.6,3.6,p[1],p[2])});
+  /* One World Trade Center, 3 WTC, 4 WTC */
+  city.box(36,3,-148,5.4,8,5.4,'#1E2A58',1).frus(36,30,-148,5.4,46,5.4,.42,'#2A3A72',1).box(36,54,-148,2.6,2,2.6,'#2A3A72',1).box(36,60,-148,.22,10,.22,'#B8C2E8',0).box(36,65.2,-148,.45,.45,.45,'#FF3B30',3);
+  city.box(46,17,-151,4,36,4,'#202D5C',1).box(46,36,-151,2.6,2,2.6,'#202D5C',1);city.box(27,13,-152,3.6,28,4.4,'#1C2A55',1);
   city.upload();
   var buoys=[];
   [[-16,8,'#FF3B30'],[13,12,'#40FF7A'],[30,-20,'#FF3B30'],[-34,-26,'#FFB547'],[-22,-60,'#40FF7A'],[24,-75,'#FF3B30'],[-8,-105,'#FFB547']].forEach(function(p){buoys.push({x:p[0],z:p[1],m:new Mesh().box(0,.4,0,.8,1.4,.8,'#1A2650').box(0,1.35,0,.35,.35,.35,p[2],3).upload()})});
@@ -1089,7 +1122,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   function model(tx,ty,tz,roll,pitch,sc){var cr=Math.cos(roll),sr=Math.sin(roll),cp=Math.cos(pitch),sp=Math.sin(pitch);
     var m=mul([cr,sr,0,0,-sr,cr,0,0,0,0,1,0,0,0,0,1],[1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,0,0,1]);sc=sc||1;for(var i=0;i<12;i++)if(i%4<3)m[i]*=sc;m[12]=tx;m[13]=ty;m[14]=tz;return m}
   function xf(M,v){return[M[0]*v[0]+M[4]*v[1]+M[8]*v[2]+M[12],M[1]*v[0]+M[5]*v[1]+M[9]*v[2]+M[13],M[2]*v[0]+M[6]*v[1]+M[10]*v[2]+M[14],M[3]*v[0]+M[7]*v[1]+M[11]*v[2]+M[15]]}
-  function H(x,z,t){return .30*Math.sin(x*.21+t*.7)+.22*Math.sin(z*.29-t*.9)+.11*Math.sin((x+z)*.55+t*1.4)+.06*Math.sin((x-z)*1.25-t*2)+.03*Math.sin(x*2.7+z*1.9+t*2.8)}
+  function H(x,z,t){var y=0;for(var i=0;i<WAVES.length;i++){var w=WAVES[i],an=w[0]*Math.PI/180,k=2*Math.PI/w[1],om=Math.sqrt(9.8*k)*.55;y+=w[2]*Math.sin(x*Math.cos(an)*k+z*Math.sin(an)*k-t*om)}return y}
 
   function U(p,names){var o={};names.forEach(function(n){o[n]=gl.getUniformLocation(p,n)});return o}
   var wu=U(water,['vp','t','moon','fogC','eye','fpos','mm','off']),wa=gl.getAttribLocation(water,'a');
