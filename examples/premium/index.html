@@ -72,7 +72,7 @@ header{position:sticky;top:0;z-index:25;background:rgba(11,22,23,.92);border-bot
 .steps span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--mute);padding:8px 12px;border:1px solid var(--line);border-radius:999px;transition:all .3s;background:rgba(11,22,23,.6)}
 .steps span.on{color:#fff;border-color:var(--acc);background:rgba(255,91,58,.16)}
 .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-@media(max-width:860px){.hero-pin{align-items:flex-end;padding-bottom:12vh}.hero h1{font-size:clamp(2.5rem,11.5vw,4.2rem)}.hero p{margin:16px 0 22px;font-size:1.02rem}.giant{top:26%;font-size:34vw}.steps{right:16px;left:auto;bottom:3vh;gap:6px}.steps span{padding:7px 10px}.scrollcue{display:none}.meta{display:none}}
+@media(max-width:860px){.hero-pin{align-items:flex-end;padding-bottom:calc(9vh + 64px)}.hero h1{font-size:clamp(2.5rem,11.5vw,4.2rem)}.hero p{margin:16px 0 22px;font-size:1.02rem}.giant{top:26%;font-size:34vw}.steps{right:16px;left:auto;bottom:3vh;gap:6px}.steps span{padding:7px 10px}.scrollcue{display:none}.meta{display:none}}
 
 section.s{padding:120px 0;position:relative;overflow-x:clip}
 .half{max-width:560px}
@@ -595,7 +595,7 @@ function frame(now){raf=0;const t=still?3:now/1000,dt=still?1:Math.min(.05,(now-
   fill+=(target-fill)*(still?1:Math.min(1,dt*(inHero?6:1.6)));slosh=Math.max(.25,slosh-dt*.6);mx+=(tmx-mx)*.05;
   spin=still?.6:spin+dt*.22;const heroSpin=inHero?hp*Math.PI*1.2:0;
   const asp=W/H,sx=mob?0:cur.x,dist=mob?13.5:12;
-  const eye=[0,3.6,dist],VP=mul(persp(.5,asp,.5,100,-sx,mob&&inHero?-.2:mob?-.3:-.1),look(eye,[0,1.05,0]));
+  const eye=[0,3.6,dist],VP=mul(persp(.5,asp,.5,100,-sx,mob&&inHero?-.3:mob?-.3:-.1),look(eye,[0,1.05,0]));
   const sc=cur.s*(mob?(inHero?.62:.78):1),bob=still?0:Math.sin(t*.9)*.06;
   const M=mul(T(0,bob,0),mul(RZ(cur.tilt),mul(RY(spin+heroSpin+mx*.5),Sc(sc,sc,sc))));
   const op=mob&&!inHero?Math.min(cur.a,.3):cur.a;cv.style.opacity=op.toFixed(3);
