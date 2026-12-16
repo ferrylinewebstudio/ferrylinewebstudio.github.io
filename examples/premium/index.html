@@ -303,11 +303,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="s" id="room"><div class="wrap">
   <div class="half reveal"><div class="kick">The room</div><h2>One long bar. <em>A window on the harbor.</em></h2><p class="lead">Brass, low lamps and records on Thursdays. Grab a stool, or ask for the window table.</p></div>
   <div class="stack" id="stack">
-    <figure class="f1" data-d="0.10"><img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=1100&q=70&auto=format&fit=crop" alt="A long bar lit by hanging bulbs" loading="lazy"><figcaption>The long bar</figcaption></figure>
-    <figure class="f2" data-d="0.22"><img src="https://images.unsplash.com/photo-1777791375006-2384a0d27c23?w=800&q=70&auto=format&fit=crop" alt="A bartender making a cocktail" loading="lazy"><figcaption>Stirred to order</figcaption></figure>
-    <figure class="f3" data-d="0.16"><img src="https://images.unsplash.com/photo-1739799120521-c5f44a9335a3?w=800&q=70&auto=format&fit=crop" alt="Bar stools and bottle shelves in low light" loading="lazy"><figcaption>Back bar</figcaption></figure>
-    <figure class="f4" data-d="0.30"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=70&auto=format&fit=crop" alt="A drink being strained over a large ice cube" loading="lazy"><figcaption>One big cube</figcaption></figure>
-    <figure class="f5" data-d="0.26"><img src="https://images.unsplash.com/photo-1761019362913-9cf17b5a0101?w=600&q=70&auto=format&fit=crop" alt="A band playing in a dim room" loading="lazy"><figcaption>Thursday music</figcaption></figure>
+    <figure class="f1" data-d="0.10"><img decoding="async" src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=1100&q=70&auto=format&fit=crop" alt="A long bar lit by hanging bulbs" loading="lazy"><figcaption>The long bar</figcaption></figure>
+    <figure class="f2" data-d="0.22"><img decoding="async" src="https://images.unsplash.com/photo-1777791375006-2384a0d27c23?w=800&q=70&auto=format&fit=crop" alt="A bartender making a cocktail" loading="lazy"><figcaption>Stirred to order</figcaption></figure>
+    <figure class="f3" data-d="0.16"><img decoding="async" src="https://images.unsplash.com/photo-1739799120521-c5f44a9335a3?w=800&q=70&auto=format&fit=crop" alt="Bar stools and bottle shelves in low light" loading="lazy"><figcaption>Back bar</figcaption></figure>
+    <figure class="f4" data-d="0.30"><img decoding="async" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=800&q=70&auto=format&fit=crop" alt="A drink being strained over a large ice cube" loading="lazy"><figcaption>One big cube</figcaption></figure>
+    <figure class="f5" data-d="0.26"><img decoding="async" src="https://images.unsplash.com/photo-1761019362913-9cf17b5a0101?w=600&q=70&auto=format&fit=crop" alt="A band playing in a dim room" loading="lazy"><figcaption>Thursday music</figcaption></figure>
     <div class="glassy" data-d="0.36"><b>2 min</b><span>walk from the St. George ferry, which runs all night.</span></div>
   </div>
   <p style="margin-top:20px;color:var(--mute);font-size:.82rem">Photos and video are free stock from Unsplash and Mixkit. A real site uses the bar's own photos and footage.</p>
@@ -362,7 +362,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="items" id="items"></div>
 </div></section>
 
-<section class="visit" id="visit"><img src="https://images.unsplash.com/photo-1770461846593-7d31ce0e2719?w=1800&q=70&auto=format&fit=crop" alt="The orange Staten Island ferry passing the Statue of Liberty and the skyline" loading="lazy">
+<section class="visit" id="visit"><img decoding="async" src="https://images.unsplash.com/photo-1770461846593-7d31ce0e2719?w=1800&q=70&auto=format&fit=crop" alt="The orange Staten Island ferry passing the Statue of Liberty and the skyline" loading="lazy">
   <div class="wrap" style="width:100%"><div class="vcard">
     <div class="kick">Visit</div><h2 style="font-size:clamp(2.2rem,4vw,3.2rem)">Find the <em>heron.</em></h2>
     <p style="color:var(--mute)">Look for the brass bird above the door, up the hill from the St. George ferry terminal. 1 Example Pl, Staten Island, NY (example address).</p>
@@ -501,7 +501,7 @@ const gc=$('#gcard');if(!reduce&&matchMedia('(hover:hover)').matches){gc.addEven
 
 /* shop + cart */
 const SHOP=[{id:'gl',n:'Heron tumblers, set of 2',p:38,d:'The heavy-bottom glasses we pour into.',img:'1514362545857-3bc16c4c7d1b'},{id:'kit',n:'Old Fashioned kit',p:55,d:'Bitters, demerara syrup, orange peel and a recipe card.',img:'1761361371739-546f12a9cee4'},{id:'ice',n:'Big cube ice tray',p:18,d:'Makes the slow-melting cubes from the bar.',img:'1767541865141-e4abf72e9dbc'}];
-$('#items').innerHTML=SHOP.map(p=>`<div class="item reveal"><img src="https://images.unsplash.com/photo-${p.img}?w=700&q=70&auto=format&fit=crop" alt="${esc(p.n)}" loading="lazy"><div class="in"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="buy"><b>$${p.p}</b><button data-id="${p.id}">Add to cart</button></div></div></div>`).join('');
+$('#items').innerHTML=SHOP.map(p=>`<div class="item reveal"><img decoding="async" src="https://images.unsplash.com/photo-${p.img}?w=700&q=70&auto=format&fit=crop" alt="${esc(p.n)}" loading="lazy"><div class="in"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="buy"><b>$${p.p}</b><button data-id="${p.id}">Add to cart</button></div></div></div>`).join('');
 const cart=[];let promo=0;
 function add(item){const ex=cart.find(c=>c.key===item.key);if(ex)ex.q++;else cart.push({...item,q:1});render();toast('Added to cart')}
 function render(){const n=cart.reduce((a,c)=>a+c.q,0),sub=cart.reduce((a,c)=>a+c.q*c.p,0),disc=Math.round(sub*promo*100)/100,tax=Math.round((sub-disc)*.08875*100)/100;
