@@ -19,6 +19,14 @@
 <meta name="twitter:title" content="Ferryline Web Studio">
 <meta name="twitter:description" content="We build your new website first. You decide after. Websites from $499.99.">
 <meta name="twitter:image" content="https://ferrylinewebstudio.com/og.jpg">
+<script>
+/* Lowers 3D resolution only when that actually makes frames faster. If a step down doesn't help
+   (the phone is capping frame rate, e.g. Low Power Mode), it puts the sharpness back and stops. */
+window.mkAdapt=function(){var prev=null,locked=false,o={get locked(){return locked},step:function(avg,cap,min){if(locked)return cap;
+  if(prev){if(avg>prev.avg*.88){locked=true;var c=prev.cap;prev=null;return c}prev=null}
+  if(avg>20.5&&cap>min){prev={avg:avg,cap:cap};return Math.max(min,Math.min(cap,devicePixelRatio||1)*.85)}
+  if(avg<=20.5)locked=true;return cap}};return o};
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ferryline Web Studio","url":"https://ferrylinewebstudio.com/","email":"ferrylinewebstudio@gmail.com","image":"https://ferrylinewebstudio.com/og.jpg","logo":"https://ferrylinewebstudio.com/icon-512.png","description":"Small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after.","address":{"@type":"PostalAddress","streetAddress":"19 Keating Pl","addressLocality":"Staten Island","addressRegion":"NY","postalCode":"10314","addressCountry":"US"},"areaServed":"US","priceRange":"$499.99 - $1,999.99+"}</script>
 
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
@@ -595,6 +603,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
 .btn-ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.08)}
 .mode{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(7,13,36,.72)!important}
 form.lf{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(9,16,42,.94)}
+@media (max-width:600px){.hero{height:auto;min-height:max(660px,100svh);display:flex;flex-direction:column}.hero .copy{padding-top:120px}.hero h1{font-size:clamp(2.3rem,10.2vw,2.7rem)}.facts{position:relative;bottom:auto;margin-top:auto;padding:30px 0 34px}.facts ul{gap:8px 22px;font-size:.9rem}}
 .gauge .spin{transform-origin:46px 46px;animation:gspin 1s linear infinite}@keyframes gspin{to{transform:rotate(360deg)}}
 
 .ex-link{display:block;margin-top:12px;font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.9}
@@ -1177,7 +1186,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   var px=0,py=0,tx=0,ty=0,W0=1,H0=1,sy=0;
   addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-  var minD=innerWidth<820?.72:.85;
+  var minD=innerWidth<820?.72:.85,adapt=mkAdapt();
   function size(){var dpr=Math.min(devicePixelRatio||1,dprCap);W0=cv.clientWidth||1;H0=cv.clientHeight||1;var w=Math.round(W0*dpr),h=Math.round(H0*dpr);if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h}
   addEventListener('resize',size);size();
 
@@ -1216,7 +1225,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
     var mp=[eye[0]+moonD[0]*400,eye[1]+moonD[1]*400,eye[2]+moonD[2]*400],cl=[0,0,0,0];
     for(var r=0;r<4;r++)cl[r]=vp[r]*mp[0]+vp[4+r]*mp[1]+vp[8+r]*mp[2]+vp[12+r];
     if(cl[3]>0){moonEl.style.left=((cl[0]/cl[3]*.5+.5)*100)+'%';moonEl.style.top=((1-(cl[1]/cl[3]*.5+.5))*100)+'%'}
-    if(!hr&&visible){if(ftL&&now-ftL<200){ftS+=now-ftL;ftN++}ftL=now;if(ftN>=40){var avg=ftS/ftN;ftS=ftN=0;if(avg>20.5&&dprCap>minD){dprCap=Math.max(minD,Math.min(dprCap,devicePixelRatio||1)*.85);size()}else if(avg>40){hr=true;window.__lowGfx=1}}raf=requestAnimationFrame(frame)}else ftL=0;
+    if(!hr&&visible){if(ftL&&now-ftL<200){ftS+=now-ftL;ftN++}ftL=now;if(ftN>=40){var avg=ftS/ftN;ftS=ftN=0;var nc=adapt.step(avg,dprCap,minD);if(nc!==dprCap){dprCap=nc;size()}else if(avg>40&&adapt.locked){hr=true;window.__lowGfx=1}}raf=requestAnimationFrame(frame)}else ftL=0;
   }
   new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!hr){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}}).observe(cv);
   raf=requestAnimationFrame(frame);
@@ -1568,7 +1577,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
   function key(p){for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1];if(p<=b[0]){var f=ss(a[0],b[0],p);return a.map(function(v,k){return v+(b[k]-v)*f})}}return K[K.length-1]}
 
   var W0=1,H0=1,dpr=1,visible=false,raf=0,t0=performance.now(),sp=0,px=0,tx=0;
-  var tCap=innerWidth<820?1.15:1.35,tMin=innerWidth<820?.72:.85,tS=0,tN=0,tL=0;
+  var tCap=innerWidth<820?1.15:1.35,tMin=innerWidth<820?.72:.85,tS=0,tN=0,tL=0,tAdapt=mkAdapt();
   function size(){dpr=Math.min(devicePixelRatio||1,tCap);W0=cv.clientWidth||1;H0=cv.clientHeight||1;var w=Math.round(W0*dpr),h=Math.round(H0*dpr);if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h}
   addEventListener('resize',function(){size();kick()});size();
   addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;kick()},{passive:true});
@@ -1596,7 +1605,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
     gl.enable(gl.DEPTH_TEST);gl.uniform1f(Uf.refl,0);gl.drawArrays(gl.TRIANGLES,0,NV);
     var MVP=mul(VP,M);
     hp.forEach(function(v,i){var c=xf(MVP,v);if(c[3]<=0)return;var x=(c[0]/c[3]*.5+.5)*W0,y=(1-(c[1]/c[3]*.5+.5))*H0;hs[i].style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'});
-    if(!reduce&&visible){if(tL&&now-tL<200){tS+=now-tL;tN++}tL=now;if(tN>=40){var av=tS/tN;tS=tN=0;if(av>20.5&&tCap>tMin){tCap=Math.max(tMin,Math.min(tCap,devicePixelRatio||1)*.85);size()}}}else tL=0;
+    if(!reduce&&visible){if(tL&&now-tL<200){tS+=now-tL;tN++}tL=now;if(tN>=40){var av=tS/tN;tS=tN=0;var nc=tAdapt.step(av,tCap,tMin);if(nc!==tCap){tCap=nc;size()}}}else tL=0;
     if(visible&&(!reduce||Math.abs(target-sp)>.0005))raf=requestAnimationFrame(frame);
   }
   function kick(){if(visible&&!raf)raf=requestAnimationFrame(frame)}
