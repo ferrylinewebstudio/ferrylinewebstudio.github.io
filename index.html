@@ -1114,7 +1114,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   var hp=[[2.2,1.95,2.1],[0,5.9,0],[5.9,4.4,1.3]];
 
   /* tour camera keyframes: p, orbit angle(deg), elevation(deg), distance, screen shift x */
-  var TK=[[0,0,7,31,0],[.13,0,7,31,0],[.25,40,12,26,.36],[.37,56,15,25,.36],[.49,-22,26,26,-.36],[.61,-46,28,25,-.36],[.73,-126,11,27,.36],[.84,-148,9,27,.36],[1,-170,24,40,0]];
+  var TK=[[0,0,7,31,0,5],[.13,0,7,31,0,5],[.25,40,12,26,.36,0],[.37,56,15,25,.36,0],[.49,-22,26,26,-.36,0],[.61,-46,28,25,-.36,0],[.73,-126,11,27,.36,0],[.84,-148,9,27,.36,0],[1,-170,24,40,0,3]];
   function tkey(p){for(var i=0;i<TK.length-1;i++){var a=TK[i],b=TK[i+1];if(p<=b[0]){var f=ss(a[0],b[0],p);return a.map(function(v,k){return v+(b[k]-v)*f})}}return TK[TK.length-1]}
   /* cruise keyframes after the tour: q, eye, target (world) */
   var CK=[[0,[-30,40,40],[0,0,-30]],[.3,[-40,48,-10],[0,0,-55]],[.6,[30,26,-30],[0,3,-95]],[1,[4,12,-45],[30,20,-150]]];
@@ -1147,7 +1147,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
     var ey=(mob?4.4:3.6)-py*1.2+hs0*3,e1=[px*5,ey,dist],c1=[px*2,ey+Math.tan(mob?.13:.17)*(dist+20)-hs0*6,-20],f1=mob?.9:.72;
     /* camera 2: orbit the ferry */
     var k=tkey(p),oa=(k[1]+px*8)*Math.PI/180,el=k[2]*Math.PI/180,od=k[3]*(mob?Math.max(1.2,1.65/asp*.6):Math.max(1,Math.pow(1280/W0,.85)));
-    var c2=[fx,wy+2.4,fz],e2=[fx+Math.sin(oa)*Math.cos(el)*od,wy+2.4+Math.sin(el)*od,fz+Math.cos(oa)*Math.cos(el)*od],f2=.62;
+    var c2=[fx,wy+2.4+k[5],fz],e2=[fx+Math.sin(oa)*Math.cos(el)*od,wy+2.4+k[5]+Math.sin(el)*od,fz+Math.cos(oa)*Math.cos(el)*od],f2=.62;
     /* camera 3: cruise over the harbor toward Manhattan */
     var ck=ckey(q),e3=[ck[0][0]+px*4,ck[0][1]-py*2,ck[0][2]],c3=ck[1];
     var j0=1-ss(0,.25,q);e3=mix3(e3,[fx-24,wy+30,fz+34],j0*.6);c3=mix3(c3,[fx,wy+1,fz-6],j0*.6);
