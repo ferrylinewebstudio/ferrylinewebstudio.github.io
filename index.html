@@ -188,8 +188,8 @@ section{position:relative}
 .case .browser{transform:rotateY(12deg) rotateX(4deg);box-shadow:0 60px 100px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(160,132,183,.45)}
 .iz{background:radial-gradient(500px 260px at 50% 30%,#3a2b4d,#0d0a12 70%);color:#f4f1fa;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;position:relative;overflow:hidden;letter-spacing:0}
 .iz .tp{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-weight:700;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.07)}
-.iz .tp span{font-size:.72rem;background:#a084b7;padding:7px 12px;border-radius:999px}
-.iz h4{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.iz .tp span{font-size:.72rem;background:#a084b7;color:#141019;padding:7px 12px;border-radius:999px}
+.iz .ttl{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:800;letter-spacing:-.05em;line-height:1}
 .iz small{letter-spacing:.3em;font-size:.65rem;font-weight:700;color:#cbb8dc}
 .iz .pill{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .iz .pill i{font-style:normal;font-size:.68rem;border:1px solid rgba(255,255,255,.15);padding:5px 10px;border-radius:999px;color:#a59fb3}
@@ -471,7 +471,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
         <a class="btn btn-ghost" href="#work">See a site we built</a>
       </div>
     </div>
-    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $499.99</li><li>Live in 1 to 2 weeks</li></ul></div></div>
+    <div class="facts"><div class="wrap"><ul><li>Free preview, no obligation</li><li>Websites from $499.99</li><li>Usually live in 1 to 2 weeks</li></ul></div></div>
   </section>
 
   <section class="sec" aria-labelledby="dep-h">
@@ -570,7 +570,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
             <div class="bar"><i></i><i></i><i></i><div class="url">isthxtaj.com</div></div>
             <div class="iz">
               <div class="tp">isthxtaj? <span>Book a Session</span></div>
-              <h4>isthxtaj?</h4>
+              <p class="ttl">isthxtaj?</p>
               <small>MUSIC PRODUCER &nbsp; MIXING ENGINEER</small>
               <div class="pill"><i>Spotify</i><i>Apple Music</i><i>SoundCloud</i><i>YouTube</i></div>
               <div class="eq" aria-hidden="true"><b style="animation-delay:-.2s"></b><b style="animation-delay:-.6s"></b><b style="animation-delay:-.4s"></b><b style="animation-delay:-.9s"></b><b style="animation-delay:-.1s"></b><b style="animation-delay:-.7s"></b><b style="animation-delay:-.3s"></b><b style="animation-delay:-.8s"></b><b style="animation-delay:-.5s"></b><b style="animation-delay:-.25s"></b><b style="animation-delay:-.65s"></b><b style="animation-delay:-.45s"></b></div>
@@ -602,7 +602,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
     <div class="wrap cmp-grid">
       <div>
         <h2 id="cmp-h">Same bakery. Better first impression.</h2>
-        <p class="intro">Drag the handle across. Most small business sites lose people in seconds. Every site we build fixes the usual problems:</p>
+        <p class="intro">Drag the handle across. An outdated site can turn customers away. Every site we build fixes the usual problems:</p>
         <ul class="gets">
           <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#FFB547" stroke-width="2"/><path d="M10 18h4" stroke="#FFB547" stroke-width="2" stroke-linecap="round"/></svg></i><div><b>Made for phones</b><span>Readable text and a tap-to-call button up top.</span></div></li>
           <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5" fill="none" stroke="#FFB547" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#FFB547" stroke-width="2"/></svg></i><div><b>Secure</b><span>HTTPS, so browsers never warn "Not secure".</span></div></li>
@@ -651,7 +651,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
   <section class="sec" id="prices" aria-labelledby="prices-h">
     <div class="wrap">
       <h2 id="prices-h">Prices</h2>
-      <p class="intro">Flat prices with nothing hidden. Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p>
+      <p class="intro">Flat prices with nothing hidden (sales tax added only where the law requires it). Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p>
       <div class="rack">
         <article class="ticket lead tilt">
           <div class="glare"></div>
@@ -778,7 +778,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
       <h2 id="faq-h">Questions</h2>
       <div class="qs">
         <details><summary>Is the preview really free?</summary><p>Yes. We build it at no cost and with no obligation. If you don't like it, you don't pay anything.</p></details>
-        <details><summary>How long does it take?</summary><p>Most sites go live within 1 to 2 weeks of your go-ahead, depending on how quickly we get your photos and feedback.</p></details>
+        <details><summary>How long does it take?</summary><p>Sites usually go live within 1 to 2 weeks of your go-ahead, depending on how quickly we get your photos and feedback.</p></details>
         <details><summary>I already have a domain. Can I keep it?</summary><p>Yes. We point your existing domain to the new site and walk you through the quick settings change.</p></details>
         <details><summary>Do I have to get on a call?</summary><p>No. Everything can be done by email, on your schedule.</p></details>
         <details><summary>What areas do you serve?</summary><p>We're based on Staten Island, NY, and work with small businesses across the United States. Everything happens online, so we can build your site wherever you are.</p></details>
@@ -804,7 +804,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
           <div class="full"><label for="lf-notes">Anything we should know <small>(optional)</small></label><textarea id="lf-notes" name="notes" maxlength="1500" placeholder="Services you offer, what you'd like customers to do, sites you like..."></textarea></div>
         </div>
         <div class="hp" aria-hidden="true"><label for="lf-hp">Leave this empty</label><input id="lf-hp" name="website_url" tabindex="-1" autocomplete="off"></div>
-        <div class="send"><button class="btn btn-amber" type="submit" id="lf-go">Request my free preview</button><p class="fine">We only use this to make and send your preview. <a href="/privacy/">Privacy policy</a></p></div>
+        <div class="send"><button class="btn btn-amber" type="submit" id="lf-go">Request my free preview</button><p class="fine">We only use this to make your preview and email you about it. Ask us to delete it any time. <a href="/privacy/">Privacy policy</a></p></div>
         <div class="lead-err" id="lf-err" role="alert" hidden></div>
       </form>
       <div class="lead-done" id="lf-done" role="status" tabindex="-1" hidden><h3>Request sent.</h3><p id="lf-done-p">We'll email your preview link. Keep an eye on your spam folder too, just in case.</p></div>
@@ -817,7 +817,7 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding:40px 0;font-siz
   <div class="wrap foot">
     <span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true" width="30" height="30"><rect width="64" height="64" rx="14" fill="#111E45"/><path d="M8 38h48l-6 10H14z" fill="#FF6A1A"/><rect x="14" y="27" width="36" height="11" rx="2" fill="#1d2b5e"/><rect x="17" y="30" width="30" height="3" fill="#FFB547"/><rect x="29" y="18" width="6" height="9" fill="#FFB547"/></svg>Ferryline Web Studio</span>
     <p>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></p>
-    <p>&copy; 2026 Ferryline Web Studio &nbsp;<a class="pv" href="/privacy/">Privacy</a> &middot; <a class="pv" href="/terms/">Terms</a><br><span class="speed" id="speed"></span></p>
+    <p>&copy; 2026 Ferryline Web Studio &nbsp;<a class="pv" href="/privacy/">Privacy</a> &middot; <a class="pv" href="/terms/">Terms</a> &middot; <a class="pv" href="/terms/#refunds">Refunds</a> &middot; <a class="pv" href="/privacy/#cookies">Cookies</a> &middot; <a class="pv" href="/privacy/#delete">Delete my data</a><br><span class="speed" id="speed"></span></p>
   </div>
 </footer>
 
