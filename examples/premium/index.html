@@ -506,7 +506,7 @@ const PXI=(id,name,w)=>`https://images.pexels.com/videos/${id}/${name||'pexels-p
 const CLIPS={
  rye:{id:7255224,hd:'hd_720_1280_30fps',sd:'sd_540_960_30fps',pn:'alcohol-amber-bar-beer',s:3,len:11,pos:'50% 100%',dt:'translateY(-4%) scale(1.08)',mt:'scale(.74)'},
  red:{id:8676922,hd:'hd_720_1280_30fps',sd:'sd_540_960_30fps',s:.3,len:9.5,pos:'50% 100%',dt:'translateY(-13%) scale(1.45)',mt:'translateY(-4%) scale(.7)',ft:'translateY(-9%) scale(1.5)'},
- gin:{id:5501747,hd:'hd_720_1280_60fps',sd:'sd_540_960_30fps',s:0,len:7.4,pos:'50% 50%',mt:'translateX(5%) scale(.75)',mpos:'50% 0%'}};
+ gin:{id:5501747,hd:'hd_720_1280_60fps',sd:'sd_540_960_30fps',s:0,len:7.4,pos:'50% 50%',mt:'translateX(5%) translateY(-9%) scale(.72)',mpos:'50% 0%',mask:'radial-gradient(40% 62% at 47% 50%,#000 68%,transparent 100%)'}};
 const clipSrc=(c,small)=>PX(c.id,small||lite?c.sd:c.hd);
 const DRINKS=[
  {n:'Harbor Old Fashioned',p:16,d:'Rye, demerara, angostura and a long orange peel, over one big cube.',c:'#E8A040',t:'stirred',s:4,tags:['Rich','Citrus peel'],v:'rye'},
@@ -649,7 +649,7 @@ const SIG=[{w:'Rye',n:'Harbor Old Fashioned',d:'Rye, demerara, orange peel',p:16
  {w:'Gin',n:'Garden Gin and Tonic',d:'Dry gin, tonic, lime, rosemary',p:14,c:'#CFE58A',k:'gin'}];
 let cur=-1,auto=!reduce,heroVis=true,preT=0,dogT=0,swapT=0;
 hv.forEach((v,i)=>{const c=CLIPS[SIG[i].k];v.poster=PXI(c.id,c.pn,innerWidth<860?640:900);v.style.objectPosition=c.pos});
-const frameClips=()=>hv.forEach((v,i)=>{const c=CLIPS[SIG[i].k],m=innerWidth<=860;v.style.setProperty('--t',(m?c.mt:c.dt)||'none');v.style.objectPosition=m&&c.mpos||c.pos});frameClips();addEventListener('resize',frameClips);
+const frameClips=()=>hv.forEach((v,i)=>{const c=CLIPS[SIG[i].k],m=innerWidth<=860;v.style.setProperty('--t',(m?c.mt:c.dt)||'none');v.style.objectPosition=m&&c.mpos||c.pos;if(c.mask){v.style.webkitMaskImage=c.mask;v.style.maskImage=c.mask}});frameClips();addEventListener('resize',frameClips);
 function setWord(t){const old=hw.querySelector('.cur'),n=document.createElement('span');n.textContent=t;n.className='in';hw.appendChild(n);n.getBoundingClientRect();n.className='cur';if(old){old.className='out';setTimeout(()=>old.remove(),1000)}}
 function playClip(v,c){const run=()=>{try{v.currentTime=c.s}catch(e){}if(heroVis&&!document.hidden)v.play().catch(()=>{})};if(!v.src){v.preload='auto';v.src=clipSrc(c);v.addEventListener('loadedmetadata',run,{once:true})}else if(v.readyState>=1)run();else v.addEventListener('loadedmetadata',run,{once:true})}
 function watchdog(){clearTimeout(dogT);if(!auto)return;const c=CLIPS[SIG[cur].k];dogT=setTimeout(()=>{if(!auto)return;if(heroVis&&!document.hidden)go(cur+1);else watchdog()},(c.len+7)*1000)}
