@@ -11,6 +11,16 @@
 <meta property="og:url" content="https://ferrylinewebstudio.com/">
 <meta name="theme-color" content="#070D24">
 <link rel="canonical" href="https://ferrylinewebstudio.com/">
+<meta property="og:image" content="https://ferrylinewebstudio.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ferryline Web Studio: an orange ferry crossing New York Harbor at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ferryline Web Studio">
+<meta name="twitter:description" content="We build your new website first. You decide after. Websites from $499.99.">
+<meta name="twitter:image" content="https://ferrylinewebstudio.com/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ferryline Web Studio","url":"https://ferrylinewebstudio.com/","email":"ferrylinewebstudio@gmail.com","image":"https://ferrylinewebstudio.com/og.jpg","description":"Small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after.","address":{"@type":"PostalAddress","streetAddress":"19 Keating Pl","addressLocality":"Staten Island","addressRegion":"NY","postalCode":"10314","addressCountry":"US"},"areaServed":"US","priceRange":"$499.99 - $1,999.99+"}</script>
+
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
@@ -509,6 +519,65 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
 /* hero fades fully into the night so there is no edge where the water ends */
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,36,0),rgba(7,13,36,.55) 45%,#070D24 92%)}
 .tour-bg{background:radial-gradient(60% 50% at 50% 66%,rgba(255,150,70,.12),transparent 70%),var(--night)!important}
+
+/* ---------- audit fixes ---------- */
+@media (max-width:480px){.row .st{display:none}.flaps{gap:1px}}
+/* ---------- free website check ---------- */
+.chk-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;margin-top:40px}
+.chk-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chk-form input{flex:1 1 240px;min-width:0;height:54px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#0B1432;color:var(--white);font:500 1rem var(--font)}
+.chk-form input:focus{outline:2px solid var(--amber);outline-offset:2px}
+.chk-form .btn{height:54px}
+.chk-note{color:var(--dim);font-size:.85rem;margin-top:14px;max-width:46ch}
+.chk-card{background:linear-gradient(180deg,#0E1A40,#0A1331);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:330px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.chk-empty{display:grid;place-items:center;text-align:center;min-height:270px;color:var(--mist)}
+.chk-empty b{display:block;font-size:1.3rem;color:var(--white);margin-bottom:8px;font-stretch:125%}
+.chk-load{min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.chk-bar{height:6px;border-radius:6px;background:#16234D;overflow:hidden}
+.chk-bar i{display:block;height:100%;width:0;background:var(--amber);border-radius:6px;transition:width .6s var(--ease)}
+.chk-step{color:var(--mist)}
+.chk-site{font-size:.85rem;color:var(--dim);margin-bottom:18px;overflow-wrap:anywhere}
+.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gauge{text-align:center}
+.gauge svg{width:100%;max-width:92px;height:auto;margin:0 auto 6px}
+.gauge b{display:block;font-size:.82rem;color:var(--mist);font-weight:600;line-height:1.25}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.metrics div{background:#0B1432;border:1px solid var(--line);border-radius:12px;padding:12px}
+.metrics small{display:block;color:var(--dim);font-size:.78rem}
+.metrics strong{font-size:1.15rem;font-stretch:115%}
+.fixes{list-style:none;margin:0 0 22px;display:grid;gap:8px}
+.fixes li{display:flex;gap:10px;align-items:flex-start;color:var(--mist);font-size:.95rem}
+.fixes li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px rgba(255,106,26,.7)}
+.chk-err{color:#FFB4A8}
+@media (max-width:860px){.chk-grid{grid-template-columns:1fr;gap:28px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:420px){.metrics{grid-template-columns:1fr}.chk-card{padding:20px}}
+/* ---------- instant quote ---------- */
+.quote{margin-top:70px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
+.q-pick{background:linear-gradient(180deg,#0E1A40,#0A1331);border:1px solid var(--line);border-radius:20px;padding:28px}
+.q-pick h3{margin-bottom:6px}
+.q-pick>p{color:var(--mist);margin-bottom:18px}
+.q-group{margin-top:18px}
+.q-group>span{display:block;font-size:.8rem;color:var(--dim);margin-bottom:10px;font-weight:600}
+.q-opts{display:flex;flex-wrap:wrap;gap:8px}
+.q-opt{position:relative}
+.q-opt input{position:absolute;opacity:0;pointer-events:none}
+.q-opt span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#0B1432;color:var(--mist);font-size:.92rem;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.q-opt span::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid #3A4A80;transition:all .2s}
+.q-opt input:checked+span{border-color:var(--amber);color:var(--white);background:rgba(255,181,71,.08)}
+.q-opt input:checked+span::before{background:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 3px #0B1432}
+.q-opt input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.q-opt em{font-style:normal;font-size:.75rem;color:var(--amber);border:1px solid rgba(255,181,71,.4);border-radius:999px;padding:1px 7px}
+.q-out{position:sticky;top:96px;background:var(--amber);color:var(--night);border-radius:20px;padding:28px;box-shadow:0 30px 70px -30px rgba(255,181,71,.6)}
+.q-out small{display:block;font-weight:700;opacity:.7}
+.q-plan{font-size:1.6rem;font-weight:800;font-stretch:125%;letter-spacing:-.02em}
+.q-price{font-size:3.2rem;font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:1;margin:6px 0}
+.q-price span{font-size:1.2rem}
+.q-split{font-weight:600}
+.q-extra{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(7,13,36,.35);font-weight:600}
+.q-why{margin-top:12px;font-size:.88rem;opacity:.85}
+.q-out .btn{margin-top:20px;background:var(--night);color:var(--white);width:100%}
+.q-out .btn:hover{box-shadow:0 0 0 6px rgba(7,13,36,.15)}
+@media (max-width:860px){.quote{grid-template-columns:1fr}.q-out{position:relative;top:0}}
 </style>
 </head>
 <body>
@@ -522,6 +591,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
     <ul>
       <li><a href="#work">Our work</a></li>
       <li><a href="#route">How it works</a></li>
+      <li><a href="#check">Free site check</a></li>
       <li><a href="#prices">Prices</a></li>
       <li><a href="#reviews">Reviews</a></li>
     </ul>
@@ -667,7 +737,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
             <div class="iz">
               <div class="tp">isthxtaj? <span>Book a Session</span></div>
               <p class="ttl">isthxtaj?</p>
-              <small>MUSIC PRODUCER &nbsp; MIXING ENGINEER</small>
+              <small>MUSIC PRODUCER &middot; MIXING ENGINEER</small>
               <div class="pill"><i>Spotify</i><i>Apple Music</i><i>SoundCloud</i><i>YouTube</i></div>
               <div class="eq" aria-hidden="true"><b style="animation-delay:-.2s"></b><b style="animation-delay:-.6s"></b><b style="animation-delay:-.4s"></b><b style="animation-delay:-.9s"></b><b style="animation-delay:-.1s"></b><b style="animation-delay:-.7s"></b><b style="animation-delay:-.3s"></b><b style="animation-delay:-.8s"></b><b style="animation-delay:-.5s"></b><b style="animation-delay:-.25s"></b><b style="animation-delay:-.65s"></b><b style="animation-delay:-.45s"></b></div>
               <div class="player"><b>&#9654;</b><div>spacecreator<i></i></div></div>
@@ -726,6 +796,25 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
           <span class="lbl r">After</span>
         </div>
         <div class="handle" id="baHandle"><button type="button" id="baBtn" aria-label="Compare before and after. Use the left and right arrow keys."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="#070D24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="check" aria-labelledby="check-h">
+    <div class="wrap chk-grid">
+      <div>
+        <h2 id="check-h">How does your current site score?</h2>
+        <p class="intro">Free website check. Enter your website and see how it does on a phone: speed, accessibility and the basics Google looks for. Then see what we'd fix.</p>
+        <form class="chk-form" id="chkForm" novalidate>
+          <label class="sr" for="chkUrl">Your website address</label>
+          <input id="chkUrl" name="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" maxlength="200" required>
+          <button class="btn btn-amber" type="submit" id="chkGo">Check my site</button>
+        </form>
+        <p class="chk-note">Results come from Google PageSpeed Insights, tested like a phone on a mobile connection. It takes about 20 to 40 seconds. Nothing is stored.</p>
+      </div>
+      <div class="chk-card" id="chkCard" aria-live="polite">
+        <div class="chk-empty"><div><b>Your score shows up here.</b>Speed on phones, accessibility, best practices and Google basics, each out of 100.</div></div>
       </div>
     </div>
   </section>
@@ -792,6 +881,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
               <li>Everything in Professional</li>
               <li>Online booking, menu or small store</li>
               <li>Custom features for your business</li>
+              <li>3D scroll effects and interactive 3D scenes, like this site</li>
               <li>Up to 10 pages</li>
               <li>Priority turnaround</li>
               <li>Quoted up front</li>
@@ -799,6 +889,42 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
           </div>
           <div class="t-stub"><div class="price"><small>Starting at</small>$1,999<span class="c">.99</span></div><div class="split">Half to start, half at launch</div><a class="btn btn-ghost" href="#contact">Tell us what you need</a></div>
         </article>
+      </div>
+
+      <div class="quote" id="quote" aria-labelledby="quote-h">
+        <div class="q-pick">
+          <h3 id="quote-h">Build your quote</h3>
+          <p>Pick what your site needs. We'll match you to the plan that covers it.</p>
+          <div class="q-group"><span>Pages and content</span><div class="q-opts">
+            <label class="q-opt"><input type="checkbox" data-tier="1" value="Up to 5 pages"><span>Up to 5 pages</span></label>
+            <label class="q-opt"><input type="checkbox" data-tier="1" value="Photo gallery or portfolio"><span>Photo gallery or portfolio</span></label>
+            <label class="q-opt"><input type="checkbox" data-tier="2" value="Up to 10 pages"><span>Up to 10 pages</span></label>
+          </div></div>
+          <div class="q-group"><span>Getting found</span><div class="q-opts">
+            <label class="q-opt"><input type="checkbox" data-tier="1" value="Google Business Profile setup"><span>Google Business Profile setup</span></label>
+            <label class="q-opt"><input type="checkbox" data-tier="1" value="Local search setup"><span>Local search setup</span></label>
+          </div></div>
+          <div class="q-group"><span>Features</span><div class="q-opts">
+            <label class="q-opt"><input type="checkbox" data-tier="2" value="Online booking"><span>Online booking</span></label>
+            <label class="q-opt"><input type="checkbox" data-tier="2" value="Menu or small store"><span>Menu or small store</span></label>
+            <label class="q-opt"><input type="checkbox" data-tier="2" value="3D scroll effects and 3D scenes"><span>3D scroll effects and 3D scenes <em>Premium</em></span></label>
+            <label class="q-opt"><input type="checkbox" data-tier="2" value="A custom feature"><span>A custom feature</span></label>
+            <label class="q-opt"><input type="checkbox" data-tier="2" value="Priority turnaround"><span>Priority turnaround</span></label>
+          </div></div>
+          <div class="q-group"><span>Ongoing (optional)</span><div class="q-opts">
+            <label class="q-opt"><input type="checkbox" id="qCare" value="Care Plan"><span>Care Plan, $25/mo</span></label>
+            <label class="q-opt"><input type="checkbox" id="qDomain" value="We manage my domain"><span>We manage my domain, $20/yr</span></label>
+          </div></div>
+        </div>
+        <div class="q-out" aria-live="polite">
+          <small>Your plan</small>
+          <div class="q-plan" id="qPlan">Basic</div>
+          <div class="q-price" id="qPrice">$499<span>.99</span></div>
+          <div class="q-split" id="qSplit">$250 to start, $249.99 at launch</div>
+          <div class="q-extra" id="qExtra" hidden></div>
+          <p class="q-why" id="qWhy">A complete custom website for one business: phone-ready, secure, with tap-to-call and a contact form.</p>
+          <a class="btn" href="#contact" id="qGo">Start with a free preview</a>
+        </div>
       </div>
       <div class="pass">
         <div class="price"><small>Optional</small>$25<span class="c">/mo</span></div>
@@ -877,6 +1003,7 @@ footer{color:var(--dim);padding:40px 0;font-size:.92rem}
         <details><summary>How long does it take?</summary><p>Sites usually go live within 1 to 2 weeks of your go-ahead, depending on how quickly we get your photos and feedback.</p></details>
         <details><summary>I already have a domain. Can I keep it?</summary><p>Yes. We point your existing domain to the new site and walk you through the quick settings change.</p></details>
         <details><summary>Do I have to get on a call?</summary><p>No. Everything can be done by email, on your schedule.</p></details>
+        <details><summary>Can you build a 3D website like this one?</summary><p>Yes. 3D scenes and scroll effects come with the Premium plan. Like everything we build, it's designed from scratch for your business, and we make sure it still loads fast and works on phones.</p></details>
         <details><summary>What areas do you serve?</summary><p>We're based on Staten Island, NY, and work with small businesses across the United States. Everything happens online, so we can build your site wherever you are.</p></details>
         <details><summary>What if I need changes after launch?</summary><p>Email us. Small updates are quick, and we always tell you the price before any paid work. Or join the $25 a month Care Plan and we'll handle small changes for you.</p></details>
       </div>
@@ -1447,6 +1574,63 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
   new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)kick()},{rootMargin:'100px'}).observe(sec);
   addEventListener('scroll',kick,{passive:true});
   copyFrame(progress());
+})();
+</script>
+
+<script>
+/* ---------- free website check (Google PageSpeed Insights) ---------- */
+(function(){
+  var f=document.getElementById('chkForm');if(!f)return;var inp=document.getElementById('chkUrl'),go=document.getElementById('chkGo'),card=document.getElementById('chkCard');
+  var PLAIN={'render-blocking-resources':'Files that stop the page from showing right away','unused-javascript':'Extra code that slows the page down','unused-css-rules':'Unused styling code that adds weight','uses-optimized-images':'Photos that are heavier than they need to be','modern-image-formats':'Photos in old, heavy formats','uses-responsive-images':'Photos sized for big screens, even on phones','offscreen-images':'Photos loading before anyone scrolls to them','unminified-javascript':'Code that isn\'t compressed','unminified-css':'Styling that isn\'t compressed','server-response-time':'The server is slow to respond','redirects':'Extra redirects before the page loads','uses-text-compression':'Text files sent without compression','uses-long-cache-ttl':'Files that browsers have to download again every visit','total-byte-weight':'The page is very heavy to download','dom-size':'The page is built with too many parts','font-display':'Text stays invisible while fonts load','viewport':'Not set up for phone screens','document-title':'Missing a page title for Google','meta-description':'Missing a description for Google results','is-crawlable':'Google is blocked from reading the page','image-alt':'Images without descriptions for screen readers','color-contrast':'Text that\'s hard to read against its background','tap-targets':'Buttons and links too small to tap','link-name':'Links without readable names','button-name':'Buttons without readable names','is-on-https':'Not fully secure (HTTPS)','errors-in-console':'Errors happening on the page','largest-contentful-paint-element':'The main content shows up late','layout-shift-elements':'Things jump around while the page loads','third-party-summary':'Outside scripts slowing the page down','bootup-time':'Too much code to run on a phone','mainthread-work-breakdown':'The phone has too much work to do'};
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function norm(v){v=v.trim();if(!v)return'';if(!/^https?:\/\//i.test(v))v='https://'+v;try{var u=new URL(v);if(!/\./.test(u.hostname))return'';return u.href}catch(e){return''}}
+  function gauge(score,label){var v=Math.round(score*100),c=v>=90?'#3DDC84':v>=50?'#FFB547':'#FF5A4A',r=36,L=2*Math.PI*r;
+    return '<div class="gauge"><svg viewBox="0 0 92 92" role="img" aria-label="'+esc(label)+': '+v+' out of 100"><circle cx="46" cy="46" r="'+r+'" fill="none" stroke="#16234D" stroke-width="8"/><circle cx="46" cy="46" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(L*score).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-size="22" font-weight="800" fill="#F3F5FF" font-family="Archivo,Arial,sans-serif">'+v+'</text></svg><b>'+esc(label)+'</b></div>'}
+  var steps=['Loading your site like a phone would','Measuring how fast it shows up','Checking accessibility and Google basics','Putting your results together'],timer=0;
+  function loading(host){var i=0;card.innerHTML='<div class="chk-load"><div class="chk-site">Checking '+esc(host)+'</div><div class="chk-bar"><i id="chkBar"></i></div><div class="chk-step" id="chkStep">'+steps[0]+'</div></div>';
+    var bar=document.getElementById('chkBar'),st=document.getElementById('chkStep'),p=4;clearInterval(timer);
+    timer=setInterval(function(){p=Math.min(92,p+(92-p)*.07);bar.style.width=p+'%';var k=Math.min(steps.length-1,Math.floor(p/24));st.textContent=steps[k]},700)}
+  function fail(msg){clearInterval(timer);card.innerHTML='<div class="chk-empty"><div><b>We couldn\'t finish that check.</b><span class="chk-err">'+esc(msg)+'</span></div></div>';go.disabled=false;go.textContent='Check my site'}
+  f.addEventListener('submit',function(e){e.preventDefault();var url=norm(inp.value);
+    if(!url){inp.setAttribute('aria-invalid','true');inp.focus();fail('That doesn\'t look like a website address. Try something like yourbusiness.com.');return}
+    inp.removeAttribute('aria-invalid');var host=new URL(url).hostname;go.disabled=true;go.textContent='Checking...';loading(host);
+    var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&category=accessibility&category=best-practices&category=seo&url='+encodeURIComponent(url);
+    var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},90000);
+    fetch(api,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})}).then(function(res){clearTimeout(to);
+      if(!res.ok){var m=(res.j&&res.j.error&&res.j.error.message)||'';fail(res.status===429?'Google\'s checker is busy right now. Please try again in a minute.':/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|unreachable/i.test(m)?'Google couldn\'t load that site. Check the address and try again.':'Please try again in a minute.');return}
+      var L=res.j.lighthouseResult,C=L.categories,A=L.audits;clearInterval(timer);
+      var fixes=[];
+      (C.performance.auditRefs||[]).forEach(function(r){var a=A[r.id];if(!a||a.score===null||a.score>=.9||a.scoreDisplayMode==='informative'&&!(a.details&&a.details.overallSavingsMs>300))return;
+        if(a.details&&a.details.type==='opportunity'&&(a.details.overallSavingsMs||0)<150)return;fixes.push({id:r.id,w:(a.details&&a.details.overallSavingsMs)||r.weight*100||1})});
+      ['seo','accessibility','best-practices'].forEach(function(k){(C[k].auditRefs||[]).forEach(function(r){var a=A[r.id];if(a&&a.score===0&&r.weight>0)fixes.push({id:r.id,w:r.weight*40})})});
+      if(!/^https:/.test(L.finalDisplayedUrl||L.finalUrl||url))fixes.unshift({id:'is-on-https',w:9999});
+      fixes.sort(function(a,b){return b.w-a.w});var seen={},list=[];fixes.forEach(function(x){var t=PLAIN[x.id]||(A[x.id]&&A[x.id].title);if(t&&!seen[t]&&list.length<5){seen[t]=1;list.push(t)}});
+      function dv(id){return(A[id]&&A[id].displayValue)||'n/a'}
+      var html='<div class="chk-site">Results for '+esc(host)+', tested as a phone</div><div class="gauges">'+gauge(C.performance.score||0,'Speed on phones')+gauge(C.accessibility.score||0,'Accessibility')+gauge(C['best-practices'].score||0,'Best practices')+gauge(C.seo.score||0,'Google basics')+'</div>'+
+        '<div class="metrics"><div><small>Main content shows in</small><strong>'+esc(dv('largest-contentful-paint'))+'</strong></div><div><small>Page fully visible in</small><strong>'+esc(dv('speed-index'))+'</strong></div><div><small>Things jumping around</small><strong>'+esc(dv('cumulative-layout-shift'))+'</strong></div></div>'+
+        (list.length?'<h3 style="font-size:1.1rem;margin-bottom:12px">What we\'d fix first</h3><ul class="fixes">'+list.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul>':'<p style="color:var(--mist);margin-bottom:22px">Nice work, this site is in good shape. If it still doesn\'t bring in customers, the design and wording may be the problem, and that\'s what a free preview shows.</p>')+
+        '<a class="btn btn-amber" href="#contact" id="chkCta">Get a free preview that fixes this</a>';
+      card.innerHTML=html;go.disabled=false;go.textContent='Check another site';
+      document.getElementById('chkCta').addEventListener('click',function(){var s=document.getElementById('lf-site');if(s&&!s.value)s.value=host;var n=document.getElementById('lf-notes');if(n&&!n.value)n.value='From the free site check: speed '+Math.round((C.performance.score||0)*100)+', accessibility '+Math.round((C.accessibility.score||0)*100)+', Google basics '+Math.round((C.seo.score||0)*100)+'.'});
+    }).catch(function(err){clearTimeout(to);fail(err&&err.name==='AbortError'?'That site took too long to load. Please try again.':'We couldn\'t reach Google\'s checker. Check your connection and try again.')})});
+})();
+
+/* ---------- instant quote ---------- */
+(function(){
+  var box=document.getElementById('quote');if(!box)return;
+  var boxes=[].slice.call(box.querySelectorAll('input[data-tier]')),care=document.getElementById('qCare'),dom=document.getElementById('qDomain');
+  var plan=document.getElementById('qPlan'),price=document.getElementById('qPrice'),split=document.getElementById('qSplit'),extra=document.getElementById('qExtra'),why=document.getElementById('qWhy'),go=document.getElementById('qGo');
+  var T=[{n:'Basic',p:'$499',c:'.99',s:'$250 to start, $249.99 at launch',w:'A complete custom website for one business: phone-ready, secure, with tap-to-call and a contact form.'},
+         {n:'Professional',p:'$999',c:'.99',s:'$500 to start, $499.99 at launch',w:'Everything in Basic, plus up to 5 pages, a gallery, Google Business Profile and local search setup.'},
+         {n:'Premium',p:'$1,999',c:'.99+',s:'Half to start, half at launch. Exact price quoted up front.',w:'Everything in Professional, plus booking, menus or a small store, custom features, up to 10 pages and 3D scenes like this site.'}];
+  function upd(){var tier=0,picked=[];boxes.forEach(function(b){if(b.checked){tier=Math.max(tier,+b.dataset.tier);picked.push(b.value)}});
+    dom.disabled=care.checked;if(care.checked)dom.checked=false;dom.parentNode.style.opacity=care.checked?.45:1;
+    var t=T[tier];plan.textContent=t.n;price.innerHTML=t.p+'<span>'+t.c+'</span>';split.textContent=t.s;
+    var ex=[];if(care.checked)ex.push('+ $25/mo Care Plan (domain renewal included)');if(dom.checked)ex.push('+ $20/yr for your domain');
+    extra.hidden=!ex.length;extra.innerHTML=ex.map(function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}).join('<br>');
+    why.textContent=t.w;box.dataset.summary=t.n+(picked.length?' ('+picked.join(', ')+')':'')+(care.checked?' + Care Plan':'')+(dom.checked?' + domain management':'')}
+  box.addEventListener('change',upd);upd();
+  go.addEventListener('click',function(){var n=document.getElementById('lf-notes');if(n){var line='Quote I built: '+box.dataset.summary+'.';n.value=n.value&&n.value.indexOf('Quote I built:')<0?n.value+'\n'+line:line}});
 })();
 </script>
 </body>
