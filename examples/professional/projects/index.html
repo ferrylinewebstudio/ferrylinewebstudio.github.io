@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Hartwell Stoneworks (example site)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="ex">Example of a <a href="/#prices">Ferryline Professional site</a> ($999.99, up to 5 pages). Hartwell Stoneworks is a made-up business. <a href="/#contact">Get your own free preview</a></div>
+<header><div class="wrap nav">
+  <a class="logo" href="../"><i><b></b><b></b><b></b><b></b></i>Hartwell</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav id="mainnav"><a href="../">Home</a><a href="../services/">Services</a><a href="../projects/" aria-current="page">Projects</a><a href="../about/">About</a><a href="../estimate/">Free estimate</a></nav>
+  <a class="btn" href="tel:+17185550187">(718) 555-0187</a>
+</div></header>
+<main>
+
+<section style="padding-top:60px"><div class="wrap">
+  <div class="kicker">Projects</div><h2>Our work</h2><p class="lead">A few recent jobs around Staten Island and Brooklyn. Tap any photo to see it bigger.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="patios">Patios</button><button aria-pressed="false" data-f="walls">Walls</button><button aria-pressed="false" data-f="steps">Steps</button><button aria-pressed="false" data-f="repair">Repair</button>
+  </div>
+  <div class="thumbs" id="thumbs"><button data-cat="patios" data-i="0"><img src="https://images.unsplash.com/photo-1780838446281-9394772d07a8?w=700&q=70&auto=format&fit=crop" alt="Circular patio with a low seat wall" loading="lazy"><span>Circular patio with a low seat wall · Westerleigh</span></button><button data-cat="patios" data-i="1"><img src="https://images.unsplash.com/photo-1779202730803-e5a924592475?w=700&q=70&auto=format&fit=crop" alt="Covered patio and stone fireplace" loading="lazy"><span>Covered patio and stone fireplace · Todt Hill</span></button><button data-cat="walls" data-i="2"><img src="https://images.unsplash.com/photo-1761637823587-1e81a9c63ee2?w=700&q=70&auto=format&fit=crop" alt="Block retaining wall with caps" loading="lazy"><span>Block retaining wall with caps · Great Kills</span></button><button data-cat="walls" data-i="3"><img src="https://images.unsplash.com/photo-1780478243212-22537df4d319?w=700&q=70&auto=format&fit=crop" alt="Dry-laid fieldstone garden wall" loading="lazy"><span>Dry-laid fieldstone garden wall · Annadale</span></button><button data-cat="steps" data-i="4"><img src="https://images.unsplash.com/photo-1777734748778-09d1758150c8?w=700&q=70&auto=format&fit=crop" alt="Wide stone stair run" loading="lazy"><span>Wide stone stair run · Bay Ridge</span></button><button data-cat="repair" data-i="5"><img src="https://images.unsplash.com/photo-1773427646596-01b53d5b6196?w=700&q=70&auto=format&fit=crop" alt="Stone front and brick repointing" loading="lazy"><span>Stone front and brick repointing · New Dorp</span></button><button data-cat="repair" data-i="6"><img src="https://images.unsplash.com/photo-1792047105807-dc51104fad5d?w=700&q=70&auto=format&fit=crop" alt="Natural stone veneer feature wall" loading="lazy"><span>Natural stone veneer feature wall · Tottenville</span></button><button data-cat="walls" data-i="7"><img src="https://images.unsplash.com/photo-1761637822987-282e320d7ee9?w=700&q=70&auto=format&fit=crop" alt="Long garden wall and paved path" loading="lazy"><span>Long garden wall and paved path · Dongan Hills</span></button><button data-cat="patios" data-i="8"><img src="https://images.unsplash.com/photo-1786654026766-8c6422fcbb84?w=700&q=70&auto=format&fit=crop" alt="Paver patio with lawn stepping stones" loading="lazy"><span>Paver patio with lawn stepping stones · Park Slope</span></button></div>
+  <p style="margin-top:16px;font-size:.88rem;color:var(--mute)">Photos for this example are free stock images from Unsplash. A real site would show the owner's own jobs.</p>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project photo"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&#8249;</button><figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span id="lbN"></span></figcaption></figure><button class="nx" aria-label="Next">&#8250;</button></div>
+</main>
+<section class="cta-band"><div class="wrap"><h2>Planning a patio, wall or steps?</h2><a class="btn" href="../estimate/">Get a free estimate</a></div></section>
+<footer><div class="wrap">
+  <div><b>Hartwell Stoneworks</b>Stone walls, patios, steps and brick repair. Staten Island and Brooklyn. Licensed and insured (example).</div>
+  <div><b>Pages</b><a href="../">Home</a><br><a href="../services/">Services</a><br><a href="../projects/">Projects</a><br><a href="../about/">About</a><br><a href="../estimate/">Free estimate</a></div>
+  <div><b>Contact</b><a href="tel:+17185550187">(718) 555-0187</a><br><a href="mailto:hello@example.com">hello@example.com</a><br>Mon to Sat, 7 am to 6 pm<br><br>Example site by <a href="/">Ferryline Web Studio</a></div>
+</div></footer>
+<script>
+{const b=document.querySelector('.menu-btn'),n=document.getElementById('mainnav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+const items=[...document.querySelectorAll('#thumbs button')],lb=document.getElementById('lb'),im=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cn=document.getElementById('lbN');let cur=0,last=null;
+const vis=()=>items.filter(x=>!x.hidden);
+function show(i){const v=vis();cur=(i+v.length)%v.length;const b=v[cur],s=b.querySelector('img');im.src=s.src.replace('w=700','w=1600');im.alt=s.alt;cap.textContent=b.querySelector('span').textContent;cn.textContent=(cur+1)+' / '+v.length}
+items.forEach(b=>b.addEventListener('click',()=>{last=b;lb.classList.add('on');show(vis().indexOf(b));lb.querySelector('.x').focus()}));
+function close(){lb.classList.remove('on');if(last)last.focus()}
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+document.querySelectorAll('.filters button').forEach(f=>f.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===f));const v=f.dataset.f;items.forEach(b=>b.hidden=!(v==='all'||b.dataset.cat===v))}));}
+</script>
+</body>
+</html>

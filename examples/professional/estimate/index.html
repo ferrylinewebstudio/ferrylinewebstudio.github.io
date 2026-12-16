@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free estimate · Hartwell Stoneworks (example site)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="ex">Example of a <a href="/#prices">Ferryline Professional site</a> ($999.99, up to 5 pages). Hartwell Stoneworks is a made-up business. <a href="/#contact">Get your own free preview</a></div>
+<header><div class="wrap nav">
+  <a class="logo" href="../"><i><b></b><b></b><b></b><b></b></i>Hartwell</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav id="mainnav"><a href="../">Home</a><a href="../services/">Services</a><a href="../projects/">Projects</a><a href="../about/">About</a><a href="../estimate/" aria-current="page">Free estimate</a></nav>
+  <a class="btn" href="tel:+17185550187">(718) 555-0187</a>
+</div></header>
+<main>
+
+<section style="padding-top:60px"><div class="wrap split" style="align-items:start">
+  <div><div class="kicker">Free estimate</div><h2>Tell us about the job.</h2><p class="lead">We'll call to set up a free visit, usually within two days. Photos help us give you a closer price.</p>
+  <div class="stats" style="grid-template-columns:1fr"><div><b style="font-size:2rem">(718) 555-0187</b><span>Mon to Sat, 7 am to 6 pm</span></div></div></div>
+  <form class="form" id="f" novalidate>
+    <label>Name<input name="n" autocomplete="name"></label>
+    <label>Phone<input name="p" type="tel" autocomplete="tel"></label>
+    <label class="full">Address or neighborhood<input name="a" autocomplete="street-address"></label>
+    <fieldset class="full" style="border:0"><legend style="font-weight:600;font-size:.92rem;margin-bottom:8px">What do you need?</legend><div class="chipset">
+      <label><input type="checkbox">Patio</label><label><input type="checkbox">Wall</label><label><input type="checkbox">Steps</label><label><input type="checkbox">Repair</label><label><input type="checkbox">Not sure yet</label></div></fieldset>
+    <label class="full">Tell us more<textarea name="m" placeholder="Rough size, what's there now, when you'd like it done"></textarea></label>
+    <label class="full">Photos (optional)<input type="file" accept="image/*" multiple></label>
+    <button class="btn" type="submit" style="justify-self:start">Request my free estimate</button>
+    <div class="ok" id="ok" role="status">This is an example site, so nothing was sent. On a real Ferryline site, this goes straight to the owner's phone and email, photos included.</div>
+  </form>
+</div></section>
+</main>
+<section class="cta-band"><div class="wrap"><h2>Planning a patio, wall or steps?</h2><a class="btn" href="../estimate/">Get a free estimate</a></div></section>
+<footer><div class="wrap">
+  <div><b>Hartwell Stoneworks</b>Stone walls, patios, steps and brick repair. Staten Island and Brooklyn. Licensed and insured (example).</div>
+  <div><b>Pages</b><a href="../">Home</a><br><a href="../services/">Services</a><br><a href="../projects/">Projects</a><br><a href="../about/">About</a><br><a href="../estimate/">Free estimate</a></div>
+  <div><b>Contact</b><a href="tel:+17185550187">(718) 555-0187</a><br><a href="mailto:hello@example.com">hello@example.com</a><br>Mon to Sat, 7 am to 6 pm<br><br>Example site by <a href="/">Ferryline Web Studio</a></div>
+</div></footer>
+<script>
+{const b=document.querySelector('.menu-btn'),n=document.getElementById('mainnav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});}
+</script>
+</body>
+</html>
