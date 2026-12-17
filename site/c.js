@@ -1,4 +1,4 @@
-/* Ferryline 2026: the site picker on the first screen, the mouse trail, the "own look" preview and the before/after slider.
+/* Ferryline 2026: the site picker on the first screen, the mouse trail, the "own look" preview .
    Forms, reviews, the site check and the quote live in site.js. Nothing here runs on scroll. */
 (function(){
 'use strict';
@@ -58,13 +58,13 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   hero.addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(hand)hand.style.setProperty('--mx',px.toFixed(3))})},{passive:true});
   /* sites trail the mouse across the color */
   var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],n=0,lx=-999,ly=-999;
-  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=3';hero.appendChild(t);pool.push(t)}}
+  function mk(){src=src.concat(src);for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=3';hero.appendChild(t);pool.push(t)}}
   hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;if(!pool.length){mk();return}
     var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    if(Math.abs(x-lx)+Math.abs(y-ly)<130)return;lx=x;ly=y;var t=pool[n++%pool.length];if(!ok(t))return;
+    if(Math.abs(x-lx)+Math.abs(y-ly)<150)return;lx=x;ly=y;var t=pool[n++%pool.length];if(!ok(t))return;
     t.style.setProperty('--x',x.toFixed(0)+'px');t.style.setProperty('--y',y.toFixed(0)+'px');t.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');
     /* two identical keyframe sets: switching between them restarts the animation without forcing a reflow */
-    t.dataset.a=t.dataset.a==='a'?'b':'a';t.style.animation='pop'+t.dataset.a+' 1.15s cubic-bezier(.23,1,.32,1) forwards'},{passive:true});
+    t.dataset.a=t.dataset.a==='a'?'b':'a';t.style.animation='pop'+t.dataset.a+' 2.8s cubic-bezier(.23,1,.32,1) forwards'},{passive:true});
 })();
 
 /* ---------- every business gets its own look: draws the made-up site with the visitor's own name on it ---------- */
@@ -100,16 +100,4 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'700px 0px'});io.observe(cv)}else start();
 })();
 
-/* ---------- before / after slider ---------- */
-(function(){
-  var c=$('#cmp'),r=$('#cmpR');if(!c||!r)return;
-  function set(){c.style.setProperty('--x',r.value+'%');r.setAttribute('aria-valuetext','Old site '+r.value+'%, new site '+(100-r.value)+'%')}
-  r.addEventListener('input',set);set();
-  /* drag anywhere on the picture (touch included); vertical swipes still scroll the page */
-  var down=false;
-  function at(e){var b=c.getBoundingClientRect();r.value=Math.max(0,Math.min(100,Math.round((e.clientX-b.left)/b.width*100)));set()}
-  c.addEventListener('pointerdown',function(e){down=true;at(e)});
-  c.addEventListener('pointermove',function(e){if(down)at(e)});
-  ['pointerup','pointercancel','pointerleave'].forEach(function(n){c.addEventListener(n,function(){down=false})});
-})();
 })();

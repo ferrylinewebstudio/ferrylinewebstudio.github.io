@@ -30,8 +30,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="site/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="site/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className="js";setTimeout(function(){var h=document.querySelector(".hand");if(h)h.classList.add("ready")},6000)</script>
-<link rel="stylesheet" href="site/c.css?v=2">
+<script>document.documentElement.className="js";if("scrollRestoration"in history)history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash||(n&&n.type==="reload")){if(location.hash)history.replaceState(null,"",location.pathname+location.search);var t=function(){scrollTo({top:0,left:0,behavior:"instant"})};t();addEventListener("DOMContentLoaded",t);addEventListener("load",t)}})();setTimeout(function(){var h=document.querySelector(".hand");if(h)h.classList.add("ready")},6000)</script>
+<link rel="stylesheet" href="site/c.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -96,14 +96,6 @@
   </div>
 </section>
 
-<section class="band dark" id="tour" aria-label="Why it's different"><div class="wrap">
-  <ul class="three">
-    <li><h2>We build it first.</h2><p>Your new site is designed before you pay anything. Free preview, no obligation.</p></li>
-    <li><h2>Built from scratch.</h2><p>No templates. Every business gets its own layout, colors and type.</p></li>
-    <li><h2>Live in 1 to 2 weeks.</h2><p>We connect your domain, turn on HTTPS and submit your site to Google.</p></li>
-  </ul>
-</div></section>
-
 <section class="band o" id="look" aria-labelledby="look-h"><div class="wrap duo mix">
   <div class="copy">
     <h2 id="look-h">Every business gets its own look.</h2>
@@ -128,22 +120,6 @@
     <div class="next late"><b>Yours could be next.</b><p>We'll design a free preview of your new site so you can see it before deciding anything.</p><a class="btn" href="#contact">Get a free preview</a></div>
   </div>
   <a class="shot" href="https://isthxtaj.com" target="_blank" rel="noopener" aria-label="Visit isthxtaj.com (opens in a new tab)"><img src="site/img/taj_d.webp?v=3" alt="The home page of isthxtaj.com, a dark purple music site" loading="lazy" decoding="async" width="1280" height="800"><span class="mono shot-cap"><span>isthxtaj.com</span><span class="s live">Live</span></span></a>
-</div></section>
-
-<section class="band dark" id="before" aria-labelledby="ba-h"><div class="wrap duo mix">
-  <div class="copy">
-    <h2 id="ba-h">Same bakery. Better first impression.</h2>
-    <p class="lede">Drag the handle across. An outdated site can turn customers away. Every site we build fixes the usual problems:</p>
-    <ul class="fixes4 late"><li><b>Made for phones</b><span>Readable text and a tap-to-call button up top.</span></li><li><b>Secure</b><span>HTTPS, so browsers never warn "Not secure".</span></li><li><b>Fast</b><span>Light pages that open quickly, even on weak signal.</span></li><li><b>Easy to find</b><span>Set up for Google and submitted to search.</span></li></ul>
-    <p class="note late">The bakery is made up, for illustration.</p>
-  </div>
-  <div class="cmp" id="cmp" style="--x:50%">
-    <img src="site/img/old_d.webp?v=3" alt="The bakery's old website: cramped, dated and marked Not secure" loading="lazy" decoding="async" width="1280" height="800">
-    <img class="new" src="site/img/new_d.webp?v=3" alt="The bakery's new website: clean, warm and easy to read" loading="lazy" decoding="async" width="1280" height="800">
-    <span class="tag t-old" aria-hidden="true">Before</span><span class="tag t-new" aria-hidden="true">After</span>
-    <span class="knob" aria-hidden="true"></span>
-    <input type="range" id="cmpR" min="0" max="100" value="50" aria-label="Compare the old and new bakery site">
-  </div>
 </div></section>
 
 <section class="band o" id="check" aria-labelledby="check-h"><div class="wrap chk-grid">
@@ -355,7 +331,7 @@
 </div></footer>
 
 <script src="site/site.js?v=11" defer></script>
-<script src="site/c.js?v=4" defer></script>
+<script src="site/c.js?v=5" defer></script>
 <script>if(!/^\/preview\//.test(location.pathname)){var s=document.createElement('script');s.src='/fl-count.js';s.defer=true;document.head.appendChild(s)}</script>
 </body>
 </html>
