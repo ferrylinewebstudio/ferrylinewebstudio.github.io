@@ -728,7 +728,7 @@ main,footer{position:relative;z-index:2}
 .stop.lit:last-child::before{background:var(--amber)}
 .stop.lit::before{transition-delay:.14s}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162311","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162311","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162316","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162316","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 
@@ -1591,8 +1591,8 @@ FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.
   A=keys[0];B=A;
   var nr=DOCK&&narrow();
   for(i=1;i<keys.length;i++){K=keys[i];
-    /* phones: one step per screen of scrolling. The phone changes in a short window, at the same moment the words above it change */
-    if(nr&&K.dock&&keys[i-1].dock&&keys[i-1].k!=='hero'){var sw=K.top-y;if(sw>=VH*.62)break;u=(VH*.62-sw)/(VH*.34)}else
+    /* phones: one step per screen of scrolling. At the line where the words change, the phone changes too, by itself in about half a second, so it is never left half-way between two steps */
+    if(nr&&K.dock&&keys[i-1].dock&&keys[i-1].k!=='hero'){if(K.top-y>=VH*.45)break;u=1}else
     if(DOCK&&K.dip){var st=K.top-y;if(st>=VH)break;u=(VH-st)/(VH*.6)}else{var top=K.sTop-y;if(top>=VH)break;var end=Math.max(VH-K.sH-16,K.rest);u=end>=VH?1:(VH-top)/(VH-end)}
     if(u>=1){A=K;B=K;t=0}else{B=K;t=ss(.06,.94,u);break}}
   var ax=A.dock&&DOCK?DOCK.cx:A.cx,ay=A.dock&&DOCK?DOCK.cy:A.cyDoc-y,ak=A.dock&&DOCK?dk(A):A.kk,
@@ -1641,6 +1641,6 @@ FW.measure=measure;FW.keys=function(){return keys};
   new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;FW.sleep=!on;if(on&&FW.kick)FW.kick()},{rootMargin:'160px 0px'}).observe(vg)})();
 })();
 </script>
-<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162311").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
+<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162316").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
 </body>
 </html>
