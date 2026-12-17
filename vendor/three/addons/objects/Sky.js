@@ -345,7 +345,8 @@ Sky.SkyShader = {
 			vec3 nightCol = mix( uNightA, uNightB, pow( hz, 5.0 ) );
 			float azc = max( dot( normalize( direction.xz + vec2( 1e-5 ) ), normalize( vSunDirection.xz ) ), 0.0 );
 			nightCol += uGlow * ( pow( hz, 16.0 ) + 0.35 * pow( hz, 5.0 ) ) * ( 0.3 + 0.7 * pow( azc, 3.0 ) );
-			texColor = texColor * uTint * uDim + nightCol;
+			vec3 skyTint = mix( vec3( 1.0 ), uTint, smoothstep( 0.008, 0.17, direction.y ) ); /* violet upper sky, untouched sunset band */
+			texColor = texColor * skyTint * uDim + nightCol;
 
 			gl_FragColor = vec4( texColor, 1.0 );
 

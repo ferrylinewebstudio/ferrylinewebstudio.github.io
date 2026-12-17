@@ -37,7 +37,7 @@ function evening(t,U){const D=FW.dbg||{};
   const n=D.n!==undefined?D.n:ss(.05,.5,t),g=D.g!==undefined?D.g:ss(.04,.24,t)*(1-ss(.4,.92,t)*.9),late=ss(.55,1,t);
   /* the physical sky dies fast once the sun is under; lift it for a while, then hand over to twilight */
   U.uDim.value=D.dim!==undefined?D.dim:(1+ss(.05,.22,t)*(D.gain!==undefined?D.gain:.9))*(1-ss(.16,.46,t)*.997);
-  U.uTint.value.set(lerp(.96,.9,n),lerp(.9,.72,n),lerp(1.22,1.3,n));
+  const tz=D.tz||[.5,.4,1.5];U.uTint.value.set(tz[0],tz[1],tz[2]);
   U.uNightA.value.set(.012,.02,.075).multiplyScalar(n*lerp(2.3,.75,late));U.uNightB.value.set(.07,.075,.2).multiplyScalar(n*lerp(2.1,.62,late));
   U.uGlow.value.set(1,.34,.1).multiplyScalar(g*(D.gs||2.4));
   return{el,n,day:1-ss(.12,.62,t)}}
