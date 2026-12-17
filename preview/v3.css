@@ -55,7 +55,7 @@ h2{font-size:clamp(46px,6vw,92px);line-height:.98;margin-bottom:24px}
 /* hero: the crossing film */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .film{position:absolute;inset:0;z-index:-1;background:#1a1420 center/cover no-repeat}
-.film video{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.film video{width:100%;height:100%;object-fit:cover;object-position:20% 50%}
 .film::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(8,10,18,.88) 0%,rgba(8,10,18,.62) 34%,rgba(8,10,18,0) 62%),linear-gradient(0deg,rgba(11,14,23,1) 0%,rgba(11,14,23,0) 30%)}
 .replay{position:absolute;right:var(--pad);bottom:28px;z-index:2;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(244,237,227,.4);background:rgba(11,14,23,.72);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
@@ -277,7 +277,7 @@ label.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;acc
 
 /* contact over the night harbor */
 .contact{position:relative;padding:clamp(110px,12vw,170px) 0;overflow:hidden;isolation:isolate}
-.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,14,23,.9) 0%,rgba(11,14,23,.6) 50%,rgba(11,14,23,.82) 100%),linear-gradient(0deg,rgba(11,14,23,.6),rgba(11,14,23,0) 40%)}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,14,23,.82) 0%,rgba(11,14,23,.35) 50%,rgba(11,14,23,.7) 100%),linear-gradient(0deg,rgba(11,14,23,.6),rgba(11,14,23,0) 40%)}
 .contact-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,84px);align-items:start}
 .contact .copy{position:sticky;top:120px}
 .promise{color:var(--ink);font-weight:650;margin-top:14px}
@@ -301,10 +301,10 @@ footer{background:#07090F;color:var(--dim);padding:56px 0 46px;font-size:14.5px;
 @media(max-width:760px){
   #hdr .wrap{height:64px}
   .hero{display:block;min-height:0}
-  .film{position:relative;aspect-ratio:5/4;z-index:0}
+  .film{position:relative;aspect-ratio:5/4;z-index:0;margin-top:64px}
   .film video{object-position:50% 50%}
   .film::after{background:linear-gradient(0deg,rgba(11,14,23,1) 0%,rgba(11,14,23,0) 34%),linear-gradient(rgba(6,8,14,.5),rgba(6,8,14,0) 22%)}
-  .replay{bottom:16px;right:16px}
+  .replay{bottom:auto;top:10px;right:10px;font-size:13px;padding:0 14px}
   .hero-in{padding-top:0;margin-top:-64px;position:relative;padding-bottom:56px;display:flex;flex-direction:column}
   .where{display:none}
   .hero h1{font-size:clamp(44px,13vw,72px)}
