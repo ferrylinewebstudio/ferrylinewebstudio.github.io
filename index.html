@@ -721,12 +721,14 @@ main,footer{position:relative;z-index:2}
   .gl-on .cx:not(.hero3) .cx-copy{position:fixed;left:0;right:0;top:86px;padding:0 28px;z-index:3;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .5s var(--ease)}
   .gl-on .cx:not(.hero3) .cx-copy.on{opacity:1;transform:none;pointer-events:auto}
   .gl-on .cx:not(.hero3) .cx-copy::before{inset:-14% 0 -22% 0}
+  /* the three-phone step gets as long on screen as the first step before the try-it section takes over */
+  .gl-on .cx[data-k="b2"]{min-height:135svh}
 }
 .stop:last-child::before{background:var(--night)}
 .stop.lit:last-child::before{background:var(--amber)}
 .stop.lit::before{transition-delay:.14s}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162302","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162302","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162311","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162311","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 
@@ -1587,7 +1589,11 @@ FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.
   /* each scene has a box for the phone. The phone crosses to the next box while that box scrolls into view,
      and is fully there once the whole box is on screen, wherever the page is stopped after that */
   A=keys[0];B=A;
-  for(i=1;i<keys.length;i++){K=keys[i];if(DOCK&&K.dip){var st=K.top-y;if(st>=VH)break;u=(VH-st)/(VH*.6)}else{var top=K.sTop-y;if(top>=VH)break;var end=Math.max(VH-K.sH-16,K.rest);u=end>=VH?1:(VH-top)/(VH-end)}
+  var nr=DOCK&&narrow();
+  for(i=1;i<keys.length;i++){K=keys[i];
+    /* phones: one step per screen of scrolling. The phone changes in a short window, at the same moment the words above it change */
+    if(nr&&K.dock&&keys[i-1].dock&&keys[i-1].k!=='hero'){var sw=K.top-y;if(sw>=VH*.62)break;u=(VH*.62-sw)/(VH*.34)}else
+    if(DOCK&&K.dip){var st=K.top-y;if(st>=VH)break;u=(VH-st)/(VH*.6)}else{var top=K.sTop-y;if(top>=VH)break;var end=Math.max(VH-K.sH-16,K.rest);u=end>=VH?1:(VH-top)/(VH-end)}
     if(u>=1){A=K;B=K;t=0}else{B=K;t=ss(.06,.94,u);break}}
   var ax=A.dock&&DOCK?DOCK.cx:A.cx,ay=A.dock&&DOCK?DOCK.cy:A.cyDoc-y,ak=A.dock&&DOCK?dk(A):A.kk,
       bx=B.dock&&DOCK?DOCK.cx:B.cx,by=B.dock&&DOCK?DOCK.cy:B.cyDoc-y,bk=B.dock&&DOCK?dk(B):B.kk;
@@ -1612,8 +1618,8 @@ FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.
   if(dipT>0){dipT=Math.max(0,dipT-dt*2.4);S.dip=Math.sin(dipT*Math.PI);if(pend&&dipT<.5){pend=null;dirty=true}}else S.dip=0;
   var b=biz();if(b!==shownBiz){dirty=true;clearTimeout(artT);artT=setTimeout(function(){loadArt(4)},160)}if(dirty)paintAll();
   if(DOCK&&narrow()){var act=null;
-    for(i=1;i<keys.length;i++){K=keys[i];if(!K.copy)continue;var pv=keys[i-1],d=K.top-y;if(d<VH*(pv.k==='hero'?.45:pv.dock?.5:.2))act=K}
-    if(act){var nx=keys[keys.indexOf(act)+1];if((nx&&!nx.dock&&nx.top-y<VH*.62)||y>storyEnd+8)act=null}
+    for(i=1;i<keys.length;i++){K=keys[i];if(!K.copy)continue;var pv=keys[i-1],d=K.top-y;if(d<VH*(pv.dock?.45:.2))act=K}
+    if(act){var nx=keys[keys.indexOf(act)+1];if((nx&&!nx.dock&&nx.top-y<VH*.86)||y>storyEnd+8)act=null}
     if(act!==capOn){if(capOn)capOn.copy.classList.remove('on');if(act)act.copy.classList.add('on');capOn=act}}
   var hv=Math.round((1-ss(0,140,y))*100)/100;if(hv!==hintV&&hint){hintV=hv;hint.style.opacity=hv*.7}
 };
@@ -1635,6 +1641,6 @@ FW.measure=measure;FW.keys=function(){return keys};
   new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;FW.sleep=!on;if(on&&FW.kick)FW.kick()},{rootMargin:'160px 0px'}).observe(vg)})();
 })();
 </script>
-<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162302").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
+<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162311").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
 </body>
 </html>
