@@ -135,8 +135,9 @@ select:focus,.in:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3
 .bar{display:flex;gap:6px;margin-top:8px}
 .bar i{width:34px;height:3px;border-radius:3px;background:rgba(240,210,122,.18);overflow:hidden;position:relative}
 .bar i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(var(--f,0));transform-origin:left}
-.big-num{font-family:var(--serif);font-weight:500;font-size:clamp(5rem,10vw,9rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(240,210,122,.55)}
-.steps .slide h2{font-size:clamp(2.8rem,5vw,5rem);max-width:12ch;margin-top:18px}
+.step:focus{outline:none}
+.slide .big-num{font-family:var(--serif);font-weight:500;font-size:clamp(5rem,10vw,9rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(240,210,122,.55)}
+.steps .slide h2{font-size:clamp(2.8rem,5vw,5rem);max-width:12ch;margin-top:10px}
 
 /* ---------- vs a bank ---------- */
 .table{width:100%;border-collapse:collapse;margin-top:28px;font-size:1rem}
@@ -203,7 +204,7 @@ footer{border-top:1px solid var(--line);background:rgba(8,8,9,.92);padding:64px 
   .slide h2{font-size:clamp(2.6rem,11vw,3.6rem);margin:10px 0 12px}
   .slide p{font-size:1rem}
   .steps .slide h2{font-size:clamp(2.2rem,9vw,3rem)}
-  .big-num{font-size:4.2rem}
+  .slide .big-num{font-size:4.2rem}
   .counter{margin-top:10px}
   .stats{gap:10px}.stats span{font-size:.62rem;letter-spacing:.12em}
   .table td:nth-child(2){font-size:1.2rem}
@@ -515,6 +516,6 @@ measure();ui();
 })();
 
 </script>
-<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162008").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
+<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162010").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
 </body>
 </html>
