@@ -211,7 +211,7 @@ let drops=0,acc=0,fr=0,warm=14,lite=0,slowN=0,dead=0;const force=/[?&]3d=1/.test
 function frame(now){
   raf=0;const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;T+=dt;
   if(FW.tick)FW.tick(dt,S);
-  const q=1-Math.exp(-dt*(FW.snap?60:5.5));for(const k in S)C[k]+=(S[k]-C[k])*q;FW.snap=0;
+  const q=1-Math.exp(-dt*(FW.snap?60:5.5));for(const k in S)C[k]+=(S[k]-C[k])*q;FW.snap=0;if(S.k<.04&&C.k<.06){C.sx=S.sx;C.sy=S.sy}
   WU.time.value+=dt*(reduce?0:.42);SU.time.value=T*(reduce?0:1);
   apply(dt);renderer.render(scene,cam);
   /* stay smooth: if frames run long, lower the sharpness first, then drop the clouds */

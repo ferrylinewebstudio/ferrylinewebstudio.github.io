@@ -708,7 +708,7 @@ main,footer{position:relative;z-index:2}
 .stop.lit:last-child::before{background:var(--amber)}
 .stop.lit::before{transition-delay:.14s}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12161940","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12161940","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162023","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162023","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <div id="sky0" aria-hidden="true"></div><canvas id="world" aria-hidden="true"></canvas><div id="scrim" aria-hidden="true"></div>
@@ -1538,9 +1538,18 @@ function measure(){var v=FW.view?FW.view():{W:innerWidth,H:innerHeight},VH=inner
     var top=r.top+scrollY,y=top+r.height/2-VH/2;if(sec.dataset.k==='dep'){var gq=sec.querySelector('.dep-grid').getBoundingClientRect();y=narrow()?gq.top+scrollY-92:gq.top+scrollY+gq.height/2-VH/2+20}y=Math.max(0,Math.min(max,y));if(sec.dataset.k==='hero')y=0;
     var cy=q.top+scrollY+q.height/2-y,cx=q.left+q.width/2,k=sec.dataset.k,ringy=POSE[k].ring>0;
     var ph=Math.min(q.height*(ringy?.86:.94),q.width/(k==='dep'?(narrow()?.62:1.55):ringy&&!narrow()?2.9:.5));if(k==='b4')ph=Math.min(ph,v.H*.36);
-    var sTop=q.top+scrollY;keys.push({k:k,y:y,cx:cx,cyDoc:sTop+q.height/2,sTop:sTop,sH:q.height,rest:sTop-y,kk:(ph/v.H)/.4,top:top,h:r.height,p:POSE[k]})});
+    var sTop=q.top+scrollY;keys.push({k:k,y:y,cx:cx,cyDoc:sTop+q.height/2,sTop:sTop,sH:q.height,rest:sTop-y,kk:(ph/v.H)/.4,top:top,h:r.height,p:POSE[k],sec:sec})});
   keys.sort(function(a,b){return a.y-b.y});restY=keys.length?keys[keys.length-1].y+VH*.9:0;
+  /* phones: the phone docks in one spot (where it sits on the first screen) for the whole story, and the words move instead */
+  DOCK=null;var h0=byK('hero');
+  if(narrow()&&h0){DOCK={cx:h0.cx,cy:h0.cyDoc+v.H*.035,h:h0.sH*.9,kk:h0.kk*.9,top:h0.sTop,ring:(Math.min(h0.sH*.86,v.W*2)/v.H)/.4,b4:(Math.min(h0.sH*.94,v.W/.5,v.H*.36)/v.H)/.4};
+    keys.forEach(function(K,i){if(/^(hero|b1|b2|b3|b4)$/.test(K.k))K.dock=1});keys.forEach(function(K,i){K.dip=i>0&&!!K.dock!==!!keys[i-1].dock})}
+  else keys.forEach(function(K){K.dock=0;K.dip=0});
+  FADE.forEach(function(el){el.style.opacity='';el._o=null});FADE=[];
+  if(DOCK)FADE=[].slice.call(document.querySelectorAll('.cx .cx-copy,#dep-h,#dep3 .intro,#dep3 label[for="bizName"]'));
   FW.ringR=narrow()?3.3:4.7;FW.ringX=narrow()?.82:1.04}
+var DOCK=null,FADE=[];
+function dk(K){return K.k==='b2'?DOCK.ring:K.k==='b4'?DOCK.b4:DOCK.kk}
 function ss(a,b,v){v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
 function lerp(a,b,t){return a+(b-a)*t}
 var px=0,py=0,scrim=document.getElementById('scrim'),scrimV=-1,hint=document.querySelector('.cx-hint'),hintV=-1;
@@ -1548,9 +1557,16 @@ FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.
   /* each scene has a box for the phone. The phone crosses to the next box while that box scrolls into view,
      and is fully there once the whole box is on screen, wherever the page is stopped after that */
   A=keys[0];B=A;
-  for(i=1;i<keys.length;i++){K=keys[i];var top=K.sTop-y;if(top>=VH)break;var end=Math.max(VH-K.sH-16,K.rest);u=end>=VH?1:(VH-top)/(VH-end);
+  for(i=1;i<keys.length;i++){K=keys[i];if(DOCK&&K.dip){var st=K.top-y;if(st>=VH)break;u=(VH-st)/(VH*.6)}else{var top=K.sTop-y;if(top>=VH)break;var end=Math.max(VH-K.sH-16,K.rest);u=end>=VH?1:(VH-top)/(VH-end)}
     if(u>=1){A=K;B=K;t=0}else{B=K;t=ss(.06,.94,u);break}}
-  S.sx=lerp(A.cx,B.cx,t)/v.W;S.sy=lerp(A.cyDoc-y,B.cyDoc-y,t)/v.H;S.k=lerp(A.kk,B.kk,t);
+  var ax=A.dock&&DOCK?DOCK.cx:A.cx,ay=A.dock&&DOCK?DOCK.cy:A.cyDoc-y,ak=A.dock&&DOCK?dk(A):A.kk,
+      bx=B.dock&&DOCK?DOCK.cx:B.cx,by=B.dock&&DOCK?DOCK.cy:B.cyDoc-y,bk=B.dock&&DOCK?dk(B):B.kk;
+  S.sx=lerp(ax,bx,t)/v.W;S.sy=lerp(ay,by,t)/v.H;S.k=lerp(ak,bk,t);
+  /* between the dock and a scene that sits elsewhere, the phone shrinks away and reappears instead of sweeping up or down the screen */
+  if(DOCK&&!!A.dock!==!!B.dock){var f=Math.abs(t-.5)*2,s=t<.5;S.sx=(s?ax:bx)/v.W;S.sy=(s?ay:by)/v.H;S.k=(s?ak:bk)*ss(.12,1,f)}
+  /* words never pass over the phone: any line of text fades while it is in the phone's space */
+  if(DOCK){var C=FW.C,ph=C.k*.4*v.H,pT=C.sy*v.H-ph/2+8,pB=C.sy*v.H+ph/2-8;FADE.forEach(function(el){var r=el.getBoundingClientRect(),o;
+    if(r.bottom<-40||r.top>VH+40||ph<20)o=1;else o=1-ss(-14,46,Math.min(r.bottom-pT,pB-r.top));o=Math.round(o*100)/100;if(el._o!==o){el._o=o;el.style.opacity=o}})}
   for(var n in A.p)S[n]=lerp(A.p[n],B.p[n],t);
   /* after the story: the phone has left for the city, night falls, the camera settles */
   var rest=ss(keys[keys.length-1].y,restY,y);
@@ -1587,6 +1603,6 @@ if(window.ResizeObserver){var roT,lastH=0;new ResizeObserver(function(){var h=do
 FW.measure=measure;FW.keys=function(){return keys};
 })();
 </script>
-<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12161940").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
+<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162023").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
 </body>
 </html>
