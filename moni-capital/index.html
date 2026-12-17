@@ -199,7 +199,7 @@ footer{border-top:1px solid var(--line);background:rgba(8,8,9,.92);padding:64px 
   .card{padding:24px 20px}
   .two{grid-template-columns:minmax(0,1fr)}
   .pin .grid{align-content:start;padding-top:18px}
-  .pin .stage{height:36svh;order:2}
+  .pin .stage{height:34svh;order:2}
   .slides{min-height:15.5rem}
   .slide h2{font-size:clamp(2.6rem,11vw,3.6rem);margin:10px 0 12px}
   .slide p{font-size:1rem}
@@ -482,7 +482,8 @@ function pose(k){var P;switch(k.k){
   case'vs':P={ry:TAU+.55,rx:.06,es:1,ey:0,coins:0,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jw:0,glowR:.25};break;
   case'iso':P={ry:TAU-.62,rx:.06,es:1,ey:0,coins:0,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:1,jw:0,glowR:.2};break;
   default:P={ry:TAU-.12,rx:.04,es:1,ey:0,coins:0,ex:0,a1:1,a2:1,a3:1,a4:1,flash:.25,pink:0,jw:0,glowR:1}}return P}
-function measure(){var VH=innerHeight,max=Math.max(1,root.scrollHeight-VH);keys=[];
+function fitSlides(){pins.forEach(function(p){var box=p.sl[0].parentNode,m=0;p.sl.forEach(function(s){m=Math.max(m,s.offsetHeight)});if(m)box.style.minHeight=m+'px'})}
+function measure(){fitSlides();var VH=innerHeight,max=Math.max(1,root.scrollHeight-VH);keys=[];
   pins.forEach(function(p){var r=p.sec.getBoundingClientRect();p.top=r.top+scrollY;p.h=r.height});
   [].forEach.call(document.querySelectorAll('[data-k]'),function(sec){var st=sec.querySelector('.stage');if(!st)return;var r=sec.getBoundingClientRect(),q=st.getBoundingClientRect();
     var pinned=sec.classList.contains('pin'),rest;
@@ -516,6 +517,6 @@ measure();ui();
 })();
 
 </script>
-<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162010").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
+<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162013").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
 </body>
 </html>
