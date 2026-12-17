@@ -5,46 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free estimate · Hartwell Stoneworks (example site)</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Ask for a free masonry estimate. Example form on a Ferryline example site for a made-up company; it sends nothing.">
+<meta name="theme-color" content="#ECE8E0">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="../style.css?v=1">
 </head>
 <body>
-<div class="ex">Example of a <a href="/#prices">Ferryline Professional site</a> ($999.99, up to 5 pages). Hartwell Stoneworks is a made-up business. <a href="/#contact">Get your own free preview</a></div>
-<header><div class="wrap nav">
-  <a class="logo" href="../"><i><b></b><b></b><b></b><b></b></i>Hartwell</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
-  <nav id="mainnav"><a href="../">Home</a><a href="../services/">Services</a><a href="../projects/">Projects</a><a href="../about/">About</a><a href="../estimate/" aria-current="page">Free estimate</a></nav>
-  <a class="btn" href="tel:+17185550187">(718) 555-0187</a>
+<a class="skip" href="#main">Skip to content</a>
+<p class="ex">Example of a Ferryline Professional site (up to 5 pages). Hartwell Stoneworks is a made-up business. <a href="/#contact">Get your own free preview</a></p>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="../" aria-label="Hartwell Stoneworks, home"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect x="0" y="0" width="20" height="8" fill="#1E2124"/><rect x="23" y="0" width="11" height="8" fill="#A3401C"/><rect x="0" y="11" width="9" height="8" fill="#1E2124"/><rect x="12" y="11" width="22" height="8" fill="#1E2124"/><rect x="0" y="22" width="15" height="8" fill="#1E2124"/><rect x="18" y="22" width="16" height="8" fill="#1E2124"/></svg><div><b>Hartwell</b><span>Stoneworks</span></div></a>
+  <nav class="nav" id="nav" aria-label="Pages"><a href="../">Home</a><a href="../services/">Services</a><a href="../projects/">Projects</a><a href="../about/">About</a><a href="../estimate/" aria-current=page>Free estimate</a></nav>
+  <a class="tel" href="tel:+17185550187">(718) 555-0187</a>
+  <a class="btn" href="../estimate/">Free estimate</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></header>
-<main>
-
-<section style="padding-top:60px"><div class="wrap split" style="align-items:start">
-  <div><div class="kicker">Free estimate</div><h2>Tell us about the job.</h2><p class="lead">We'll call to set up a free visit, usually within two days. Photos help us give you a closer price.</p>
-  <div class="stats" style="grid-template-columns:1fr"><div><b style="font-size:2rem">(718) 555-0187</b><span>Mon to Sat, 7 am to 6 pm</span></div></div></div>
-  <form class="form" id="f" novalidate>
-    <label>Name<input name="n" autocomplete="name"></label>
-    <label>Phone<input name="p" type="tel" autocomplete="tel"></label>
-    <label class="full">Address or neighborhood<input name="a" autocomplete="street-address"></label>
-    <fieldset class="full" style="border:0"><legend style="font-weight:600;font-size:.92rem;margin-bottom:8px">What do you need?</legend><div class="chipset">
-      <label><input type="checkbox">Patio</label><label><input type="checkbox">Wall</label><label><input type="checkbox">Steps</label><label><input type="checkbox">Repair</label><label><input type="checkbox">Not sure yet</label></div></fieldset>
-    <label class="full">Tell us more<textarea name="m" placeholder="Rough size, what's there now, when you'd like it done"></textarea></label>
-    <label class="full">Photos (optional)<input type="file" accept="image/*" multiple></label>
-    <button class="btn" type="submit" style="justify-self:start">Request my free estimate</button>
-    <div class="ok" id="ok" role="status">This is an example site, so nothing was sent. On a real Ferryline site, this goes straight to the owner's phone and email, photos included.</div>
-  </form>
+<main id="main">
+<div class="ph"><div class="wrap"><h1 class="x">Free estimate</h1><p>Tell us a little about the job. We'll set up a visit and give you a written price. No obligation.</p></div></div>
+<section style="padding-top:clamp(36px,4vw,60px)"><div class="wrap est">
+<form id="ef" novalidate>
+  <div class="f"><label for="nm">Name</label><input id="nm" name="nm" autocomplete="name" aria-describedby="nm-e"><span class="err" id="nm-e" role="alert"></span></div>
+  <div class="f"><label for="hood">Neighborhood</label><select id="hood" name="hood" aria-describedby="hood-e"><option value="">Choose one</option><optgroup label="Staten Island"><option>St. George</option><option>Todt Hill</option><option>Great Kills</option><option>Tottenville</option><option>Westerleigh</option><option>Other Staten Island</option></optgroup><optgroup label="Brooklyn"><option>Bay Ridge</option><option>Dyker Heights</option><option>Park Slope</option><option>Other Brooklyn</option></optgroup></select><span class="err" id="hood-e" role="alert"></span></div>
+  <div class="f"><label for="ph">Phone</label><input id="ph" name="ph" type="tel" autocomplete="tel" aria-describedby="ph-e"><span class="err" id="ph-e" role="alert"></span></div>
+  <div class="f"><label for="em">Email</label><input id="em" name="em" type="email" autocomplete="email"></div>
+  <fieldset aria-describedby="type-e"><legend>What do you need?</legend><div class="opts"><label><input type="radio" name="type" value="patios"><span>Patio</span></label><label><input type="radio" name="type" value="walls"><span>Wall</span></label><label><input type="radio" name="type" value="steps"><span>Steps</span></label><label><input type="radio" name="type" value="repairs"><span>Repair</span></label><label><input type="radio" name="type" value="other"><span>Something else</span></label></div><span class="err" id="type-e" role="alert"></span></fieldset>
+  <fieldset><legend>When would you like to start?</legend><div class="opts"><label><input type="radio" name="when" value="asap"><span>As soon as possible</span></label><label><input type="radio" name="when" value="month"><span>In the next month</span></label><label><input type="radio" name="when" value="season"><span>This season</span></label><label><input type="radio" name="when" value="later"><span>Just planning</span></label></div></fieldset>
+  <div class="f full"><label for="ab">About the job</label><textarea id="ab" name="ab" placeholder="Size, materials you like, anything that's broken"></textarea></div>
+  <div class="f full"><label for="pf">Photos (optional)</label><input id="pf" name="pf" type="file" accept="image/*" multiple></div>
+  <button class="btn" type="submit">Send my request <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+</form>
+<aside class="side" aria-labelledby="nx-h"><h2 id="nx-h" class="x" style="font-size:clamp(28px,2.4vw,38px)">What happens next</h2>
+<ol><li>We call or email within a day to set up a visit.</li><li>We measure and talk through options on site.</li><li>You get a written price and a start date.</li></ol>
+<p>Rather talk? Call <a href="tel:+17185550187">(718) 555-0187</a>, Monday to Saturday, 7 am to 6 pm.</p></aside>
 </div></section>
 </main>
-<section class="cta-band"><div class="wrap"><h2>Planning a patio, wall or steps?</h2><a class="btn" href="../estimate/">Get a free estimate</a></div></section>
-<footer><div class="wrap">
-  <div><b>Hartwell Stoneworks</b>Stone walls, patios, steps and brick repair. Staten Island and Brooklyn. Licensed and insured (example).</div>
-  <div><b>Pages</b><a href="../">Home</a><br><a href="../services/">Services</a><br><a href="../projects/">Projects</a><br><a href="../about/">About</a><br><a href="../estimate/">Free estimate</a></div>
-  <div><b>Contact</b><a href="tel:+17185550187">(718) 555-0187</a><br><a href="mailto:hello@example.com">hello@example.com</a><br>Mon to Sat, 7 am to 6 pm<br><br>Example site by <a href="/">Ferryline Web Studio</a></div>
+<footer class="ft"><div class="wrap">
+  <p class="big x" aria-hidden="true">Hartwell</p>
+  <div class="cols">
+    <div><h3>Hartwell Stoneworks</h3><p>Stone walls, patios, steps and brick repair on Staten Island and in Brooklyn.</p></div>
+    <div><h3>Pages</h3><a href="../">Home</a><a href="../services/">Services</a><a href="../projects/">Projects</a><a href="../about/">About</a><a href="../estimate/">Free estimate</a></div>
+    <div><h3>Contact</h3><a href="tel:+17185550187">(718) 555-0187</a><a href="mailto:hello@hartwell.example">hello@hartwell.example</a></div>
+    <div><h3>Hours</h3><p>Mon to Sat<br>7 am to 6 pm</p></div>
+  </div>
+  <div class="fine"><span>Hartwell Stoneworks is a made-up business. Photos are free stock images from Unsplash; a real site shows the owner's own jobs.</span><a href="/">Example site by Ferryline Web Studio</a></div>
 </div></footer>
+<nav class="callbar" aria-label="Quick contact"><a href="tel:+17185550187">Call</a><a class="e" href="../estimate/">Free estimate</a></nav>
 <script>
-{const b=document.querySelector('.menu-btn'),n=document.getElementById('mainnav');b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});}
+(function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');document.body.style.overflow='';b.focus()}})})();
+(function(){var f=document.getElementById('ef');var q=new URLSearchParams(location.search).get('type');if(q){var r=f.querySelector('input[name=type][value="'+q+'"]');if(r)r.checked=true}
+function err(id,m){var e=document.getElementById(id),s=document.getElementById(id+'-e');if(e)e.setAttribute('aria-invalid',m?'true':'false');s.textContent=m||''}
+f.querySelectorAll('input,textarea,select').forEach(function(i){i.addEventListener('input',function(){var s=document.getElementById((i.name==='type'?'type':i.id)+'-e');if(s){s.textContent='';i.removeAttribute('aria-invalid')}})});
+f.addEventListener('submit',function(e){e.preventDefault();var first=null,ok=true;
+ function chk(id,c,m){if(!c){err(id,m);ok=false;if(!first)first=document.getElementById(id)||f.querySelector('input[name=type]')}else err(id,'')}
+ chk('nm',f.nm.value.trim().length>1,'Add your name.');
+ var ph=f.ph.value.replace(/\D/g,''),em=f.em.value.trim();chk('ph',ph.length>=10||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em),'Add a phone number or an email so we can reach you.');
+ chk('hood',f.hood.value!=='','Pick your neighborhood.');
+ chk('type',!!f.querySelector('input[name=type]:checked'),'Pick the kind of work.');
+ if(!ok){first.focus();return}
+ f.innerHTML='<p class="done" role="status"><b>Thanks, '+f.nm.value.trim().split(' ')[0].replace(/[<>&]/g,'')+'.</b><br>On a real Hartwell site this would go straight to the crew, and they would call or email within a day. This example doesn\'t send or save anything.</p>'})})();
 </script>
 </body>
 </html>

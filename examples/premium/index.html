@@ -345,7 +345,7 @@ dialog::backdrop{background:rgba(0,0,0,.28)}
   /* header turns solid once the page moves; the film strip slides sideways while its section is pinned */
   var hd=$('.hd'),film=$('#colours'),track=$('#strip'),raf=0;
   function onScroll(){raf=0;hd.classList.toggle('solid',scrollY>40);
-    if(innerWidth>=1000){var r=film.getBoundingClientRect(),run=film.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/run));var max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-max*p).toFixed(1)+'px,0,0)'}}
+    if(innerWidth>=1000){var r=film.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var run=film.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/run));var max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-max*p).toFixed(1)+'px,0,0)'}}
   addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
   /* ?c=navy opens a colour directly */
   var q=new URLSearchParams(location.search).get('c');if(q&&C[q])set(q);
@@ -361,7 +361,7 @@ const still=new URLSearchParams(location.search).get('still');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!!still;
 function fail(){root.classList.add('no3d')}
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:!!still})}catch(e){fail();throw e}
-R.setPixelRatio(Math.min(devicePixelRatio,still?2:1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.outputColorSpace=THREE.SRGBColorSpace;
+R.setPixelRatio(Math.min(devicePixelRatio,still?2:1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,50);cam.position.set(0,.55,6.2);cam.lookAt(0,-.05,0);
 const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.6;
 const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-2.5,4,3);scene.add(key);
@@ -401,18 +401,20 @@ const K={
 const secs=['top','low','velvet','colours','order','visit'].map(id=>document.getElementById(id));
 let narrow=innerWidth<1000,dirty=true,spin=0,mx=0,my=0;
 function size(){const w=innerWidth,h=innerHeight;if(cv.width!==Math.round(w*R.getPixelRatio())||cv.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-  narrow=w<1000;/* keep the sofa inside narrow screens */cam.position.z=w/h<.8?8.4:w/h<1.2?7:6.2;dirty=true}
+  measure();narrow=w<1000;/* keep the sofa inside narrow screens */cam.position.z=w/h<.8?8.4:w/h<1.2?7:6.2;dirty=true}
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,120)},{passive:true});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;dirty=true},{passive:true});
 
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function target(){const y=scrollY+innerHeight*.5,k=narrow?K.narrow:K.wide;let i=0;
-  for(let j=0;j<secs.length;j++)if(secs[j]&&secs[j].offsetTop<=y)i=j;
-  const a=secs[i],b=secs[Math.min(i+1,secs.length-1)];const A=k[a.id],B=k[b.id];
+/* section tops are measured once per resize, never during scrolling */
+let tops=[];function measure(){tops=secs.map(e=>e.offsetTop)}addEventListener('load',measure);setTimeout(measure,1200);
+function target(){if(!tops.length)measure();const y=scrollY+innerHeight*.5,k=narrow?K.narrow:K.wide;let i=0;
+  for(let j=0;j<secs.length;j++)if(tops[j]<=y)i=j;
+  const ib=Math.min(i+1,secs.length-1),a=secs[i],b=secs[ib];const A=k[a.id],B=k[b.id];
   /* hold each pose for the middle of its part, then glide to the next one */
-  const span=b.offsetTop-a.offsetTop||1,raw=Math.min(1,Math.max(0,(y-a.offsetTop)/span)),t=ease(Math.min(1,Math.max(0,(raw-.45)/.55)));
+  const span=tops[ib]-tops[i]||1,raw=Math.min(1,Math.max(0,(y-tops[i])/span)),t=ease(Math.min(1,Math.max(0,(raw-.45)/.55)));
   return A.map((v,n)=>v+(B[n]-v)*t)}
-const cur=[-.5,0,0,1,1];let last=performance.now(),vis=true,running=false;
+const cur=[-.5,0,0,1,1],wordEl=document.getElementById('word');let last=performance.now(),vis=true,running=false;
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis)frame()});
 function frame(){if(running||!ready)return;running=true;requestAnimationFrame(tick)}
 function tick(now){running=false;if(!vis)return;const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -424,7 +426,7 @@ function tick(now){running=false;if(!vis)return;const dt=Math.min(.05,(now-last)
   pivot.position.set(cur[1],cur[2],0);pivot.scale.setScalar(cur[3]);
   cv.style.setProperty('--co',cur[4].toFixed(3));
   /* the word drifts a little slower than the page */
-  const w=document.getElementById('word');w.style.setProperty('--wy',(narrow?0:-Math.min(scrollY,innerHeight)*.1).toFixed(1)+'px');w.style.opacity=cur[4].toFixed(3);
+  const w=wordEl;w.style.setProperty('--wy',(narrow?0:-Math.min(scrollY,innerHeight)*.1).toFixed(1)+'px');w.style.opacity=cur[4].toFixed(3);
   if(cur[4]>.01)R.render(scene,cam);
   if(!calm&&cur[4]>.01||moving)frame()}
 addEventListener('scroll',frame,{passive:true});
