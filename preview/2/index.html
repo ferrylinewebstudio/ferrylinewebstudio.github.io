@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 2, Blocks | Ferryline Web Studio redesign</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../o.css?v=1">
+<style>
+/* Option 2 "Blocks": soft sage page, black rounded blocks, a screen that plays the work, one big sentence. */
+:root{--bg:#CDD4C4;--ink:#0C0D0B;--on:#F2F4EE;--dim:#9BA392;--mute:#566050;--acc:#FF5A1F;--g:10px;--pad:clamp(10px,1.1vw,16px)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.4 Geist,"Helvetica Neue",Arial,sans-serif}
+.mono{font:500 11px/1.35 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+.page{padding:var(--pad)}
+.blk{background:var(--ink);color:var(--on);border-radius:16px}
+
+.top{display:grid;grid-template-columns:38fr 62fr;gap:var(--g)}
+.brand{display:flex;align-items:center;gap:18px;height:58px;padding:0 12px 0 20px;text-decoration:none}
+.brand b{font-weight:500;font-size:26px;letter-spacing:-.035em}
+.brand small{color:var(--dim)}
+.brand i{margin-left:auto;width:46px;height:26px;border:1.5px solid var(--on);border-radius:99px;position:relative}
+.brand i::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--acc);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.brand:hover i::after{transform:translateX(20px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;padding:0 7px 0 26px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:17px;letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
+.nav a sup{font:500 9px "Geist Mono",monospace;margin:-8px 0 0 5px;color:var(--dim)}
+.nav a:not(.cta):hover{color:var(--acc)}
+.nav .cta{background:var(--acc);color:var(--ink);border-radius:11px;padding:0 18px;font-weight:500;transition:background .2s}
+.nav .cta:hover{background:var(--on)}
+
+.hero{display:grid;grid-template-columns:38fr 62fr;gap:var(--g);margin-top:var(--g)}
+.left{display:flex;flex-direction:column;justify-content:space-between;padding:14px 8px 4px}
+.left ol{display:grid;gap:6px}
+.left li span{color:var(--mute);margin-right:8px}
+.glyph{width:clamp(120px,15vw,230px);height:auto}
+.glyph path{fill:none;stroke:var(--ink);stroke-width:24;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s .2s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.screen{position:relative;aspect-ratio:16/8.2;overflow:hidden}
+.slides{position:absolute;inset:8px 8px 44px;border-radius:10px;overflow:hidden;background:#1A1C18}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;clip-path:inset(100% 0 0 0)}
+.slides img.prev{clip-path:inset(0);z-index:1}
+.slides img.on{clip-path:inset(0);z-index:2;transition:clip-path .95s cubic-bezier(.7,0,.2,1)}
+.screen figcaption{position:absolute;left:18px;right:18px;bottom:0;height:44px;display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:blink 1.6s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.25}}
+.cnt{margin-left:auto;color:var(--dim)}
+.rule{grid-column:1/-1;display:grid;grid-template-columns:38fr 31fr 31fr;gap:var(--g);border-bottom:1.5px solid var(--ink);padding:12px 2px 8px;font-size:15px}
+.rule h2{font:inherit}
+.yrs{grid-column:1/-1;color:var(--mute);padding:0 2px}
+.say{grid-column:1/-1;font-size:clamp(27px,3.7vw,60px);line-height:1.06;letter-spacing:-.035em;text-indent:38.3%;padding-top:clamp(14px,2.6vw,40px)}
+.say h1{display:inline;font:inherit;font-weight:500;letter-spacing:inherit}
+.say p{display:inline;color:var(--mute)}
+.acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:14px;text-decoration:none;font-size:17px;font-weight:500;border:1.5px solid var(--ink);transition:transform .25s,background .25s,color .25s,border-color .25s}
+.btn.pri{background:var(--ink);color:var(--on)}.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:var(--ink);transform:translateY(-2px)}
+.btn.out:hover{background:var(--ink);color:var(--on);transform:translateY(-2px)}
+
+.plans{margin-top:clamp(56px,8vw,120px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:var(--g)}
+.card{padding:22px;display:flex;flex-direction:column;gap:10px;min-height:340px;transition:background .3s,color .3s,transform .3s}
+.card:hover{background:var(--acc);color:var(--ink);transform:translateY(-3px)}
+.card>.mono{color:var(--dim)}.card:hover>.mono,.card:hover .sum{color:var(--ink)}
+.card h3{font-size:30px;font-weight:500;letter-spacing:-.03em;margin-top:auto}
+.pr{font-size:clamp(54px,6.2vw,96px);font-weight:500;letter-spacing:-.05em;line-height:.95}
+.pr small{font-size:.38em;letter-spacing:-.02em}
+.sum{color:#A9B0A0;max-width:30ch}
+.card .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;margin-top:6px}
+.foot{margin-top:var(--g);padding:18px 22px;display:flex;flex-wrap:wrap;gap:4px 30px;justify-content:space-between;align-items:center;color:var(--dim)}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--on)}
+
+@media(max-width:860px){
+  .top{grid-template-columns:minmax(0,1fr) auto}
+  .brand small,.brand i,.brand b span{display:none}.brand{padding-right:20px}
+  .nav{padding:0 7px}.nav a:not(.cta){display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .left{display:none}
+  .screen{aspect-ratio:16/11.6}
+  .rule{grid-template-columns:1fr;gap:2px}.rule span:nth-child(n+2){color:var(--mute)}
+  .say{font-size:clamp(27px,7.6vw,44px);text-indent:0;padding-top:16px}
+  .say h1{display:block}.say p{display:block;font-size:17px;line-height:1.45;letter-spacing:0;margin-top:14px}
+  .acts .btn{flex:1 1 100%}
+  .cards{grid-template-columns:1fr}.card{min-height:0}.card h3{margin-top:26px}
+}
+</style>
+</head>
+<body>
+<nav class="optbar" aria-label="Redesign options"><b>Pick a direction</b><a href="../1/">1<span>&nbsp;Loud</span></a><a href="../2/" aria-current="page">2<span>&nbsp;Blocks</span></a><a href="../3/">3<span>&nbsp;Ring</span></a><a href="../4/">4<span>&nbsp;Collage</span></a></nav>
+
+<div class="page">
+<header class="top">
+  <a class="blk brand" href="#top" aria-label="Ferryline Web Studio"><b>Ferryline<span>.Studio</span></b><small class="mono">Well-made websites<br>for small business</small><i aria-hidden="true"></i></a>
+  <nav class="blk nav" aria-label="Sections"><a href="/#work">Our work<sup>01</sup></a><a href="/#how">How it works<sup>02</sup></a><a href="/#check">Free site check<sup>03</sup></a><a href="/#prices">Prices<sup>04</sup></a><a class="cta" href="/#contact">Get a free preview</a></nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="left">
+    <ol class="mono"><li><span>(01)</span>Free preview first</li><li><span>(02)</span>Built from scratch</li><li><span>(03)</span>Live in 1 to 2 weeks</li></ol>
+    <svg class="glyph" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M30 30L166 166M54 166H166V54"/></svg>
+  </div>
+  <figure class="blk screen">
+    <div class="slides">
+      <img class="on" src="../img/taj_d.webp?v=2" data-t="isthxtaj.com &middot; live client site" alt="isthxtaj.com, a dark purple music site we built" width="1280" height="800">
+      <img src="../img/premium_d.webp?v=2" data-t="Sneaker store &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/new_d.webp?v=2" data-t="Bakery &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/auto_d.webp?v=2" data-t="Auto body &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/pro_d.webp?v=2" data-t="Masonry &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/studio_d.webp?v=2" data-t="Music studio &middot; made-up example" alt="" width="1280" height="800">
+    </div>
+    <figcaption><span class="dot" aria-hidden="true"></span><span class="mono" id="now">isthxtaj.com &middot; live client site</span><span class="mono cnt" id="cnt" aria-hidden="true">01 / 06</span></figcaption>
+  </figure>
+  <div class="rule"><span>Web design studio for small businesses</span><span>Free preview before you pay.</span><span>Staten Island roots. US-wide.</span></div>
+  <p class="mono yrs">&copy;2026 &middot; <span data-clock></span> ET</p>
+  <div class="say"><h1 id="h1">We build your new website first. You decide after.</h1> <p>Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p></div>
+  <div class="acts"><a class="btn pri" href="/#contact">Get a free preview <span aria-hidden="true">&nearr;</span></a><a class="btn out" href="/#work">See a site we built</a></div>
+</section>
+
+<section class="plans" aria-labelledby="pl-h">
+  <div class="rule"><h2 id="pl-h">Prices</h2><span>Flat prices with nothing hidden.</span><span>Pay half to start, half once you've approved the finished site.</span></div>
+  <div class="cards">
+    <article class="blk card"><p class="mono">(01) Where most start</p><h3>Basic</h3><p class="pr">$499<small>.99</small></p><p class="sum">A complete, custom website for one business. The place to start.</p><a class="mono go" href="/#contact">Start with a preview <span aria-hidden="true">&nearr;</span></a></article>
+    <article class="blk card"><p class="mono">(02) One time</p><h3>Professional</h3><p class="pr">$999<small>.99</small></p><p class="sum">More room to show your work and get found locally.</p><a class="mono go" href="/#contact">Start with a preview <span aria-hidden="true">&nearr;</span></a></article>
+    <article class="blk card"><p class="mono">(03) Starting at</p><h3>Premium</h3><p class="pr">$1,999<small>.99</small></p><p class="sum">For businesses that need the site to do more than inform.</p><a class="mono go" href="/#contact">Tell us what you need <span aria-hidden="true">&nearr;</span></a></article>
+  </div>
+</section>
+</main>
+
+<footer class="blk foot mono"><span>&copy; 2026 Ferryline Web Studio</span><span>19 Keating Pl, Staten Island, NY 10314</span><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></footer>
+</div>
+
+<script>(function(){var im=[].slice.call(document.querySelectorAll('.slides img')),now=document.getElementById('now'),cnt=document.getElementById('cnt'),i=0;
+function pad(n){return (n<10?'0':'')+n}
+function go(){var p=im[i];i=(i+1)%im.length;var n=im[i];im.forEach(function(m){m.classList.remove('prev')});p.classList.remove('on');p.classList.add('prev');n.classList.add('on');var k=i;setTimeout(function(){now.textContent=n.dataset.t;cnt.textContent=pad(k+1)+' / '+pad(im.length)},450)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(!document.hidden)go()},3200);
+})();</script>
+<script src="../o.js?v=1" defer></script>
+</body>
+</html>

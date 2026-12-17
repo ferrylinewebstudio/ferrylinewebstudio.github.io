@@ -1,0 +1,16 @@
+/* Shared by the four redesign options: reset + the "pick a direction" bar. Each option styles itself. */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+:root{--bar:48px;--mx:0;--my:0}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit}img,svg{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.optbar{position:sticky;top:0;z-index:99;display:flex;align-items:center;justify-content:center;gap:4px;height:var(--bar);padding:0 8px;background:#0B0B0B;color:#fff;font:600 13px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+.optbar b{font-weight:600;color:#9A9A9A;margin-right:10px}
+.optbar a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 14px;border-radius:99px;color:#CFCFCF;text-decoration:none}
+.optbar a:hover{color:#fff}
+.optbar a[aria-current]{background:#fff;color:#0B0B0B;height:32px}
+@media(max-width:640px){.optbar b{display:none}.optbar a{padding:0 10px}.optbar a span{display:none}.optbar a[aria-current] span{display:inline}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

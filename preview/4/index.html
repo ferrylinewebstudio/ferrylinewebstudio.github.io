@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 4, Collage | Ferryline Web Studio redesign</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../o.css?v=1">
+<style>
+/* Option 4 "Collage": deep green, one fat hand-drawn line, the sites tossed across it like prints on a table. */
+:root{--bg:#10261D;--cream:#F4EEDD;--acc:#FF6B2C;--mute:#B5C2B2;--pad:clamp(16px,3vw,44px)}
+body{background:var(--bg);color:var(--cream);font:400 16px/1.45 "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+.hero{position:relative;min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.nav{display:flex;align-items:center;gap:28px;padding:20px var(--pad);position:relative;z-index:4}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:29px;letter-spacing:-.055em;text-decoration:none;margin-right:auto}
+.nav nav{display:flex;gap:30px}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15.5px;transition:color .2s}
+.nav nav a:hover{color:var(--acc)}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--cream);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
+.cta:hover{background:var(--cream);color:var(--bg)}
+
+.loop{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.loop path{fill:none;stroke:var(--acc);stroke-width:84;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .15s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.pile{position:absolute;inset:0;z-index:1;pointer-events:none}
+.card{position:absolute;left:var(--x);top:var(--y);width:var(--w);pointer-events:auto;rotate:var(--r);translate:calc(var(--mx)*var(--d)*-22px) calc(var(--my)*var(--d)*-16px);animation:sway var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--t)*-.4);transition:rotate .45s cubic-bezier(.2,.8,.2,1),scale .45s cubic-bezier(.2,.8,.2,1)}
+.card:hover{rotate:0deg;scale:1.05;z-index:5}
+.card img{width:100%;height:auto;border-radius:8px;box-shadow:0 34px 60px -24px rgba(0,0,0,.65)}
+.card figcaption{margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.pile-note{display:none}
+@keyframes sway{from{transform:translateY(-8px) rotate(-.8deg)}to{transform:translateY(8px) rotate(.8deg)}}
+
+.say{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:0 var(--pad) clamp(22px,4vh,44px)}
+h1{font-size:clamp(40px,5.7vw,88px);font-weight:600;line-height:.93;letter-spacing:-.045em}
+h1 span{display:block;white-space:nowrap}
+.tell{max-width:340px;display:grid;gap:16px}
+.tell p{color:var(--cream)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:99px;background:var(--cream);color:var(--bg);text-decoration:none;font-weight:600;font-size:17px;transition:transform .25s,background .25s}
+.btn:hover{background:var(--acc);transform:translateY(-2px) rotate(-1.5deg)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+
+.plans{background:var(--cream);color:var(--bg);padding:clamp(56px,8vw,110px) var(--pad) clamp(40px,6vw,80px)}
+.plans h2{font-size:clamp(40px,5.7vw,88px);font-weight:600;line-height:.93;letter-spacing:-.045em}
+.plans>p{max-width:52ch;margin-top:14px}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.tix article{rotate:var(--r);padding:26px;border-radius:18px;display:grid;gap:8px;align-content:start;transition:rotate .4s cubic-bezier(.2,.8,.2,1),translate .4s cubic-bezier(.2,.8,.2,1)}
+.tix article:hover{rotate:0deg;translate:0 -4px}
+.tix article:nth-child(1){background:var(--bg);color:var(--cream)}
+.tix article:nth-child(2){background:var(--acc)}
+.tix article:nth-child(3){background:#fff;outline:1.5px solid var(--bg);outline-offset:-1.5px}
+.tix h3{font-size:22px;font-weight:600}
+.pr{font-size:clamp(46px,5.4vw,84px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.pr small{font-size:.4em;letter-spacing:-.01em}
+.tix a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 30px;justify-content:space-between;align-items:center;margin-top:44px;padding-top:16px;border-top:1.5px solid var(--bg);font-size:13.5px}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:860px){
+  .nav nav{display:none}
+  .hero{justify-content:flex-start}
+  .loop{inset:auto;top:64px;left:0;height:46svh}
+  .pile{position:relative;inset:auto;height:40svh;min-height:240px}
+  .card{left:var(--xm);top:var(--ym);width:var(--wm);rotate:var(--rm)}
+  .card.dk,.card figcaption{display:none}
+  .pile-note{display:block;position:relative;z-index:3;font-size:12px;color:var(--mute);padding:0 var(--pad);margin:2px 0 12px}
+  .say{display:block}
+  h1{font-size:clamp(38px,11.4vw,76px)}
+  h1 span{display:inline;white-space:normal}
+  .tell{max-width:520px;margin-top:18px}
+  .acts .btn{flex:1 1 100%}
+  .tix{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="optbar" aria-label="Redesign options"><b>Pick a direction</b><a href="../1/">1<span>&nbsp;Loud</span></a><a href="../2/">2<span>&nbsp;Blocks</span></a><a href="../3/">3<span>&nbsp;Ring</span></a><a href="../4/" aria-current="page">4<span>&nbsp;Collage</span></a></nav>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Ferryline Web Studio">ferryline</a>
+    <nav aria-label="Sections"><a href="/#work">Our work</a><a href="/#how">How it works</a><a href="/#check">Free site check</a><a href="/#prices">Prices</a></nav>
+    <a class="cta" href="/#contact">Get a free preview</a>
+  </header>
+
+  <svg class="loop" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M-80 230C120 230 240 430 420 430C600 430 640 210 470 160C320 115 250 300 380 380C520 460 700 470 860 430C1080 375 1110 170 900 160C720 150 660 300 840 380C1000 450 1250 390 1520 250"/></svg>
+
+  <div class="pile">
+    <figure class="card" style="--x:5%;--y:15%;--w:21vw;--r:-11deg;--d:1.2;--t:7s;--xm:2%;--ym:5%;--wm:50vw;--rm:-9deg"><img src="../img/taj_d.webp?v=2" alt="isthxtaj.com, a dark purple music site we built" width="1280" height="800"><figcaption>isthxtaj.com &middot; live client site</figcaption></figure>
+    <figure class="card" style="--x:29%;--y:30%;--w:18vw;--r:6deg;--d:.8;--t:9s;--xm:7%;--ym:52%;--wm:42vw;--rm:5deg"><img src="../img/new_d.webp?v=2" alt="" width="1280" height="800"><figcaption>Bakery &middot; made-up example</figcaption></figure>
+    <figure class="card" style="--x:49%;--y:11%;--w:21vw;--r:-4deg;--d:1.4;--t:6.5s;--xm:47%;--ym:15%;--wm:48vw;--rm:7deg"><img src="../img/premium_d.webp?v=2" alt="" width="1280" height="800"><figcaption>Sneaker store &middot; made-up example</figcaption></figure>
+    <figure class="card" style="--x:72%;--y:24%;--w:20vw;--r:12deg;--d:1;--t:8s;--xm:50%;--ym:57%;--wm:40vw;--rm:-8deg"><img src="../img/auto_d.webp?v=2" alt="" width="1280" height="800"><figcaption>Auto body &middot; made-up example</figcaption></figure>
+    <figure class="card dk" style="--x:51%;--y:44%;--w:14vw;--r:-15deg;--d:.6;--t:10s"><img src="../img/basic_d.webp?v=2" alt="" width="1280" height="800"><figcaption>Dog groomer &middot; made-up example</figcaption></figure>
+  </div>
+  <p class="pile-note">isthxtaj.com is a live client site. The rest are made-up examples.</p>
+
+  <div class="say" id="top">
+    <h1 id="h1"><span>We build your new</span> <span>website first.</span> <span>You decide after.</span></h1>
+    <div class="tell">
+      <p>Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p>
+      <div class="acts"><a class="btn" href="/#contact">Get a free preview</a><a class="lnk" href="/#work">See a site we built</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="plans" aria-labelledby="pl-h">
+  <h2 id="pl-h">Prices</h2>
+  <p>Flat prices with nothing hidden. Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p>
+  <div class="tix">
+    <article style="--r:-1.6deg"><h3>Basic</h3><p class="pr">$499<small>.99</small></p><p>A complete, custom website for one business. The place to start.</p><a href="/#contact">Start with a preview</a></article>
+    <article style="--r:1.2deg"><h3>Professional</h3><p class="pr">$999<small>.99</small></p><p>More room to show your work and get found locally.</p><a href="/#contact">Start with a preview</a></article>
+    <article style="--r:-1deg"><h3>Premium</h3><p class="pr">$1,999<small>.99+</small></p><p>For businesses that need the site to do more than inform.</p><a href="/#contact">Tell us what you need</a></article>
+  </div>
+  <footer class="foot"><span>&copy; 2026 Ferryline Web Studio</span><span>19 Keating Pl, Staten Island, NY 10314</span><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></footer>
+</section>
+</main>
+
+<script src="../o.js?v=1" defer></script>
+</body>
+</html>

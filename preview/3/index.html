@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 3, Ring | Ferryline Web Studio redesign</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../o.css?v=1">
+<style>
+/* Option 3 "Ring": clean light gray, a turning ring of the sites we make, one calm centered headline. */
+:root{--ink:#111;--mute:#6A6A6A;--pill:#ECECEC;--pad:clamp(12px,3vw,44px)}
+body{background:#F4F4F4;color:var(--ink);font:400 16px/1.45 "Instrument Sans","Helvetica Neue",Arial,sans-serif}
+.hero{position:relative;min-height:calc(100svh - var(--bar));background:linear-gradient(#D4D4D4,#F4F4F4 80%);display:flex;flex-direction:column;overflow:hidden}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:14px var(--pad) 0;position:relative;z-index:3}
+.pill{display:flex;align-items:center;gap:4px;height:52px;padding:0 4px;border-radius:14px;background:var(--pill)}
+.logo{display:inline-flex;align-items:center;height:44px;font-style:italic;font-weight:600;font-size:23px;letter-spacing:-.045em;text-decoration:none;padding:0 16px 0 14px}
+.pill nav{display:flex}
+.pill nav a{display:inline-flex;align-items:center;height:44px;padding:0 13px;border-radius:10px;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .2s}
+.pill nav a:hover{background:#DDD}
+.time{font-size:14px;color:var(--mute);padding:0 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;transition:transform .25s,background .25s}
+.btn:hover{background:#3A3A3A;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn.big{min-height:54px;padding:0 28px;border-radius:14px;font-size:17px}
+
+.stage{--R:clamp(128px,24vw,350px);--w:clamp(78px,12.6vw,182px);--tx:-17deg;position:relative;flex:1;min-height:clamp(240px,40svh,400px);perspective:1500px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage::after{content:"";position:absolute;left:50%;top:50%;width:min(80vw,1080px);height:110px;translate:-50% calc(var(--R)*.36 + 24px);background:radial-gradient(closest-side,rgba(0,0,0,.2),rgba(0,0,0,0));pointer-events:none}
+.tilt{translate:0 calc(var(--R)*-.14);transform-style:preserve-3d;transform:rotateX(calc(var(--tx) + var(--my)*-5deg)) rotateZ(calc(var(--mx)*2.5deg))}
+.ring{position:relative;z-index:1;width:var(--w);height:calc(var(--w)*.625);transform-style:preserve-3d}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px;outline:1px solid rgba(0,0,0,.1);-webkit-user-drag:none;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+.mid{position:relative;z-index:2;text-align:center;padding:0 var(--pad) clamp(26px,4.6vh,52px);display:grid;justify-items:center;gap:16px}
+h1{font-size:clamp(38px,5.2vw,82px);font-weight:500;line-height:.98;letter-spacing:-.045em}
+.mid>p{font-size:clamp(16px,1.25vw,18px);max-width:70ch;color:#333}
+.acts{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:4px}
+.note{font-size:12.5px;color:var(--mute)}
+
+.deck{padding:clamp(56px,8vw,110px) clamp(10px,2vw,28px) 0}
+.panel{background:#141414;color:#F2F2F2;border-radius:28px 28px 0 0;padding:clamp(22px,3vw,40px) clamp(22px,3vw,40px) 26px}
+.bar{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #2C2C2C}
+.pp{width:36px;height:36px;border-radius:9px;background:#2A2A2A;display:grid;place-items:center;font-size:12px}
+.bar h2{font-size:17px;font-weight:500}
+.bar p{color:#9A9A9A;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols article{padding:28px 28px 22px 0;display:grid;gap:8px;align-content:start}
+.cols article+article{padding-left:28px;border-left:1px solid #2C2C2C}
+.cols h3{font-size:19px;font-weight:500}
+.pr{font-size:clamp(44px,5vw,76px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.pr small{font-size:.4em;letter-spacing:-.01em;color:#9A9A9A}
+.cols p.sum{color:#A6A6A6;max-width:32ch}
+.cols a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:500;text-underline-offset:4px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 30px;justify-content:space-between;align-items:center;padding:20px 0 0;margin-top:14px;border-top:1px solid #2C2C2C;color:#9A9A9A;font-size:13.5px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:#F2F2F2}
+
+@media(max-width:1100px){.time{display:none}}
+@media(max-width:860px){
+  .pill nav,br.d{display:none}
+  .stage{--R:36vw;--w:24vw;--tx:-27deg;min-height:clamp(220px,32svh,300px)}
+  h1{font-size:clamp(36px,10.4vw,64px);text-wrap:balance}
+  .cols{grid-template-columns:1fr}
+  .cols article,.cols article+article{padding:24px 0 18px;border-left:0}
+  .cols article+article{border-top:1px solid #2C2C2C}
+  .bar{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<nav class="optbar" aria-label="Redesign options"><b>Pick a direction</b><a href="../1/">1<span>&nbsp;Loud</span></a><a href="../2/">2<span>&nbsp;Blocks</span></a><a href="../3/" aria-current="page">3<span>&nbsp;Ring</span></a><a href="../4/">4<span>&nbsp;Collage</span></a></nav>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <header class="nav">
+    <div class="pill"><a class="logo" href="#top" aria-label="Ferryline Web Studio">Ferryline</a><nav aria-label="Sections"><a href="/#work">Our work</a><a href="/#how">How it works</a><a href="/#check">Free site check</a><a href="/#prices">Prices</a><a href="/#reviews">Reviews</a></nav></div>
+    <div class="pill"><span class="time"><span data-clock></span> Staten Island, NY</span><a class="btn" href="/#contact">Get a free preview</a></div>
+  </header>
+
+  <div class="stage" id="stage" aria-hidden="true"><div class="tilt"><div class="ring" id="ring"></div></div></div>
+
+  <div class="mid" id="top">
+    <h1 id="h1">We build your new website first.<br class="d"> You decide after.</h1>
+    <p>Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p>
+    <div class="acts"><a class="btn big" href="/#contact">Get a free preview</a><a class="lnk" href="/#work">See a site we built</a></div>
+    <p class="note">Drag the ring to spin it. One live client site (isthxtaj.com) and seven made-up examples.</p>
+  </div>
+</section>
+
+<section class="deck" aria-labelledby="pl-h"><div class="panel">
+  <div class="bar"><span class="pp" aria-hidden="true">&#9654;</span><h2 id="pl-h">Prices</h2><p>Flat prices with nothing hidden. Pay half to start, half once you've approved the finished site.</p></div>
+  <div class="cols">
+    <article><h3>Basic</h3><p class="pr">$499<small>.99</small></p><p class="sum">A complete, custom website for one business. The place to start.</p><a href="/#contact">Start with a preview</a></article>
+    <article><h3>Professional</h3><p class="pr">$999<small>.99</small></p><p class="sum">More room to show your work and get found locally.</p><a href="/#contact">Start with a preview</a></article>
+    <article><h3>Premium</h3><p class="pr">$1,999<small>.99+</small></p><p class="sum">For businesses that need the site to do more than inform.</p><a href="/#contact">Tell us what you need</a></article>
+  </div>
+  <footer class="foot"><span>&copy; 2026 Ferryline Web Studio</span><span>19 Keating Pl, Staten Island, NY 10314</span><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></footer>
+</div></section>
+</main>
+
+<script>(function(){
+var st=document.getElementById('stage'),ring=document.getElementById('ring'),src=['taj','premium','new','auto','pro','studio','basic','land'],N=24,h='';
+for(var i=0;i<N;i++){var s='<img src="../img/'+src[i%8]+'_d.webp?v=2" alt="" width="1280" height="800" draggable="false" style="transform:rotateY('+(i*360/N)+'deg) translateZ(var(--R)) rotateY(';h+=s+'90deg)">'+s+'-90deg)">'}
+ring.innerHTML=h;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!ring.animate){ring.style.transform='rotateY(-24deg)';return}
+var D=90000,an=ring.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-360deg)'}],{duration:D,iterations:Infinity});
+/* drag sideways to spin; vertical swipes still scroll the page */
+var down=false,lx=0;
+st.addEventListener('pointerdown',function(e){down=true;lx=e.clientX;st.style.cursor='grabbing'});
+addEventListener('pointermove',function(e){if(!down)return;var t=(+an.currentTime||0)-(e.clientX-lx)*70;lx=e.clientX;an.currentTime=((t%D)+D)%D},{passive:true});
+['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){down=false;st.style.cursor=''})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].isIntersecting?an.play():an.pause()}).observe(st);
+})();</script>
+<script src="../o.js?v=1" defer></script>
+</body>
+</html>
