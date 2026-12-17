@@ -43,7 +43,7 @@ h1 .t2{color:var(--t2)}
 .work button:hover,.work button[aria-pressed=true]{background:var(--dark);color:var(--cream);padding-left:16px}
 .pop{position:relative}
 .frame{border:3px solid var(--dark);border-radius:12px;background:var(--dark);overflow:hidden;animation:in .9s cubic-bezier(.2,.8,.2,1) both}
-.frame figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--cream);padding:8px 12px 9px}
+.frame figcaption{display:flex;gap:14px;color:var(--cream);padding:8px 12px 9px}
 .frame .slides{aspect-ratio:16/10}
 @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 /* the hand is cut off at the bottom of the frame, so it reads as reaching out of the screen */
@@ -63,7 +63,8 @@ h1 .t2{color:var(--t2)}
   .meta{grid-template-columns:1fr 1fr;gap:10px 16px;padding-top:18px}
   .under{flex-direction:column-reverse;align-items:stretch;gap:16px}
   .under .go{width:100%}
-  .show{display:flex;flex-direction:column;gap:22px;margin-top:0}
+  .show{display:flex;flex-direction:column;align-items:stretch;gap:22px;margin-top:0}
+  #cnt{display:none}
   .pop{order:1;margin-top:calc(56vw + 24px)}
   .pick{order:2}
   .hand{left:54%;height:190%}
@@ -112,14 +113,14 @@ h1 .t2{color:var(--t2)}
     </div>
     <div class="pop">
       <figure class="frame">
-        <figcaption class="mono"><span id="now">isthxtaj.com &middot; live client site</span><span id="cnt" aria-hidden="true">01 / 05</span></figcaption>
         <div class="slides">
-          <img class="on" src="../img/taj_d.webp?v=2" data-t="isthxtaj.com &middot; live client site" alt="isthxtaj.com, a dark purple music site we built" width="1280" height="800">
-          <img src="../img/premium_d.webp?v=2" data-t="Sneaker store &middot; made-up example" alt="" width="1280" height="800">
-          <img src="../img/new_d.webp?v=2" data-t="Bakery &middot; made-up example" alt="" width="1280" height="800">
-          <img src="../img/basic_d.webp?v=2" data-t="Dog groomer &middot; made-up example" alt="" width="1280" height="800">
-          <img src="../img/pro_d.webp?v=2" data-t="Masonry &middot; made-up example" alt="" width="1280" height="800">
+          <img class="on" src="../img/taj_d.webp?v=2" data-t="isthxtaj.com &middot; live" alt="isthxtaj.com, a dark purple music site we built" width="1280" height="800">
+          <img src="../img/premium_d.webp?v=2" data-t="Sneaker store &middot; example" alt="" width="1280" height="800">
+          <img src="../img/new_d.webp?v=2" data-t="Bakery &middot; example" alt="" width="1280" height="800">
+          <img src="../img/basic_d.webp?v=2" data-t="Dog groomer &middot; example" alt="" width="1280" height="800">
+          <img src="../img/pro_d.webp?v=2" data-t="Masonry &middot; example" alt="" width="1280" height="800">
         </div>
+        <figcaption class="mono"><span id="cnt" aria-hidden="true">01 / 05</span><span id="now">isthxtaj.com &middot; live</span></figcaption>
       </figure>
       <div class="hand"><div class="arm">
         <div class="scr slides">
