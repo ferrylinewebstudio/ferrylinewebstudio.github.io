@@ -48,5 +48,6 @@ Disallow: /troy-paint-body/
 Disallow: /two-brothers/
 Disallow: /victory-nursery/
 Disallow: /moni-capital/
+Disallow: /preview/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
