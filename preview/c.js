@@ -46,7 +46,9 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
     setInterval(function(){if(!paused&&seen&&!document.hidden&&Date.now()>hold)show((cur+1)%big.length)},3400);
   }
   /* if the hand photo can't load, show the frame on its own instead of a broken picture */
-  if(hand&&handImg){var gone=function(){hand.hidden=true;pop.classList.add('nohand')};handImg.addEventListener('error',gone);if(handImg.complete&&!handImg.naturalWidth&&handImg.currentSrc)gone()}
+  if(hand&&handImg){var gone=function(){hand.hidden=true;pop.classList.add('nohand')},here=function(){hand.classList.add('ready')};
+    handImg.addEventListener('error',gone);handImg.addEventListener('load',here);
+    if(handImg.complete){if(handImg.naturalWidth)here();else if(handImg.currentSrc)gone()}}
 
   if(calm||!fine)return;
   /* the hand leans a little toward the mouse */
