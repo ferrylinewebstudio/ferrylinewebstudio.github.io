@@ -143,9 +143,11 @@ function sync(){if(!ready)return;const y=scrollY;if(y===lastY)return;lastY=y;con
 
 /* ---------- first load: the deck deals itself out ---------- */
 const fonts=Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
-Promise.all(['taj','basic','pro','new','premium'].map(loadImg).concat(fonts)).then(()=>{
+/* the words come in right away; the deck deals as soon as its pictures are in (never waits more than 2.5 s) */
+if(!reduce)gsap.from('.hero h1,.hero .copy>*',{y:24,autoAlpha:0,duration:.9,stagger:.07,ease:'power3.out',onStart:()=>root.classList.add('ready')});else root.classList.add('ready');
+Promise.race([Promise.all(['taj','basic','pro','new','premium'].map(loadImg).concat(fonts)),new Promise(r=>setTimeout(r,2500))]).then(()=>{
   ready=true;lastY=-1;sync();
-  if(!reduce)gsap.from('.hero h1,.hero .copy>*',{y:24,autoAlpha:0,duration:.9,stagger:.07,ease:'power3.out',onStart:()=>root.classList.add('ready')});else root.classList.add('ready');
+  ['taj','basic','pro','new','premium'].forEach(k=>loadImg(k).then(()=>{if(TEX[k]){compose(k);refreshKey(k)}}));
   ['wire','old','auto','studio','land'].reduce((p,k)=>p.then(()=>loadImg(k)),Promise.resolve()).then(()=>{['wire','old','auto','studio','land','live'].forEach(k=>{if(TEX[k]){compose(k);refreshKey(k)}})});
 });
 
