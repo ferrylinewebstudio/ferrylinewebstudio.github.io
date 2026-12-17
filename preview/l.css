@@ -1,0 +1,46 @@
+/* Round 2: three upgrades of option 1 ("Loud"). Shared type, buttons, ticker, prices index and footer.
+   Each page sets --bg, --ink, --mute and --acc. */
+:root{--pad:clamp(16px,2vw,28px)}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.4 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
+.cap{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.3}
+.mono{font:500 12px/1.5 "Geist Mono",ui-monospace,Menlo,monospace}
+h1{font-size:clamp(46px,7.3vw,122px);font-weight:700;line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+h1 span{display:block;white-space:nowrap;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2){animation-delay:.08s}h1 span:nth-child(3){animation-delay:.16s}
+@keyframes up{from{clip-path:inset(0 0 100% 0);transform:translateY(40%)}to{clip-path:inset(-12% -2% -12% -2%);transform:none}}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+.go:hover{background:var(--acc);transform:translateY(-2px)}
+.go:active{transform:scale(.98)}
+.go.big{min-height:54px;padding:0 26px;font-size:12.5px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+
+.tick{overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;animation:tick 40s linear infinite}
+.tick span{margin-right:2.2em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* work pictures that change with a wipe */
+.slides{position:relative;overflow:hidden;background:#111}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;clip-path:inset(100% 0 0 0)}
+.slides img.prev{clip-path:inset(0);z-index:1}
+.slides img.on{clip-path:inset(0);z-index:2;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+
+.idx{padding:clamp(56px,8vw,120px) var(--pad) 0}
+.idx header{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.idx h2{font-size:clamp(46px,7.3vw,122px);font-weight:700;line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+.idx header p{max-width:330px}
+.idx li a{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) auto;align-items:baseline;gap:20px;padding:20px 10px 14px;border-bottom:1px solid var(--ink);text-decoration:none;transition:background .2s,color .2s,padding .3s}
+.idx li a:hover{background:var(--ink);color:var(--bg);padding-left:22px}
+.idx .t,.idx .p{font-size:clamp(30px,4.6vw,76px);font-weight:700;letter-spacing:-.045em;line-height:1;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.idx .s{max-width:34ch;align-self:center}
+.foot{display:flex;flex-wrap:wrap;gap:4px 30px;justify-content:space-between;align-items:center;padding:22px var(--pad) 26px;color:var(--mute)}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1000px){
+  h1{font-size:clamp(40px,13vw,104px);text-wrap:balance}
+  h1 span{display:inline;white-space:normal;animation:none}
+  .idx header{display:block}.idx header p{margin-top:14px}
+  .idx li a{grid-template-columns:40px 1fr;gap:6px 10px}
+  .idx .p,.idx .s{grid-column:2}
+}

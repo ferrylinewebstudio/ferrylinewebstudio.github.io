@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 1A, Hand | Ferryline Web Studio redesign</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../o.css?v=2"><link rel="stylesheet" href="../l.css?v=1">
+<style>
+/* Option 1A "Hand": the loud headline, plus one real object. A hand holds up a phone with the sites we make on it, in front of a red sun. */
+:root{--bg:#FDFDFB;--ink:#0A0A0A;--mute:#62625D;--acc:#FF3B1D}
+.hero{position:relative;height:calc(100svh - var(--bar));min-height:640px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
+.top{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.links{display:grid;gap:3px}
+.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-underline-offset:3px}
+.links a span{color:var(--mute);margin-right:6px}
+
+.stage{position:absolute;inset:0;pointer-events:none}
+.sun{position:absolute;z-index:0;left:81.5%;top:47%;width:min(40vw,72svh);aspect-ratio:1;border-radius:50%;background:var(--acc);translate:calc(-50% + var(--mx)*10px) calc(-50% + var(--my)*8px);animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.hand{position:absolute;z-index:3;left:81.5%;top:8%;height:min(100%,62vw);aspect-ratio:3/4;translate:calc(-50% + var(--mx)*-14px) calc(var(--my)*-8px);animation:rise 1.1s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(16%)}to{transform:none}}
+.hand picture{position:absolute;inset:0;z-index:2}
+.hand picture img{width:100%;height:100%}
+.scr{position:absolute;z-index:1;left:31.2%;top:13.3%;width:37.2%;height:62.2%;border-radius:20px}
+.tag{position:absolute;z-index:4;right:calc(18.5% + min(20vw,36svh) + 20px);top:27%;display:grid;gap:3px;justify-items:end;text-align:right;white-space:nowrap}
+.tag b{color:var(--mute)}
+.tag::after{content:"";position:absolute;left:calc(100% + 10px);top:50%;width:min(8vw,110px);height:1.5px;background:var(--ink)}
+.note{display:none}
+
+.mid{position:relative;z-index:4;max-width:330px;display:grid;gap:14px}
+.mid .facts{color:var(--mute)}
+h1{position:relative;z-index:2}
+
+@media(max-width:1000px){
+  .hero{height:auto;min-height:calc(100svh - var(--bar));justify-content:flex-start}
+  .links,.where .lg,.tag{display:none}
+  .top{align-items:center}
+  .stage{position:relative;inset:auto;order:1;height:46svh;min-height:260px;margin:8px calc(var(--pad)*-1) 0;overflow:hidden}
+  .sun{left:50%;top:52%;width:min(80vw,41svh)}
+  .hand{left:50%;top:5%;height:114%}
+  .scr{border-radius:12px}
+  .note{display:block;order:1;color:var(--mute);margin-top:8px}
+  h1{order:2;margin-top:12px}
+  .mid{order:3;max-width:520px;margin-top:18px}
+}
+</style>
+</head>
+<body>
+<nav class="optbar" aria-label="Redesign options"><b>Option 1, upgraded</b><a href="../1/">Original</a><a href="../1a/" aria-current="page">A<span>&nbsp;Hand</span></a><a href="../1b/">B<span>&nbsp;Grid</span></a><a href="../1c/">C<span>&nbsp;Color</span></a></nav>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="top">
+    <nav class="cap links" aria-label="Sections"><a href="/#work"><span>(01)</span>Our work</a><a href="/#how"><span>(02)</span>How it works</a><a href="/#check"><span>(03)</span>Free site check</a><a href="/#prices"><span>(04)</span>Prices</a></nav>
+    <p class="cap where"><span class="lg">Ferryline Web Studio &middot; </span>Staten Island, NY &middot; <span data-clock></span></p>
+    <a class="cap go" href="/#contact">Get a free preview <span aria-hidden="true">&rarr;</span></a>
+  </div>
+
+  <div class="stage">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="hand">
+      <div class="scr slides">
+        <img class="on" src="../img/taj_m.webp?v=2" data-t="isthxtaj.com &middot; live client site" alt="" width="585" height="1266">
+        <img src="../img/premium_m.webp?v=2" data-t="Sneaker store &middot; made-up example" alt="" width="585" height="1266">
+        <img src="../img/new_m.webp?v=2" data-t="Bakery &middot; made-up example" alt="" width="585" height="1266">
+        <img src="../img/basic_m.webp?v=2" data-t="Dog groomer &middot; made-up example" alt="" width="585" height="1266">
+        <img src="../img/pro_m.webp?v=2" data-t="Masonry &middot; made-up example" alt="" width="585" height="1266">
+      </div>
+      <picture><source media="(max-width:1000px)" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3Nad2pFnoioMfB6oafLENnxrvYo/e0f7a905-a813-4e2f-bedf-cd2f117d71ca.webp"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Nad2pFnoioMfB6oafLENnxrvYo/051ecb98-ba27-4fc7-81e6-97269d1d6337.webp" alt="A hand holding up a phone that shows a website we built" width="930" height="1240" fetchpriority="high"></picture>
+    </div>
+    <p class="cap tag"><b>On screen <span id="cnt">01 / 05</span></b><span id="now">isthxtaj.com &middot; live client site</span></p>
+  </div>
+  <p class="cap note">On the phone: isthxtaj.com, a live client site, then made-up examples.</p>
+
+  <div class="mid">
+    <p>Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p>
+    <p class="cap facts">Free preview, no obligation<br>Websites from $499.99<br>Usually live in 1 to 2 weeks</p>
+    <div class="row"><a class="cap go big" href="/#contact">Get a free preview <span aria-hidden="true">&rarr;</span></a><a class="cap lnk" href="/#work">See a site we built</a></div>
+  </div>
+
+  <h1 id="h1"><span>We build your new</span> <span>website first.</span> <span>You decide after.</span></h1>
+</section>
+
+<section class="idx" aria-labelledby="idx-h">
+  <header><h2 id="idx-h">Prices</h2><p>Flat prices with nothing hidden. Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p></header>
+  <ol>
+    <li><a href="/#prices"><span class="cap n">(01)</span><span class="t">Basic</span><span class="s">A complete, custom website for one business. The place to start.</span><span class="p">$499.99</span></a></li>
+    <li><a href="/#prices"><span class="cap n">(02)</span><span class="t">Professional</span><span class="s">More room to show your work and get found locally.</span><span class="p">$999.99</span></a></li>
+    <li><a href="/#prices"><span class="cap n">(03)</span><span class="t">Premium</span><span class="s">For businesses that need the site to do more than inform. Starting price.</span><span class="p">$1,999.99+</span></a></li>
+  </ol>
+</section>
+</main>
+
+<footer class="cap foot"><span>&copy; 2026 Ferryline Web Studio</span><span>19 Keating Pl, Staten Island, NY 10314</span><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></footer>
+
+<script>(function(){
+var im=[].slice.call(document.querySelectorAll('.slides img')),now=document.getElementById('now'),cnt=document.getElementById('cnt'),i=0;
+function pad(n){return (n<10?'0':'')+n}
+function go(){var p=im[i];i=(i+1)%im.length;var n=im[i],k=i;im.forEach(function(m){m.classList.remove('prev')});p.classList.remove('on');p.classList.add('prev');n.classList.add('on');setTimeout(function(){now.textContent=n.dataset.t;cnt.textContent=pad(k+1)+' / '+pad(im.length)},450)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(!document.hidden)go()},3200);
+})();</script>
+<script src="../o.js?v=1" defer></script>
+</body>
+</html>

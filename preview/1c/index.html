@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 1C, Color | Ferryline Web Studio redesign</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../o.css?v=2"><link rel="stylesheet" href="../l.css?v=1">
+<style>
+/* Option 1C "Color": the loud headline on one hot color. Two-tone type, small typewriter notes, sites that trail the mouse. */
+:root{--bg:#FF5A1F;--ink:#120703;--mute:#5A1C05;--acc:#FFE7DA;--t2:#7E2303;--dark:#1C0B04;--cream:#FFE7DA}
+.go:hover{color:var(--ink)}
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;padding:0 var(--pad)}
+.tex{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.045) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(90deg,rgba(0,0,0,0) calc(50% - .5px),rgba(18,7,3,.18) calc(50% - .5px) calc(50% + .5px),rgba(0,0,0,0) calc(50% + .5px))}
+.bar2{position:relative;z-index:5;display:flex;align-items:center;gap:6px;margin-top:12px;height:56px;padding:0 6px 0 18px;border-radius:10px;background:var(--dark);color:var(--cream)}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-size:19px;font-weight:700;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo span{font:500 12px "Geist Mono",ui-monospace,monospace;opacity:.6;margin-left:10px;letter-spacing:0}
+.bar2 nav{display:flex}
+.bar2 nav a{display:inline-flex;align-items:center;height:44px;padding:0 13px;border-radius:7px;text-decoration:none;font-size:14.5px;transition:background .2s}
+.bar2 nav a:hover{background:#3A1A0C}
+.cta{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 16px;border-radius:7px;background:var(--cream);color:var(--dark);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;transition:background .2s}
+.cta:hover{background:#fff}
+.meta{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pad);padding-top:24px}
+h1{position:relative;z-index:3;margin-top:clamp(18px,3.6vh,44px)}
+h1 .t2{color:var(--t2);padding-left:17%}
+.under{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px}
+.lede{max-width:46ch;font-size:16px}
+.frame{position:relative;z-index:3;margin-top:28px;border:3px solid var(--dark);border-radius:12px;background:var(--dark);overflow:hidden}
+.frame figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--cream);padding:9px 12px 10px}
+.frame .slides{aspect-ratio:16/9}
+.tr{position:absolute;z-index:2;left:0;top:0;width:clamp(120px,13vw,200px);height:auto;pointer-events:none;opacity:0;translate:-50% -50%;rotate:var(--r,0deg);outline:1px solid rgba(0,0,0,.2)}
+.tr.pop{animation:pop 1.15s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}68%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.94) translateY(16px)}}
+.idx{padding-top:clamp(56px,8vw,110px)}
+@media(max-width:1000px){
+  .bar2 nav,.logo span,.meta .d{display:none}
+  .meta{grid-template-columns:1fr 1fr;gap:10px 16px;padding-top:18px}
+  h1 .t2{padding-left:0}
+  .under{flex-direction:column-reverse;align-items:stretch;gap:16px}
+  .under .go{width:100%}
+  .frame .slides{aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+<nav class="optbar" aria-label="Redesign options"><b>Option 1, upgraded</b><a href="../1/">Original</a><a href="../1a/">A<span>&nbsp;Hand</span></a><a href="../1b/">B<span>&nbsp;Grid</span></a><a href="../1c/" aria-current="page">C<span>&nbsp;Color</span></a></nav>
+
+<main>
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="tex" aria-hidden="true"></div>
+  <header class="bar2">
+    <a class="logo" href="#top" aria-label="Ferryline Web Studio">Ferryline<span>/ Web Studio</span></a>
+    <nav aria-label="Sections"><a href="/#work">Our work</a><a href="/#how">How it works</a><a href="/#check">Free site check</a><a href="/#prices">Prices</a></nav>
+    <a class="cta" href="/#contact">Get a free preview</a>
+  </header>
+
+  <div class="meta mono" id="top">
+    <p>[ Web design studio ]<br>Staten Island, NY</p>
+    <p class="d">Small businesses<br>across the US</p>
+    <p>Free preview first<br>Websites from $499.99</p>
+    <p class="d">Usually live in 1 to 2 weeks<br>Local time [<span data-clock></span>]</p>
+  </div>
+
+  <h1 id="h1"><span>We build your new</span> <span>website first.</span> <span class="t2">You decide after.</span></h1>
+
+  <div class="under">
+    <p class="lede">Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p>
+    <div class="row"><a class="cap go big" href="/#contact">Get a free preview <span aria-hidden="true">&rarr;</span></a><a class="cap lnk" href="/#work">See a site we built</a></div>
+  </div>
+
+  <figure class="frame">
+    <figcaption class="mono"><span id="now">isthxtaj.com &middot; live client site</span><span id="cnt" aria-hidden="true">01 / 06</span></figcaption>
+    <div class="slides">
+      <img class="on" src="../img/taj_d.webp?v=2" data-t="isthxtaj.com &middot; live client site" alt="isthxtaj.com, a dark purple music site we built" width="1280" height="800">
+      <img src="../img/premium_d.webp?v=2" data-t="Sneaker store &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/new_d.webp?v=2" data-t="Bakery &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/auto_d.webp?v=2" data-t="Auto body &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/pro_d.webp?v=2" data-t="Masonry &middot; made-up example" alt="" width="1280" height="800">
+      <img src="../img/studio_d.webp?v=2" data-t="Music studio &middot; made-up example" alt="" width="1280" height="800">
+    </div>
+  </figure>
+</section>
+
+<section class="idx" aria-labelledby="idx-h">
+  <header><h2 id="idx-h">Prices</h2><p>Flat prices with nothing hidden. Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p></header>
+  <ol>
+    <li><a href="/#prices"><span class="cap n">(01)</span><span class="t">Basic</span><span class="s">A complete, custom website for one business. The place to start.</span><span class="p">$499.99</span></a></li>
+    <li><a href="/#prices"><span class="cap n">(02)</span><span class="t">Professional</span><span class="s">More room to show your work and get found locally.</span><span class="p">$999.99</span></a></li>
+    <li><a href="/#prices"><span class="cap n">(03)</span><span class="t">Premium</span><span class="s">For businesses that need the site to do more than inform. Starting price.</span><span class="p">$1,999.99+</span></a></li>
+  </ol>
+</section>
+</main>
+
+<footer class="cap foot"><span>&copy; 2026 Ferryline Web Studio</span><span>19 Keating Pl, Staten Island, NY 10314</span><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></footer>
+
+<script>(function(){
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* the framed picture changes with a wipe */
+var im=[].slice.call(document.querySelectorAll('.slides img')),now=document.getElementById('now'),cnt=document.getElementById('cnt'),i=0;
+function pad(n){return (n<10?'0':'')+n}
+function go(){var p=im[i];i=(i+1)%im.length;var n=im[i],k=i;im.forEach(function(m){m.classList.remove('prev')});p.classList.remove('on');p.classList.add('prev');n.classList.add('on');setTimeout(function(){now.textContent=n.dataset.t;cnt.textContent=pad(k+1)+' / '+pad(im.length)},450)}
+if(!calm)setInterval(function(){if(!document.hidden)go()},3400);
+/* sites trail the mouse across the color (mouse only) */
+var hero=document.getElementById('hero');
+if(calm||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],n=0,lx=-999,ly=-999;
+for(var j=0;j<8;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.src='../img/'+src[j]+'_d.webp?v=2';hero.appendChild(t);pool.push(t)}
+hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(Math.abs(x-lx)+Math.abs(y-ly)<130)return;lx=x;ly=y;var t=pool[n++%8];
+  t.style.left=x+'px';t.style.top=y+'px';t.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')},{passive:true});
+})();</script>
+<script src="../o.js?v=1" defer></script>
+</body>
+</html>

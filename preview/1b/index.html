@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 1B, Grid | Ferryline Web Studio redesign</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../o.css?v=2"><link rel="stylesheet" href="../l.css?v=1">
+<style>
+/* Option 1B "Grid": the loud headline inside a strict Swiss grid. Hairlines, square black blocks, a list of work that changes the picture. */
+:root{--bg:#F1F1EF;--ink:#0A0A0A;--mute:#66665F;--acc:#16A34A;--line:#0A0A0A}
+.hero{min-height:calc(100svh - var(--bar));display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:26px;padding:12px var(--pad)}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-size:27px;font-weight:800;letter-spacing:-.055em;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:24px}
+.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.blk{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;min-height:44px;padding:0 16px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;transition:background .2s}
+.blk i{width:7px;height:7px;border-radius:50%;background:#34D36F;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.blk:hover{background:var(--acc)}
+.blk.big{min-height:56px;padding:0 24px;font-size:12.5px}
+.tick{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.strip li{padding:10px var(--pad);border-left:1px solid var(--line)}
+.strip li:first-child{border-left:0}
+.strip b{color:var(--mute);margin-right:8px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);row-gap:clamp(18px,2.6vw,34px);padding:var(--pad);align-content:space-between}
+.grid h1{grid-column:1/-1}
+.info{grid-column:1/5;display:flex;flex-direction:column;gap:14px;justify-content:flex-end}
+.role{font-size:clamp(20px,2vw,30px);font-weight:600;line-height:1.04;letter-spacing:-.03em}
+.info .lede{max-width:40ch}
+.shot{grid-column:5/9;align-self:end;border:1px solid var(--line)}
+.work{grid-column:9/13;align-self:end;border-top:1px solid var(--line)}
+.shot .slides{aspect-ratio:16/10}
+.work button{display:grid;grid-template-columns:34px minmax(0,1fr) auto 74px;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 10px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s,color .2s,padding .25s}
+.work .t{font-size:19px;font-weight:700;letter-spacing:-.03em}
+.work .k{color:var(--mute)}
+.work .s{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+.work .s.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#34D36F}
+.work button:hover,.work button[aria-pressed=true]{background:var(--ink);color:#fff;padding-left:16px}
+.work button:hover .k,.work button[aria-pressed=true] .k{color:#BDBDB6}
+@media(max-width:1000px){
+  .links{display:none}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip li{padding:9px var(--pad)}
+  .strip li:nth-child(3){border-left:0}.strip li:nth-child(n+3){border-top:1px solid var(--line)}
+  .grid{display:flex;flex-direction:column;gap:18px}
+  .shot{order:1}.grid h1{order:2}.info{order:3}.work{order:4}
+  .info .row{order:-1}
+  .shot,.work{align-self:stretch}
+  .work button{grid-template-columns:28px minmax(0,1fr) 74px}
+  .work .k{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="optbar" aria-label="Redesign options"><b>Option 1, upgraded</b><a href="../1/">Original</a><a href="../1a/">A<span>&nbsp;Hand</span></a><a href="../1b/" aria-current="page">B<span>&nbsp;Grid</span></a><a href="../1c/">C<span>&nbsp;Color</span></a></nav>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <header class="top">
+    <a class="logo" href="#top" aria-label="Ferryline Web Studio">Ferryline</a>
+    <nav class="cap links" aria-label="Sections"><a href="/#work">Our work</a><a href="/#how">How it works</a><a href="/#check">Free site check</a><a href="/#prices">Prices</a></nav>
+    <a class="blk cap" href="/#contact">Get a free preview <i aria-hidden="true"></i></a>
+  </header>
+  <div class="tick cap" aria-hidden="true"><div><span>Custom web design</span><span>&#8251;</span><span>Made for phones</span><span>&#8251;</span><span>Local search setup</span><span>&#8251;</span><span>Google Business Profile</span><span>&#8251;</span><span>Online booking</span><span>&#8251;</span><span>Menus and small stores</span><span>&#8251;</span><span>3D scroll effects</span><span>&#8251;</span><span>Care plan</span><span>&#8251;</span><span>Custom web design</span><span>&#8251;</span><span>Made for phones</span><span>&#8251;</span><span>Local search setup</span><span>&#8251;</span><span>Google Business Profile</span><span>&#8251;</span><span>Online booking</span><span>&#8251;</span><span>Menus and small stores</span><span>&#8251;</span><span>3D scroll effects</span><span>&#8251;</span><span>Care plan</span><span>&#8251;</span></div></div>
+  <ul class="strip cap"><li><b>(01)</b>Free preview, no obligation</li><li><b>(02)</b>Websites from $499.99</li><li><b>(03)</b>Usually live in 1 to 2 weeks</li><li><b>(04)</b>Staten Island, NY &middot; <span data-clock></span></li></ul>
+
+  <div class="grid" id="top">
+    <h1 id="h1"><span>We build your new</span> <span>website first.</span> <span>You decide after.</span></h1>
+    <div class="info">
+      <p class="role">Web design studio<br>for small businesses.</p>
+      <p class="lede">Ferryline is a small web design studio on Staten Island, NY. We make fast, good-looking websites for small businesses across the US, and you see yours before you pay anything.</p>
+      <div class="row"><a class="blk big cap" href="/#contact">Get a free preview <span aria-hidden="true">&rarr;</span></a><a class="cap lnk" href="/#work">See a site we built</a></div>
+    </div>
+    <figure class="shot"><div class="slides">
+        <img class="on" src="../img/taj_d.webp?v=2" alt="isthxtaj.com, a dark purple music site we built" width="1280" height="800">
+        <img src="../img/premium_d.webp?v=2" alt="" width="1280" height="800">
+        <img src="../img/new_d.webp?v=2" alt="" width="1280" height="800">
+        <img src="../img/auto_d.webp?v=2" alt="" width="1280" height="800">
+        <img src="../img/pro_d.webp?v=2" alt="" width="1280" height="800">
+      </div></figure>
+    <ol class="work" aria-label="Sites to look at">
+        <li><button type="button" aria-pressed="true"><span class="cap n">01</span><span class="t">isthxtaj.com</span><span class="cap k">Music producer</span><span class="cap s live">Live</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="cap n">02</span><span class="t">Pavelo</span><span class="cap k">Sneaker store</span><span class="cap s">Example</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="cap n">03</span><span class="t">Harbor Lights</span><span class="cap k">Bakery</span><span class="cap s">Example</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="cap n">04</span><span class="t">Northshore</span><span class="cap k">Auto body</span><span class="cap s">Example</span></button></li>
+        <li><button type="button" aria-pressed="false"><span class="cap n">05</span><span class="t">Hartwell</span><span class="cap k">Masonry</span><span class="cap s">Example</span></button></li>
+      </ol>
+  </div>
+</section>
+
+<section class="idx" aria-labelledby="idx-h">
+  <header><h2 id="idx-h">Prices</h2><p>Flat prices with nothing hidden. Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p></header>
+  <ol>
+    <li><a href="/#prices"><span class="cap n">(01)</span><span class="t">Basic</span><span class="s">A complete, custom website for one business. The place to start.</span><span class="p">$499.99</span></a></li>
+    <li><a href="/#prices"><span class="cap n">(02)</span><span class="t">Professional</span><span class="s">More room to show your work and get found locally.</span><span class="p">$999.99</span></a></li>
+    <li><a href="/#prices"><span class="cap n">(03)</span><span class="t">Premium</span><span class="s">For businesses that need the site to do more than inform. Starting price.</span><span class="p">$1,999.99+</span></a></li>
+  </ol>
+</section>
+</main>
+
+<footer class="cap foot"><span>&copy; 2026 Ferryline Web Studio</span><span>19 Keating Pl, Staten Island, NY 10314</span><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></footer>
+
+<script>(function(){var im=[].slice.call(document.querySelectorAll('.slides img')),rows=[].slice.call(document.querySelectorAll('.work button')),cur=0,hold=0;
+function show(k){if(k===cur)return;var p=im[cur],n=im[k];im.forEach(function(m){m.classList.remove('prev')});p.classList.remove('on');p.classList.add('prev');n.classList.add('on');cur=k;rows.forEach(function(r,i){r.setAttribute('aria-pressed',i===k)})}
+rows.forEach(function(r,i){function pick(){hold=Date.now()+7000;show(i)}r.addEventListener('click',pick);r.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')pick()});r.addEventListener('focus',pick)});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(!document.hidden&&Date.now()>hold)show((cur+1)%im.length)},3200);
+})();</script>
+<script src="../o.js?v=1" defer></script>
+</body>
+</html>
