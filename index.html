@@ -109,7 +109,15 @@ footer{background:var(--ink);padding:4vw 0 2vw}.signature{display:flex;align-ite
 }
 @media(max-width:385px){.bar2 .cta{font-size:12px;padding:0 10px}.bar2 #menuToggle{width:32px}.bar2 .logo{font-size:17px}}
 
-#check .chk-form input{min-width:0;border-radius:32px}#check .chk-card{min-width:0;overflow-wrap:anywhere}.chk-site{overflow-wrap:anywhere}.lf[hidden],.rf[hidden],[hidden]{display:none!important}html{scroll-padding-top:80px}@media(max-width:600px){input,textarea,select{font-size:16px!important}.chk-form{flex-direction:column}.gauge svg{max-width:100%}}</style></head>
+#check .chk-form input{min-width:0;border-radius:32px}#check .chk-card{min-width:0;overflow-wrap:anywhere}.chk-site{overflow-wrap:anywhere}.lf[hidden],.rf[hidden],[hidden]{display:none!important}html{scroll-padding-top:80px}@media(max-width:600px){input,textarea,select{font-size:16px!important}.chk-form{flex-direction:column}.gauge svg{max-width:100%}}
+/* One viewport-wide trail behind the page content. */
+.hero{isolation:auto}
+.band>.wrap,footer>.wrap,footer>.signature{position:relative;z-index:3}
+body>.tr{position:fixed;z-index:2;pointer-events:none;user-select:none}
+body>.tr.on{opacity:.48}
+body>.tr.on.introTrail{opacity:1}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){body>.tr{display:none}}
+</style></head>
 <body data-release="ferryline-reel-17">
 <a class="skip" href="#main">Skip to content</a>
 
@@ -465,16 +473,21 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   hero.addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(hand)hand.style.setProperty('--mx',px.toFixed(3))})},{passive:true});
   /* sites follow the cursor in a line, each one chasing the one ahead, like a tail behind the whole pointer */
   var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],P=[],cx=0,cy=0,live=false,idle=0,raf2=0,last=0;
-  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=pics[src[j]+'_d'];hero.appendChild(t);pool.push(t);P.push({x:cx,y:cy})}}
+  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=pics[src[j]+'_d'];document.body.appendChild(t);pool.push(t);P.push({x:cx,y:cy})}}
   function step(now){var dt=Math.min(.05,((now-last)||16)/1000);last=now;var k=1-Math.pow(.0009,dt),moving=false;
     for(var i=0;i<pool.length;i++){var tx=i?P[i-1].x:cx,ty=i?P[i-1].y:cy,q=P[i];q.x+=(tx-q.x)*k;q.y+=(ty-q.y)*k;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.6)moving=true;
       pool[i].style.transform='translate3d('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px,0) translate(-50%,-50%) scale('+(1-i*.07).toFixed(2)+')'}
     raf2=(moving||live)?requestAnimationFrame(step):0}
-  function show(on){live=on;pool.forEach(function(t,i){if(ok(t))t.classList.toggle('on',on)})}
-  hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=hero.getBoundingClientRect();cx=e.clientX-r.left;cy=e.clientY-r.top;
+  function show(on){live=on;pool.forEach(function(t,i){if(!on||ok(t))t.classList.toggle('on',on)})}
+  document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;cx=e.clientX;cy=e.clientY;
+    if(!live)P.forEach(function(p){p.x=cx;p.y=cy});
+    var inHero=hero.contains(e.target);pool.forEach(function(t){t.classList.toggle('introTrail',inHero)});
     if(!pool.length){mk();return}
     show(true);clearTimeout(idle);idle=setTimeout(function(){show(false)},650);if(!raf2){last=performance.now();raf2=requestAnimationFrame(step)}},{passive:true});
-  hero.addEventListener('pointerleave',function(){clearTimeout(idle);show(false)});
+  function clearTrail(){clearTimeout(idle);show(false);cancelAnimationFrame(raf2);raf2=0}
+  document.documentElement.addEventListener('pointerleave',clearTrail);
+  window.addEventListener('blur',clearTrail);
+  document.addEventListener('visibilitychange',clearTrail);
 })();
 
 /* ---------- every business gets its own look: draws the made-up site with the visitor's own name on it ---------- */
