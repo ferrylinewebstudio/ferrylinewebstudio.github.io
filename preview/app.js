@@ -112,7 +112,7 @@ const tex=k=>TEX[k]||compose(k);
 /* the screens remember what they show; show() crossfades, wipe() hands the progress to the scroll */
 let shown='premium',fade=null;
 function setPair(a,b,p,mode){LS.uniforms.tA.value=a.d;LS.uniforms.tB.value=b.d;PS.uniforms.tA.value=a.m;PS.uniforms.tB.value=b.m;LS.uniforms.p.value=PS.uniforms.p.value=p;LS.uniforms.mode.value=PS.uniforms.mode.value=mode;D()}
-function show(k,dur=.65){if(k===shown&&!wiping)return;wiping=false;fade&&fade.kill();
+function show(k,dur=.65){if(k===shown&&!wiping)return;if(!IMG[SITES[k].img+'_d']){load(SITES[k].img).then(()=>{if(shown===k){compose(k);setPair(TEX[k],TEX[k],0,0)}})}wiping=false;fade&&fade.kill();
   const from=tex(cur),to=tex(k);shown=k;const o={p:0};setPair(from,to,0,0);
   fade=gsap.to(o,{p:1,duration:reduce?0:dur,ease:'power2.inOut',onUpdate:()=>{LS.uniforms.p.value=PS.uniforms.p.value=o.p;D()},onComplete:()=>{cur=k;setPair(to,to,0,0)}})}
 let cur='premium',wiping=false;
@@ -161,20 +161,24 @@ hop('#before',POSE.top,POSE.before,'top 40%');
 hop('#how',POSE.before,POSE.how);
 /* how it works holds still while the four stops play on the screens */
 const stops=$$('.stops li'),states=['wire','notes','new','live'];let stopI=-1;
-function stop(i){if(i===stopI)return;stopI=i;stops.forEach((li,j)=>li.classList.toggle('on',j===i));show(states[i])}
-gsap.timeline({scrollTrigger:{trigger:'#how',start:'top top',end:'+=260%',pin:true,scrub,
-  onUpdate:st=>stop(Math.min(3,Math.floor(st.progress*4))),onEnter:()=>{stopI=-1;stop(0)},onEnterBack:()=>{stopI=-1;stop(3)}}})
-  .to(S,{...POSE.how2,ease:'none',duration:1});
+function stop(i){if(i!==stopI){stopI=i;stops.forEach((li,j)=>li.classList.toggle('on',j===i))}show(states[i])}
+const pinT=gsap.timeline({scrollTrigger:{trigger:'#how',start:'top top',end:'+=260%',pin:true,scrub}}).to(S,{...POSE.how2,ease:'none',duration:1});
 hop('#work',POSE.how2,POSE.work,'top 35%');
 hop('#contact',POSE.work,POSE.contact);
 
-/* the bakery: scroll wipes the old site into the new one */
-ScrollTrigger.create({trigger:'#before',start:'top 40%',end:'top -35%',scrub:true,onUpdate:st=>wipe(st.progress),
-  onLeave:()=>{wiping=false;cur='new';shown='new'},onLeaveBack:()=>{wiping=false;cur='old';shown='old';show('premium')}});
-/* which site each open section shows */
-ScrollTrigger.create({trigger:'#top',start:'top center',end:'bottom 40%',onEnterBack:()=>show('premium')});
-ScrollTrigger.create({trigger:'#work',start:'top 60%',end:'bottom 40%',onToggle:st=>{if(st.isActive)show('taj')}});
-ScrollTrigger.create({trigger:'#contact',start:'top 60%',end:'bottom top',onToggle:st=>{if(st.isActive)show('new')}});
+/* what the screens show is worked out from where the page is, so jumping around (links, the back button) always lands right */
+const wipeT=ScrollTrigger.create({trigger:'#before',start:'top 40%',end:'top -35%'});
+const secs=$$('main section');let lastY=-1;
+function sync(){const y=scrollY;if(y===lastY)return;lastY=y;const mid=innerHeight*.5;
+  const sec=secs.find(el=>{const r=el.getBoundingClientRect();return r.top<=mid&&r.bottom>mid});if(!sec)return;
+  switch(sec.id){
+    case 'top':show('premium');break;
+    case 'before':{const p=wipeT.progress;if(p<=0)show('old',.4);else if(p>=1)show('new',.4);else wipe(p);break}
+    case 'how':stop(Math.min(3,Math.floor(pinT.scrollTrigger.progress*4)));break;
+    case 'work':show('taj');break;
+    case 'contact':show('new');break;
+  }}
+gsap.ticker.add(sync);
 
 /* ---------- your business name, on the new site ---------- */
 let tmr=0;
@@ -184,5 +188,5 @@ const tn=$('#tryName'),lb=$('#lf-biz'),cta=$('#tryCta');
 tn&&tn.addEventListener('input',()=>{setBiz(tn.value);if(cta)cta.dataset.biz=tn.value.trim();});
 lb&&lb.addEventListener('input',()=>setBiz(lb.value||(tn&&tn.value)||''));
 addEventListener('load',()=>ScrollTrigger.refresh());
-window.__fw={S,show,render:D,ST:ScrollTrigger};
+window.__fw={S,show,render:D,ST:ScrollTrigger,get shown(){return shown}};
 }
