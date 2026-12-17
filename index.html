@@ -716,12 +716,17 @@ main,footer{position:relative;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){.hero3 h1 .ln span,.hero3 p.cx-lead,.hero3 .ctas{animation:none;transform:none;opacity:1}.cx-hint::after{animation:none}}
 
-@media(max-width:860px){.nav .btn{min-height:44px}}
+@media(max-width:860px){.nav .btn{min-height:44px}
+  /* phones: each step's words sit still at the top while you scroll through that step, so they get real screen time and never cross the phone */
+  .gl-on .cx:not(.hero3) .cx-copy{position:fixed;left:0;right:0;top:86px;padding:0 28px;z-index:3;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .5s var(--ease)}
+  .gl-on .cx:not(.hero3) .cx-copy.on{opacity:1;transform:none;pointer-events:auto}
+  .gl-on .cx:not(.hero3) .cx-copy::before{inset:-14% 0 -22% 0}
+}
 .stop:last-child::before{background:var(--night)}
 .stop.lit:last-child::before{background:var(--amber)}
 .stop.lit::before{transition-delay:.14s}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162246","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162246","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162302","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162302","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 
@@ -1564,12 +1569,16 @@ function measure(){var v=FW.view?FW.view():{W:innerWidth,H:innerHeight},VH=inner
     FW.cam={k:DOCK.kk,sx:DOCK.cx/v.W,sy:DOCK.cy/v.H}}
   else keys.forEach(function(K){K.dock=0;K.dip=0});
   FADE.forEach(function(el){el.style.opacity='';el._o=null});FADE=[];
-  if(DOCK&&nar)FADE=[].slice.call(document.querySelectorAll('.cx .cx-copy,#dep-h,#dep3 .intro,#dep3 label[for="bizName"]'));
+  if(DOCK&&nar)FADE=[].slice.call(document.querySelectorAll('#dep-h,#dep3 .intro,#dep3 label[for="bizName"]'));
+  /* phones: the words of each step hold still at the top of the screen for a whole screen of scrolling, then hand over to the next step */
+  var vg=document.querySelector('.voyage');storyEnd=vg?vg.getBoundingClientRect().bottom+scrollY-VH:1e9;
+  keys.forEach(function(K){K.copy=K.k!=='hero'&&K.dock?K.sec.querySelector('.cx-copy'):null});
+  if(!(DOCK&&nar)){keys.forEach(function(K){if(K.copy)K.copy.classList.remove('on')});capOn=null}
   FW.ringR=nar?3.3:4.7;FW.ringX=nar?.82:1.04;
   if(DOCK&&!nar){/* the fan of three phones has to fit between the words and the right edge of the screen */
     var pxu=DOCK.ring*.4*v.H/5,avail=v.W-DOCK.cx-14,xm=(avail/pxu-1.05)/3.13;
     if(xm<.62){xm=.62;DOCK.ring=(avail/2.99)*5/(.4*v.H)}FW.ringX=Math.min(1.04,xm)}}
-var DOCK=null,FADE=[];
+var DOCK=null,FADE=[],storyEnd=1e9,capOn=null;
 function dk(K){return K.k==='b2'||K.k==='dep'?DOCK.ring:K.k==='b4'?DOCK.b4:DOCK.kk}
 function ss(a,b,v){v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
 function lerp(a,b,t){return a+(b-a)*t}
@@ -1602,12 +1611,16 @@ FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.
   S.sel=selT;
   if(dipT>0){dipT=Math.max(0,dipT-dt*2.4);S.dip=Math.sin(dipT*Math.PI);if(pend&&dipT<.5){pend=null;dirty=true}}else S.dip=0;
   var b=biz();if(b!==shownBiz){dirty=true;clearTimeout(artT);artT=setTimeout(function(){loadArt(4)},160)}if(dirty)paintAll();
+  if(DOCK&&narrow()){var act=null;
+    for(i=1;i<keys.length;i++){K=keys[i];if(!K.copy)continue;var pv=keys[i-1],d=K.top-y;if(d<VH*(pv.k==='hero'?.45:pv.dock?.5:.2))act=K}
+    if(act){var nx=keys[keys.indexOf(act)+1];if((nx&&!nx.dock&&nx.top-y<VH*.62)||y>storyEnd+8)act=null}
+    if(act!==capOn){if(capOn)capOn.copy.classList.remove('on');if(act)act.copy.classList.add('on');capOn=act}}
   var hv=Math.round((1-ss(0,140,y))*100)/100;if(hv!==hintV&&hint){hintV=hv;hint.style.opacity=hv*.7}
 };
 function byK(k){for(var i=0;i<keys.length;i++)if(keys[i].k===k)return keys[i]}
 function fitH1(){var h=document.querySelector('.hero3 h1');if(!h)return;h.style.fontSize='';var c=h.parentNode.clientWidth,m=0;[].forEach.call(h.querySelectorAll('.ln span'),function(s){m=Math.max(m,s.scrollWidth)});if(m>c){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*c/m*.985)+'px'}}
 FW.fitH1=fitH1;fitH1();
-FW.onready=function(){root.classList.remove('nogl');root.classList.add('gl');loadArt();measure();paintAll();FW.snap=1;root.classList.add('gl-on');
+FW.onready=function(){root.classList.remove('nogl');root.classList.add('gl');root.classList.add('gl-on');loadArt();measure();paintAll();FW.snap=1;
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){dirty=true;fitH1();measure()})};
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){fitH1();measure();FW.kick&&FW.kick()},120)});
 addEventListener('load',function(){measure()});
@@ -1622,6 +1635,6 @@ FW.measure=measure;FW.keys=function(){return keys};
   new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;FW.sleep=!on;if(on&&FW.kick)FW.kick()},{rootMargin:'160px 0px'}).observe(vg)})();
 })();
 </script>
-<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162246").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
+<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162302").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
 </body>
 </html>
