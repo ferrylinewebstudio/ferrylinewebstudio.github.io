@@ -111,11 +111,10 @@ h4{font-size:18px;font-weight:700;letter-spacing:-.01em}
 .slides img.on{clip-path:inset(0);z-index:2;transition:clip-path .9s var(--ease-in-out)}
 .quick .slides img.on{transition:clip-path .45s var(--ease-out)}
 /* sites trail the mouse across the color (mouse only) */
-.tr{position:absolute;z-index:2;left:0;top:0;width:clamp(120px,11vw,170px);height:auto;aspect-ratio:3/4;object-fit:cover;object-position:0 0;background:var(--dark);pointer-events:none;opacity:0;translate:var(--x,0) var(--y,0);
-  /* each picture is cut in the shape of a mouse pointer, its tip on the cursor */
+.tr{position:absolute;z-index:2;left:0;top:0;width:clamp(110px,10vw,160px);height:auto;aspect-ratio:3/4;object-fit:cover;object-position:0 0;background:var(--dark);pointer-events:none;opacity:0;transition:opacity .35s ease;will-change:transform;
+  /* each picture is cut in the shape of a mouse pointer */
   clip-path:polygon(0 0,0 86%,22% 68%,37% 100%,53% 93%,39% 63%,72% 63%)}
-@keyframes popa{0%{opacity:0;transform:translate(0,0) scale(.7)}10%{opacity:1;transform:translate(0,0) scale(1)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.82)}}
-@keyframes popb{0%{opacity:0;transform:translate(0,0) scale(.7)}10%{opacity:1;transform:translate(0,0) scale(1)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.82)}}
+.tr.on{opacity:1}
 
 /* bands: orange by default, dark for the loud statements, cream for the calm ones */
 .band{padding:clamp(56px,6.6vw,100px) 0;background:var(--s-bg);color:var(--s-ink)}

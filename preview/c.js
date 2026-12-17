@@ -56,16 +56,18 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   /* the hand leans a little toward the mouse */
   var raf=0,px=0;
   hero.addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(hand)hand.style.setProperty('--mx',px.toFixed(3))})},{passive:true});
-  /* sites trail the mouse across the color */
-  var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],n=0,lx=-999,ly=-999;
-  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=4';hero.appendChild(t);pool.push(t)}}
-  hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;if(!pool.length){mk();return}
-    var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    var mvx=x-lx,mvy=y-ly,d=Math.abs(mvx)+Math.abs(mvy);if(d<90)return;var L=Math.hypot(mvx,mvy)||1;lx=x;ly=y;var t=pool[n++%pool.length];if(!ok(t))return;
-    /* the picture starts on the cursor tip and drifts back the way the mouse came */
-    t.style.setProperty('--x',x.toFixed(0)+'px');t.style.setProperty('--y',y.toFixed(0)+'px');t.style.setProperty('--dx',(-mvx/L*70).toFixed(0)+'px');t.style.setProperty('--dy',(-mvy/L*70).toFixed(0)+'px');
-    /* two identical keyframe sets: switching between them restarts the animation without forcing a reflow */
-    t.dataset.a=t.dataset.a==='a'?'b':'a';t.style.animation='pop'+t.dataset.a+' 1.3s cubic-bezier(.23,1,.32,1) forwards'},{passive:true});
+  /* sites follow the cursor in a line, each one chasing the one ahead, like a tail behind the whole pointer */
+  var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],P=[],cx=0,cy=0,live=false,idle=0,raf2=0,last=0;
+  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=4';hero.appendChild(t);pool.push(t);P.push({x:cx,y:cy})}}
+  function step(now){var dt=Math.min(.05,((now-last)||16)/1000);last=now;var k=1-Math.pow(.0009,dt),moving=false;
+    for(var i=0;i<pool.length;i++){var tx=i?P[i-1].x:cx,ty=i?P[i-1].y:cy,q=P[i];q.x+=(tx-q.x)*k;q.y+=(ty-q.y)*k;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.6)moving=true;
+      pool[i].style.transform='translate3d('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px,0) translate(-50%,-50%) scale('+(1-i*.07).toFixed(2)+')'}
+    raf2=(moving||live)?requestAnimationFrame(step):0}
+  function show(on){live=on;pool.forEach(function(t,i){if(ok(t))t.classList.toggle('on',on)})}
+  hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=hero.getBoundingClientRect();cx=e.clientX-r.left;cy=e.clientY-r.top;
+    if(!pool.length){mk();return}
+    show(true);clearTimeout(idle);idle=setTimeout(function(){show(false)},650);if(!raf2){last=performance.now();raf2=requestAnimationFrame(step)}},{passive:true});
+  hero.addEventListener('pointerleave',function(){clearTimeout(idle);show(false)});
 })();
 
 /* ---------- every business gets its own look: draws the made-up site with the visitor's own name on it ---------- */
