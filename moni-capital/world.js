@@ -30,9 +30,9 @@ function studio(rim){const s=new THREE.Scene();s.background=new THREE.Color(0x04
   box(4,7,-6,-1,-7,2.5,[1,.82,.6]);
   /* a big soft wall behind the camera, bright at the top: this is what the flat gold faces mirror */
   {const c=document.createElement('canvas');c.width=8;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);
-   g.addColorStop(0,'#fff');g.addColorStop(.35,'#c9b9a0');g.addColorStop(.62,'#3a3024');g.addColorStop(.8,'#9a7d5a');g.addColorStop(1,'#140f0a');x.fillStyle=g;x.fillRect(0,0,8,256);
+   g.addColorStop(0,'#fff');g.addColorStop(.35,'#cdc6bb');g.addColorStop(.62,'#2a3150');g.addColorStop(.8,'#7f8fb8');g.addColorStop(1,'#0a0e1c');x.fillStyle=g;x.fillRect(0,0,8,256);
    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(26,16),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));
-   m.material.color.setRGB(3.2,2.9,2.5);m.position.set(0,1,14);m.lookAt(0,0,0);s.add(m)}
+   m.material.color.setRGB(3.1,3,2.9);m.position.set(0,1,14);m.lookAt(0,0,0);s.add(m)}
   const t=pm.fromScene(s,.035,.1,60).texture;s.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});return t}
 scene.environment=studio([1,.75,.5]);
 await pause();
@@ -45,6 +45,7 @@ const rough=canvasTex(256,256,(x,w,h)=>{const d=x.createImageData(w,h);let s=9;c
 const GOLD=new THREE.Color().setRGB(1,.6,.28);
 const gold=new THREE.MeshStandardMaterial({color:GOLD,metalness:1,roughness:.22,roughnessMap:rough,envMapIntensity:1.15});
 const goldDark=gold.clone();goldDark.color.setRGB(.9,.5,.22);goldDark.roughness=.3;
+const GOLDD=goldDark.color.clone(),PLAT=new THREE.Color().setRGB(.9,.91,.94),PLATD=new THREE.Color().setRGB(.72,.74,.79);
 const glass=new THREE.MeshPhysicalMaterial({color:0x0b0b0e,metalness:0,roughness:.06,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.6});
 /* window lines for the towers */
 const fins=canvasTex(128,256,(x,w,h)=>{x.fillStyle='rgb(128,128,255)';x.fillRect(0,0,w,h);
@@ -127,11 +128,11 @@ cs.forEach((c,i)=>{c.y=c.ty+2.2+i*.03});
 
 /* ---------- light ---------- */
 const key=new THREE.DirectionalLight(0xfff1dc,1.6);key.position.set(-3,5,8);scene.add(key);
-const rim=new THREE.DirectionalLight(0xff3cac,0);rim.position.set(4,2,-6);scene.add(rim);
+const rim=new THREE.DirectionalLight(0x9dbbff,0);rim.position.set(4,2,-6);scene.add(rim);
 const jewel=new THREE.DirectionalLight(0xffffff,0);jewel.position.set(-5,-1,-4);scene.add(jewel);
 
 /* ---------- state (the page sets S, the scene eases C toward it) ---------- */
-const St=MC.S={bw:1,sx:.72,sy:.5,k:.62,ry:-.35,rx:.05,rz:0,es:1,ey:0,coins:0,cy:-.18,cs:1,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jr:1,jg:.8,jb:.5,jw:0,spin:0};
+const St=MC.S={bw:1,sx:.72,sy:.5,k:.62,ry:-.35,rx:.05,rz:0,es:1,ey:0,coins:0,cy:-.18,cs:1,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jr:1,jg:.8,jb:.5,jw:0,spin:0,plat:0};
 const C=MC.C=Object.assign({},St);
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>v<a?a:v>b?b:v;
 const HOME={L:partL.userData.home.clone(),R:partR.userData.home.clone(),V:partV.userData.home.clone()};
@@ -152,13 +153,14 @@ function apply(){
   const o2=1-a2,o3=1-a3,o4=1-a4;
   partL.position.set(HOME.L.x-1.9*xs*o2,HOME.L.y-.5*o2,HOME.L.z+.5*o2);partL.rotation.set(0,.5*o2,.3*o2);partL.scale.setScalar(Math.max(.001,1-o2*.25));
   partR.position.set(HOME.R.x+1.9*xs*o3,HOME.R.y+.5*o3,HOME.R.z+.5*o3);partR.rotation.set(0,-.5*o3,-.3*o3);partR.scale.setScalar(Math.max(.001,1-o3*.25));
-  partV.position.set(HOME.V.x,HOME.V.y-1.4*o4,HOME.V.z+.5*o4);partV.scale.setScalar(Math.max(.001,1-o4*.6));
+  partV.position.set(HOME.V.x,HOME.V.y-1.4*o4,HOME.V.z+.5*o4);partV.scale.setScalar(Math.max(.001,1-o4));partV.visible=o4<.98;
   const dr=a4;[sw1,sw2].forEach(m=>{const n=Math.floor(m.userData.full*dr/6)*6;m.geometry.setDrawRange(0,n);m.visible=n>0});
   /* coins */
   const nst=Math.min(5,Math.max(1,Math.ceil((St.coinN||1)/CAP))),cw=nst*1.42+.9;coinFit+=((Math.min(base*1.05*C.cs,(C.bw||1)*VIS_H*.9/cw))-coinFit)*.08;const cb=coinFit;coins.scale.setScalar(Math.max(1e-3,cb));coins.position.set(bx,by+C.cy*C.k*VIS_H,0);coins.rotation.set(.32,-.25+(reduce?0:Math.sin(T*.25)*.08),0);
   coins.visible=C.coins>.02;
   /* light: pink rim for partners, a jewel tone per product, a flash when funded */
   rim.intensity=C.pink*5;jewel.color.setRGB(C.jr,C.jg,C.jb);jewel.intensity=C.jw*4;
+  gold.color.lerpColors(GOLD,PLAT,C.plat);goldDark.color.lerpColors(GOLDD,PLATD,C.plat);
   key.intensity=1.6+C.flash*3.5;scene.environmentIntensity=1+C.flash*.9;
 }
 let drops=0,acc=0,fr=0,warm=20,slowN=0,lite=0,dead=0;const force=/[?&]3d=1/.test(location.search);
