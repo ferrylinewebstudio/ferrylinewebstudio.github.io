@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy and terms | MONI Capital | Website concept preview</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1748">
+<link rel="icon" href="../img/emblem-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1748;--cobalt:#1F43D6;--gold:#F2B935;--cloud:#F2F5FB;--ink:#0A1748;--mute:#46557F;--dim:#6B779C;--line:rgba(31,67,214,.14);--err:#C41E45;--sans:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cloud);-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+[hidden]{display:none!important}
+.concept{background:#060D2E;color:#AEBBE0;font-size:.8rem;line-height:1.45;text-align:center;padding:9px 16px}.concept strong{color:#fff}.concept a{color:#FFC94D}.concept .cs{display:none}
+header.top{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{max-width:1180px;margin:0 auto;padding:0 28px;height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav .brand img{height:42px;width:auto}
+.right{display:flex;gap:12px;align-items:center}
+.tel{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 16px;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+.tel svg{width:17px;height:17px;color:#FFC94D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;font:700 .8rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 14px 30px -14px rgba(242,185,53,.95)}.btn-gold:hover{background:#FFC94D;transform:translateY(-2px)}
+.btn-line{border-color:rgba(10,23,72,.28);color:var(--ink);background:transparent}.btn-line:hover{border-color:var(--ink)}
+.nav .btn{min-height:46px;padding:0 22px;font-size:.74rem}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cobalt);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+h1,h2,h3{font-stretch:84%;font-weight:800;letter-spacing:-.02em;line-height:1}
+h1{font-size:clamp(2.6rem,5vw,4.2rem);line-height:.98}
+h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.band{background:radial-gradient(60% 75% at 74% 50%,rgba(255,255,255,.17),transparent 70%),var(--cobalt);color:#fff;overflow:hidden}
+.band .eyebrow{color:#BCD0FF}
+.band h1 em{font-style:normal;color:#FFC94D}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+footer{background:#060D2E;color:#AEBBE0;font-size:.92rem;padding:56px 0 80px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:40px}
+.fgrid img{height:52px;width:auto;margin-bottom:16px}
+.fgrid h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#FFC94D;margin-bottom:12px;font-weight:700}
+.fgrid ul{list-style:none;display:grid;gap:2px}.fgrid a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px}.fgrid a:hover{color:#fff}
+.legal{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#8391BC;display:grid;gap:8px}
+@media(max-width:860px){
+  .concept{font-size:.74rem;padding:7px 14px}.concept .cl{display:none}.concept .cs{display:inline}
+  .nav{height:64px;padding:0 18px}.nav .brand img{height:36px}.tel span{display:none}.tel{width:46px;padding:0}
+  .wrap{padding:0 18px}
+  .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+.lhero{padding-top:56px;padding-bottom:56px}
+.lhero p{margin-top:14px;color:#dfe7ff;max-width:60ch}
+.docs{display:grid;gap:20px;padding-top:44px;padding-bottom:90px;max-width:860px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;scroll-margin-top:20px}
+.doc h2{font-size:2rem}
+.doc .pending{margin-top:14px;background:rgba(242,185,53,.14);border:1px solid rgba(242,185,53,.55);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.doc h3{font-size:1.15rem;margin-top:22px}
+.doc ul{margin:10px 0 0 20px;display:grid;gap:8px;color:var(--mute)}
+.doc p{color:var(--mute);margin-top:10px}
+.doc a{color:var(--cobalt);font-weight:600}
+@media(max-width:860px){.lhero{padding-top:34px;padding-bottom:34px}.docs{padding-top:24px;padding-bottom:60px}.doc{padding:22px 18px}}
+
+</style>
+</head>
+<body>
+<div class="concept"><span class="cl">Concept preview made by <strong>Ferryline Web Studio</strong> for MONI Capital LLC. This is not their official website and is not affiliated with them.</span><span class="cs">Concept preview by <strong>Ferryline Web Studio</strong>. Not MONI Capital's official site.</span> <a href="https://ferrylinewebstudio.com">About this preview</a></div>
+<header class="top"><div class="nav"><a class="brand" href="../" aria-label="MONI Capital home"><img src="../img/logo-sm.png" alt="MONI Capital" width="400" height="122"></a><div class="right"><a class="tel" href="tel:+18622981918" aria-label="Call (862) 298-1918"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>(862) 298-1918</span></a><a class="btn btn-gold" href="../apply/">Apply</a></div></div></header>
+<main id="main">
+<section class="band"><div class="wrap lhero"><p class="eyebrow">Legal</p><h1>Privacy &amp; terms.</h1><p>MONI Capital LLC&rsquo;s own privacy policy and terms of service will be published on this page, word for word, when the new site goes live. Until then, here is exactly how this preview works.</p></div></section>
+<div class="wrap docs">
+<section class="doc" id="privacy" aria-labelledby="pv-h"><h2 id="pv-h">Privacy policy</h2>
+<p class="pending">MONI Capital LLC&rsquo;s privacy policy goes here at launch.</p>
+<h3>What this preview does with your information</h3>
+<ul><li>The funding application and the partner form run only in your browser. Nothing you type or upload is sent, saved or shared, and it is cleared when you submit or leave the page.</li>
+<li>This preview uses no cookies, no tracking and no analytics.</li>
+<li>Like any website, the hosting service (GitHub Pages) and the font service (Google Fonts) receive your IP address when a page loads.</li></ul>
+<p>Questions about this preview: <a href="https://ferrylinewebstudio.com">Ferryline Web Studio</a>.</p></section>
+<section class="doc" id="terms" aria-labelledby="tm-h"><h2 id="tm-h">Terms of service</h2>
+<p class="pending">MONI Capital LLC&rsquo;s terms of service go here at launch.</p>
+<h3>About this preview</h3>
+<ul><li>This is a design concept made by Ferryline Web Studio. It is not MONI Capital LLC&rsquo;s official website and is not affiliated with them.</li>
+<li>Nothing on it is an offer of credit or a commitment to fund.</li>
+<li>MONI Capital LLC is a funding broker and referral partner, not a direct lender or bank. All funding is subject to approval. Funding amounts, rates, and timelines vary by qualification. Nothing on this site constitutes financial, legal, or tax advice.</li></ul></section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="../img/logo-sm.png" alt="MONI Capital" width="400" height="122"><p>60 Park Place, Floor 21<br>Newark, NJ 07102</p><p style="margin-top:8px"><a href="tel:+18622981918">(862) 298-1918</a><br><a href="mailto:subs@monicapitalllc.com">subs@monicapitalllc.com</a></p></div>
+      <div><h4>Funding</h4><ul><li><a href="../apply/">Apply for funding</a></li><li><a href="../#s-products">Funding options</a></li><li><a href="../#s-steps">How it works</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="../partners/">ISO &amp; partner program</a></li><li><a href="../legal/#privacy">Privacy policy</a></li><li><a href="../legal/#terms">Terms of service</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>MONI Capital LLC is a funding broker and referral partner, not a direct lender or bank. All funding is subject to approval. Funding amounts, rates, and timelines vary by qualification. Nothing on this site constitutes financial, legal, or tax advice.</p>
+      <p>&copy; 2026 MONI Capital LLC. Concept preview by <a href="https://ferrylinewebstudio.com">Ferryline Web Studio</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

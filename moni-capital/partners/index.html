@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partner program for ISOs and brokers | MONI Capital | Website concept preview</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A1748">
+<link rel="icon" href="../img/emblem-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1748;--cobalt:#1F43D6;--gold:#F2B935;--cloud:#F2F5FB;--ink:#0A1748;--mute:#46557F;--dim:#6B779C;--line:rgba(31,67,214,.14);--err:#C41E45;--sans:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cloud);-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+[hidden]{display:none!important}
+.concept{background:#060D2E;color:#AEBBE0;font-size:.8rem;line-height:1.45;text-align:center;padding:9px 16px}.concept strong{color:#fff}.concept a{color:#FFC94D}.concept .cs{display:none}
+header.top{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{max-width:1180px;margin:0 auto;padding:0 28px;height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav .brand img{height:42px;width:auto}
+.right{display:flex;gap:12px;align-items:center}
+.tel{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 16px;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+.tel svg{width:17px;height:17px;color:#FFC94D}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;font:700 .8rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 14px 30px -14px rgba(242,185,53,.95)}.btn-gold:hover{background:#FFC94D;transform:translateY(-2px)}
+.btn-line{border-color:rgba(10,23,72,.28);color:var(--ink);background:transparent}.btn-line:hover{border-color:var(--ink)}
+.nav .btn{min-height:46px;padding:0 22px;font-size:.74rem}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cobalt);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+h1,h2,h3{font-stretch:84%;font-weight:800;letter-spacing:-.02em;line-height:1}
+h1{font-size:clamp(2.6rem,5vw,4.2rem);line-height:.98}
+h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.band{background:radial-gradient(60% 75% at 74% 50%,rgba(255,255,255,.17),transparent 70%),var(--cobalt);color:#fff;overflow:hidden}
+.band .eyebrow{color:#BCD0FF}
+.band h1 em{font-style:normal;color:#FFC94D}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+footer{background:#060D2E;color:#AEBBE0;font-size:.92rem;padding:56px 0 80px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:40px}
+.fgrid img{height:52px;width:auto;margin-bottom:16px}
+.fgrid h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#FFC94D;margin-bottom:12px;font-weight:700}
+.fgrid ul{list-style:none;display:grid;gap:2px}.fgrid a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px}.fgrid a:hover{color:#fff}
+.legal{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:#8391BC;display:grid;gap:8px}
+@media(max-width:860px){
+  .concept{font-size:.74rem;padding:7px 14px}.concept .cl{display:none}.concept .cs{display:inline}
+  .nav{height:64px;padding:0 18px}.nav .brand img{height:36px}.tel span{display:none}.tel{width:46px;padding:0}
+  .wrap{padding:0 18px}
+  .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.lead{margin-top:16px;font-size:1.1rem;color:#dfe7ff;max-width:46ch}
+.perks{list-style:none;margin-top:22px;display:grid;gap:10px;font-weight:600}
+.perks li{display:flex;align-items:center;gap:12px}.perks li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.band .btn{margin-top:28px}
+.crown{width:min(100%,520px);margin:0 auto;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.how{padding-top:72px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.steps b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;margin-bottom:16px}
+.steps h3{font-size:1.3rem}
+.steps p{color:var(--mute);margin-top:8px}
+.join{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:start;padding-top:64px;padding-bottom:96px}
+.join .side p{color:var(--mute);margin-top:12px;max-width:40ch}
+.join .side a{color:var(--cobalt);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;box-shadow:0 30px 70px -34px rgba(10,23,72,.28)}
+.notice{background:rgba(31,67,214,.07);border:1px solid rgba(31,67,214,.3);border-radius:8px;padding:14px 16px;font-size:.9rem;margin-bottom:8px}
+.notice b{color:var(--cobalt)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.f{margin-top:16px;min-width:0}.f.w{grid-column:1/-1}
+label,.lab{display:block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+label .opt{text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:52px;padding:0 15px;border-radius:8px;border:1px solid rgba(31,67,214,.25);background:#fff;color:var(--ink);font:500 16px var(--sans);-webkit-appearance:none;appearance:none}
+textarea{padding:13px 15px;min-height:96px;resize:vertical}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231F43D6' stroke-width='1.6'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:38px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(31,67,214,.15)}
+[aria-invalid=true]{border-color:var(--err)!important}
+.e{color:var(--err);font-size:.84rem;margin-top:6px}.e:empty{display:none}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:.92rem;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink)}
+.chk input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#1F43D6}
+.card .btn{margin-top:22px;width:100%}
+.done{text-align:center;padding:12px 0}
+.done img{width:130px;margin:0 auto 16px}
+.done h2{font-size:2.2rem}
+.done p{color:var(--mute);margin:10px auto 0;max-width:42ch}
+.done .pv{font-size:.84rem;color:var(--dim)}
+@media(max-width:860px){
+  .hgrid{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:34px;padding-bottom:40px}
+  .crown{width:min(80%,320px)}
+  .band .btn{width:100%}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .how{padding-top:48px}
+  .join{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:44px;padding-bottom:64px}
+  .card{padding:22px 16px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+
+</style>
+</head>
+<body>
+<div class="concept"><span class="cl">Concept preview made by <strong>Ferryline Web Studio</strong> for MONI Capital LLC. This is not their official website and is not affiliated with them.</span><span class="cs">Concept preview by <strong>Ferryline Web Studio</strong>. Not MONI Capital's official site.</span> <a href="https://ferrylinewebstudio.com">About this preview</a></div>
+<header class="top"><div class="nav"><a class="brand" href="../" aria-label="MONI Capital home"><img src="../img/logo-sm.png" alt="MONI Capital" width="400" height="122"></a><div class="right"><a class="tel" href="tel:+18622981918" aria-label="Call (862) 298-1918"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>(862) 298-1918</span></a><a class="btn btn-gold" href="../apply/">Apply</a></div></div></header>
+<main id="main">
+<section class="band"><div class="wrap hgrid">
+  <div><p class="eyebrow">For ISOs &amp; brokers</p><h1>Partner with <em>MONI Capital.</em></h1><p class="lead">Bring us your merchant submissions and get them funded fast.</p>
+  <ul class="perks"><li>Same-day funding</li><li>Great communication</li><li>Fast-paying commissions</li></ul>
+  <a class="btn btn-gold" href="#join">Become a partner <span aria-hidden="true">&rarr;</span></a></div>
+  <img class="crown" src="../img/still.webp" alt="" width="900" height="720">
+</div></section>
+<section class="wrap how" aria-labelledby="how-h"><p class="eyebrow">How it works</p><h2 id="how-h">Three steps to your first funded deal.</h2>
+<ol class="steps"><li><b>1</b><h3>Apply to partner</h3><p>Send the short form below. The team reaches out to set you up.</p></li><li><b>2</b><h3>Submit your merchants</h3><p>Send your merchant files to MONI Capital for review.</p></li><li><b>3</b><h3>Get them funded</h3><p>Approved merchants can be funded the same day, and your commission is paid fast.</p></li></ol></section>
+<section class="wrap join" id="join" aria-labelledby="join-h">
+  <div class="side"><p class="eyebrow">Become a partner</p><h2 id="join-h">Let&rsquo;s fund your merchants.</h2><p>Tell us about your shop. Prefer to talk? Call <a href="tel:+18622981918">(862) 298-1918</a> or email <a href="mailto:subs@monicapitalllc.com">subs@monicapitalllc.com</a>.</p></div>
+  <div class="card"><form id="pf" novalidate>
+<p class="notice" role="note"><b>Preview only.</b> This form works, but nothing you type here leaves your device or is saved anywhere.</p>
+<div class="grid">
+<div class="f"><label for="co">Company name</label><input type="text" id="co" name="company" autocomplete="organization" required><p class="e"></p></div>
+<div class="f"><label for="nm">Your name</label><input type="text" id="nm" name="name" autocomplete="name" required><p class="e"></p></div>
+<div class="f"><label for="em">Email</label><input type="email" id="em" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required><p class="e"></p></div>
+<div class="f"><label for="ph">Phone</label><input type="tel" id="ph" name="phone" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555" maxlength="14" required><p class="e"></p></div>
+<div class="f"><label for="ty">You are a</label><select id="ty" name="type" required><option value="">Select&hellip;</option><option>ISO</option><option>Broker</option><option>Referral partner</option><option>Other</option></select><p class="e"></p></div>
+<div class="f"><label for="vo">Files you send per month</label><select id="vo" name="volume" required><option value="">Select&hellip;</option><option>1&ndash;5</option><option>6&ndash;20</option><option>21&ndash;50</option><option>50+</option></select><p class="e"></p></div>
+<div class="f w"><label for="ws">Company website <span class="opt">(optional)</span></label><input type="text" id="ws" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com"></div>
+<div class="f w"><label for="ms">Anything we should know? <span class="opt">(optional)</span></label><textarea id="ms" name="message" maxlength="600"></textarea></div>
+</div>
+<label class="chk"><input type="checkbox" id="ok" required> MONI Capital may contact me about the partner program by phone, text or email.</label>
+<p class="e" id="okErr"></p>
+<button class="btn btn-gold" type="submit">Send partner request <span aria-hidden="true">&rarr;</span></button>
+</form>
+<div class="done" id="done" hidden tabindex="-1">
+<img src="../img/emblem-sm.png" alt="" width="400" height="316">
+<h2>Request received.</h2>
+<p id="doneMsg">Thank you. MONI Capital's team will reach out to get you set up.</p>
+<p class="pv">Preview: nothing was sent or saved, and the form has been cleared.</p>
+<p style="margin-top:20px"><a class="btn btn-line" href="../">Back to home</a></p>
+</div></div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="../img/logo-sm.png" alt="MONI Capital" width="400" height="122"><p>60 Park Place, Floor 21<br>Newark, NJ 07102</p><p style="margin-top:8px"><a href="tel:+18622981918">(862) 298-1918</a><br><a href="mailto:subs@monicapitalllc.com">subs@monicapitalllc.com</a></p></div>
+      <div><h4>Funding</h4><ul><li><a href="../apply/">Apply for funding</a></li><li><a href="../#s-products">Funding options</a></li><li><a href="../#s-steps">How it works</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="../partners/">ISO &amp; partner program</a></li><li><a href="../legal/#privacy">Privacy policy</a></li><li><a href="../legal/#terms">Terms of service</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>MONI Capital LLC is a funding broker and referral partner, not a direct lender or bank. All funding is subject to approval. Funding amounts, rates, and timelines vary by qualification. Nothing on this site constitutes financial, legal, or tax advice.</p>
+      <p>&copy; 2026 MONI Capital LLC. Concept preview by <a href="https://ferrylinewebstudio.com">Ferryline Web Studio</a>.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var f=document.getElementById('pf'),done=document.getElementById('done'),$=function(i){return document.getElementById(i)},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function digits(v){return v.replace(/\D/g,'')}
+$('ph').addEventListener('input',function(){var d=digits(this.value).slice(0,10);this.value=d.length>6?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d.length>3?'('+d.slice(0,3)+') '+d.slice(3):d});
+function rule(el){var v=(el.value||'').trim();if(el.required&&!v)return el.tagName==='SELECT'?'Choose one.':'Required.';if(!v)return'';
+  if(el.id==='em'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return'Enter a valid email address.';if(el.id==='ph'&&digits(v).length!==10)return'Enter a 10-digit phone number.';return''}
+function mark(el,m){var p=el.closest('.f').querySelector('.e');el.setAttribute('aria-invalid',m?'true':'false');p.id=p.id||el.id+'-e';if(m)el.setAttribute('aria-describedby',p.id);else el.removeAttribute('aria-describedby');p.textContent=m;return!m}
+f.addEventListener('input',function(e){var el=e.target;if(el.getAttribute('aria-invalid')==='true')mark(el,rule(el))});
+f.addEventListener('change',function(e){var el=e.target;if(el.getAttribute('aria-invalid')==='true')mark(el,rule(el));if(el.id==='ok'&&el.checked)$('okErr').textContent=''});
+f.addEventListener('submit',function(e){e.preventDefault();var first=null;
+  [].forEach.call(f.querySelectorAll('input[required]:not([type=checkbox]),select[required]'),function(el){if(!mark(el,rule(el))&&!first)first=el});
+  if(!$('ok').checked){$('okErr').textContent='Check the box so the team can reach you.';if(!first)first=$('ok')}else $('okErr').textContent='';
+  if(first){first.focus({preventScroll:true});var r=first.getBoundingClientRect();if(r.top<20||r.bottom>innerHeight-20)scrollTo({top:r.top+scrollY-120,behavior:reduce?'auto':'smooth'});return}
+  var n=$('nm').value.trim().split(/\s+/)[0];f.reset();f.hidden=true;done.hidden=false;$('doneMsg').textContent='Thank you'+(n?', '+n:'')+'. MONI Capital\u2019s team will reach out to get you set up.';
+  var r=done.getBoundingClientRect();scrollTo({top:r.top+scrollY-100,behavior:reduce?'auto':'smooth'});done.focus({preventScroll:true})});
+})();
+</script>
+</body>
+</html>
