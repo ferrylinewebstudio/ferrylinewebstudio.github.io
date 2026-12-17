@@ -58,7 +58,7 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   hero.addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(hand)hand.style.setProperty('--mx',px.toFixed(3))})},{passive:true});
   /* sites follow the cursor in a line, each one chasing the one ahead, like a tail behind the whole pointer */
   var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],P=[],cx=0,cy=0,live=false,idle=0,raf2=0,last=0;
-  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=4';hero.appendChild(t);pool.push(t);P.push({x:cx,y:cy})}}
+  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=5';hero.appendChild(t);pool.push(t);P.push({x:cx,y:cy})}}
   function step(now){var dt=Math.min(.05,((now-last)||16)/1000);last=now;var k=1-Math.pow(.0009,dt),moving=false;
     for(var i=0;i<pool.length;i++){var tx=i?P[i-1].x:cx,ty=i?P[i-1].y:cy,q=P[i];q.x+=(tx-q.x)*k;q.y+=(ty-q.y)*k;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.6)moving=true;
       pool[i].style.transform='translate3d('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px,0) translate(-50%,-50%) scale('+(1-i*.07).toFixed(2)+')'}
@@ -81,7 +81,7 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
     land:{x:76.8,y:26.9,f:'400 23px "Young Serif",Georgia,serif',c:'#2F6B3F',bg:'#F2F6EE'}};
   var FONTS=[['Young Serif','400','fonts/youngserif.woff2'],['Barlow Condensed','700','fonts/barlowcondensed700.woff2'],['Space Mono','700','fonts/spacemono700.woff2']];
   var IMG={},key='new',biz='',asked=false;
-  function load(k){return IMG[k]?Promise.resolve(IMG[k]):new Promise(function(r){var i=new Image();i.decoding='async';i.onload=i.onerror=function(){IMG[k]=i;r(i)};i.src=B+'img/'+k+'_d.webp?v=4'})}
+  function load(k){return IMG[k]?Promise.resolve(IMG[k]):new Promise(function(r){var i=new Image();i.decoding='async';i.onload=i.onerror=function(){IMG[k]=i;r(i)};i.src=B+'img/'+k+'_d.webp?v=5'})}
   function fonts(){if(asked||!window.FontFace||!document.fonts)return;asked=true;
     FONTS.forEach(function(f){try{new FontFace(f[0],'url('+B+f[2]+') format("woff2")',{weight:f[1]}).load().then(function(x){document.fonts.add(x);draw()},function(){})}catch(e){}})}
   function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,28)}
