@@ -708,7 +708,7 @@ main,footer{position:relative;z-index:2}
 .stop.lit:last-child::before{background:var(--amber)}
 .stop.lit::before{transition-delay:.14s}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12161940","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12161940","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <div id="sky0" aria-hidden="true"></div><canvas id="world" aria-hidden="true"></canvas><div id="scrim" aria-hidden="true"></div>
@@ -1587,6 +1587,6 @@ if(window.ResizeObserver){var roT,lastH=0;new ResizeObserver(function(){var h=do
 FW.measure=measure;FW.keys=function(){return keys};
 })();
 </script>
-<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
+<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12161940").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
 </body>
 </html>
