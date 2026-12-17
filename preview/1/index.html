@@ -30,6 +30,7 @@ body{background:var(--bg);color:var(--ink);font:500 15px/1.4 "Inter Tight","Helv
 .where{padding-top:1px}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;transition:background .25s,transform .25s}
 .go:hover{background:var(--acc);transform:translateY(-2px)}
+.top .go{flex:none}
 
 .pile{position:absolute;inset:0;z-index:1;pointer-events:none}
 .pile figure{position:absolute;left:var(--x);top:var(--y);width:var(--w);pointer-events:auto;translate:calc(var(--mx)*var(--d)*-16px) calc(var(--my)*var(--d)*-12px);animation:bob var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--t)*-.45);transition:scale .35s cubic-bezier(.2,.8,.2,1)}
@@ -66,7 +67,7 @@ h1 span:nth-child(2){animation-delay:.08s}h1 span:nth-child(3){animation-delay:.
 
 @media(max-width:1000px){
   .hero{height:auto;min-height:calc(100svh - var(--bar));justify-content:flex-start}
-  .links,.badge{display:none}
+  .links,.badge,.where .lg{display:none}
   .top{align-items:center}
   .ghost{left:0;bottom:auto;height:calc(36svh + 130px);font-size:32px}
   .pile{position:relative;inset:auto;height:36svh;min-height:215px;margin:12px 0 4px}
@@ -92,7 +93,7 @@ h1 span:nth-child(2){animation-delay:.08s}h1 span:nth-child(3){animation-delay:.
 
   <div class="top">
     <nav class="cap links" aria-label="Sections"><a href="/#work"><span>(01)</span>Our work</a><a href="/#how"><span>(02)</span>How it works</a><a href="/#check"><span>(03)</span>Free site check</a><a href="/#prices"><span>(04)</span>Prices</a></nav>
-    <p class="cap where">Ferryline Web Studio &middot; Staten Island, NY &middot; <span data-clock></span></p>
+    <p class="cap where"><span class="lg">Ferryline Web Studio &middot; </span>Staten Island, NY &middot; <span data-clock></span></p>
     <a class="cap go" href="/#contact">Get a free preview <span aria-hidden="true">&rarr;</span></a>
   </div>
 
