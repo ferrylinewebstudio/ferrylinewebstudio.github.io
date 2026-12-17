@@ -58,13 +58,14 @@ var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   hero.addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(hand)hand.style.setProperty('--mx',px.toFixed(3))})},{passive:true});
   /* sites trail the mouse across the color */
   var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],n=0,lx=-999,ly=-999;
-  function mk(){src=src.concat(src);for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=4';hero.appendChild(t);pool.push(t)}}
+  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=B+'img/'+src[j]+'_d.webp?v=4';hero.appendChild(t);pool.push(t)}}
   hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;if(!pool.length){mk();return}
     var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    if(Math.abs(x-lx)+Math.abs(y-ly)<150)return;lx=x;ly=y;var t=pool[n++%pool.length];if(!ok(t))return;
-    t.style.setProperty('--x',x.toFixed(0)+'px');t.style.setProperty('--y',y.toFixed(0)+'px');t.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');
+    var mvx=x-lx,mvy=y-ly,d=Math.abs(mvx)+Math.abs(mvy);if(d<90)return;var L=Math.hypot(mvx,mvy)||1;lx=x;ly=y;var t=pool[n++%pool.length];if(!ok(t))return;
+    /* the picture starts on the cursor tip and drifts back the way the mouse came */
+    t.style.setProperty('--x',x.toFixed(0)+'px');t.style.setProperty('--y',y.toFixed(0)+'px');t.style.setProperty('--dx',(-mvx/L*70).toFixed(0)+'px');t.style.setProperty('--dy',(-mvy/L*70).toFixed(0)+'px');
     /* two identical keyframe sets: switching between them restarts the animation without forcing a reflow */
-    t.dataset.a=t.dataset.a==='a'?'b':'a';t.style.animation='pop'+t.dataset.a+' 2.8s cubic-bezier(.23,1,.32,1) forwards'},{passive:true});
+    t.dataset.a=t.dataset.a==='a'?'b':'a';t.style.animation='pop'+t.dataset.a+' 1.3s cubic-bezier(.23,1,.32,1) forwards'},{passive:true});
 })();
 
 /* ---------- every business gets its own look: draws the made-up site with the visitor's own name on it ---------- */
