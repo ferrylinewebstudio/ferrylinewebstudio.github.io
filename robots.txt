@@ -47,5 +47,6 @@ Disallow: /ta-mobile-mechanic/
 Disallow: /troy-paint-body/
 Disallow: /two-brothers/
 Disallow: /victory-nursery/
+Disallow: /moni-capital/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
