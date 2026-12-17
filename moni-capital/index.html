@@ -8,7 +8,7 @@
 <meta name="description" content="Concept preview by Ferryline Web Studio for MONI Capital LLC, 60 Park Place, Newark, NJ.">
 <meta name="theme-color" content="#0A1748">
 <link rel="icon" href="img/emblem-sm.png">
-<script>(function(){var d=document.documentElement,w=false;try{if(/[?&]3d=1/.test(location.search))w=true;else if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)){var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(g){var e=g.getExtension("WEBGL_debug_renderer_info"),r=String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER));w=!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r);var l=g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}}}catch(x){w=false}window.MC={want:w,base:"./"};d.className+=w?" gl":" nogl"})();</script>
+<script>(function(){var d=document.documentElement,w=false;try{if(/[?&]3d=1/.test(location.search))w=true;else if(!(function(){try{return sessionStorage.getItem("mc3d")==="running"}catch(e){return false}})()&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)){var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(g){var e=g.getExtension("WEBGL_debug_renderer_info"),r=String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER));w=!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r);var l=g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}}}catch(x){w=false}window.MC={want:w,base:"./"};d.className+=w?" gl":" nogl"})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
 :root.lite{--fg:#0A1748;--fg2:#34426E;--acc:#1F43D6;--eye:#1F43D6;--ln:rgba(10,23,72,.3)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--navy);overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);color:var(--fg);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--sans);color:var(--fg);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}img,canvas{display:block}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -59,7 +59,7 @@ header.top{position:sticky;top:0;z-index:20;height:var(--hh);background:var(--na
 .nav .btn{min-height:46px;padding:0 22px;font-size:.74rem}
 
 /* ---------- the story: a short pinned stage. Word on top, crown under it, words at the bottom. Nothing overlaps. ---------- */
-#story{position:relative;height:calc(var(--len,6) * 100vh + 100svh - var(--hh) - var(--cbh))}
+#story{position:relative;height:calc(var(--len,6) * 100vh + 100vh - var(--hh) - var(--cbh));height:calc(var(--len,6) * 100vh + 100svh - var(--hh) - var(--cbh))}
 .pin{position:sticky;top:var(--hh);height:calc(100vh - var(--hh) - var(--cbh));height:calc(100svh - var(--hh) - var(--cbh));overflow:hidden}
 #words{position:absolute;inset:0;pointer-events:none}
 .gw{position:absolute;left:50%;top:var(--wy,20%);transform:translate(-50%,-50%) scale(.96);opacity:0;white-space:nowrap;font-family:var(--sans);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.005em;font-size:var(--ws,min(22vw,18vh));color:#fff;transition:opacity .45s ease,transform .8s var(--ease)}
@@ -209,7 +209,7 @@ footer{background:#060D2E;border-top:1px solid rgba(255,255,255,.08);padding:64p
   </div>
 </footer>
 <script>
-(function(){
+(function(){try{
 var MC=window.MC=window.MC||{},root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function narrow(){return innerWidth<=860}
 function ss(a,b,v){v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
@@ -308,9 +308,17 @@ MC.onready=function(){measure();ui();MC.snap=1;root.classList.add('gl-on')};
 function fromHash(){var el=location.hash&&document.getElementById(location.hash.slice(1)),c=copies.indexOf(el);if(c<0)return;if(root.classList.contains('nogl'))scrollTo(0,el.getBoundingClientRect().top+scrollY-hh()-16);else{measure();goK(span[c][0],true)}}
 if(document.readyState==='complete')setTimeout(fromHash,30);else addEventListener('load',function(){setTimeout(fromHash,30)});
 measure();ui();if(root.classList.contains('nogl'))flat();
+/* crash guard: if the phone kills this tab while the 3D runs, the reload opens the plain version */
+function mark(v){try{sessionStorage.setItem('mc3d',v)}catch(e){}}
+function live(){return root.classList.contains('gl')&&!root.classList.contains('nogl')}
+if(live())mark('running');
+document.addEventListener('visibilitychange',function(){if(document.hidden)mark('clean');else if(live())mark('running')});
+addEventListener('pagehide',function(){mark('clean')});
+}catch(err){var R=document.documentElement;R.classList.add('nogl');R.classList.remove('gl','gl-on','lite');if(window.MC)MC.want=false;
+  var b=document.getElementById('bg0');if(b)b.style.backgroundColor='';[].forEach.call(document.querySelectorAll('.scene'),function(s){s.removeAttribute('aria-hidden')});if(window.console)console.error(err)}
 })();
 
 </script>
-<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162118").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
+<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162132").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
 </body>
 </html>

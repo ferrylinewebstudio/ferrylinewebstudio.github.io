@@ -11,6 +11,7 @@ const pause=()=>new Promise(r=>setTimeout(r,0));
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});if(!renderer.getContext())throw 0}
 catch(e){MC.fail&&MC.fail();throw e}
+cv.addEventListener('webglcontextlost',function(ev){ev.preventDefault();MC.fail&&MC.fail();try{dead=1}catch(_){}},false);
 renderer.setClearColor(0x000000,0);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
@@ -179,6 +180,6 @@ MC.kick=kick;MC.view=()=>({W,H,dpr});
 MC.draw=o=>{Object.assign(St,o||{});Object.assign(C,St);if(o&&o.T!==undefined)T=o.T;size(true);for(let i=0;i<80;i++)coinsTick(.05,C.coins>.5?St.coinN||0:0);apply();renderer.render(scene,cam)};
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;frame.l=0;kick()});
 addEventListener('resize',()=>{size();kick()});
-dpr=Math.min(devicePixelRatio||1,2);size(true);
+dpr=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.5:2);size(true);
 coin.count=1;coin.setMatrixAt(0,new THREE.Matrix4());renderer.compile(scene,cam);coin.count=0;
 if(MC.manual){MC.ready=1;MC.onready&&MC.onready()}else kick();
