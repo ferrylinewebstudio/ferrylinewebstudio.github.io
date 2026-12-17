@@ -616,12 +616,19 @@ form.lf{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;ba
 html,body{background:#0a0f26}
 body{background:none}
 *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#sky0{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;background:#1c1012 url(img/harbor.jpg) 78% 50%/cover no-repeat}
-#world{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+/* the harbor is pinned behind the story only. It holds still while you read, then scrolls away with the last scene: nothing moves behind the rest of the page */
+.voyage{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.pin{grid-area:1/1;align-self:start;position:sticky;top:0;height:100vh;height:100lvh;z-index:0;pointer-events:none;overflow:hidden}
+.voyage-in{grid-area:1/1;position:relative;z-index:2;min-width:0}
+/* the end of the story: the harbor fades into the page colour, and the page's own soft glow fades in just below, so there is no line where one stops and the other starts */
+.voyage::after{content:"";position:absolute;left:0;right:0;bottom:-240px;height:calc(26svh + 240px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,15,38,0) 0,rgba(10,15,38,.8) 15.6svh,#0a0f26 26svh,#0a0f26 calc(26svh + 20px),rgba(10,15,38,0) 100%)}
+.voyage~section{position:relative;z-index:2}
+#sky0{position:absolute;inset:0;pointer-events:none;background:#1c1012 url(img/harbor.jpg) 78% 50%/cover no-repeat}
+#world{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .gl-on #world{opacity:1}
 .nogl #world{display:none}
-#scrim{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none;background:#070D24;opacity:0}
-.nogl #scrim{opacity:.2}
+#scrim{position:absolute;inset:0;pointer-events:none;background:#070D24;opacity:0}
+.nogl #scrim{opacity:.36}
 .nogl .cx-hint{display:none}
 main,footer{position:relative;z-index:2}
 .top.solid{background:rgba(7,13,36,.9)}
@@ -654,8 +661,9 @@ main,footer{position:relative;z-index:2}
 .cx.cx-wide .cx-copy h2,.cx.cx-wide .cx-copy p.cx-lead{max-width:none;margin-left:auto;margin-right:auto}
 .cx.cx-wide .cx-copy h2{font-size:clamp(2.4rem,5vw,4.4rem)}
 .cx.cx-wide .cx-stage{height:min(56svh,560px)}
-.cx.cx-end .cx-stage{height:min(40svh,380px)}
 .cx.cx-end .btn{margin-top:26px}
+/* room after the last scene, so the phone is still whole while you read it and only fades as it leaves */
+.cx.cx-end{min-height:132svh;padding-bottom:calc(40px + 32svh)}
 .cx-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--white);opacity:.7;display:flex;align-items:center;gap:10px}
 .cx-hint::after{content:"";width:1px;height:26px;background:currentColor;animation:hintd 1.8s ease-in-out infinite;transform-origin:top}
 @keyframes hintd{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -668,6 +676,12 @@ main,footer{position:relative;z-index:2}
 .nogl .cx-grid{grid-template-columns:minmax(0,1fr)}
 .nogl .cx{min-height:70svh}
 #dep3 h2,#dep3 .intro{text-shadow:0 2px 22px rgba(7,13,36,.55)}
+/* this section now sits over the same sunset as the first screen, so its words get the same soft dark backing as the other scenes */
+.gl #dep-h,.nogl #dep-h{position:relative;isolation:isolate}
+.gl #dep-h::before,.nogl #dep-h::before{content:"";position:absolute;left:-14%;right:-14%;top:-40%;bottom:-190%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(7,13,36,.6),rgba(7,13,36,.36) 55%,rgba(7,13,36,0))}
+.gl #dep3 .intro,.nogl #dep3 .intro{position:relative;color:var(--white);font-weight:500;text-shadow:0 1px 2px rgba(7,13,36,.85),0 0 20px rgba(7,13,36,.8)}
+.gl #dep3 .try label,.nogl #dep3 .try label{text-shadow:0 1px 2px rgba(7,13,36,.85),0 0 18px rgba(7,13,36,.8)}
+@media(min-width:861px){.gl #dep-h{max-width:13ch}.gl #dep3 .intro{max-width:36ch}}
 @media(max-width:860px){
   .cx{padding:84px 0 26px;align-items:flex-start}
   .cx-grid{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -688,7 +702,6 @@ main,footer{position:relative;z-index:2}
   .hero3 .cx-facts li:nth-child(3){display:none}
   .hero3 .cx-stage{height:calc(100svh - 372px);min-height:300px}
   .cx.cx-wide .cx-stage{height:52svh}
-  .cx.cx-end .cx-stage{height:34svh}
   .cx-hint{display:none}
   .dep-grid .left-col,.dep-grid .try,.dep-grid .try-row{display:contents}
   .dep-grid .try label{order:-6;margin:0 0 -8px;font-size:1.05rem;text-shadow:0 2px 18px rgba(7,13,36,.6)}
@@ -708,10 +721,9 @@ main,footer{position:relative;z-index:2}
 .stop.lit:last-child::before{background:var(--amber)}
 .stop.lit::before{transition-delay:.14s}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162023","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162023","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/objects/Sky.js":"./vendor/three/addons/objects/Sky.js?v=12162246","three/addons/objects/Water.js":"./vendor/three/addons/objects/Water.js?v=12162246","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
-<div id="sky0" aria-hidden="true"></div><canvas id="world" aria-hidden="true"></canvas><div id="scrim" aria-hidden="true"></div>
 
 <header class="top" id="hdr">
   <div class="wrap nav">
@@ -733,6 +745,7 @@ main,footer{position:relative;z-index:2}
 <div class="glows" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
 <div class="film" aria-hidden="true"></div><div class="leak l" aria-hidden="true"></div><div class="leak r" aria-hidden="true"></div>
 <main id="top">
+  <div class="voyage"><div class="pin" aria-hidden="true"><div id="sky0"></div><canvas id="world"></canvas><div id="scrim"></div></div><div class="voyage-in">
   <section class="cx hero3" data-k="hero" aria-label="Introduction">
     <div class="wrap cx-grid">
       <div class="cx-copy">
@@ -749,7 +762,7 @@ main,footer{position:relative;z-index:2}
     <div class="cx-hint" aria-hidden="true">Scroll to cross</div>
   </section>
 
-  <section class="cx cx-flip" data-k="b1" id="tour" aria-labelledby="b1-h">
+  <section class="cx" data-k="b1" id="tour" aria-labelledby="b1-h">
     <div class="wrap cx-grid">
       <div class="cx-copy">
         <p class="cx-num">01 <b>/ 03</b></p>
@@ -760,7 +773,7 @@ main,footer{position:relative;z-index:2}
     </div>
   </section>
 
-  <section class="cx cx-wide" data-k="b2" aria-labelledby="b2-h">
+  <section class="cx" data-k="b2" aria-labelledby="b2-h">
     <div class="wrap cx-grid">
       <div class="cx-copy">
         <p class="cx-num">02 <b>/ 03</b></p>
@@ -868,7 +881,7 @@ main,footer{position:relative;z-index:2}
     </div>
   </section>
 
-  <section class="cx cx-wide cx-end" data-k="b4" aria-labelledby="b4-h">
+  <section class="cx cx-end" data-k="b4" aria-labelledby="b4-h">
     <div class="wrap cx-grid">
       <div class="cx-copy">
         <h2 id="b4-h">Your new website is boarding.</h2>
@@ -877,6 +890,7 @@ main,footer{position:relative;z-index:2}
       <div class="cx-stage" aria-hidden="true"></div>
     </div>
   </section>
+  </div></div>
 
   <section class="sec work" id="work" aria-labelledby="work-h">
     <div class="wrap">
@@ -1465,9 +1479,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
 var FW=window.FW=window.FW||{};FW.base='./';
 var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var narrow=function(){return innerWidth<=860};
-var scrim0=document.getElementById('scrim'),stillOn=0;
-function stillScroll(){if(scrim0)scrim0.style.opacity=Math.min(.74,.2+scrollY/innerHeight*.6)}
-function still(){if(stillOn)return;stillOn=1;addEventListener('scroll',stillScroll,{passive:true});stillScroll()}
+function still(){}
 /* whether this device gets the 3D harbor was decided in the head, before first paint (real graphics chip, motion allowed, data saver off) */
 FW.fail=function(){root.classList.add('nogl');root.classList.remove('gl','gl-on');still()};
 if(!FW.want)still();
@@ -1531,28 +1543,37 @@ function biz(){var e=document.getElementById('bizName');return e?e.value.trim():
 function paintAll(){if(!FW.phones)return;var b=biz();for(var k=0;k<4;k++){var di=(k===front&&window.__sel===4)?4:k;draw(k,di,b);shown[k]=di}shownBiz=b;dirty=false}
 
 /* ----- where each scene puts the phone ----- */
-var keys=[],secs=[],restY=0,lastSel=0;
-var POSE={hero:{ry:-.42,rx:.05,rz:-.02,ring:0,tod:0,depart:0},b1:{ry:.6,rx:.04,rz:.02,ring:0,tod:.3,depart:0},b2:{ry:0,rx:.02,rz:0,ring:1,tod:.4,depart:0},dep:{ry:0,rx:.02,rz:0,ring:1,tod:.48,depart:0},b3:{ry:-.3,rx:.04,rz:-.015,ring:0,tod:.58,depart:0},b4:{ry:0,rx:.1,rz:0,ring:0,tod:.7,depart:.6}};
+var keys=[],secs=[],lastSel=0;
+/* calm on purpose: the phone keeps one angle. The only changes are the site building itself (01), two more phones fanning out (02) and folding back (03) */
+var P1={ry:-.42,rx:.05,rz:-.02,ring:0},P3={ry:0,rx:.02,rz:0,ring:1},POSE={hero:P1,b1:P1,b2:P3,dep:P3,b3:P1,b4:P1};
 function measure(){var v=FW.view?FW.view():{W:innerWidth,H:innerHeight},VH=innerHeight,max=Math.max(1,root.scrollHeight-VH);keys=[];
   [].forEach.call(document.querySelectorAll('[data-k]'),function(sec){var st=sec.querySelector('.cx-stage');if(!st)return;var r=sec.getBoundingClientRect(),q=st.getBoundingClientRect();
     var top=r.top+scrollY,y=top+r.height/2-VH/2;if(sec.dataset.k==='dep'){var gq=sec.querySelector('.dep-grid').getBoundingClientRect();y=narrow()?gq.top+scrollY-92:gq.top+scrollY+gq.height/2-VH/2+20}y=Math.max(0,Math.min(max,y));if(sec.dataset.k==='hero')y=0;
     var cy=q.top+scrollY+q.height/2-y,cx=q.left+q.width/2,k=sec.dataset.k,ringy=POSE[k].ring>0;
     var ph=Math.min(q.height*(ringy?.86:.94),q.width/(k==='dep'?(narrow()?.62:1.55):ringy&&!narrow()?2.9:.5));if(k==='b4')ph=Math.min(ph,v.H*.36);
     var sTop=q.top+scrollY;keys.push({k:k,y:y,cx:cx,cyDoc:sTop+q.height/2,sTop:sTop,sH:q.height,rest:sTop-y,kk:(ph/v.H)/.4,top:top,h:r.height,p:POSE[k],sec:sec})});
-  keys.sort(function(a,b){return a.y-b.y});restY=keys.length?keys[keys.length-1].y+VH*.9:0;
-  /* phones: the phone docks in one spot (where it sits on the first screen) for the whole story, and the words move instead */
-  DOCK=null;var h0=byK('hero');
-  if(narrow()&&h0){DOCK={cx:h0.cx,cy:h0.cyDoc+v.H*.035,h:h0.sH*.9,kk:h0.kk*.9,top:h0.sTop,ring:(Math.min(h0.sH*.86,v.W*2)/v.H)/.4,b4:(Math.min(h0.sH*.94,v.W/.5,v.H*.36)/v.H)/.4};
-    keys.forEach(function(K,i){if(/^(hero|b1|b2|b3|b4)$/.test(K.k))K.dock=1});keys.forEach(function(K,i){K.dip=i>0&&!!K.dock!==!!keys[i-1].dock})}
+  keys.sort(function(a,b){return a.y-b.y});
+  /* the phone stays in ONE spot for the whole story (where it sits on the first screen) and the harbor behind it never moves. The words scroll past instead */
+  DOCK=null;var h0=byK('hero'),nar=narrow();
+  if(h0){
+    if(nar)DOCK={cx:h0.cx,cy:h0.cyDoc+v.H*.035,kk:h0.kk*.9,ring:(Math.min(h0.sH*.86,v.W*2)/v.H)/.4};
+    else DOCK={cx:h0.cx,cy:h0.cyDoc,kk:h0.kk,ring:h0.kk*.76};
+    DOCK.b4=DOCK.kk;
+    /* on a phone the board scene needs the phones inside the page, next to the buttons: that is the one place they leave the dock */
+    keys.forEach(function(K){K.dock=nar&&K.k==='dep'?0:1});keys.forEach(function(K,i){K.dip=i>0&&!!K.dock!==!!keys[i-1].dock});
+    FW.cam={k:DOCK.kk,sx:DOCK.cx/v.W,sy:DOCK.cy/v.H}}
   else keys.forEach(function(K){K.dock=0;K.dip=0});
   FADE.forEach(function(el){el.style.opacity='';el._o=null});FADE=[];
-  if(DOCK)FADE=[].slice.call(document.querySelectorAll('.cx .cx-copy,#dep-h,#dep3 .intro,#dep3 label[for="bizName"]'));
-  FW.ringR=narrow()?3.3:4.7;FW.ringX=narrow()?.82:1.04}
+  if(DOCK&&nar)FADE=[].slice.call(document.querySelectorAll('.cx .cx-copy,#dep-h,#dep3 .intro,#dep3 label[for="bizName"]'));
+  FW.ringR=nar?3.3:4.7;FW.ringX=nar?.82:1.04;
+  if(DOCK&&!nar){/* the fan of three phones has to fit between the words and the right edge of the screen */
+    var pxu=DOCK.ring*.4*v.H/5,avail=v.W-DOCK.cx-14,xm=(avail/pxu-1.05)/3.13;
+    if(xm<.62){xm=.62;DOCK.ring=(avail/2.99)*5/(.4*v.H)}FW.ringX=Math.min(1.04,xm)}}
 var DOCK=null,FADE=[];
-function dk(K){return K.k==='b2'?DOCK.ring:K.k==='b4'?DOCK.b4:DOCK.kk}
+function dk(K){return K.k==='b2'||K.k==='dep'?DOCK.ring:K.k==='b4'?DOCK.b4:DOCK.kk}
 function ss(a,b,v){v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
 function lerp(a,b,t){return a+(b-a)*t}
-var px=0,py=0,scrim=document.getElementById('scrim'),scrimV=-1,hint=document.querySelector('.cx-hint'),hintV=-1;
+var hint=document.querySelector('.cx-hint'),hintV=-1;
 FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.view(),i,A,B,t=0,K,u;
   /* each scene has a box for the phone. The phone crosses to the next box while that box scrolls into view,
      and is fully there once the whole box is on screen, wherever the page is stopped after that */
@@ -1564,34 +1585,29 @@ FW.tick=function(dt,S){if(!keys.length)return;var y=scrollY,VH=innerHeight,v=FW.
   S.sx=lerp(ax,bx,t)/v.W;S.sy=lerp(ay,by,t)/v.H;S.k=lerp(ak,bk,t);
   /* between the dock and a scene that sits elsewhere, the phone shrinks away and reappears instead of sweeping up or down the screen */
   if(DOCK&&!!A.dock!==!!B.dock){var f=Math.abs(t-.5)*2,s=t<.5;S.sx=(s?ax:bx)/v.W;S.sy=(s?ay:by)/v.H;S.k=(s?ak:bk)*ss(.12,1,f)}
+  /* docked: the phone is part of the harbor (it has a reflection). Away from the dock it is drawn on top of the still harbor */
+  FW.float=DOCK?!((A===B||t<.5)?A:B).dock:false;
   /* words never pass over the phone: any line of text fades while it is in the phone's space */
   if(DOCK){var C=FW.C,ph=C.k*.4*v.H,pT=C.sy*v.H-ph/2+8,pB=C.sy*v.H+ph/2-8;FADE.forEach(function(el){var r=el.getBoundingClientRect(),o;
     if(r.bottom<-40||r.top>VH+40||ph<20)o=1;else o=1-ss(-14,46,Math.min(r.bottom-pT,pB-r.top));o=Math.round(o*100)/100;if(el._o!==o){el._o=o;el.style.opacity=o}})}
   for(var n in A.p)S[n]=lerp(A.p[n],B.p[n],t);
-  /* after the story: the phone has left for the city, night falls, the camera settles */
-  var rest=ss(keys[keys.length-1].y,restY,y);
-  if(rest>0){S.sx=lerp(S.sx,.5,rest);S.sy=lerp(S.sy,narrow()?.6:.56,rest);S.k=lerp(S.k,narrow()?.8:.95,rest);S.depart=1;S.tod=lerp(S.tod,.8,rest)+.2*ss(restY,restY+VH*2.2,y)}
+  /* one evening, one view: the light, the sky and the city stay exactly as they are on the first screen */
+  S.tod=0;S.depart=0;S.sweep=0;S.lit=1;
   /* scene 1: the site is built in front of you */
   var b1=byK('b1');if(b1){var p=(y-b1.y)/VH;var up=ss(-.92,-.62,p)*(1-ss(.5,.8,p));
     S.wire=up*(1-ss(-.34,-.04,p));S.l1=1-up+up*ss(-.26,.06,p);S.l2=1-up+up*ss(-.1,.24,p)}
-  /* scene 3: the lights of the city come on */
-  var b3=byK('b3');S.sweep=b3?ss(-.75,.12,(y-b3.y)/VH):1;S.lit=1;
   /* the board picks which phone is in front */
   var sel=window.__sel||0;if(sel!==lastSel){if(sel<4){var d=((sel-front)%4+4)%4;if(d>2)d-=4;selT+=d;front=sel;if(shown[front]!==front)dirty=true}else{dipT=1;pend=1}
     if(lastSel===4&&sel<4)dirty=true;lastSel=sel}
   S.sel=selT;
   if(dipT>0){dipT=Math.max(0,dipT-dt*2.4);S.dip=Math.sin(dipT*Math.PI);if(pend&&dipT<.5){pend=null;dirty=true}}else S.dip=0;
   var b=biz();if(b!==shownBiz){dirty=true;clearTimeout(artT);artT=setTimeout(function(){loadArt(4)},160)}if(dirty)paintAll();
-  /* a little life from the pointer */
-  S.ry+=px*.14;S.rx+=py*.07;
   var hv=Math.round((1-ss(0,140,y))*100)/100;if(hv!==hintV&&hint){hintV=hv;hint.style.opacity=hv*.7}
-  var sv=Math.round(rest*(narrow()?70:62))/100;if(sv!==scrimV&&scrim){scrimV=sv;scrim.style.opacity=sv}
 };
 function byK(k){for(var i=0;i<keys.length;i++)if(keys[i].k===k)return keys[i]}
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce)addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
 function fitH1(){var h=document.querySelector('.hero3 h1');if(!h)return;h.style.fontSize='';var c=h.parentNode.clientWidth,m=0;[].forEach.call(h.querySelectorAll('.ln span'),function(s){m=Math.max(m,s.scrollWidth)});if(m>c){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*c/m*.985)+'px'}}
 FW.fitH1=fitH1;fitH1();
-FW.onready=function(){removeEventListener('scroll',stillScroll);stillOn=0;root.classList.remove('nogl');root.classList.add('gl');loadArt();measure();paintAll();FW.snap=1;root.classList.add('gl-on');
+FW.onready=function(){root.classList.remove('nogl');root.classList.add('gl');loadArt();measure();paintAll();FW.snap=1;root.classList.add('gl-on');
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){dirty=true;fitH1();measure()})};
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){fitH1();measure();FW.kick&&FW.kick()},120)});
 addEventListener('load',function(){measure()});
@@ -1601,8 +1617,11 @@ addEventListener('load',function(){measure()});
   if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(up,60)})})();
 if(window.ResizeObserver){var roT,lastH=0;new ResizeObserver(function(){var h=document.body.offsetHeight;if(h===lastH)return;lastH=h;clearTimeout(roT);roT=setTimeout(measure,90)}).observe(document.body)}
 FW.measure=measure;FW.keys=function(){return keys};
+/* the harbor only draws while it is on screen. Past the story it stops, so nothing moves behind the rest of the page */
+(function(){var vg=document.querySelector('.voyage');if(!vg||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;FW.sleep=!on;if(on&&FW.kick)FW.kick()},{rootMargin:'160px 0px'}).observe(vg)})();
 })();
 </script>
-<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162023").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
+<script type="module">if(window.FW&&FW.want){var go=function(){import("./world.js?v=12162246").catch(function(){FW.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,80)})}</script>
 </body>
 </html>

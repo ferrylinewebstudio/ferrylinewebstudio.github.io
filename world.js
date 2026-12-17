@@ -190,10 +190,10 @@ function apply(dt){
   const cu=city.material.uniforms,dk=ss(.08,.5,C.tod),nt=ss(.45,1,C.tod);cA.setRGB(.62,.26,.2);cB.setRGB(.12,.055,.14);cA.lerp(cB,dk);cB.setRGB(.022,.014,.045);cu.cFar.value.copy(cA).lerp(cB,nt);
   cA.setRGB(.16,.07,.085);cB.setRGB(.04,.022,.06);cA.lerp(cB,dk);cB.setRGB(.008,.006,.018);cu.cNear.value.copy(cA).lerp(cB,nt);
   cA.setRGB(1.5,.55,.22);cB.setRGB(.5,.14,.16);cA.lerp(cB,dk);cB.setRGB(.06,.03,.09);cu.cHaze.value.copy(cA).lerp(cB,nt);cu.uLit.value=C.lit;cu.uSweep.value=C.sweep;
-  /* framing: the phone hovers in one place; the camera reframes */
-  const fw=W*C.k,fh=H*C.k;cam.setViewOffset(fw,fh,fw/2-C.sx*W,fh/2-C.sy*H,W,H);
+  /* framing: ONE view of the harbor for the whole story. The page sets it once (FW.cam) and it never pans, zooms or changes light */
+  const F=FW.cam||{k:C.k,sx:C.sx,sy:C.sy};view(F.k,F.sx,F.sy);
   /* phones: one in front, the others fan out behind it when the ring opens */
-  const bob=reduce?0:Math.sin(T*.8)*.06,R=FW.ringR||4.6,xm=FW.ringX||1;
+  const bob=reduce?0:Math.sin(T*.6)*.028,R=FW.ringR||4.6,xm=FW.ringX||1;
   const gone=C.depart>.985;
   phones.forEach((p,i)=>{let sl=((i-C.sel+2)%4+4)%4-2;const ab=Math.abs(sl),w=cl(1-ab,0,1);
     const on=!gone&&(C.ring>.012?ab<1.8:ab<.5);p.g.visible=on;if(!on)return;
@@ -205,15 +205,25 @@ function apply(dt){
     L[3].visible=wv>.004;L[3].material.opacity=wv;
     L[1].material.opacity=1-w*(1-ss(.02,.5,C.l1));L[2].material.opacity=1-w*(1-ss(.02,.5,C.l2));
     const open=e1>.01||e2>.01||wv>.01;p.sheen.visible=!open;p.isl.visible=true});
-  rig.position.set(0,HOVER.y+C.depart*C.depart*2.2,-C.depart*C.depart*C.depart*420);
+  /* docked, the phone changes size by itself (the harbor keeps its scale). Drawn on top (floating), the second pass frames it */
+  rig.position.set(0,HOVER.y,0);rig.scale.setScalar(floating?1:Math.min(1.06,Math.max(.001,C.k/F.k)));
 }
+function view(k,sx,sy){const fw=W*k,fh=H*k;cam.setViewOffset(fw,fh,fw/2-sx*W,fh/2-sy*H,W,H)}
+let floating=false,mis=0;
+const BG=[sky,water,city,stars];
+function paint(){
+  if(!floating){rig.visible=true;renderer.render(scene,cam);return}
+  rig.visible=false;renderer.render(scene,cam);
+  rig.visible=true;BG.forEach(o=>o.visible=false);view(C.k,C.sx,C.sy);renderer.autoClear=false;renderer.clearDepth();renderer.render(scene,cam);renderer.autoClear=true;BG.forEach(o=>o.visible=true)}
 let drops=0,acc=0,fr=0,warm=14,lite=0,slowN=0,dead=0;const force=/[?&]3d=1/.test(location.search);
 function frame(now){
   raf=0;const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;T+=dt;
   if(FW.tick)FW.tick(dt,S);
-  const q=1-Math.exp(-dt*(FW.snap?60:5.5));for(const k in S)C[k]+=(S[k]-C[k])*q;FW.snap=0;if(S.k<.04&&C.k<.06){C.sx=S.sx;C.sy=S.sy}
-  WU.time.value+=dt*(reduce?0:.42);SU.time.value=T*(reduce?0:1);
-  apply(dt);renderer.render(scene,cam);
+  const sn=FW.snap,q=1-Math.exp(-dt*(sn?60:5.5));for(const k in S)C[k]+=(S[k]-C[k])*q;FW.snap=0;if(S.k<.04&&C.k<.06){C.sx=S.sx;C.sy=S.sy}
+  /* the phone only changes between docked and floating while it is too small to see */
+  const want=!!FW.float;if(want!==floating){mis+=dt;if(sn||C.k<.07||mis>.35){floating=want;mis=0}}else mis=0;
+  WU.time.value+=dt*(reduce?0:.3);SU.time.value+=dt*(reduce?0:.55);
+  apply(dt);paint();
   /* stay smooth: if frames run long, lower the sharpness first, then drop the clouds */
   if(warm>0)warm--;else if(!force){acc+=dt;fr++;if(fr===24){const avg=acc/24;
     if(avg>.0215){slowN++;if(slowN>=2){
@@ -222,10 +232,10 @@ function frame(now){
       else if(avg>.036&&slowN>=4){dead=1;FW.fail&&FW.fail('slow');return} /* still too slow for this device: show the still harbor instead of a laggy one */}}else slowN=0;
     acc=0;fr=0}}
   if(!FW.ready){FW.ready=1;FW.onready&&FW.onready()}
-  if(!FW.manual&&vis)raf=requestAnimationFrame(frame)}
+  if(!FW.manual&&vis&&!FW.sleep)raf=requestAnimationFrame(frame)}
 let raf=0,vis=true;
-function kick(){if(!raf&&vis&&!dead&&!FW.manual)raf=requestAnimationFrame(frame)}
-FW.draw=o=>{if(o&&o.dbg)FW.dbg=o.dbg;Object.assign(S,o||{});Object.assign(C,S);T=(o&&o.T)||T;WU.time.value=T*.42;size();apply(0);renderer.render(scene,cam)};
+function kick(){if(!raf&&vis&&!dead&&!FW.manual&&!FW.sleep)raf=requestAnimationFrame(frame)}
+FW.draw=o=>{if(o&&o.dbg)FW.dbg=o.dbg;Object.assign(S,o||{});Object.assign(C,S);T=(o&&o.T)||T;WU.time.value=T*.3;floating=!!FW.float;size();apply(0);paint()};
 FW.size=size;
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;frame.l=0;kick()});
 addEventListener('resize',()=>{size();kick()});
