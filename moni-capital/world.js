@@ -96,6 +96,7 @@ const coinGeo=new THREE.CylinderGeometry(.62,.62,.1,96,1);
 const reed=canvasTex(512,8,(x,w,h)=>{for(let i=0;i<w;i++){const v=Math.round(128+100*Math.sin(i/w*Math.PI*2*6));x.fillStyle=`rgb(${v},128,255)`;x.fillRect(i,0,1,h)}});reed.repeat.set(16,1);
 const coinSide=gold.clone();coinSide.roughnessMap=null;coinSide.roughness=.24;coinSide.normalMap=reed;coinSide.normalScale=new THREE.Vector2(.32,.32);
 const coinFace=gold.clone();coinFace.roughness=.16;coinFace.roughnessMap=null;
+const flatN=new THREE.DataTexture(new Uint8Array([128,128,255,255]),1,1);flatN.needsUpdate=true;coinFace.normalMap=flatN;
 const coin=new THREE.InstancedMesh(coinGeo,[coinSide,coinFace,coinFace],60);coin.count=0;coin.frustumCulled=false;
 const coins=new THREE.Group();coins.add(coin);scene.add(coins);
 /* the face: a raised rim and the MONI crown, pressed in */
@@ -108,7 +109,7 @@ const coins=new THREE.Group();coins.add(coin);scene.add(coins);
   const src=x.getImageData(0,0,N,N).data,out=x.createImageData(N,N),H=(i,j)=>src[((Math.min(N-1,Math.max(0,j)))*N+Math.min(N-1,Math.max(0,i)))*4]/255;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=(H(i+1,j)-H(i-1,j))*2.2,dy=(H(i,j+1)-H(i,j-1))*2.2;const l=Math.hypot(dx,dy,1),k=(j*N+i)*4;
     out.data[k]=(-dx/l*.5+.5)*255;out.data[k+1]=(dy/l*.5+.5)*255;out.data[k+2]=(1/l*.5+.5)*255;out.data[k+3]=255}
-  x.putImageData(out,0,0);const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;coinFace.normalMap=tex;coinFace.normalScale=new THREE.Vector2(1,1);coinFace.needsUpdate=true;MC.coinFace=1};
+  x.putImageData(out,0,0);const tex=new THREE.CanvasTexture(c);tex.anisotropy=8;renderer.initTexture(tex);coinFace.normalMap=tex;coinFace.normalScale=new THREE.Vector2(1,1);MC.coinFace=1};
   im.src=(MC.base||'./')+'img/emblem-sm.png'}
 const STACKS=[0,-1,1,-2,2],CAP=12,PITCH=.104;
 const cs=[];for(let i=0;i<60;i++){let s=9;const r=()=>(s=(s*16807+i*131)%2147483647)/2147483647;
@@ -130,11 +131,11 @@ const rim=new THREE.DirectionalLight(0xff3cac,0);rim.position.set(4,2,-6);scene.
 const jewel=new THREE.DirectionalLight(0xffffff,0);jewel.position.set(-5,-1,-4);scene.add(jewel);
 
 /* ---------- state (the page sets S, the scene eases C toward it) ---------- */
-const St=MC.S={sx:.72,sy:.5,k:.62,ry:-.35,rx:.05,rz:0,es:1,ey:0,coins:0,cy:-.18,cs:1,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jr:1,jg:.8,jb:.5,jw:0,spin:0};
+const St=MC.S={bw:1,sx:.72,sy:.5,k:.62,ry:-.35,rx:.05,rz:0,es:1,ey:0,coins:0,cy:-.18,cs:1,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jr:1,jg:.8,jb:.5,jw:0,spin:0};
 const C=MC.C=Object.assign({},St);
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>v<a?a:v>b?b:v;
 const HOME={L:partL.userData.home.clone(),R:partR.userData.home.clone(),V:partV.userData.home.clone()};
-let W=1,H=1,dpr=1,T=0;
+let W=1,H=1,dpr=1,T=0,coinFit=.1;
 function size(force){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(!force&&w===W&&Math.abs(h-H)<120)return;W=w;H=h;renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
 function apply(){
   const visW=VIS_H*cam.aspect,base=C.k*VIS_H/6.4;
@@ -154,7 +155,7 @@ function apply(){
   partV.position.set(HOME.V.x,HOME.V.y-1.4*o4,HOME.V.z+.5*o4);partV.scale.setScalar(Math.max(.001,1-o4*.6));
   const dr=a4;[sw1,sw2].forEach(m=>{const n=Math.floor(m.userData.full*dr/6)*6;m.geometry.setDrawRange(0,n);m.visible=n>0});
   /* coins */
-  const cb=base*1.05*C.cs;coins.scale.setScalar(Math.max(1e-3,cb));coins.position.set(bx,by+C.cy*C.k*VIS_H,0);coins.rotation.set(.32,-.25+(reduce?0:Math.sin(T*.25)*.08),0);
+  const nst=Math.min(5,Math.max(1,Math.ceil((St.coinN||1)/CAP))),cw=nst*1.42+.9;coinFit+=((Math.min(base*1.05*C.cs,(C.bw||1)*VIS_H*.9/cw))-coinFit)*.08;const cb=coinFit;coins.scale.setScalar(Math.max(1e-3,cb));coins.position.set(bx,by+C.cy*C.k*VIS_H,0);coins.rotation.set(.32,-.25+(reduce?0:Math.sin(T*.25)*.08),0);
   coins.visible=C.coins>.02;
   /* light: pink rim for partners, a jewel tone per product, a flash when funded */
   rim.intensity=C.pink*5;jewel.color.setRGB(C.jr,C.jg,C.jb);jewel.intensity=C.jw*4;
@@ -177,4 +178,5 @@ MC.draw=o=>{Object.assign(St,o||{});Object.assign(C,St);if(o&&o.T!==undefined)T=
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;frame.l=0;kick()});
 addEventListener('resize',()=>{size();kick()});
 dpr=Math.min(devicePixelRatio||1,2);size(true);
+coin.count=1;coin.setMatrixAt(0,new THREE.Matrix4());renderer.compile(scene,cam);coin.count=0;
 if(MC.manual){MC.ready=1;MC.onready&&MC.onready()}else kick();

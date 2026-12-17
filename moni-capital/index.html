@@ -475,7 +475,7 @@ var keys=[];
 var TAU=Math.PI*2,RA=[-.4,.5,Math.PI-.45,Math.PI+.45,TAU-.5,TAU+.4];
 function pose(k){var P;switch(k.k){
   case'hero':P={ry:-.4,rx:.07,es:1,ey:0,coins:0,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jw:0,glowR:1};break;
-  case'amt':P={ry:-.12,rx:.14,es:.36,ey:.3,coins:1,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jw:0,glowR:.3};break;
+  case'amt':P={ry:-.12,rx:.14,es:.34,ey:.33,coins:1,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jw:0,glowR:.3};break;
   case'prod':var v=pins[0].v,i0=Math.floor(v),f0=v-i0;P={ry:lerp(RA[i0],RA[Math.min(5,i0+1)],f0),rx:.08,es:1,ey:0,coins:0,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jw:1,glowR:.2};break;
   case'steps':var q=pins[1].q||0;P={ry:-.4+TAU+q*.08,rx:.08,es:1,ey:0,coins:0,ex:1,a1:ss(.08,.75,q),a2:ss(1.08,1.75,q),a3:ss(2.08,2.75,q),a4:ss(3.08,3.8,q),flash:Math.sin(Math.PI*ss(4.05,4.85,q)),pink:0,jw:0,glowR:.2};break;
   case'vs':P={ry:TAU+.55,rx:.06,es:1,ey:0,coins:0,ex:0,a1:1,a2:1,a3:1,a4:1,flash:0,pink:0,jw:0,glowR:.25};break;
@@ -491,14 +491,14 @@ function measure(){var VH=innerHeight,max=Math.max(1,root.scrollHeight-VH);keys=
 MC.measure=measure;MC.keys=function(){return keys};
 var px=0,py=0,T0=performance.now();
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce)addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
-function box(K,VH){var r=K.el.getBoundingClientRect();return{cx:r.left+r.width/2,cy:r.top+r.height/2,k:Math.min(r.height,r.width/1.28)/VH}}
+function box(K,VH){var r=K.el.getBoundingClientRect();return{cx:r.left+r.width/2,cy:r.top+r.height/2,k:Math.min(r.height,r.width/1.28)/VH,bw:r.width/VH}}
 function bgStatic(){}
 MC.tick=function(dt,S){if(!keys.length)measure();var VH=innerHeight,W=innerWidth,A=keys[0],B=keys[0],t=0,i;
   for(i=1;i<keys.length;i++){var K=keys[i],r=K.el.getBoundingClientRect(),top=r.top;if(top>=VH)break;
     var end=Math.max(VH-r.height-16,K.rest),u=end>=VH?1:(VH-top)/(VH-end);
     if(u>=1){A=K;B=K;t=0}else{B=K;t=ss(.06,.94,u);break}}
   var a=box(A,VH),b=B===A?a:box(B,VH);
-  S.sx=lerp(a.cx,b.cx,t)/W;S.sy=lerp(a.cy,b.cy,t)/VH;S.k=lerp(a.k,b.k,t);
+  S.sx=lerp(a.cx,b.cx,t)/W;S.sy=lerp(a.cy,b.cy,t)/VH;S.k=lerp(a.k,b.k,t);S.bw=lerp(a.bw,b.bw,t);
   var PA=pose(A),PB=B===A?PA:pose(B);for(var n in PA)S[n]=lerp(PA[n],PB[n],t);
   /* weights for the room's colour */
   function w(k){return(A.k===k?1-t:0)+(B.k===k?t:0)}
@@ -506,7 +506,7 @@ MC.tick=function(dt,S){if(!keys.length)measure();var VH=innerHeight,W=innerWidth
   S.jr=lerp(c0[0],c1[0],jf);S.jg=lerp(c0[1],c1[1],jf);S.jb=lerp(c0[2],c1[2],jf);S.jw=wp;
   tints.forEach(function(el,k){setOp(el,wp*Math.max(0,1-Math.abs(v-k)),'t'+k)});
   setOp(tp,w('iso'),'tp');setOp(rays,.18+.42*(w('hero')+w('end')),'r');
-  S.coinN=MC.coinN||0;S.cy=-.2;S.cs=1.55;
+  S.coinN=MC.coinN||0;S.cy=-.24;S.cs=1.55;
   var tt=(performance.now()-T0)/1000;S.ry+=(w('hero')+w('end'))*(reduce?0:.16*Math.sin(tt*.38))+px*.22;S.rx+=py*.08;
 };
 MC.onready=function(){measure();ui();MC.snap=1;root.classList.add('gl-on');if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure)};
@@ -515,6 +515,6 @@ measure();ui();
 })();
 
 </script>
-<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162004").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
+<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162008").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
 </body>
 </html>
