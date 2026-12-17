@@ -11,8 +11,11 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-17 · ChatGPT / Codex · Backfilled both Dec 17 homepage commits in AGENTS.md and added the read-first rule to the Codex handoff routine. No website files changed in this update.
 - 2026-12-17 · Claude · Homepage background: Prices, Reviews and FAQ no longer sit on flat white; they now carry the same cream-to-orange gradient flow as the other sections, so the whole page alternates cream and orange smoothly (Zachary asked for it to be consistent). Only `#prices`, `#reviews`, `#faq` background rules in index.html changed.
 - 2026-12-17 · Claude · Homepage: removed the "Made for music" (isthxtaj) section at Zachary's request, since that site is already in the hero gallery. "Our work" nav link now points to the hero gallery (`#gallery`). Chapter numbers renumbered 01–07.
+- 2026-12-17 · ChatGPT / Codex · ad076cf7 · Extended the homepage portfolio cursor trail through all sections and the footer in index.html. Kept touch and reduced-motion behavior.
+- 2026-12-17 · ChatGPT / Codex · b1a760d9 · Published the approved Reel homepage in index.html with synchronized desktop and phone previews, mobile navigation, package examples, quote builder, live forms and PageSpeed checker. Preserve subsequent approved edits above.
 - 2026-12-17 · Claude · Made business card options for Ferryline (3 designs, front and back, in the new orange/cream/black brand) as a design canvas outside this repo. Nothing in the repo changed for that.
 - 2026-12-17 · Claude · MONI preview put back to the Dec 16 version after Zachary rejected a black-and-brass remake.
 - 2026-12-17 · Claude · Rebuilt the three example sites: `/examples/premium/` (Hush velvet sofa, 3D glTF), `/examples/professional/` (Hartwell Stoneworks, 5 pages), `/examples/basic/` (Bluestone Dog Grooming).
