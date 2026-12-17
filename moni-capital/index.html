@@ -185,13 +185,13 @@ footer{border-top:1px solid var(--line);background:rgba(8,8,9,.92);padding:64px 
   .pin-in{top:66px;height:calc(100vh - 66px);height:calc(100svh - 66px)}
   .grid,.qual .grid,.pin .grid{grid-template-columns:minmax(0,1fr);gap:18px}
   .sc{padding:40px 0 56px;align-items:flex-start;min-height:auto}
-  .hero{min-height:calc(100svh - 66px - 37px);padding-top:30px}
-  .hero .grid{gap:0}
+  .hero{min-height:0;height:calc(100svh - 66px - var(--cb,40px));padding:26px 0 10px}
+  .hero .grid{display:flex;flex-direction:column;align-items:stretch;gap:0;height:100%}
   h1{font-size:clamp(2.5rem,10.4vw,3.4rem);margin:16px 0 14px}
   .hero .lead{display:none}
   .hero .ctas{margin-top:20px}.hero .ctas .btn{flex:1 1 100%}
   .hero .ticks{margin-top:18px;gap:6px 18px;font-size:.84rem}.hero .ticks li:nth-child(3){display:none}
-  .hero .stage{height:calc(100svh - 500px);min-height:240px;margin-top:6px}
+  .hero .stage{flex:1 1 auto;height:auto;min-height:200px;margin-top:6px}
   .stage{height:42svh}
   .qual .stage{flex:none;height:34svh;min-height:220px;order:2}
   .qual .left .amt-note{order:3}
@@ -218,6 +218,7 @@ footer{border-top:1px solid var(--line);background:rgba(8,8,9,.92);padding:64px 
 .nogl .slides{min-height:0}.nogl .slide{position:relative;opacity:1;transform:none;pointer-events:auto;margin-bottom:42px}
 .nogl .counter,.nogl .bar,.nogl .pin .stage,.nogl .qual .stage,.nogl .vs .stage,.nogl .iso .stage{display:none}
 .nogl .pin .grid,.nogl .vs .grid,.nogl .iso .grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px) and (max-height:780px){.hero .ctas .btn-line{display:none}.hero .ticks{margin-top:14px}.hero .ticks li:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .copy>*{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
@@ -416,6 +417,7 @@ footer{border-top:1px solid var(--line);background:rgba(8,8,9,.92);padding:64px 
 (function(){
 var MC=window.MC=window.MC||{},root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function narrow(){return innerWidth<=860}
+var cbar=document.querySelector('.concept');function cb(){root.style.setProperty('--cb',(cbar?cbar.offsetHeight:0)+'px')}cb();addEventListener('resize',cb);
 function ss(a,b,v){v=(v-a)/(b-a);v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
 function lerp(a,b,t){return a+(b-a)*t}
 MC.fail=function(){root.classList.add('nogl');root.classList.remove('gl','gl-on')};
@@ -513,6 +515,6 @@ measure();ui();
 })();
 
 </script>
-<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162001").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
+<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162004").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
 </body>
 </html>
