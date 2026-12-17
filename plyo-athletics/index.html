@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PLYO Athletics · Gym Equipment · Sportswear (concept preview)</title>
+<meta name="description" content="Concept redesign of the PLYO Athletics store by Ferryline Web Studio.">
+<meta name="theme-color" content="#0e2b22">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* PLYO Athletics concept. One idea: gym chalk. The products are rebuilt from their own photos as chalk dust.
+   Palette 70/20/10: bone (page) / pine green (stage, header, footer) / vermilion (buttons, live states, key numbers). */
+@font-face{font-family:"PlyoFB";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("Roboto Bold"),local("Liberation Sans Bold"),local("Arial");size-adjust:70%;font-weight:700 900}
+:root{--bone:#ece6d9;--paper:#f7f3ea;--pine:#0e2b22;--pine2:#18392e;--ink:#12211b;--chalk:#f3efe6;--hot:#f2441d;--hotd:#c9330f;--mute:#5c6a62;--line:rgba(18,33,27,.16);
+--disp:"Big Shoulders Display","PlyoFB","Arial Narrow",sans-serif;--body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--edge:clamp(16px,4vw,56px);--hd:56px;--step:70svh}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hd);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 16px/1.5 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrapx{padding-inline:var(--edge);max-width:1500px;margin-inline:auto}
+.kick{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.dh{font:900 clamp(44px,7vw,96px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+.btnp,.btng{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:4px;border:2px solid transparent;font:700 14px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .18s,background-color .18s,color .18s}
+.btnp{background:var(--hot);color:#fff}
+.btnp:hover{background:var(--hotd);transform:translateY(-2px)}
+.btng{border-color:currentColor;background:none}
+.btng:hover{transform:translateY(-2px)}
+.btnp:active,.btng:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* preview note + header */
+.pvnote{background:var(--chalk);color:var(--ink);font-size:13px;line-height:1.35;padding:8px var(--edge);text-align:center}
+.pvnote a{font-weight:600}
+.hdr{position:sticky;top:0;z-index:40;height:var(--hd);background:var(--pine);color:var(--chalk);display:flex;align-items:center;gap:8px;padding-inline:var(--edge);border-bottom:1px solid rgba(243,239,230,.14)}
+.brand{font:900 clamp(19px,5.7vw,26px)/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;margin-right:auto;display:flex;align-items:center;min-height:44px;white-space:nowrap;min-width:0;overflow:hidden}
+.brand i{font-style:normal;color:var(--hot)}
+.hnav{display:none;gap:4px}
+.hnav a,.hbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:none;border:0;color:var(--chalk);border-radius:4px}
+@media(max-width:899px){.hdr{gap:2px}.hbtn{padding:0 8px;flex:none}.hbag b{margin-left:6px}}
+.hnav a:hover,.hbtn:hover{color:#fff;background:var(--pine2)}
+.hbag b{margin-left:8px;min-width:24px;height:24px;border-radius:12px;background:var(--hot);color:#fff;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
+@media(min-width:900px){.hnav{display:flex}.hmenu{display:none}}
+
+/* stage: hero + seven categories, one pinned frame, the chalk object stays in one spot */
+.stage{position:relative;background:var(--pine);color:var(--chalk);height:calc(100svh - var(--hd) + 7.85*var(--step))}
+.frame{position:sticky;top:var(--hd);height:calc(100svh - var(--hd));display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"cap" "obj" "rail";padding:18px var(--edge) 8px;overflow:hidden}
+.caps{grid-area:cap;display:grid}
+.cap{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.cap.on{opacity:1;visibility:inherit;transition:opacity .35s .12s}
+.cap h1{font:900 clamp(58px,17.5vw,84px)/.84 var(--disp);text-transform:uppercase;letter-spacing:.005em}
+.cap h1 i,.cap h2 i{font-style:normal;color:var(--hot)}
+.cap h2{font:900 clamp(44px,12.5vw,64px)/.88 var(--disp);text-transform:uppercase;margin-top:10px}
+.cap .kick{color:var(--chalk);opacity:.8}
+.lg{display:none}@media(min-width:420px){.lg{display:inline}}
+.cap .kick b{color:var(--hot);font-weight:700}
+.cap p.lede{margin-top:12px;max-width:46ch;color:rgba(243,239,230,.86)}
+.cap p.facts{margin-top:10px;font:600 12px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:rgba(243,239,230,.7)}
+.cap .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:899px){.cap[data-i="0"] .row{flex-wrap:nowrap}.cap[data-i="0"] .row>*{flex:1 1 0;min-width:0;padding:0 8px;font-size:12px;letter-spacing:.04em;text-align:center}.cap .facts span{display:none}.cap p.lede{font-size:15px;line-height:1.42;margin-top:10px}}
+.obj{grid-area:obj;position:relative;min-height:0}
+.obj canvas{position:absolute;inset:0;width:100%;height:100%}
+.obj img{position:absolute;inset:6% 10%;width:80%;height:88%;object-fit:contain;border-radius:8px;display:none}
+.nogl .obj img{display:block}.nogl .obj canvas{display:none}
+.rail{grid-area:rail;display:flex;gap:3px;list-style:none;margin:0;padding:0}
+.rail li{flex:1;min-width:0}
+.rail button{width:100%;min-height:44px;background:none;border:0;border-top:2px solid rgba(243,239,230,.22);color:rgba(243,239,230,.6);font:700 13px/1 var(--body);letter-spacing:.08em;display:flex;align-items:center;gap:10px;padding:0;text-align:left;transition:color .2s,border-color .2s}
+.rail button .nm,.rail button .ct{display:none}
+.rail button[aria-current=true]{color:#fff;border-top-color:var(--hot)}
+.rail button[aria-current=true] .no{color:var(--hot)}
+.sent{position:absolute;left:0;width:1px;pointer-events:none}
+@media(max-width:899px) and (max-height:640px){.cap p.facts{display:none}.frame{padding-top:12px}}
+@media(min-width:900px){
+ :root{--step:58vh}
+ .frame{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 250px;grid-template-rows:minmax(0,1fr);grid-template-areas:"cap obj rail";column-gap:28px;padding-block:24px}
+ .caps{align-self:center}
+ .cap{align-self:center}
+ .cap h1{font-size:clamp(80px,7.6vw,150px)}
+ .cap h2{font-size:clamp(64px,6.6vw,120px)}
+ .cap p.lede{font-size:18px;margin-top:18px}
+ .cap .row{margin-top:26px}
+ .rail{flex-direction:column;justify-content:center;gap:0;align-self:center}
+ .rail li{flex:none}
+ .rail button{border-top:0;border-left:2px solid rgba(243,239,230,.2);padding:0 0 0 16px;min-height:46px}
+ .rail button .nm{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;font-weight:600;font-size:14px}
+ .rail button .ct{display:block;font-weight:500;opacity:.7}
+ .rail button:hover{color:#fff}
+ .rail button[aria-current=true]{border-left-color:var(--hot)}
+}
+
+/* in focus */
+.sec{padding-block:clamp(56px,9vw,120px)}
+.sech{display:grid;gap:12px;margin-bottom:clamp(24px,4vw,48px)}
+.sech .kick{color:var(--hotd)}
+.sech p{max-width:60ch;color:var(--mute)}
+.focus{display:grid;gap:14px}
+@media(min-width:760px){.focus{grid-template-columns:1.35fr 1fr 1fr}}
+.fcard{position:relative;display:grid;grid-template-rows:auto auto;background:var(--paper);border-radius:6px;overflow:hidden;text-align:left;border:0;padding:0;transition:transform .2s}
+.fcard:hover{transform:translateY(-2px)}
+.fcard .ph{display:block;aspect-ratio:4/3;overflow:hidden;background:#fff}
+@media(min-width:760px){.fcard .ph{aspect-ratio:auto;height:clamp(260px,30vw,440px)}}
+.fcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.fcard:hover img{transform:scale(1.03)}
+.fcard .tx{padding:16px 18px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.fcard .tx b{font:900 26px/1 var(--disp);text-transform:uppercase}
+.fcard .tx span{font-weight:700;color:var(--hotd);white-space:nowrap}
+
+/* shop */
+#shop{background:var(--paper)}
+.tools{display:grid;gap:12px;margin-bottom:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;min-width:0;scrollbar-width:thin}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font:600 14px/1 var(--body);white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s}
+.chip small{opacity:.65;font-weight:500;margin-left:6px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--pine);color:var(--chalk);border-color:var(--pine)}
+.finds{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.finds input,.finds select,.fld input,.fld textarea{min-height:48px;border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:0 14px;font-size:16px;width:100%}
+.finds select{width:auto;max-width:44vw}
+.count{font-size:14px;color:var(--mute);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.chips{flex-wrap:wrap;overflow:visible}.tools{grid-template-columns:minmax(0,1fr) 420px;align-items:start}}
+.pc{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;min-width:0}
+.pc .open{display:block;border:0;padding:0;background:none;text-align:left;width:100%}
+.pc .ph{display:block;position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc .open:hover img{transform:scale(1.03)}
+.pc .noimg{width:100%;height:100%;display:grid;place-items:center;background:var(--bone);font:900 34px/1 var(--disp);color:rgba(18,33,27,.25)}
+.pc .tag{position:absolute;left:8px;top:8px;background:var(--pine);color:var(--chalk);font:700 10px/1 var(--body);letter-spacing:.1em;padding:6px 8px;border-radius:3px}
+.pc .nm{display:block;padding:12px 12px 0;font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(2.6em + 12px)}
+.pc .ct{display:block;padding:6px 12px 0;font-size:12px;color:var(--mute)}
+.pc .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px}
+.pc .buy b{font-size:16px}
+.pc .add{min-height:44px;min-width:64px;padding:0 14px;border-radius:4px;border:0;background:var(--ink);color:#fff;font:700 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;transition:background-color .15s,transform .15s}
+.pc .add:hover{background:var(--hot)}.pc .add:active{transform:translateY(1px)}
+.more{display:flex;justify-content:center;margin-top:28px}
+.more .btng{color:var(--ink)}
+.none{padding:40px 0;color:var(--mute)}
+
+/* about */
+.about{display:grid;gap:28px}
+@media(min-width:900px){.about{grid-template-columns:1fr 1fr 1fr;gap:40px}}
+.about h3,.cinfo h3{font:900 30px/1 var(--disp);text-transform:uppercase;margin-bottom:10px}
+.about p{color:#33423b}
+.aline{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+.aline .btng{color:var(--ink)}
+
+/* contact */
+#contact{background:var(--pine);color:var(--chalk)}
+#contact .sech .kick{color:var(--hot)}#contact .sech p{color:rgba(243,239,230,.8)}
+.cgrid{display:grid;gap:36px}
+@media(min-width:900px){.cgrid{grid-template-columns:1.1fr .9fr;gap:64px}}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.fld input,.fld textarea{color:var(--ink);border-color:transparent}
+.fld textarea{min-height:130px;padding:12px 14px;resize:vertical}
+.fmsg{margin:14px 0 0;padding:12px 14px;border-radius:4px;background:var(--bone);border-left:3px solid var(--hot);font-size:14px}
+#contact .fmsg{background:var(--pine2);font-size:16px}
+.fmsg:empty{display:none}
+.cinfo{display:grid;gap:22px;align-content:start}
+.cinfo p{color:rgba(243,239,230,.8)}
+.ostat{margin-top:8px;padding-top:26px;border-top:1px solid rgba(243,239,230,.18)}
+.ostat .two{display:grid;gap:0 12px}
+@media(min-width:560px){.ostat .two{grid-template-columns:1fr 1fr}}
+
+/* footer */
+.ft{background:var(--ink);color:rgba(243,239,230,.78);padding-block:48px 28px;font-size:14px}
+.ftg{display:grid;gap:28px}
+@media(min-width:800px){.ftg{grid-template-columns:1.4fr 1fr 1fr}}
+.ft .brand{color:var(--chalk);margin-bottom:10px}
+.ft h3{font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--chalk);margin-bottom:8px}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft li a,.ft li button{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;text-decoration:none;color:inherit;text-align:left}
+.ft li a:hover,.ft li button:hover{color:#fff;text-decoration:underline}
+.ftb{margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,239,230,.16);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px}
+
+/* dialogs */
+dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(8,20,16,.72)}
+.xbtn{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;line-height:1;border-radius:4px}
+.xbtn:hover{background:var(--bone)}
+#qv{width:min(940px,100vw);border-radius:8px;overflow:hidden}
+.qvg{display:grid}
+@media(min-width:760px){.qvg{grid-template-columns:1fr 1fr}}
+.qvp{position:relative;aspect-ratio:1/1;background:var(--pine);overflow:hidden}
+.qvp canvas,.qvp img{position:absolute;inset:0;width:100%;height:100%}
+.qvp img{object-fit:contain;background:#fff;opacity:0;transition:opacity .45s}
+.qvp img.in{opacity:1}
+.qvt{padding:18px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.qvt .top{display:flex;justify-content:space-between;align-items:center}
+.qvt .kick{color:var(--hotd)}
+.qvt h2{font:900 clamp(30px,4.4vw,46px)/.95 var(--disp);text-transform:uppercase}
+.qvt .pr{font-size:24px;font-weight:700}
+.qvt .ship{color:var(--mute);font-size:14px}
+.qvt .tagl{align-self:start;background:var(--pine);color:var(--chalk);font:700 11px/1 var(--body);letter-spacing:.1em;padding:7px 9px;border-radius:3px}
+.qvt .tagl:empty{display:none}
+.qvt .btnp{margin-top:auto}
+@media(max-width:759px){#qv{inset:auto 0 0 0;margin:0;width:100%;border-radius:12px 12px 0 0;max-height:94svh;overflow:auto}.qvp{aspect-ratio:4/3}}
+#bag{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw)}
+.bagw{display:flex;flex-direction:column;height:100%}
+.bagh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line)}
+.bagh h2{font:900 30px/1 var(--disp);text-transform:uppercase}
+.bagl{flex:1;overflow:auto;list-style:none;margin:0;padding:8px 20px}
+.bagl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bagl img,.bagl .noimg{width:64px;height:80px;object-fit:cover;border-radius:4px;background:#fff}
+.bagl .n{font-weight:600;font-size:14px;line-height:1.3}
+.bagl .q{display:flex;align-items:center;gap:6px;margin-top:6px}
+.bagl .q button{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:4px;font-size:18px}
+.bagl .q span{min-width:28px;text-align:center;font-weight:600}
+.bagl .q b{margin-left:auto}
+.bage{padding:28px 20px;color:var(--mute)}
+.bagf{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.bagf .sub{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.bagf small{color:var(--mute)}
+#menu{margin:0;width:100vw;height:100dvh;max-height:100dvh;background:var(--pine);color:var(--chalk)}
+#menu .xbtn{color:var(--chalk)}#menu .xbtn:hover{background:var(--pine2)}
+.mw{padding:8px var(--edge) 24px;display:grid;gap:4px}
+.mw .top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.mw a,.mw .mc{display:flex;align-items:center;min-height:48px;font:900 34px/1 var(--disp);text-transform:uppercase;text-decoration:none;background:none;border:0;color:inherit;padding:0;text-align:left}
+.mw .mc{width:100%;font:600 16px/1 var(--body);text-transform:none;justify-content:space-between;border-top:1px solid rgba(243,239,230,.14)}
+.mw .kick{margin-top:14px;color:var(--hot)}
+</style>
+</head>
+<body>
+<div class="pvnote">Concept preview by <strong>Ferryline Web Studio</strong>. Not the live PLYO Athletics store: checkout, messages and order lookup are switched off here. <a href="https://ferrylinewebstudio.com">About this preview</a></div>
+
+<header class="hdr">
+  <a class="brand" href="#top" aria-label="PLYO Athletics, back to top">PLYO<i>.</i>&nbsp;Athletics</a>
+  <nav class="hnav" aria-label="Main">
+    <a href="#shop">Shop all</a><a href="#focus">In focus</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#order-status">Order status</a>
+  </nav>
+  <button class="hbtn hbag" id="bagBtn" type="button" aria-haspopup="dialog">Bag <b id="bagN">0</b></button>
+  <button class="hbtn hmenu" id="menuBtn" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+
+<main>
+<section class="stage" id="top" aria-label="PLYO Athletics: seven categories">
+  <div class="frame" id="frame">
+    <div class="caps" id="caps">
+      <div class="cap on" data-i="0">
+        <p class="kick">PLYO Athletics / Shop</p>
+        <h1>Built for<br>the work<i>.</i></h1>
+        <p class="lede">Training gear, recovery tools and fuel, sorted into seven categories. Pick what your session needs and it is already in one place.</p>
+        <p class="facts">07 categories · 280 products · Free shipping<span>, no minimum</span></p>
+        <div class="row"><a class="btnp" href="#shop"><span>Shop all<span class="lg"> products</span></span></a><button class="btng" type="button" data-go="1">Browse categories</button></div>
+      </div>
+    </div>
+    <div class="obj"><canvas id="dust" aria-hidden="true"></canvas><img id="objImg" alt=""></div>
+    <ol class="rail" id="rail" aria-label="Categories"></ol>
+  </div>
+</section>
+
+<section class="sec" id="focus">
+  <div class="wrapx">
+    <div class="sech"><p class="kick">02 / In focus</p><h2 class="dh">On the floor</h2></div>
+    <div class="focus" id="focusGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="shop">
+  <div class="wrapx">
+    <div class="sech"><p class="kick">Shop</p><h2 class="dh">Everything we make</h2><p>Seven categories, one filter bar. Narrow the shop by the part of your training it belongs to.</p></div>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="finds">
+        <input id="q" type="search" placeholder="Search 280 products" aria-label="Search products" autocomplete="off">
+        <select id="sort" aria-label="Sort products"><option value="">Store order</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btng" id="moreBtn" type="button">Show more</button></div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrapx">
+    <div class="sech"><p class="kick">About</p><h2 class="dh">Gear that keeps up with the work</h2><p>PLYO Athletics is an independent training store: equipment, apparel, recovery tools and fuel, sorted by the part of your training they belong to.</p></div>
+    <div class="about">
+      <div><h3>What we do</h3><p>PLYO Athletics is a training store built around one idea: the gear you use should match the work you are doing. Every product we carry is filed under one of seven categories, so a piece of equipment or a pair of shorts is never more than one click away from the session it belongs to. Prices and stock come straight from our store, and shipping is free with no minimum order.</p></div>
+      <div><h3>Who it is for</h3><p>The store is made for people who train on purpose: lifters chasing a heavier total, runners stacking weekly miles, athletes building a home gym in a spare room, and anyone who wants their recovery treated as seriously as their training. We keep the catalog short and useful instead of endless, so you can find what you came for and get back to the work.</p></div>
+      <div><h3>Who builds it</h3><p>PLYO Athletics is run by a small independent team of coaches and lifters who got tired of buying equipment that did not survive a season. We test what we stock, write the product copy ourselves, and answer every message that comes in. If something is out of stock, mislabeled or not what you expected, we want to hear about it directly.</p></div>
+    </div>
+    <div class="aline"><p>Questions about an order, sizing or a product request? We read every message.</p><a class="btng" href="#contact">Contact us</a></div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrapx">
+    <div class="sech"><p class="kick">Contact</p><h2 class="dh">Talk to the team</h2><p>Send us a message about an order, a sizing question or a product you want in the shop.</p></div>
+    <div class="cgrid">
+      <form id="cform" novalidate>
+        <div class="fld"><label for="cname">Name</label><input id="cname" name="name" autocomplete="name" required></div>
+        <div class="fld"><label for="cmail">Email</label><input id="cmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="fld"><label for="cmsg">Message</label><textarea id="cmsg" name="message" required></textarea></div>
+        <button class="btnp" type="submit">Send message</button>
+        <p class="fmsg" id="cformMsg" role="status"></p>
+      </form>
+      <div class="cinfo">
+        <div><h3>Orders</h3><p>Tracking, changes and returns for anything bought through the store.</p></div>
+        <div><h3>Products</h3><p>Sizing, specs, stock and requests for equipment you want us to carry.</p></div>
+        <div><h3>Reply time</h3><p>Every message is answered by email, usually within one business day.</p></div>
+        <form class="ostat" id="order-status" novalidate>
+          <h3>Order status</h3>
+          <div class="two">
+            <div class="fld"><label for="onum">Order number</label><input id="onum" name="order" inputmode="text" autocomplete="off" required></div>
+            <div class="fld"><label for="omail">Email</label><input id="omail" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <button class="btng" type="submit">Check order</button>
+          <p class="fmsg" id="ostatMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrapx">
+    <div class="ftg">
+      <div><a class="brand" href="#top">PLYO<i>.</i>&nbsp;Athletics</a><p>Training gear, recovery tools and fuel, sorted into seven categories so the right piece is never more than one click away.</p></div>
+      <div><h3>Categories</h3><ul id="ftCats"></ul></div>
+      <div><h3>Shop</h3><ul><li><a href="#shop">All products</a></li><li><a href="#order-status">Order status</a></li><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="ftb"><span>© 2026 PLYO Athletics · Prices in USD</span><span>Concept preview by Ferryline Web Studio. Product names, prices and photos are from plyoathletics.com.</span></div>
+  </div>
+</footer>
+
+<dialog id="qv" aria-labelledby="qvName">
+  <div class="qvg">
+    <div class="qvp"><canvas id="qvDust" aria-hidden="true"></canvas><img id="qvImg" alt=""></div>
+    <div class="qvt">
+      <div class="top"><p class="kick" id="qvCat"></p><button class="xbtn" type="button" data-close aria-label="Close">×</button></div>
+      <h2 id="qvName"></h2>
+      <p class="tagl" id="qvTag"></p>
+      <p class="pr" id="qvPrice"></p>
+      <p class="ship">Free shipping, no minimum. Fast dispatch, at your door quickly.</p>
+      <button class="btnp" id="qvAdd" type="button">Add to bag</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="bag" aria-labelledby="bagT">
+  <div class="bagw">
+    <div class="bagh"><h2 id="bagT">Your bag</h2><button class="xbtn" type="button" data-close aria-label="Close bag">×</button></div>
+    <ul class="bagl" id="bagList"></ul>
+    <div class="bagf">
+      <div class="sub"><span>Subtotal</span><span id="bagSub">$0.00</span></div>
+      <small>Free shipping, no tax.</small>
+      <button class="btnp" id="checkout" type="button">Checkout</button>
+      <p class="fmsg" id="bagMsg" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="menu" aria-label="Menu">
+  <div class="mw">
+    <div class="top"><span class="brand">PLYO<i>.</i>&nbsp;Athletics</span><button class="xbtn" type="button" data-close aria-label="Close menu">×</button></div>
+    <a href="#shop" data-close>Shop all</a><a href="#focus" data-close>In focus</a><a href="#about" data-close>About</a><a href="#contact" data-close>Contact</a><a href="#order-status" data-close>Order status</a>
+    <p class="kick">Categories</p>
+    <div id="menuCats"></div>
+  </div>
+</dialog>
+
+<script src="products.js"></script>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches, PHONE=matchMedia('(max-width:899px)').matches;
+
+/* ---------- catalog ---------- */
+const CATS=[
+ {k:'Running and Endurance',kick:'Run & endurance',d:'Run shorts, tights, shoes and caps built for the miles, the heat and the long sessions.',hero:'b68663786f3c4d6f954bb045fce613da.jpg',word:'RUN'},
+ {k:'Home Gym',kick:'Train at home',d:'Jump ropes, medicine balls, dumbbells, racks and compact machines that fit the room you have.',hero:'b:690a2a9829fbe11224ce90b308a6481a',word:'HOME'},
+ {k:'Yoga & Pilates',kick:'Mat work',d:'Mats, wheels, straps and pilates tools for the slower, longer work of mobility and balance.',hero:'5bd3f76390d3425fa29384208d9c81ff.jpg',word:'YOGA'},
+ {k:'Recovery',kick:'Recovery',d:"Cold therapy, sauna, braces and support gear that buy back tomorrow's session.",hero:'b:17e942fd3b0ad87a1ed1274fe0459f5f',word:'REST'},
+ {k:'Gym Essentials',kick:'Gym floor kit',d:'Lifting belts, cable attachments, gloves and towels: the small kit that makes the session work.',hero:'ec53c169ed93459da8a6c81acc14d59f.jpeg',word:'KIT'},
+ {k:'Fuel & Hydration',kick:'Nutrition & hydration',d:'Protein, creatine, pre-workout, bottles and kitchen tools for the hours around training.',hero:'6730a0ebca62441b9156a4a1e9eb5265.jpg',word:'FUEL'},
+ {k:'Apparel & Accessories',kick:'Apparel & accessories',d:'Training apparel, shoes, socks, bags and the accessories that finish the fit.',hero:'08acbcde7cf244d0befd90a1724e1063.jpg',word:'WEAR'}];
+const P=[];{let c=-1;for(const ln of (window.PLYO_DATA||'').split('\n')){if(ln.startsWith('## ')){c=CATS.findIndex(x=>x.k===ln.slice(3).trim());continue}
+  const [n,p,im,tg]=ln.split('|');if(c<0||!n)continue;P.push({id:P.length,c,n,p:parseFloat(p.replace(/,/g,'')),ps:'$'+p,im:im||'',tg:tg||''})}}
+CATS.forEach((c,i)=>c.n=P.filter(p=>p.c===i).length);
+function src(im,w,h,fit){if(!im)return '';
+  const t=fit?`fit/w_${w},h_${h},q_85`:`fill/w_${w},h_${h},al_c,q_80`;
+  if(im.startsWith('b:'))return `https://media.base44.com/images/public/6b049054f5fdfce74a21084c/${im.slice(2)}_generated_image.png/v1/${t}/p.png`;
+  const acct=im.startsWith('f:')?'f416b3':'96f6d3';im=im.replace(/^f:/,'');const [id,ext]=im.split('.');
+  return `https://static.wixstatic.com/media/${acct}_${id}~mv2.${ext}/v1/${t}/p.${ext}`}
+
+/* ---------- chalk dust renderer (WebGL points) ---------- */
+const CHALK=[243,239,230];
+function Dust(cv,N){
+  const gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'});
+  if(!gl)return null;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 a0,a1;attribute vec4 c0,c1;attribute float r;uniform float t,time,size;uniform vec2 sc;varying vec4 vc;
+void main(){float tt=clamp((t-r*.3)/.7,0.,1.);tt=tt*tt*(3.-2.*tt);vec3 p=mix(a0,a1,tt);float b=sin(3.14159*tt);
+p+=vec3(cos(r*40.),sin(r*63.),cos(r*91.))*b*.3;p.xy+=.006*vec2(sin(time*.7+r*50.),cos(time*.6+r*33.));
+float yw=.2*sin(time*.32),cy=cos(yw),sy=sin(yw);vec3 q=vec3(p.x*cy+p.z*sy,p.y,p.z*cy-p.x*sy);float w=1.-q.z*.28;
+gl_Position=vec4(q.xy*sc,0.,w);vc=mix(c0,c1,tt);gl_PointSize=size*(.6+.9*fract(r*7.13))/w;}`));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 vc;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.18,d)*vc.a;gl_FragColor=vec4(vc.rgb*a,a);}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+  const L=n=>gl.getAttribLocation(pr,n),U=n=>gl.getUniformLocation(pr,n);
+  const rb=gl.createBuffer(),rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=Math.random();
+  gl.bindBuffer(gl.ARRAY_BUFFER,rb);gl.bufferData(gl.ARRAY_BUFFER,rnd,gl.STATIC_DRAW);gl.enableVertexAttribArray(L('r'));gl.vertexAttribPointer(L('r'),1,gl.FLOAT,false,0,0);
+  const pb=[gl.createBuffer(),gl.createBuffer()],cb=[gl.createBuffer(),gl.createBuffer()];
+  const zp=new Float32Array(N*3),zc=new Uint8Array(N*4);
+  for(const b of pb){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,zp,gl.DYNAMIC_DRAW)}
+  for(const b of cb){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,zc,gl.DYNAMIC_DRAW)}
+  ['a0','a1','c0','c1'].forEach(n=>gl.enableVertexAttribArray(L(n)));
+  let to=0,t=1,t0=0,dur=900,W=0,H=0,raf=0,on=false,start=performance.now();
+  function bind(){gl.bindBuffer(gl.ARRAY_BUFFER,pb[1-to]);gl.vertexAttribPointer(L('a0'),3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,pb[to]);gl.vertexAttribPointer(L('a1'),3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,cb[1-to]);gl.vertexAttribPointer(L('c0'),4,gl.UNSIGNED_BYTE,true,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,cb[to]);gl.vertexAttribPointer(L('c1'),4,gl.UNSIGNED_BYTE,true,0,0)}
+  bind();gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+  function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,PHONE?1.75:2),w=Math.round(r.width*d),h=Math.round(r.height*d);
+    if(!w||!h||(w===W&&h===H))return;W=cv.width=w;H=cv.height=h;gl.viewport(0,0,w,h);const m=Math.min(w,h)*.94;gl.uniform2f(U('sc'),m/w,m/h);gl.uniform1f(U('size'),Math.max(1.6,m/2/150*2.5));draw()}
+  function draw(now){now=now||performance.now();if(t<1){t=Math.min(1,(now-t0)/dur)}
+    gl.uniform1f(U('t'),t);gl.uniform1f(U('time'),RM?0:(now-start)/1000);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,N)}
+  function loop(now){raf=0;if(!on)return;draw(now);if(api.once&&t>=1){on=false;return}raf=requestAnimationFrame(loop)}
+  const api={N,once:false,
+    set(tg,instant){to=1-to;gl.bindBuffer(gl.ARRAY_BUFFER,pb[to]);gl.bufferSubData(gl.ARRAY_BUFFER,0,tg.pos);gl.bindBuffer(gl.ARRAY_BUFFER,cb[to]);gl.bufferSubData(gl.ARRAY_BUFFER,0,tg.col);bind();
+      if(instant||RM){t=1}else{t=0;t0=performance.now()}if(api.once||RM){api.run(true)}if(RM)draw()},
+    run(v){if(v&&!on){on=true;size();if(!raf)raf=requestAnimationFrame(loop)}else if(!v){on=false}},
+    size,draw};
+  return api}
+/* build a point target from pixels: keep what differs from the photo's backdrop, colour each grain from the photo */
+function targetFromPixels(d,S,N,box,solid){
+  const pos=new Float32Array(N*3),col=new Uint8Array(N*4),n=S*S,cum=new Float32Array(n);let bg=[0,0,0],k=0;
+  for(const [cx,cy] of [[1,1],[S-2,1],[1,S-2],[S-2,S-2]]){const i=(cy*S+cx)*4;bg[0]+=d[i];bg[1]+=d[i+1];bg[2]+=d[i+2];k++}bg=bg.map(v=>v/k);
+  let sum=0,[bx,by,bw,bh]=box;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*4;let w=0;
+    if(x>=bx&&x<bx+bw&&y>=by&&y<by+bh){const dist=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);w=Math.min(1,Math.max(0,(dist-26)/80))}
+    sum+=w;cum[y*S+x]=sum}
+  if(sum<n*.02){/* flat photo: use all of it */sum=0;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const w=(x>=bx&&x<bx+bw&&y>=by&&y<by+bh)?1:0;sum+=w;cum[y*S+x]=sum}}
+  const sc=2/Math.max(bw,bh),ox=bx+bw/2,oy=by+bh/2;
+  for(let j=0;j<N;j++){const r=Math.random()*sum;let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<r)lo=m+1;else hi=m}
+    const x=lo%S,y=(lo/S)|0,i=lo*4,lum=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;
+    pos[j*3]=(x+Math.random()-ox)*sc;pos[j*3+1]=-(y+Math.random()-oy)*sc;pos[j*3+2]=(lum-.5)*.22+(Math.random()-.5)*.05;
+    if(solid){col[j*4]=CHALK[0];col[j*4+1]=CHALK[1];col[j*4+2]=CHALK[2];col[j*4+3]=150+Math.random()*105}
+    else{for(let c=0;c<3;c++)col[j*4+c]=Math.max(62,d[i+c]*.78+CHALK[c]*.22);col[j*4+3]=235}}
+  return {pos,col}}
+const scratch=document.createElement('canvas');const sx=scratch.getContext('2d',{willReadFrequently:true});
+function targetFromText(word,N){const S=180;scratch.width=scratch.height=S;sx.fillStyle='#000';sx.fillRect(0,0,S,S);sx.fillStyle='#fff';sx.textAlign='center';sx.textBaseline='middle';
+  let fs=120;sx.font=`900 ${fs}px "Big Shoulders Display","Arial Narrow",Impact,sans-serif`;const w=sx.measureText(word).width;fs=Math.min(150,fs*(S-12)/w);sx.font=`900 ${fs}px "Big Shoulders Display","Arial Narrow",Impact,sans-serif`;
+  sx.fillText(word,S/2,S/2+fs*.04);return targetFromPixels(sx.getImageData(0,0,S,S).data,S,N,[0,0,S,S],true)}
+function targetFromImage(url,N){return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
+  im.onload=()=>{try{const S=150;scratch.width=scratch.height=S;const a=im.naturalWidth/im.naturalHeight,w=a>=1?S:Math.round(S*a),h=a>=1?Math.round(S/a):S,x=(S-w)>>1,y=(S-h)>>1;
+    sx.clearRect(0,0,S,S);sx.drawImage(im,x,y,w,h);const d=sx.getImageData(0,0,S,S).data;
+    /* corners must read the photo, not the letterbox */const q=sx.getImageData(x,y,w,h).data,D=new Uint8ClampedArray(d);
+    const put=(cx,cy,qx,qy)=>{const s=(qy*w+qx)*4,t=(cy*S+cx)*4;D[t]=q[s];D[t+1]=q[s+1];D[t+2]=q[s+2]};
+    put(1,1,1,1);put(S-2,1,w-2,1);put(1,S-2,1,h-2);put(S-2,S-2,w-2,h-2);
+    res(targetFromPixels(D,S,N,[x,y,w,h],false))}catch(e){rej(e)}};
+  im.onerror=()=>rej(new Error('img'));im.src=url})}
+function scatter(N){const pos=new Float32Array(N*3),col=new Uint8Array(N*4);for(let j=0;j<N;j++){const a=Math.random()*6.283,r=.25+Math.random()*1.1;pos[j*3]=Math.cos(a)*r;pos[j*3+1]=Math.sin(a)*r;pos[j*3+2]=(Math.random()-.5)*.8;col[j*4]=CHALK[0];col[j*4+1]=CHALK[1];col[j*4+2]=CHALK[2];col[j*4+3]=0}return {pos,col}}
+
+/* ---------- stage ---------- */
+const caps=$('#caps'),rail=$('#rail'),stage=$('#top'),frame=$('#frame'),objImg=$('#objImg');
+CATS.forEach((c,i)=>{const no=String(i+1).padStart(2,'0');
+  const cap=el('div','cap',`<p class="kick"><b>${no}</b> / 07 · ${esc(c.kick)}</p><h2>${esc(c.k)}</h2><p class="lede">${esc(c.d)}</p><div class="row"><button class="btnp" type="button" data-cat="${i}">Shop category · ${c.n} items</button></div>`);
+  cap.dataset.i=i+1;cap.setAttribute('aria-hidden','true');caps.append(cap);
+  const li=el('li','',`<button type="button" data-go="${i+1}" aria-label="${esc(c.k)}, ${c.n} items"><span class="no">${no}</span><span class="nm">${esc(c.k)}</span><span class="ct">${c.n}</span></button>`);rail.append(li);
+  const s=el('div','sent');s.dataset.i=i+1;s.style.top=`calc(${i+1}*var(--step))`;s.style.height=i===6?`calc(100% - 7*var(--step))`:'var(--step)';stage.append(s)});
+{const s=el('div','sent');s.dataset.i=0;s.style.top='0';s.style.height='var(--step)';stage.append(s)}
+const dust=Dust($('#dust'),PHONE?15000:26000);
+const targets=[];let step=0;
+function show(i){step=i;caps.querySelectorAll('.cap').forEach(c=>{const on=+c.dataset.i===i;c.classList.toggle('on',on);c.setAttribute('aria-hidden',on?'false':'true');c.inert=!on});
+  rail.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.go===i?'true':'false'));
+  if(dust&&targets[i])dust.set(targets[i]);
+  if(!dust){objImg.src=src(CATS[Math.max(0,i-1)].hero,600,600,true);objImg.alt=CATS[Math.max(0,i-1)].k}}
+if(!dust){document.documentElement.classList.add('nogl')}
+else{targets[0]=targetFromText('PLYO',dust.N);CATS.forEach((c,i)=>targets[i+1]=targetFromText(c.word,dust.N));
+  dust.set(scatter(dust.N),true);dust.set(targets[0]);
+  document.fonts&&document.fonts.load('900 100px "Big Shoulders Display"').then(()=>{targets[0]=targetFromText('PLYO',dust.N);if(step===0)dust.set(targets[0])}).catch(()=>{});
+  /* real product photos replace the word stand-ins as they arrive, one at a time */
+  const pull=async()=>{for(let i=0;i<CATS.length;i++){try{targets[i+1]=await targetFromImage(src(CATS[i].hero,300,300,true),dust.N);if(step===i+1)dust.set(targets[i+1])}catch(e){}}};
+  if(document.readyState==='complete')pull();else addEventListener('load',pull,{once:true});
+  new IntersectionObserver(e=>dust.run(e[0].isIntersecting&&!document.hidden)).observe(frame);
+  document.addEventListener('visibilitychange',()=>{const r=frame.getBoundingClientRect();dust.run(!document.hidden&&r.bottom>0&&r.top<innerHeight)});
+  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;dust.size()}});
+  if('ResizeObserver' in window)new ResizeObserver(()=>dust.size()).observe($('#dust'))}
+show(0);
+/* the step is whichever band crosses a line 12% down the screen; the object changes by itself there */
+const stepIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=+e.target.dataset.i;if(i!==step)show(i)}},{rootMargin:'-12% 0px -87% 0px'});
+stage.querySelectorAll('.sent').forEach(s=>stepIO.observe(s));
+function goStep(i){const top=stage.getBoundingClientRect().top+scrollY,st=stage.querySelector('.sent').getBoundingClientRect().height;scrollTo({top:i?top+i*st+st*.3-innerHeight*.125:0})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){goStep(+g.dataset.go);return}
+  const c=e.target.closest('[data-cat]');if(c){setCat(+c.dataset.cat);const m=$('#menu');if(m.open)m.close();$('#shop').scrollIntoView();return}
+  const x=e.target.closest('[data-close]');if(x){x.closest('dialog').close()}});
+
+/* ---------- shop ---------- */
+let cat=-1,shown=24,q='',sort='';const grid=$('#grid'),chips=$('#chips');
+chips.append(el('button','chip',`All<small>${P.length}</small>`));chips.lastChild.dataset.c=-1;
+CATS.forEach((c,i)=>{const b=el('button','chip',`${esc(c.k)}<small>${c.n}</small>`);b.dataset.c=i;chips.append(b);
+  $('#ftCats').append(el('li','',`<button type="button" data-cat="${i}">${esc(c.k)}</button>`));
+  $('#menuCats').append(el('button','mc',`<span>${esc(c.k)}</span><span>${c.n}</span>`));$('#menuCats').lastChild.dataset.cat=i;$('#menuCats').lastChild.type='button'});
+chips.querySelectorAll('.chip').forEach(b=>b.type='button');
+function card(p){const a=el('article','pc');
+  a.innerHTML=`<button class="open" type="button" data-p="${p.id}"><span class="ph">${p.im?`<img loading="lazy" decoding="async" width="400" height="500" alt="" src="${src(p.im,400,500)}">`:'<span class="noimg">PLYO</span>'}${p.tg?`<span class="tag">${esc(p.tg)}</span>`:''}</span><span class="ct">${esc(CATS[p.c].k)}</span><span class="nm">${esc(p.n)}</span></button><div class="buy"><b>${p.ps}</b><button class="add" type="button" data-add="${p.id}" aria-label="Add ${esc(p.n)} to bag">Add</button></div>`;return a}
+function list(){let l=P.filter(p=>(cat<0||p.c===cat)&&(!q||p.n.toLowerCase().includes(q)||p.tg.toLowerCase().includes(q)));
+  if(sort)l=l.slice().sort((a,b)=>sort==='lo'?a.p-b.p:b.p-a.p);return l}
+function render(){const l=list(),n=Math.min(shown,l.length);grid.replaceChildren(...l.slice(0,n).map(card));
+  $('#count').textContent=l.length?`Showing ${n} of ${l.length} product${l.length===1?'':'s'}${cat>=0?' in '+CATS[cat].k:''}`:'No products match that search.';
+  $('#moreBtn').hidden=n>=l.length;$('#moreBtn').textContent=`Show ${Math.min(24,l.length-n)} more`;
+  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cat?'true':'false'))}
+function setCat(c){cat=c;shown=24;render();const b=chips.querySelector(`[data-c="${c}"]`);b&&b.scrollIntoView({block:'nearest',inline:'nearest'})}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setCat(+b.dataset.c)});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();shown=24;render()});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;shown=24;render()});
+$('#moreBtn').addEventListener('click',()=>{const l=list(),from=Math.min(shown,l.length);shown+=24;const add=l.slice(from,shown).map(card);grid.append(...add);
+  $('#count').textContent=`Showing ${Math.min(shown,l.length)} of ${l.length} products${cat>=0?' in '+CATS[cat].k:''}`;$('#moreBtn').hidden=shown>=l.length;$('#moreBtn').textContent=`Show ${Math.min(24,l.length-shown)} more`;add[0]&&add[0].querySelector('.open').focus({preventScroll:true})});
+render();
+/* in focus: the three products the store features */
+['Home treadmill','Elastic Cotton Muscle Support Tape','Persimmon Scent Moisturizing Deodorant Stick'].forEach((n,i)=>{const p=P.find(x=>x.n===n);if(!p)return;
+  const b=el('button','fcard',`<span class="ph"><img loading="lazy" decoding="async" alt="" src="${src(p.im,i?640:900,i?640:680)}"></span><span class="tx"><b>${esc(p.n)}</b><span>${p.ps}</span></span>`);b.type='button';b.dataset.p=p.id;$('#focusGrid').append(b)});
+
+/* ---------- quick view: the product assembles from chalk, then the real photo takes over ---------- */
+const qv=$('#qv'),qvImg=$('#qvImg');let qd=null,qcur=null,qtok=0;
+function openP(p){qcur=p;$('#qvCat').textContent=CATS[p.c].k;$('#qvName').textContent=p.n;$('#qvTag').textContent=p.tg;$('#qvPrice').textContent=p.ps;
+  qvImg.classList.remove('in');qvImg.removeAttribute('src');qvImg.alt=p.n;qv.showModal();const tok=++qtok;
+  if(!p.im){return}
+  const big=src(p.im,900,900,true);
+  if(RM){qvImg.src=big;qvImg.classList.add('in');return}
+  if(qd===null){qd=Dust($('#qvDust'),9000)||false;if(qd)qd.once=true}
+  const reveal=()=>{if(tok!==qtok)return;qvImg.onload=()=>tok===qtok&&qvImg.classList.add('in');qvImg.src=big};
+  if(!qd){reveal();return}
+  qd.size();qd.set(scatter(qd.N),true);qd.draw();
+  targetFromImage(src(p.im,300,300,true),qd.N).then(t=>{if(tok!==qtok)return;qd.set(t);setTimeout(reveal,950)}).catch(reveal)}
+qv.addEventListener('close',()=>{qtok++;qd&&qd.run(false)});
+$('#qvAdd').addEventListener('click',()=>{if(qcur){add(qcur.id);qv.close();openBag()}});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-p]');if(o){openP(P[+o.dataset.p]);return}
+  const a=e.target.closest('[data-add]');if(a){add(+a.dataset.add);a.textContent='Added';setTimeout(()=>a.textContent='Add',1200)}});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
+
+/* ---------- bag (kept in this browser only) ---------- */
+let bag={};try{bag=JSON.parse(localStorage.getItem('plyo-bag')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('plyo-bag',JSON.stringify(bag))}catch(e){}};
+function add(id,n=1){bag[id]=(bag[id]||0)+n;if(bag[id]<=0)delete bag[id];save();drawBag()}
+function drawBag(){const ids=Object.keys(bag).filter(i=>P[i]);let sub=0,cnt=0;const L=$('#bagList');L.replaceChildren();
+  for(const i of ids){const p=P[i],n=bag[i];sub+=p.p*n;cnt+=n;
+    L.append(el('li','',`${p.im?`<img alt="" width="64" height="80" src="${src(p.im,128,160)}">`:'<span class="noimg"></span>'}<div><div class="n">${esc(p.n)}</div><div class="q"><button type="button" data-q="-1" data-id="${i}" aria-label="One less">−</button><span>${n}</span><button type="button" data-q="1" data-id="${i}" aria-label="One more">+</button><b>$${(p.p*n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div></div>`))}
+  if(!ids.length)L.append(el('li','bage','Your bag is empty.'));
+  $('#bagSub').textContent='$'+sub.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});$('#bagN').textContent=cnt;$('#checkout').disabled=!ids.length;$('#bagMsg').textContent=''}
+function openBag(){drawBag();const b=$('#bag');if(!b.open)b.showModal()}
+$('#bagList').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)add(+b.dataset.id,+b.dataset.q)});
+$('#bagBtn').addEventListener('click',openBag);$('#menuBtn').addEventListener('click',()=>$('#menu').showModal());
+$('#checkout').addEventListener('click',()=>{$('#bagMsg').textContent='Preview only: checkout is switched off here. On the live store this goes to secure payment.'});
+drawBag();
+
+/* ---------- forms (preview: nothing is sent) ---------- */
+function fake(form,msg,text){form.addEventListener('submit',e=>{e.preventDefault();const bad=[...form.querySelectorAll('[required]')].find(f=>!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value.trim())));
+  if(bad){msg.textContent='Please fill in '+bad.labels[0].textContent.toLowerCase()+(bad.type==='email'&&bad.value.trim()?' with a valid address':'')+'.';bad.focus();return}msg.textContent=text;form.reset()})}
+fake($('#cform'),$('#cformMsg'),'Preview only: this form is not connected yet, so nothing was sent.');
+fake($('#order-status'),$('#ostatMsg'),'Preview only: order lookup connects to the live store at launch.');
+})();
+</script>
+</body>
+</html>
