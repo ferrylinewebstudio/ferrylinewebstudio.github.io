@@ -381,12 +381,12 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches, PHONE=matchMedia
 
 /* ---------- catalog ---------- */
 const CATS=[
- {k:'Running and Endurance',kick:'Run & endurance',d:'Run shorts, tights, shoes and caps built for the miles, the heat and the long sessions.',hero:'b68663786f3c4d6f954bb045fce613da.jpg',word:'RUN'},
+ {k:'Running and Endurance',kick:'Run & endurance',d:'Run shorts, tights, shoes and caps built for the miles, the heat and the long sessions.',hero:'d453392e18af4519987ddd6073398fc8.png',word:'RUN'},
  {k:'Home Gym',kick:'Train at home',d:'Jump ropes, medicine balls, dumbbells, racks and compact machines that fit the room you have.',hero:'b:690a2a9829fbe11224ce90b308a6481a',word:'HOME'},
  {k:'Yoga & Pilates',kick:'Mat work',d:'Mats, wheels, straps and pilates tools for the slower, longer work of mobility and balance.',hero:'5bd3f76390d3425fa29384208d9c81ff.jpg',word:'YOGA'},
  {k:'Recovery',kick:'Recovery',d:"Cold therapy, sauna, braces and support gear that buy back tomorrow's session.",hero:'b:17e942fd3b0ad87a1ed1274fe0459f5f',word:'REST'},
- {k:'Gym Essentials',kick:'Gym floor kit',d:'Lifting belts, cable attachments, gloves and towels: the small kit that makes the session work.',hero:'ec53c169ed93459da8a6c81acc14d59f.jpeg',word:'KIT'},
- {k:'Fuel & Hydration',kick:'Nutrition & hydration',d:'Protein, creatine, pre-workout, bottles and kitchen tools for the hours around training.',hero:'6730a0ebca62441b9156a4a1e9eb5265.jpg',word:'FUEL'},
+ {k:'Gym Essentials',kick:'Gym floor kit',d:'Lifting belts, cable attachments, gloves and towels: the small kit that makes the session work.',hero:'2d111759a9ba4e558f354a0c63deb578.jpeg',word:'KIT'},
+ {k:'Fuel & Hydration',kick:'Nutrition & hydration',d:'Protein, creatine, pre-workout, bottles and kitchen tools for the hours around training.',hero:'d82b33151f86474d8b46e227d30f0f5a.jpg',word:'FUEL'},
  {k:'Apparel & Accessories',kick:'Apparel & accessories',d:'Training apparel, shoes, socks, bags and the accessories that finish the fit.',hero:'08acbcde7cf244d0befd90a1724e1063.jpg',word:'WEAR'}];
 const P=[];{let c=-1;for(const ln of (window.PLYO_DATA||'').split('\n')){if(ln.startsWith('## ')){c=CATS.findIndex(x=>x.k===ln.slice(3).trim());continue}
   const [n,p,im,tg]=ln.split('|');if(c<0||!n)continue;P.push({id:P.length,c,n,p:parseFloat(p.replace(/,/g,'')),ps:'$'+p,im:im||'',tg:tg||''})}}
