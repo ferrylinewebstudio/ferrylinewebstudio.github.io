@@ -32,15 +32,15 @@ const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,v)=>{v=cl((v-a)/
 const AZ=180-(FW.sunAz!==undefined?FW.sunAz:9.5);
 /* the evening, from sun-on-the-water (0) to night (1) */
 function evening(t,U){const D=FW.dbg||{};
-  const el=D.el!==undefined?D.el:lerp(.62,-2.6,ss(0,.4,t));
+  /* one mood all the way down: the sunset slowly deepens into dark purple. No bright peach or pink stages in between */
+  const el=D.el!==undefined?D.el:lerp(.62,-1.6,ss(0,.5,t));
   sun.setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-el),THREE.MathUtils.degToRad(AZ));U.sunPosition.value.copy(sun);
-  const n=D.n!==undefined?D.n:ss(.05,.5,t),g=D.g!==undefined?D.g:ss(.04,.24,t)*(1-ss(.4,.92,t)*.9),late=ss(.55,1,t);
-  /* the physical sky dies fast once the sun is under; lift it for a while, then hand over to twilight */
-  U.uDim.value=D.dim!==undefined?D.dim:(1+ss(.05,.22,t)*(D.gain!==undefined?D.gain:.9))*(1-ss(.16,.46,t)*.997);
+  const n=D.n!==undefined?D.n:ss(0,.6,t),g=D.g!==undefined?D.g:ss(.04,.34,t)*(1-ss(.5,1,t)*.72);
+  U.uDim.value=D.dim!==undefined?D.dim:1-ss(.03,.5,t)*.997;
   const tz=D.tz||[.5,.4,1.5];U.uTint.value.set(tz[0],tz[1],tz[2]);
-  U.uNightA.value.set(.012,.02,.075).multiplyScalar(n*lerp(2.3,.75,late));U.uNightB.value.set(.07,.075,.2).multiplyScalar(n*lerp(2.1,.62,late));
-  U.uGlow.value.set(1,.34,.1).multiplyScalar(g*(D.gs||2.4));
-  return{el,n,day:1-ss(.12,.62,t)}}
+  U.uNightA.value.set(.017,.009,.052).multiplyScalar(n*(D.na||1));U.uNightB.value.set(.055,.024,.105).multiplyScalar(n*(D.nb||1));
+  U.uGlow.value.set(1,lerp(.34,.2,ss(.4,1,t)),lerp(.1,.22,ss(.4,1,t))).multiplyScalar(g*(D.gs||1.25));
+  return{el,n,day:1-ss(.1,.6,t)}}
 /* ---------- water ---------- */
 const wn=new THREE.TextureLoader().load(FW.base+'img/waternormals.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;FW._wn=1});
 wn.wrapS=wn.wrapT=THREE.RepeatWrapping;
@@ -165,7 +165,7 @@ const fill=new THREE.DirectionalLight(0xbfd0ff,.5);fill.position.set(-4,5,12);sc
 const pm=new THREE.PMREMGenerator(renderer),envScene=new THREE.Scene();
 const envs=[];
 {const sk=new Sky();sk.scale.setScalar(1000);const u=sk.material.uniforms;['turbidity','rayleigh','mieCoefficient','mieDirectionalG','cloudCoverage','cloudDensity','cloudElevation','cloudScale'].forEach(k=>u[k].value=SU[k].value);envScene.add(sk);const gd=new THREE.Mesh(new THREE.CircleGeometry(900,24),new THREE.MeshBasicMaterial());gd.rotation.x=-Math.PI/2;gd.position.y=-6;envScene.add(gd);
-  for(const [t,c] of [[0,[1.5,.62,.24]],[.3,[.5,.2,.22]],[.55,[.1,.07,.2]],[1,[.02,.03,.08]]]){gd.material.color.setRGB(c[0],c[1],c[2]);evening(t,u);envs.push(pm.fromScene(envScene,0,.1,2000).texture);await pause()}
+  for(const [t,c] of [[0,[1.5,.62,.24]],[.3,[.6,.2,.16]],[.55,[.14,.06,.14]],[1,[.03,.02,.07]]]){gd.material.color.setRGB(c[0],c[1],c[2]);evening(t,u);envs.push(pm.fromScene(envScene,0,.1,2000).texture);await pause()}
   sk.material.dispose();sk.geometry.dispose();gd.geometry.dispose()}
 let envI=-1;
 
@@ -179,17 +179,17 @@ function apply(dt){
   const D=FW.dbg||{};if(D.cc!==undefined)SU.cloudCoverage.value=D.cc;if(D.ray)SU.rayleigh.value=D.ray;if(D.tur)SU.turbidity.value=D.tur;if(D.ws)WU.size.value=D.ws;if(D.wd)WU.distortionScale.value=D.wd;
   const ev=evening(C.tod,SU),day=ev.day,night=ev.n;
   WU.sunDirection.value.copy(sun).normalize();
-  cA.setRGB(1,.5,.26);cB.setRGB(.5,.62,1);WU.sunColor.value.copy(cA).lerp(cB,1-day).multiplyScalar(lerp(.05,1,day));
-  cA.set(0x0a2630);cB.set(0x02050b);WU.waterColor.value.copy(cA).lerp(cB,night);
-  renderer.toneMappingExposure=D.exp||lerp(.27,.6,ss(.08,.5,C.tod));
+  cA.setRGB(1,.5,.26);cB.setRGB(.8,.42,.6);WU.sunColor.value.copy(cA).lerp(cB,1-day).multiplyScalar(lerp(.04,1,day));
+  cA.set(0x14121f);cB.set(0x06030b);WU.waterColor.value.copy(cA).lerp(cB,night);
+  renderer.toneMappingExposure=D.exp||lerp(.27,.46,ss(.1,.7,C.tod));
   stars.material.opacity=ss(.5,.9,C.tod)*.95;
   sunL.position.copy(sun).multiplyScalar(50);cA.setRGB(1,.6,.36);sunL.color.copy(cA);sunL.intensity=day*4.2;
   hemi.intensity=lerp(.9,.2,night);fill.intensity=lerp(.9,.5,night);
   const ei=C.tod<.16?0:C.tod<.42?1:C.tod<.7?2:3;if(ei!==envI){envI=ei;scene.environment=envs[ei]}
   scene.environmentIntensity=lerp(2.2,2.2,night);
-  const cu=city.material.uniforms,dk=ss(.1,.5,C.tod),nt=ss(.5,1,C.tod);cA.setRGB(.62,.26,.2);cB.setRGB(.1,.07,.2);cA.lerp(cB,dk);cB.setRGB(.012,.016,.04);cu.cFar.value.copy(cA).lerp(cB,nt);
-  cA.setRGB(.16,.07,.085);cB.setRGB(.035,.028,.085);cA.lerp(cB,dk);cB.setRGB(.004,.006,.016);cu.cNear.value.copy(cA).lerp(cB,nt);
-  cA.setRGB(1.5,.55,.22);cB.setRGB(.3,.14,.3);cA.lerp(cB,dk);cB.setRGB(.02,.025,.07);cu.cHaze.value.copy(cA).lerp(cB,nt);cu.uLit.value=C.lit;cu.uSweep.value=C.sweep;
+  const cu=city.material.uniforms,dk=ss(.08,.5,C.tod),nt=ss(.45,1,C.tod);cA.setRGB(.62,.26,.2);cB.setRGB(.12,.055,.14);cA.lerp(cB,dk);cB.setRGB(.022,.014,.045);cu.cFar.value.copy(cA).lerp(cB,nt);
+  cA.setRGB(.16,.07,.085);cB.setRGB(.04,.022,.06);cA.lerp(cB,dk);cB.setRGB(.008,.006,.018);cu.cNear.value.copy(cA).lerp(cB,nt);
+  cA.setRGB(1.5,.55,.22);cB.setRGB(.5,.14,.16);cA.lerp(cB,dk);cB.setRGB(.06,.03,.09);cu.cHaze.value.copy(cA).lerp(cB,nt);cu.uLit.value=C.lit;cu.uSweep.value=C.sweep;
   /* framing: the phone hovers in one place; the camera reframes */
   const fw=W*C.k,fh=H*C.k;cam.setViewOffset(fw,fh,fw/2-C.sx*W,fh/2-C.sy*H,W,H);
   /* phones: one in front, the others fan out behind it when the ring opens */
