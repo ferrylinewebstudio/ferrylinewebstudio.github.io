@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cookie Policy | Ferryline Web Studio</title>
 <meta name="description" content="What Ferryline Web Studio stores in your browser: no cookies, no trackers, and two small items saved on your own device.">
-<meta name="theme-color" content="#070D24">
+<meta name="theme-color" content="#FF5A1F">
 <link rel="canonical" href="https://ferrylinewebstudio.com/cookies/">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
@@ -15,43 +15,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-<style>
-:root{--night:#070D24;--line:#243365;--amber:#FFB547;--white:#F3F5FF;--mist:#AEB9DD;--dim:#7C88B3;--font:"Archivo",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--night);color:var(--mist);font-family:var(--font);font-size:1.06rem;line-height:1.7}
-a{color:var(--white)}
-a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:1100px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--white);font-weight:800;font-size:1.2rem;text-decoration:none}
-.brand svg{width:32px;height:32px}
-.back{color:var(--mist);text-decoration:none;font-weight:600}
-.back:hover{color:var(--white)}
-main{padding:72px 0 96px}
-h1{color:var(--white);font-size:clamp(2.4rem,6vw,3.8rem);font-stretch:125%;line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
-.eff{color:var(--dim);margin:0 0 40px}
-h2{color:var(--white);font-size:1.4rem;margin:44px 0 10px;line-height:1.25}
-p,li{max-width:66ch}
-ul{padding-left:1.2em}
-li{margin-bottom:8px}
-strong{color:var(--white)}
-footer{border-top:1px solid var(--line);color:var(--dim);padding:32px 0;font-size:.92rem}
-table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:.98rem}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--white)}code{color:var(--amber);font-size:.92em}
-</style>
+<link rel="preload" href="/site/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/c.css?v=2">
+<link rel="stylesheet" href="/site/doc.css?v=1">
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#111E45"/><path d="M8 38h48l-6 10H14z" fill="#FF6A1A"/><rect x="14" y="27" width="36" height="11" rx="2" fill="#1d2b5e"/><rect x="17" y="30" width="30" height="3" fill="#FFB547"/><rect x="29" y="18" width="6" height="9" fill="#FFB547"/></svg>Ferryline</a>
-  <a class="back" href="/">Back to the homepage</a>
-</div></header>
-<main><div class="wrap">
-  <h1>Cookie policy</h1>
-  <p class="eff">Effective December 17, 2026</p>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar2" id="hdr">
+  <a class="logo" href="/" aria-label="Ferryline Web Studio, home">Ferryline<span>/ Web Studio</span></a>
+  <a class="cta" href="/#contact">Get a free preview</a>
+</header>
+<main id="main" class="doc"><div class="wrap doc-in">
+  <div class="doc-h">
+    <h1>Cookie policy</h1>
+    <p class="eff">Effective December 17, 2026</p>
+    <a class="back" href="/"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>Back to the homepage</a>
+  </div>
+  <div class="doc-b">
   <p><strong>The short version:</strong> ferrylinewebstudio.com doesn't use cookies. There are no ad trackers, tracking pixels or analytics cookies, which is why you don't see a cookie banner. This page explains the two small things the site saves in your own browser and what the outside services we use can see.</p>
 
   <h2>Cookies we set</h2>
@@ -72,6 +52,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:.98rem}th,
   <h2>Outside services</h2>
   <ul>
     <li><strong>Google Fonts</strong> supplies the typeface on some of our pages. Your browser downloads it from Google, which sees your IP address. It doesn't set cookies on our site.</li>
+    <li><strong>Unsplash</strong> serves the stock photos on our example sites. It sees your IP address when your browser downloads them.</li>
     <li><strong>Amazon CloudFront</strong> delivers one photo on our home page for Higgsfield, the service we used to make it. They see your IP address when your browser downloads it.</li>
     <li><strong>Google Apps Script</strong> receives visit counts, preview requests and reviews. If you're signed in to Google, your browser may include your existing Google cookies with that request, depending on your browser's settings. Google handles those under its own policy.</li>
     <li><strong>GitHub Pages</strong> hosts the site and may log technical details, such as IP addresses, for security.</li>
@@ -90,8 +71,16 @@ table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:.98rem}th,
 
   <h2>Questions</h2>
   <p>Email <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a> or write to Ferryline Web Studio, 19 Keating Pl, Staten Island, NY 10314.</p>
+  </div>
 </div></main>
-<footer><div class="wrap">&copy; 2026 Ferryline Web Studio &middot; 19 Keating Pl, Staten Island, NY 10314</div></footer>
+<footer><div class="wrap foot">
+  <a class="logo" href="/" aria-label="Ferryline Web Studio, home">Ferryline Web Studio</a>
+  <p>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></p>
+  <div>
+    <p>&copy; 2026 Ferryline Web Studio</p>
+    <ul class="legal"><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/terms/#refunds">Refunds</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/privacy/#delete">Delete my data</a></li></ul>
+  </div>
+</div></footer>
 <script src="/fl-count.js" defer></script>
 </body>
 </html>

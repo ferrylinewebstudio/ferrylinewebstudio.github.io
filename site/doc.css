@@ -1,0 +1,23 @@
+/* Privacy, Terms and Cookies: the same bar, type and colors as the home page, set for reading. Loads after c.css. */
+/* the page color goes on the root too, so fast scrolling never flashes orange */
+html,body{background:var(--paper)}
+.doc{--s-bg:var(--paper);--s-mute:#6A3320;--hov:var(--bg);background:var(--paper);padding:clamp(104px,11vw,160px) 0 clamp(56px,7vw,100px)}
+.doc-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,80px);align-items:start}
+.doc-h{position:sticky;top:96px;display:grid;gap:14px;justify-items:start}
+.doc h1{font-size:clamp(44px,6.2vw,96px);text-wrap:balance}
+.doc .eff{font:500 12px/1.5 "Geist Mono",ui-monospace,Menlo,monospace;color:var(--s-mute)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:14px}
+.doc-b{border-top:2px solid var(--ink);padding-top:22px}
+.doc-b h2{font-size:24px;text-transform:none;letter-spacing:-.02em;line-height:1.15;margin:40px 0 10px;scroll-margin-top:96px}
+.doc-b h2:first-child{margin-top:0}
+.doc-b h3{font-size:18px;margin:24px 0 8px;scroll-margin-top:96px}
+.doc-b p,.doc-b li{font-size:17px;line-height:1.6;max-width:70ch}
+.doc-b p{margin:0 0 14px}
+.doc-b ul,.doc-b ol{margin:0 0 18px;padding-left:22px;list-style:disc}
+.doc-b ol{list-style:decimal}
+.doc-b li{margin-bottom:8px}
+.doc-b a{font-weight:600}
+.doc-b [id]{scroll-margin-top:96px}
+.doc-b table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:15.5px}
+.doc-b th,.doc-b td{text-align:left;vertical-align:top;padding:10px 12px;border:1.5px solid var(--ink)}
+@media(max-width:1000px){.doc-in{grid-template-columns:1fr}.doc-h{position:static}.doc h1{font-size:clamp(40px,11.5vw,84px)}}
