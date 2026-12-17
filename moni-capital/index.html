@@ -98,7 +98,7 @@ header.top{position:sticky;top:0;z-index:20;height:var(--hh);background:var(--na
 /* lists: every option is on screen at once, the one in focus is lit */
 .deck{display:grid}
 .deck>.pd{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
-.deck>.pd.on{opacity:1;visibility:visible;transition:opacity .3s ease .04s}
+.deck>.pd.on{opacity:1;visibility:inherit;transition:opacity .3s ease .04s}
 .chips{position:relative;display:grid;grid-template-columns:repeat(2,auto);gap:8px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ln);background:transparent;color:var(--fg);font:600 .86rem/1 var(--sans);cursor:pointer;white-space:nowrap;transition:background .3s,border-color .3s,color .3s}
 .chip:hover{border-color:var(--fg)}
@@ -153,7 +153,7 @@ footer{background:#060D2E;border-top:1px solid rgba(255,255,255,.08);padding:64p
 .nogl #story{height:auto}.nogl .pin{position:relative;top:0;height:auto;overflow:visible;padding:54vh 0 30px}
 .nogl .scene{position:relative;opacity:1;visibility:visible;transform:none;padding-top:30px;padding-bottom:30px}
 .nogl .rail,.nogl .hint,.nogl #words,.nogl .chips,.nogl .dots{display:none}
-.nogl .deck{display:block}.nogl .deck>.pd{opacity:1;visibility:visible;margin-bottom:24px}
+.nogl .deck{display:block}.nogl .deck>.pd{opacity:1;visibility:inherit;margin-bottom:24px}
 .nogl .lead,.nogl .pd .go{display:block}.nogl .pd .go{display:inline-flex}
 .nogl .still{top:27vh;width:min(60vh,78vw)}.nogl .ct{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -308,6 +308,6 @@ measure();ui();if(root.classList.contains('nogl'))flat();
 })();
 
 </script>
-<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162107").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
+<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162112").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
 </body>
 </html>
