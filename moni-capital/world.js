@@ -164,7 +164,7 @@ function apply(){
 let drops=0,acc=0,fr=0,warm=20,slowN=0,lite=0,dead=0;const force=/[?&]3d=1/.test(location.search);
 function frame(now){raf=0;const dt=Math.min(.05,(now-(frame.l||now))/1000);frame.l=now;T+=dt;
   if(MC.tick)MC.tick(dt,St);
-  const q=1-Math.exp(-dt*(MC.snap?60:5.2));for(const k in St)C[k]+=(St[k]-C[k])*q;MC.snap=0;
+  const q=1-Math.exp(-dt*(MC.snap?60:5.2));for(const k in St)C[k]+=(St[k]-C[k])*q;MC.snap=0;if(St.k<.03&&C.k<.05){C.sx=St.sx;C.sy=St.sy}
   coinsTick(dt,C.coins>.5?St.coinN||0:0);
   apply();renderer.render(scene,cam);
   if(warm>0)warm--;else if(!force){acc+=dt;fr++;if(fr===24){const avg=acc/24;

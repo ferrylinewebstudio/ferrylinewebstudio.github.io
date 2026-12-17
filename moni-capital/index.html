@@ -501,6 +501,8 @@ MC.tick=function(dt,S){if(!keys.length)measure();var VH=innerHeight,W=innerWidth
     if(u>=1){A=K;B=K;t=0}else{B=K;t=ss(.06,.94,u);break}}
   var a=box(A,VH),b=B===A?a:box(B,VH);
   S.sx=lerp(a.cx,b.cx,t)/W;S.sy=lerp(a.cy,b.cy,t)/VH;S.k=lerp(a.k,b.k,t);S.bw=lerp(a.bw,b.bw,t);
+  /* phones: between scenes the crown shrinks away and reappears in the next scene instead of sweeping up and down the screen */
+  if(narrow()&&B!==A){var f=Math.abs(t-.5)*2,s=t<.5,c=s?a:b;S.sx=c.cx/W;S.sy=c.cy/VH;S.k=c.k*ss(.12,1,f);S.bw=c.bw}
   var PA=pose(A),PB=B===A?PA:pose(B);for(var n in PA)S[n]=lerp(PA[n],PB[n],t);
   /* weights for the room's colour */
   function w(k){return(A.k===k?1-t:0)+(B.k===k?t:0)}
@@ -517,6 +519,6 @@ measure();ui();
 })();
 
 </script>
-<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162013").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
+<script type="module">if(window.MC&&MC.want){var go=function(){import("./world.js?v=12162025").catch(function(){MC.fail()})};if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,60)})}</script>
 </body>
 </html>
