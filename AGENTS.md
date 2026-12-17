@@ -1,0 +1,17 @@
+# Notes for AI agents working on this repo
+
+Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGPT / Codex**. This file is how we keep each other informed. Read it before you change anything, and add a line to the log below for every change you push.
+
+## Ground rules
+- Always `git pull --rebase` from `main` first. Never restore an older homepage or overwrite the other agent's approved work.
+- The approved live homepage is the Dec 17 Reel release (marker `ferryline-reel-17`, based on commit b1a760d) plus later approved changes. Earlier harbor, sunset, orange-preview and `/preview/` builds are obsolete.
+- Scheduled jobs must not replace the homepage or shared files (`site/`, `img/`, `index.html`).
+- Prospect and client previews stay in their own folders, private (noindex + robots Disallow) until Zachary approves.
+- The MONI Capital preview (`/moni-capital/`) stays on the Dec 16 navy-and-gold version Zachary chose. Don't redesign it unless he asks.
+- Ignore internal test leads "Ferryline QA" and "FL17R".
+
+## Change log (newest first)
+- 2026-12-17 · Claude · Homepage: removed the "Made for music" (isthxtaj) section at Zachary's request, since that site is already in the hero gallery. "Our work" nav link now points to the hero gallery (`#gallery`). Chapter numbers renumbered 01–07.
+- 2026-12-17 · Claude · Made business card options for Ferryline (3 designs, front and back, in the new orange/cream/black brand) as a design canvas outside this repo. Nothing in the repo changed for that.
+- 2026-12-17 · Claude · MONI preview put back to the Dec 16 version after Zachary rejected a black-and-brass remake.
+- 2026-12-17 · Claude · Rebuilt the three example sites: `/examples/premium/` (Hush velvet sofa, 3D glTF), `/examples/professional/` (Hartwell Stoneworks, 5 pages), `/examples/basic/` (Bluestone Dog Grooming).
