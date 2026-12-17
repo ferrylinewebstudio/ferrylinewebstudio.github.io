@@ -407,7 +407,7 @@ function Dust(cv,N){
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 a0,a1;attribute vec4 c0,c1;attribute float r;uniform float t,time,size;uniform vec2 sc;varying vec4 vc;
 void main(){float tt=clamp((t-r*.3)/.7,0.,1.);tt=tt*tt*(3.-2.*tt);vec3 p=mix(a0,a1,tt);float b=sin(3.14159*tt);
 p+=vec3(cos(r*40.),sin(r*63.),cos(r*91.))*b*.3;p.xy+=.006*vec2(sin(time*.7+r*50.),cos(time*.6+r*33.));
-float yw=.2*sin(time*.32),cy=cos(yw),sy=sin(yw);vec3 q=vec3(p.x*cy+p.z*sy,p.y,p.z*cy-p.x*sy);float w=1.-q.z*.28;
+float yw=.13*sin(time*.32),cy=cos(yw),sy=sin(yw);vec3 q=vec3(p.x*cy+p.z*sy,p.y,p.z*cy-p.x*sy);float w=1.-q.z*.28;
 gl_Position=vec4(q.xy*sc,0.,w);vc=mix(c0,c1,tt);gl_PointSize=size*(.6+.9*fract(r*7.13))/w;}`));
   gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 vc;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.18,d)*vc.a;gl_FragColor=vec4(vc.rgb*a,a);}`));
   gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
@@ -436,19 +436,26 @@ gl_Position=vec4(q.xy*sc,0.,w);vc=mix(c0,c1,tt);gl_PointSize=size*(.6+.9*fract(r
   return api}
 /* build a point target from pixels: keep what differs from the photo's backdrop, colour each grain from the photo */
 function targetFromPixels(d,S,N,box,solid){
-  const pos=new Float32Array(N*3),col=new Uint8Array(N*4),n=S*S,cum=new Float32Array(n);let bg=[0,0,0],k=0;
-  for(const [cx,cy] of [[1,1],[S-2,1],[1,S-2],[S-2,S-2]]){const i=(cy*S+cx)*4;bg[0]+=d[i];bg[1]+=d[i+1];bg[2]+=d[i+2];k++}bg=bg.map(v=>v/k);
-  let sum=0,[bx,by,bw,bh]=box;
-  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*4;let w=0;
-    if(x>=bx&&x<bx+bw&&y>=by&&y<by+bh){const dist=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);w=Math.min(1,Math.max(0,(dist-26)/80))}
-    sum+=w;cum[y*S+x]=sum}
-  if(sum<n*.02){/* flat photo: use all of it */sum=0;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const w=(x>=bx&&x<bx+bw&&y>=by&&y<by+bh)?1:0;sum+=w;cum[y*S+x]=sum}}
+  const pos=new Float32Array(N*3),col=new Uint8Array(N*4),n=S*S,cum=new Float32Array(n),E=new Float32Array(n),L=new Float32Array(n);
+  let sum=0;const [bx,by,bw,bh]=box,x1=bx+bw-1,y1=by+bh-1;
+  for(let i=0;i<n;i++)L[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
+  for(let y=by;y<=y1;y++){const l=(y*S+bx+1)*4,r=(y*S+x1-1)*4;
+    for(let x=bx;x<=x1;x++){const p=y*S+x,i=p*4;let w;
+      if(solid){w=L[p]>.5?1:0}
+      else{let e=0;if(x>bx+1&&x<x1-1&&y>by+1&&y<y1-1){const gx=L[p+1]-L[p-1]+.5*(L[p+1-S]-L[p-1-S]+L[p+1+S]-L[p-1+S]),gy=L[p+S]-L[p-S]+.5*(L[p+S-1]-L[p-S-1]+L[p+S+1]-L[p-S+1]);e=Math.min(1,Math.max(0,(Math.abs(gx)+Math.abs(gy)-.07)/.5))}
+        /* backdrop for this row = blend of the photo's left and right edge, so floors and gradients drop out */
+        const f=(x-bx)/bw;let dist=0;for(let c=0;c<3;c++)dist+=Math.abs(d[i+c]-(d[l+c]*(1-f)+d[r+c]*f));
+        const fill=Math.min(1,Math.max(0,(dist-34)/120));E[p]=e;w=e+fill*.28}
+      sum+=w;cum[p]=sum}
+    for(let x=x1+1;x<S;x++)cum[y*S+x]=sum;if(y<y1)for(let x=0;x<bx;x++)cum[(y+1)*S+x]=sum}
+  for(let p=(y1*S+x1)+1;p<n;p++)cum[p]=sum;for(let p=0;p<by*S+bx;p++)cum[p]=0;
+  if(sum<60){sum=0;for(let p=0;p<n;p++){const x=p%S,y=(p/S)|0;sum+=(x>=bx&&x<=x1&&y>=by&&y<=y1)?1:0;cum[p]=sum}}
   const sc=2/Math.max(bw,bh),ox=bx+bw/2,oy=by+bh/2;
-  for(let j=0;j<N;j++){const r=Math.random()*sum;let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<r)lo=m+1;else hi=m}
-    const x=lo%S,y=(lo/S)|0,i=lo*4,lum=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;
-    pos[j*3]=(x+Math.random()-ox)*sc;pos[j*3+1]=-(y+Math.random()-oy)*sc;pos[j*3+2]=(lum-.5)*.22+(Math.random()-.5)*.05;
+  for(let j=0;j<N;j++){const r=Math.random()*sum;let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<=r)lo=m+1;else hi=m}
+    const x=lo%S,y=(lo/S)|0,i=lo*4,e=E[lo];
+    pos[j*3]=(x+Math.random()-ox)*sc;pos[j*3+1]=-(y+Math.random()-oy)*sc;pos[j*3+2]=(L[lo]-.5)*.2+(Math.random()-.5)*.05;
     if(solid){col[j*4]=CHALK[0];col[j*4+1]=CHALK[1];col[j*4+2]=CHALK[2];col[j*4+3]=150+Math.random()*105}
-    else{for(let c=0;c<3;c++)col[j*4+c]=Math.max(62,d[i+c]*.78+CHALK[c]*.22);col[j*4+3]=235}}
+    else{const k=.2+.5*e;for(let c=0;c<3;c++)col[j*4+c]=Math.max(58,d[i+c]*(1-k)+CHALK[c]*k);col[j*4+3]=205+50*e}}
   return {pos,col}}
 const scratch=document.createElement('canvas');const sx=scratch.getContext('2d',{willReadFrequently:true});
 function targetFromText(word,N){const S=180;scratch.width=scratch.height=S;sx.fillStyle='#000';sx.fillRect(0,0,S,S);sx.fillStyle='#fff';sx.textAlign='center';sx.textBaseline='middle';
