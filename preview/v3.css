@@ -140,8 +140,7 @@ h2{font-size:clamp(46px,6vw,92px);line-height:.98;margin-bottom:24px}
 .cmp .tag{position:absolute;top:14px;padding:5px 12px;border-radius:99px;background:rgba(11,14,23,.85);color:var(--ink);font-size:13px;font-weight:650;pointer-events:none}
 .t-old{left:14px}.t-new{right:14px}
 .knob{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--acc);pointer-events:none}
-.knob::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--acc);box-shadow:0 6px 20px rgba(0,0,0,.4);
-  background-image:linear-gradient(45deg,transparent 42%,#140A02 42% 50%,transparent 50%),linear-gradient(-45deg,transparent 42%,#140A02 42% 50%,transparent 50%);background-size:12px 12px;background-repeat:no-repeat;background-position:10px 17px,24px 17px}
+.knob::after{content:"\2039\00a0\203A";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--acc);box-shadow:0 6px 20px rgba(0,0,0,.4);display:grid;place-items:center;color:#140A02;font:700 22px/1 var(--sans);padding-bottom:3px}
 .cmp input{touch-action:pan-y;position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
 .cmp input:focus-visible~.knob::after,.cmp:has(input:focus-visible) .knob::after{outline:3px solid var(--ink);outline-offset:3px}
 
@@ -319,7 +318,8 @@ footer{background:#07090F;color:var(--dim);padding:56px 0 46px;font-size:14.5px;
   .step-img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:24px}
   .step h2{font-size:clamp(42px,11.5vw,64px)}
   .look-in,.work-in,.before-in,.contact-in{grid-template-columns:1fr}
-  .look .screen{order:-1}
+  .look-in{display:flex;flex-direction:column;gap:0}.look .copy{display:contents}
+  .look h2{order:1}.look .lede{order:2}.look .picks{order:3;margin-bottom:22px}.look .screen{order:4}.look .try{order:5}.look .next-note{order:6}
   .try-row{flex-direction:column}
   .board{min-height:86svh}
   .board h2{font-size:clamp(50px,14vw,80px)}
