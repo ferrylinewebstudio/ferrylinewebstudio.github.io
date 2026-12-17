@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carson Excavating, Inc. | Website concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for Carson Excavating, Inc. Not the official site.">
+<style>
+:root{--slate:#2b3136;--slate2:#363d43;--stone:#e9e6df;--green:#5f7a4a;--yel:#f2b705;--ink:#1c2024}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Helvetica Neue",Arial,system-ui,sans-serif;background:var(--stone);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.banner{background:#111;color:#ddd;font-size:13px;text-align:center;padding:8px 14px}
+.banner b{color:var(--yel)}
+header{background:var(--slate);color:#fff;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--yel)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{font-weight:800;letter-spacing:.02em;font-size:18px;text-decoration:none;line-height:1.1}
+.logo small{display:block;font-weight:500;font-size:11px;letter-spacing:.14em;color:#b9c0c6;text-transform:uppercase}
+nav{display:flex;gap:18px;align-items:center}
+nav a{text-decoration:none;font-size:15px;color:#dfe3e6}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;cursor:pointer;flex:none}
+.btn.y{background:var(--yel);color:var(--ink)}
+.btn.o{border-color:#fff;color:#fff;background:transparent}
+.btn.d{background:var(--ink);color:#fff}
+nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+/* hero: soil strata */
+.hero{background:var(--slate);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:64px;padding-bottom:150px;position:relative;z-index:1}
+.kicker{color:var(--yel);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin:0 0 14px}
+h1{font-size:clamp(36px,6.4vw,74px);line-height:1.02;margin:0 0 20px;letter-spacing:-.02em;max-width:15ch}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:#d5dadf;max-width:56ch;margin:0 0 28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.strata{position:absolute;left:0;right:0;bottom:0;height:120px}
+.strata i{position:absolute;left:-5%;right:-5%;display:block;border-radius:50% 50% 0 0/22px 22px 0 0}
+.strata i:nth-child(1){bottom:84px;height:40px;background:#6b5a43}
+.strata i:nth-child(2){bottom:52px;height:44px;background:#86704f;border-radius:40% 60% 0 0/18px 26px 0 0}
+.strata i:nth-child(3){bottom:22px;height:42px;background:var(--green);border-radius:55% 45% 0 0/24px 16px 0 0}
+.strata i:nth-child(4){bottom:0;height:30px;background:var(--stone);border-radius:45% 55% 0 0/20px 20px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:-8px}
+.facts div{padding:22px 18px;border-left:3px solid var(--yel);background:#fff}
+.facts div+div{border-left:3px solid #d9d4c9}
+.facts b{display:block;font-size:22px}
+.facts span{font-size:14px;color:#555}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:#555;max-width:60ch;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;padding:24px;border-top:4px solid var(--slate)}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p{margin:0;color:#4a4f54;font-size:15px}
+.equip{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.equip span{background:var(--slate);color:#fff;padding:8px 14px;border-radius:30px;font-size:14px}
+.work{background:var(--slate2);color:#fff}
+.work .sub{color:#c8ced3}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ph div{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#3f474e 0 14px,#3a4148 14px 28px);display:flex;align-items:flex-end;padding:14px;font-size:14px;color:#dfe3e6;border-bottom:4px solid var(--yel)}
+.req{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:stretch}
+.side{background:var(--slate);color:#fff;padding:28px;display:flex;flex-direction:column;gap:14px}
+.side a{font-weight:700;font-size:20px;text-decoration:none}
+.side .em{background:var(--yel);color:var(--ink);padding:16px;border-radius:4px}
+.side .em a{font-size:22px}
+.side small{color:#c8ced3;font-size:14px}
+form{background:#fff;padding:28px;display:grid;gap:14px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1.5px solid #bdb7aa;border-radius:4px;background:#fff;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{font-size:13px;color:#666;margin:0}
+.ok{display:none;background:#eef3e8;border-left:4px solid var(--green);padding:12px;font-size:15px}
+.err{color:#a32;font-size:13px;font-weight:400;min-height:0}
+footer{background:var(--ink);color:#b9c0c6;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:#fff}
+@media (max-width:860px){.grid,.ph{grid-template-columns:1fr 1fr}.req{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div+div{border-left:3px solid var(--yel)}}
+@media (max-width:520px){.grid,.two{grid-template-columns:1fr}.ph{grid-template-columns:1fr 1fr;gap:10px}.ph div{font-size:13px;padding:10px}.hero .wrap{padding-top:40px;padding-bottom:130px}.acts .btn{flex:1 1 100%}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<div class="banner"><b>Concept preview</b> made by Ferryline Web Studio for Carson Excavating, Inc. Not the official site and not affiliated with Carson Excavating.</div>
+<header><div class="wrap">
+<a class="logo" href="#top">Carson Excavating, Inc.<small>Trumansburg, NY · Since 2000</small></a>
+<nav><a href="#services">Services</a><a href="#work">Our work</a><a class="btn y" href="#request">Request a job</a></nav>
+</div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<p class="kicker">Schuyler · Seneca · Tompkins Counties</p>
+<h1>Driveways, drainage, ponds and site work, done right.</h1>
+<p class="lead">Owned and operated by Ken and Jo-Ann Carson since 2000. Fully insured. Send a job request any time of day, and Ken gets back to you.</p>
+<div class="acts"><a class="btn y" href="#request">Request a job</a><a class="btn o" href="tel:+16073875534">Call 607-387-5534</a></div>
+</div><div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+<div class="wrap"><div class="facts">
+<div><b>Since 2000</b><span>Family owned and operated</span></div>
+<div><b>Fully insured</b><span>References available</span></div>
+<div><b>Emergency work</b><span>Call Ken: 607-280-8001</span></div>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>What we dig into</h2>
+<p class="sub">From a new driveway to a barn site or a pond, one local crew handles the whole job.</p>
+<div class="grid">
+<div class="card"><h3>Driveways</h3><p>New driveways and driveway work.</p></div>
+<div class="card"><h3>Sewers</h3><p>New sewer lines and sewer repair.</p></div>
+<div class="card"><h3>Drainage</h3><p>Drainage work to keep water away from where it shouldn't be.</p></div>
+<div class="card"><h3>Basements</h3><p>Basement excavation.</p></div>
+<div class="card"><h3>Barn sites</h3><p>Site preparation for barns.</p></div>
+<div class="card"><h3>Ponds</h3><p>Pond digging.</p></div>
+</div>
+<div class="equip" aria-label="Equipment"><span>Backhoe</span><span>Bulldozer</span><span>Dump truck</span><span>Skid steer</span><span>Auger</span><span>Rock hound</span></div>
+</div></section>
+<section class="work" id="work"><div class="wrap">
+<h2>Our work</h2>
+<p class="sub">In the finished site, this gallery shows your own before-and-after job photos: driveways, drainage, sewers and ponds.</p>
+<div class="ph"><div>Driveway: before / after</div><div>Drainage project</div><div>Pond</div><div>Sewer line</div><div>Barn site</div><div>Basement dig</div></div>
+</div></section>
+<section id="request"><div class="wrap">
+<h2>Request a job</h2>
+<p class="sub">Tell us what you need and where. Calls are returned in the evening, 7 to 9 PM.</p>
+<div class="req">
+<div class="side">
+<div class="em"><small style="color:#3a3a3a">Emergency work</small><br><a href="tel:+16072808001">Call Ken: 607-280-8001</a></div>
+<div><small>Office</small><br><a href="tel:+16073875534">607-387-5534</a></div>
+<div><small>Email</small><br><a href="mailto:carsonexcavating@gmail.com" style="font-size:17px;word-break:break-all">carsonexcavating@gmail.com</a></div>
+<div><small>Address</small><br><span>5345 Grove Road<br>Trumansburg, NY 14886</span></div>
+</div>
+<form id="f" novalidate>
+<label for="job">Type of job<select id="job" required><option value="">Choose one</option><option>Driveway</option><option>Sewer (new or repair)</option><option>Drainage</option><option>Basement</option><option>Barn site</option><option>Pond</option><option>Other</option></select><span class="err" id="e-job"></span></label>
+<label for="town">Town<input id="town" required autocomplete="address-level2" placeholder="e.g. Ithaca"><span class="err" id="e-town"></span></label>
+<label for="msg">Describe the job<textarea id="msg" placeholder="Size, timing, anything we should know"></textarea></label>
+<div class="two">
+<label for="nm">Name<input id="nm" required autocomplete="name"><span class="err" id="e-nm"></span></label>
+<label for="ph">Phone<input id="ph" type="tel" required autocomplete="tel"><span class="err" id="e-ph"></span></label>
+</div>
+<button class="btn d" type="submit">Send job request</button>
+<p class="note">Preview only: this demo form does not send anything.</p>
+<div class="ok" id="ok" role="status">Thanks! In the finished site, this request would go straight to Carson Excavating's inbox.</div>
+</form>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<div><b>Carson Excavating, Inc.</b><br>5345 Grove Road, Trumansburg, NY 14886<br>607-387-5534</div>
+<div>Concept preview by Ferryline Web Studio.<br>Not affiliated with Carson Excavating, Inc.</div>
+</div></footer>
+<script>
+(function(){var f=document.getElementById('f'),req=['job','town','nm','ph'];
+function chk(id){var el=document.getElementById(id),bad=!el.value.trim();document.getElementById('e-'+id).textContent=bad?'Please fill this in.':'';return !bad}
+req.forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',function(){chk(id)});el.addEventListener('change',function(){chk(id)})});
+f.addEventListener('submit',function(e){e.preventDefault();var ok=req.map(chk).every(Boolean);document.getElementById('ok').style.display=ok?'block':'none'});})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>
