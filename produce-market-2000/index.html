@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Produce Market 2000 · Fresh Produce · Domestic &amp; Foreign Grocery · Avenue U, Brooklyn</title>
+<meta name="description" content="Order fresh produce, Israeli and Mediterranean imports, bakery and groceries from Produce Market 2000 on Avenue U, Brooklyn, for pickup or free local delivery.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFD60A">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bitter.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="store.css?v=2">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<div class="pv" role="note">Preview by Ferryline Web Studio · sample items and prices · orders here are not sent to the store</div>
+
+<header class="sign" id="top">
+  <div class="sign-trim" aria-hidden="true"></div>
+  <div class="sign-row wrap">
+    <a class="brand" href="#top" aria-label="Produce Market 2000, home">
+      <svg class="brand-svg brand-full" viewBox="0 0 520 108" aria-hidden="true">
+        <text x="2" y="15" class="b-small">FREE DELIVERY</text>
+        <text x="0" y="74" class="b-word" textLength="516" lengthAdjust="spacingAndGlyphs">PRODUCE MARKET</text>
+        <text x="2" y="102" class="b-small" textLength="514" lengthAdjust="spacingAndGlyphs">FRESH FRUIT &amp; VEGETABLES CENTER · DOMESTIC &amp; FOREIGN GROCERY</text>
+      </svg>
+      <svg class="brand-svg brand-short" viewBox="0 20 520 62" aria-hidden="true">
+        <text x="0" y="74" class="b-word" textLength="516" lengthAdjust="spacingAndGlyphs">PRODUCE MARKET</text>
+      </svg>
+      <span class="brand-2000" aria-hidden="true">2000</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#visit">Hours &amp; delivery</a>
+      <a class="nav-tel" href="tel:+17186151835">(718) 615-1835</a>
+    </nav>
+    <button class="cart-btn" type="button" id="cartBtn" aria-controls="cart" aria-expanded="false">
+      <span>Cart</span><b id="cartCount">0</b>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h1">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="open-dot" id="openDot"></span><span id="openNow">Open every day, 6 AM to midnight</span></p>
+      <h1 id="h1">The whole market on Avenue U, <em>now one tap away.</em></h1>
+      <p class="lede">Fresh fruit and vegetables, Israeli and Mediterranean imports, fresh bakery and the big dry-goods aisle. Order for pickup or free local delivery, and see what's on the shelf before you come.</p>
+      <form class="hero-search" role="search" id="heroSearch">
+        <label class="sr" for="heroQ">Search the market</label>
+        <input id="heroQ" type="search" placeholder="Try: Persian cucumbers, challah, tahini" autocomplete="off">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <ul class="facts">
+        <li><b>Free</b> local delivery</li>
+        <li><b>Live</b> stock on every item</li>
+        <li><b>2518</b> Avenue U, Brooklyn</li>
+      </ul>
+    </div>
+    <div class="tagwall" aria-label="Featured items" id="tagwall"></div>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shopH">
+    <div class="shop-head wrap">
+      <h2 id="shopH">Shop the market</h2>
+      <p class="feed" aria-live="off"><span class="feed-dot" aria-hidden="true"></span><span class="feed-label">Register feed</span> <span id="feedText">Stock counts update as items sell in the store.</span></p>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <div class="wrap toolbar-in">
+        <div class="tools">
+          <label class="sr" for="q">Search items</label>
+          <input id="q" type="search" placeholder="Search items" autocomplete="off">
+          <label class="sr" for="sort">Sort</label>
+          <select id="sort">
+            <option value="dept">By department</option>
+            <option value="az">A to Z</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+          <label class="chk"><input type="checkbox" id="inStock"> In stock only</label>
+        </div>
+      </div>
+    </div>
+    <div class="wrap shop-body">
+      <nav class="side" aria-label="Departments"><p class="side-h">Departments</p><div class="cats" id="cats"></div></nav>
+      <div class="results">
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>Nothing matches that search. Call the store at <a href="tel:+17186151835">(718) 615-1835</a> and they'll check the back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visitH">
+    <div class="wrap visit-in">
+      <div>
+        <h2 id="visitH">Come by, or we'll bring it.</h2>
+        <p class="lede">On Avenue U between East 26th Street and Bedford Avenue. Pickup orders wait at the front register.</p>
+        <div class="visit-btns">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Produce+Market+2000,+2518+Avenue+U,+Brooklyn,+NY+11229" rel="noopener" target="_blank">Get directions</a>
+          <a class="btn btn-ghost" href="tel:+17186151835">Call the store</a>
+        </div>
+      </div>
+      <dl class="info">
+        <div><dt>Address</dt><dd>2518 Avenue U<br>Brooklyn, NY 11229</dd></div>
+        <div><dt>Hours</dt><dd>Every day<br>6:00 AM to 12:00 AM</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+17186151835">(718) 615-1835</a><br><a href="tel:+17186151836">(718) 615-1836</a></dd></div>
+        <div><dt>Delivery</dt><dd>Free local delivery<br>right to your door.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand">Produce Market 2000</p>
+    <p>2518 Avenue U, Brooklyn, NY 11229 · <a href="tel:+17186151835">(718) 615-1835</a></p>
+    <p class="foot-note">This is a preview made by Ferryline Web Studio. Items, prices and stock counts are samples, and the register feed is simulated. Nothing you type here leaves your browser: no order, name, phone or address is sent or stored anywhere.</p>
+  </div>
+</footer>
+
+<button class="cartbar" type="button" id="cartBar" hidden aria-controls="cart">
+  <span id="cartBarCount">0 items</span><b id="cartBarTotal">$0.00</b><span>View cart</span>
+</button>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Your cart" aria-hidden="true" inert>
+  <div class="cart-head">
+    <h2>Your cart</h2>
+    <button class="x" type="button" id="cartClose" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+
+<dialog class="co" id="checkout" aria-labelledby="coH">
+  <form id="coForm" novalidate>
+    <div class="co-head">
+      <h2 id="coH">Checkout</h2>
+      <button class="x" type="button" id="coClose" aria-label="Close checkout">×</button>
+    </div>
+    <fieldset class="seg">
+      <legend>How do you want it?</legend>
+      <label><input type="radio" name="mode" value="pickup" checked> <span>Pickup</span></label>
+      <label><input type="radio" name="mode" value="delivery"> <span>Free delivery</span></label>
+    </fieldset>
+    <div class="row2">
+      <div class="fld"><label for="coName">Name</label><input id="coName" name="name" autocomplete="name" required><small class="err" id="eName"></small></div>
+      <div class="fld"><label for="coPhone">Phone</label><input id="coPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><small class="err" id="ePhone"></small></div>
+    </div>
+    <div class="fld" id="addrWrap" hidden><label for="coAddr">Delivery address</label><input id="coAddr" name="addr" autocomplete="street-address" placeholder="Street, apartment"><small class="err" id="eAddr"></small></div>
+    <div class="fld"><label for="coTime" id="timeLabel">Pickup time</label><select id="coTime" name="time"></select></div>
+    <fieldset class="seg seg-sm">
+      <legend>If an item runs out</legend>
+      <label><input type="radio" name="subs" value="call" checked> <span>Call me</span></label>
+      <label><input type="radio" name="subs" value="similar"> <span>Swap for similar</span></label>
+      <label><input type="radio" name="subs" value="skip"> <span>Leave it out</span></label>
+    </fieldset>
+    <div class="fld"><label for="coNote">Note for the store <span class="opt">(optional)</span></label><textarea id="coNote" name="note" rows="2" placeholder="Ripe avocados for tonight, extra bag for the bread…"></textarea></div>
+    <p class="pay">Pay at pickup or at the door. Card payment online turns on at launch.</p>
+    <div class="co-total" id="coTotal"></div>
+    <button class="btn btn-block" type="submit" id="placeBtn">Place order</button>
+  </form>
+  <div class="done" id="done" hidden>
+    <p class="done-num" id="doneNum"></p>
+    <h2>Order received</h2>
+    <p id="doneText"></p>
+    <p class="foot-note">Preview only: nothing was sent. On the live site this order goes straight to the store's register, and the stock counts you saw drop as soon as it's placed.</p>
+    <button class="btn" type="button" id="doneClose">Back to the market</button>
+  </div>
+</dialog>
+
+<script src="catalog.js?v=1"></script>
+<script src="store.js?v=2"></script>
+</body>
+</html>
