@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /waterloo-upholstery/
+Disallow: /mccracken-pest-control/
+Disallow: /super-tech-automotive/
+Disallow: /elite-plumbing/
+Disallow: /johns-automotive/
+Disallow: /all-win-electric/
 Disallow: /produce-market-2000/
 Disallow: /acevedo-landscaping/
 Disallow: /add-body-shop/

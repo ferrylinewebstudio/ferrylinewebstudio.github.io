@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>All-Win Electric | Website concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for All-Win Electric, LLC. Not the official site.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;-webkit-text-size-adjust:100%}a{color:inherit}img{max-width:100%;height:auto}
+.flb{background:#111;color:#ddd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}.flb b{color:#fff}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;width:100%}textarea{min-height:110px;resize:vertical}
+nav .btn{white-space:nowrap}header .wrap>a{min-width:0}
+.err{font-size:13px;font-weight:400;color:#b3261e}.ok{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--n:#0e1f3a;--n2:#162b4d;--y:#ffd21f;--w:#f7f4ec;--ink:#0b1426}
+body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--w);color:var(--ink);line-height:1.55}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{background:var(--n);color:#fff;position:sticky;top:0;z-index:9}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:.01em}
+.logo svg{flex:none}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;font-size:15px;color:#cfd8e6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.by{background:var(--y);color:var(--ink)}.bo{border-color:rgba(255,255,255,.55);color:#fff}.bn{background:var(--n);color:#fff}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+.hero{background:radial-gradient(1200px 500px at 80% 0%,#1d3a66 0,var(--n) 60%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:90px}
+.kick{color:var(--y);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 14px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1;margin:0 0 20px;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--y)}
+.lead{font-size:clamp(17px,2vw,20px);color:#cdd7e6;max-width:52ch;margin:0 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.panel{background:var(--n2);border:1px solid #2c4672;border-radius:22px;padding:28px;position:relative}
+.panel .live{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--y);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(255,210,31,.7);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 14px rgba(255,210,31,0)}100%{box-shadow:0 0 0 0 rgba(255,210,31,0)}}
+.panel .num{display:block;font-size:clamp(30px,4vw,40px);font-weight:800;margin:14px 0 4px;text-decoration:none;letter-spacing:-.01em}
+.panel p{margin:0;color:#b8c5da;font-size:15px}
+.panel hr{border:0;border-top:1px dashed #36547f;margin:20px 0}
+.panel .alt{font-size:15px;color:#cfd8e6}
+/* the wire: one live line that runs through the page */
+.wire{position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none}
+.wire path{fill:none;stroke:var(--y);stroke-width:3}
+.wire .pulse{stroke:#fff;stroke-width:4;stroke-dasharray:30 1400;animation:run 3.2s linear infinite}
+@keyframes run{from{stroke-dashoffset:1430}to{stroke-dashoffset:0}}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #ddd6c6}
+.trust div{padding:24px 22px}.trust div+div{border-left:1px solid #ddd6c6}
+.trust b{display:block;font-size:20px}.trust span{font-size:14px;color:#56606e}
+section{padding:80px 0}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+.sub{color:#4d5868;max-width:58ch;margin:0 0 36px;font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--n)}
+.svc div{padding:24px 22px 26px 0;border-bottom:1px solid #ddd6c6;position:relative}
+.svc div:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid #ddd6c6}
+.svc h3{margin:0 0 6px;font-size:19px}.svc p{margin:0;color:#4d5868;font-size:15px}
+.svc i{display:block;width:26px;height:4px;background:var(--y);margin-bottom:14px}
+.events{background:var(--n);color:#fff}.events .sub{color:#b8c5da}
+.ev{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ev div{border:1px solid #2c4672;border-radius:16px;padding:22px;font-weight:700;font-size:18px}
+.ev div small{display:block;font-weight:400;color:#9fb0c9;font-size:14px;margin-top:6px}
+.req{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}
+.side{display:flex;flex-direction:column;gap:18px}
+.callcard{background:var(--y);border-radius:20px;padding:26px}
+.callcard a{font-size:28px;font-weight:800;text-decoration:none;display:block;margin-top:6px}
+.side small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#56606e}
+.side a.m{font-weight:700;word-break:break-all}
+form{background:#fff;border-radius:20px;padding:28px;display:grid;gap:16px;box-shadow:0 1px 0 #ddd6c6}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{padding:12px 14px;border:1.5px solid #c7c0b0;border-radius:12px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--y);outline-offset:1px;border-color:var(--n)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{font-weight:600;display:flex;align-items:center;gap:8px;border:1.5px solid #c7c0b0;border-radius:999px;padding:0 16px;min-height:46px;cursor:pointer}
+.seg input{width:auto;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{font-size:13px;color:#667;margin:0}.ok{background:#fff6cc;border-left:4px solid var(--n);padding:12px;font-size:15px}
+footer{background:var(--ink);color:#9fb0c9;padding:40px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}footer b{color:#fff}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-bottom:100px}.svc{grid-template-columns:1fr 1fr}.svc div{padding-left:0!important;border-left:0!important}.ev{grid-template-columns:1fr 1fr}.req{grid-template-columns:1fr}}
+@media(max-width:560px){.hero .wrap{padding-top:40px}.trust{grid-template-columns:1fr}.trust div+div{border-left:0;border-top:1px solid #ddd6c6}.svc,.two{grid-template-columns:1fr}.acts .btn{flex:1 1 100%}section{padding:56px 0}.ev{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="flb"><b>Concept preview</b> made by Ferryline Web Studio for All-Win Electric, LLC. Not the official site and not affiliated with All-Win Electric, LLC.</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffd21f"/><path d="M17 4 9 17h6l-2 9 8-13h-6z" fill="#0e1f3a"/></svg>All-Win Electric</a>
+<nav><a href="#services">Services</a><a href="#events">Events</a><a class="btn by" href="#request">Request service</a></nav>
+</div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<div>
+<p class="kick">Delaware, Ohio · Residential &amp; commercial</p>
+<h1>Power out at 2 AM? <em>Call All-Win.</em></h1>
+<p class="lead">All-Win Electric handles panels, wiring, generators and lighting for homes, farms and businesses, with 24-hour emergency service and free estimates.</p>
+<div class="acts"><a class="btn by" href="tel:+16145077463">Call 614-507-7463</a><a class="btn bo" href="#request">Request a free estimate</a></div>
+</div>
+<div class="panel" aria-label="Emergency service">
+<span class="live"><span class="dot" aria-hidden="true"></span>24-hour emergency service</span>
+<a class="num" href="tel:+16145077463">614-507-7463</a>
+<p>Tap to call from your phone, any time.</p>
+<hr>
+<p class="alt">Second line: <a href="tel:+16145068320">614-506-8320</a></p>
+<p class="alt" style="margin-top:8px">Email: <a href="mailto:AllWinElectric1130@gmail.com">AllWinElectric1130@gmail.com</a></p>
+</div>
+</div>
+<svg class="wire" viewBox="0 0 1400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H420 l18 -22 l18 44 l18 -22 H1400"/><path class="pulse" d="M0 40 H420 l18 -22 l18 44 l18 -22 H1400"/></svg>
+</section>
+<div class="wrap"><div class="trust">
+<div><b>Ohio license EL.29867</b><span>Licensed electrical contractor</span></div>
+<div><b>5.0 on HomeAdvisor</b><span>From 17 customer reviews</span></div>
+<div><b>Free estimates</b><span>Homes, barns and businesses</span></div>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>Electrical work, start to finish</h2>
+<p class="sub">Indoor or outdoor, new install or repair. One call covers it.</p>
+<div class="svc">
+<div><i></i><h3>Panels</h3><p>Install, replace or upgrade electric panels.</p></div>
+<div><i></i><h3>Power restoration</h3><p>Getting your power back on, day or night.</p></div>
+<div><i></i><h3>Generators</h3><p>Generator installs and repair.</p></div>
+<div><i></i><h3>Fans, fixtures &amp; outlets</h3><p>Install, move or repair fans, lights, outlets and switches.</p></div>
+<div><i></i><h3>Remodels &amp; additions</h3><p>Wiring for house and barn remodels or additions.</p></div>
+<div><i></i><h3>Outdoor &amp; specialty</h3><p>Hot tubs, parking lot lighting, landscape lighting, security systems, ground wire.</p></div>
+</div>
+</div></section>
+<section class="events" id="events"><div class="wrap">
+<h2>Power for fairs, festivals and concerts</h2>
+<p class="sub">Temporary electrical service for outdoor events, set up safely and on schedule.</p>
+<div class="ev"><div>Fairs<small>Booths and rides</small></div><div>Festivals<small>Vendor power</small></div><div>Concerts<small>Stage and sound</small></div><div>Outdoor events<small>Lighting after dark</small></div></div>
+</div></section>
+<section id="request"><div class="wrap">
+<h2>Request service</h2>
+<p class="sub">Tell Patrick what's going on. For anything urgent, call the 24-hour emergency line.</p>
+<div class="req">
+<div class="side">
+<div class="callcard"><small style="color:#3b3200">Emergency, 24 hours</small><a href="tel:+16145077463">614-507-7463</a></div>
+<div><small>Address</small><br>5077 US Hwy 42 South<br>Delaware, OH 43015</div>
+<div><small>Email</small><br><a class="m" href="mailto:AllWinElectric1130@gmail.com">AllWinElectric1130@gmail.com</a></div>
+</div>
+<form id="f" novalidate>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:14px;margin-bottom:8px">How soon?</legend>
+<div class="seg"><label><input type="radio" name="when" checked> Emergency</label><label><input type="radio" name="when"> This week</label><label><input type="radio" name="when"> Just a quote</label></div></fieldset>
+<label for="job">What do you need?<select id="job" required><option value="">Choose one</option><option>Panel install or upgrade</option><option>Power out / restore power</option><option>Generator</option><option>Fans, lights, outlets or switches</option><option>Remodel or addition</option><option>Hot tub or outdoor lighting</option><option>Event power</option><option>Something else</option></select><span class="err" id="e-job"></span></label>
+<label for="msg">Details<textarea id="msg" placeholder="What's happening, and where?"></textarea></label>
+<div class="two">
+<label for="nm">Name<input id="nm" required autocomplete="name"><span class="err" id="e-nm"></span></label>
+<label for="ph">Phone<input id="ph" type="tel" required autocomplete="tel"><span class="err" id="e-ph"></span></label>
+</div>
+<button class="btn bn" type="submit">Send request</button>
+<p class="note">Preview only: this demo form does not send anything.</p>
+<div class="ok" id="ok" role="status">Thanks! On the finished site, this request goes straight to All-Win Electric.</div>
+</form>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div><b>All-Win Electric, LLC</b><br>5077 US Hwy 42 South, Delaware, OH 43015<br>614-507-7463</div><div>Concept preview by Ferryline Web Studio.<br>Not affiliated with All-Win Electric, LLC.</div></div></footer>
+<script>
+(function(){var f=document.getElementById('f');if(!f)return;var req=[].slice.call(f.querySelectorAll('[required]'));
+function chk(el){var bad=!el.value.trim();var e=document.getElementById('e-'+el.id);if(e)e.textContent=bad?'Please fill this in.':'';el.setAttribute('aria-invalid',bad);return !bad}
+req.forEach(function(el){el.addEventListener('input',function(){chk(el)});el.addEventListener('change',function(){chk(el)})});
+f.addEventListener('submit',function(e){e.preventDefault();var ok=req.map(chk).every(Boolean);document.getElementById('ok').style.display=ok?'block':'none';if(!ok){var b=f.querySelector('[aria-invalid=true]');if(b)b.focus()}});})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>

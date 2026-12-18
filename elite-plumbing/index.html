@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elite Plumbing & Hydro-Jetting | Website concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for Elite Plumbing &amp; Hydro-Jetting. Not the official site.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;-webkit-text-size-adjust:100%}a{color:inherit}img{max-width:100%;height:auto}
+.flb{background:#111;color:#ddd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}.flb b{color:#fff}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;width:100%}textarea{min-height:110px;resize:vertical}
+nav .btn{white-space:nowrap}header .wrap>a{min-width:0}
+.err{font-size:13px;font-weight:400;color:#b3261e}.ok{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--n:#06223f;--b:#1677c9;--b2:#7cc4ff;--o:#ff6a1a;--bg:#f2f7fb;--ink:#071a2e}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+header{background:#fff;position:sticky;top:0;z-index:9;box-shadow:0 1px 0 #d6e4f0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}
+.logo{text-decoration:none;font-weight:800;font-size:19px;line-height:1.1;color:var(--n)}
+.logo small{display:block;font-weight:600;font-size:12px;color:var(--b);letter-spacing:.1em;text-transform:uppercase}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;font-size:15px;color:#33506d}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.bo{background:var(--o);color:#fff}.bw{border-color:#fff;color:#fff}.bn{background:var(--n);color:#fff}
+nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+.hero{background:linear-gradient(180deg,var(--n),#0a3462);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{padding-top:70px;padding-bottom:40px;position:relative;z-index:1}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,106,26,.15);color:#ffb488;border:1px solid rgba(255,106,26,.4);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1;margin:0 0 18px;letter-spacing:-.02em;max-width:14ch}
+.lead{font-size:clamp(17px,2vw,20px);color:#c4d9ee;max-width:54ch;margin:0 0 28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+/* the pipe: water pushes through a cutaway pipe */
+.pipe{position:relative;height:120px;margin-top:56px}
+.pipe .tube{position:absolute;left:-30px;right:-30px;top:30px;height:60px;border-radius:30px;background:#0d2c4f;border:6px solid #8aa3bb;overflow:hidden}
+.pipe .tube:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(124,196,255,.55) 40px 80px,transparent 80px 140px);animation:flow 1.4s linear infinite}
+.pipe .tube:after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:linear-gradient(90deg,transparent,#fff 50%,transparent);opacity:.6;animation:jet 2.2s ease-in-out infinite}
+@keyframes flow{to{background-position:140px 0}}
+@keyframes jet{0%,100%{transform:translateX(-40%)}50%{transform:translateX(40%)}}
+.pipe .lbl{position:absolute;top:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--b2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-1px;background:#fff;border-radius:0 0 18px 18px;padding:6px}
+.stats div{padding:20px}.stats b{display:block;font-size:26px;color:var(--n)}.stats span{font-size:14px;color:#4a6580}
+section{padding:80px 0}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;color:var(--n)}
+.sub{color:#45607a;max-width:58ch;margin:0 0 34px;font-size:17px}
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g{background:#fff;border-radius:16px;padding:24px;border:1px solid #d6e4f0;transition:transform .2s}
+.g:hover{transform:translateY(-2px)}
+.g h3{margin:0 0 12px;font-size:19px;color:var(--n);display:flex;align-items:center;gap:10px}
+.g h3:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--b)}
+.g ul{margin:0;padding:0;list-style:none;font-size:15px;color:#3b546c}.g li{padding:5px 0;border-top:1px solid #edf3f8}
+.feature{background:var(--n);color:#fff}
+.feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.feature .sub{color:#c4d9ee}.feature h2{color:#fff}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;padding:18px 0 18px 62px;position:relative;border-top:1px solid #1f456f;font-size:17px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:14px;width:42px;height:42px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:800}
+.offer{background:#fff;color:var(--ink);border-radius:18px;padding:30px;border-top:8px solid var(--o)}
+.offer b{font-size:42px;color:var(--n);display:block;line-height:1}
+.req{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}
+.side{background:#fff;border-radius:18px;padding:28px;border:1px solid #d6e4f0;display:flex;flex-direction:column;gap:16px;align-self:start}
+.side a.n{font-size:30px;font-weight:800;text-decoration:none;color:var(--n)}
+.side small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+form{background:#fff;border-radius:18px;padding:28px;display:grid;gap:16px;border:1px solid #d6e4f0}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{padding:12px;border:1.5px solid #b9cde0;border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--b2);border-color:var(--b)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:#5a7088;margin:0}.ok{background:#e6f2fc;border-left:4px solid var(--b);padding:12px}
+footer{background:#041628;color:#8ea8c0;padding:40px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}footer b{color:#fff}
+@media(max-width:900px){.groups{grid-template-columns:1fr 1fr}.feature .wrap,.req{grid-template-columns:1fr}}
+@media(max-width:560px){.groups,.two,.stats{grid-template-columns:1fr}.acts .btn{flex:1 1 100%}section{padding:56px 0}.hero .wrap{padding-top:42px}.pipe{margin-top:36px;height:100px}.pipe .tube{height:48px}}
+
+</style>
+</head>
+<body>
+<div class="flb"><b>Concept preview</b> made by Ferryline Web Studio for Elite Plumbing &amp; Hydro-Jetting. Not the official site and not affiliated with Elite Plumbing &amp; Hydro-Jetting.</div>
+<header><div class="wrap">
+<a class="logo" href="#top">Elite Plumbing<small>&amp; Hydro-Jetting</small></a>
+<nav><a href="#services">Services</a><a href="#jetting">Hydro-jetting</a><a class="btn bo" href="tel:+15629078719">Call 24/7</a></nav>
+</div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<span class="badge">● Open 24 hours, 7 days</span>
+<h1>Clogged, backed up or leaking? We clear it.</h1>
+<p class="lead">Family-owned plumbers in Whittier for drains, sewers, water heaters and gas lines, with hydro-jetting that scours pipes clean instead of just poking a hole through the clog.</p>
+<div class="acts"><a class="btn bo" href="tel:+15629078719">Call (562) 907-8719</a><a class="btn bw" href="#request">Request service</a></div>
+<div class="pipe" aria-hidden="true"><span class="lbl">Hydro-jetting · high-pressure water</span><div class="tube"></div></div>
+</div></section>
+<div class="wrap"><div class="stats">
+<div><b>5.0 ★</b><span>48 reviews on Google</span></div>
+<div><b>24/7</b><span>Emergency plumbing</span></div>
+<div><b>Whittier, CA</b><span>Hadley St · serving the area</span></div>
+</div></div>
+<section id="services"><div class="wrap">
+<h2>Every pipe in the house</h2>
+<p class="sub">Four kinds of work, one number to call.</p>
+<div class="groups">
+<div class="g"><h3>Drain &amp; sewer</h3><ul><li>Drain cleaning &amp; repair</li><li>Rooter service</li><li>Sewer camera inspection</li><li>Trenchless sewer replacement</li><li>Septic pumping &amp; repair</li></ul></div>
+<div class="g"><h3>Water</h3><ul><li>Water heaters</li><li>Tankless water heaters</li><li>Pipe leaks</li><li>Repiping (copper &amp; PEX)</li><li>Whole-house filtration</li></ul></div>
+<div class="g"><h3>Gas</h3><ul><li>Gas leaks</li><li>Gas line repair</li><li>Gas line replacement</li></ul></div>
+<div class="g"><h3>Pipe restoration</h3><ul><li>Pipe descaling</li><li>Pipe coating</li><li>Sewer re-lining</li><li>Toilet repair &amp; install</li></ul></div>
+</div>
+</div></section>
+<section class="feature" id="jetting"><div class="wrap">
+<div><h2>Why hydro-jetting</h2>
+<p class="sub">A snake opens a path. Hydro-jetting washes the whole pipe wall clean of grease, scale and roots.</p>
+<ol class="steps"><li>A sewer camera shows what's blocking the line</li><li>High-pressure water scours the pipe wall clean</li><li>Grease, scale and roots wash out with it</li></ol></div>
+<div class="offer"><span style="font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--b)">Current offer</span><b>Free camera inspection</b><p style="color:#45607a;margin:12px 0 20px">With drain cleaning or hydro-jetting. Offers on the finished site would always show current dates, never expired ones.</p><a class="btn bn" href="#request">Book it</a></div>
+</div></section>
+<section id="request"><div class="wrap">
+<h2>Request service</h2>
+<p class="sub">Emergency? Call, day or night. Otherwise, send the details and we'll call you back.</p>
+<div class="req">
+<div class="side">
+<div><small>24/7 line</small><br><a class="n" href="tel:+15629078719">(562) 907-8719</a></div>
+<div><small>Shop</small><br>12107 Hadley St<br>Whittier, CA 90601</div>
+<div><small>Email</small><br><a href="mailto:elitehydrojet@gmail.com">elitehydrojet@gmail.com</a></div>
+</div>
+<form id="f" novalidate>
+<label for="job">Problem<select id="job" required><option value="">Choose one</option><option>Clogged drain</option><option>Sewer backup</option><option>Water heater</option><option>Leak</option><option>Gas smell / gas line</option><option>Other</option></select><span class="err" id="e-job"></span></label>
+<label for="msg">Details<textarea id="msg" placeholder="Where is it, and when did it start?"></textarea></label>
+<div class="two">
+<label for="nm">Name<input id="nm" required autocomplete="name"><span class="err" id="e-nm"></span></label>
+<label for="ph">Phone<input id="ph" type="tel" required autocomplete="tel"><span class="err" id="e-ph"></span></label>
+</div>
+<button class="btn bn" type="submit">Send request</button>
+<p class="note">Preview only: this demo form does not send anything. If you smell gas, leave the building and call the gas company first.</p>
+<div class="ok" id="ok" role="status">Thanks! On the finished site, this goes straight to Elite Plumbing.</div>
+</form>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div><b>Elite Plumbing &amp; Hydro-Jetting</b><br>12107 Hadley St, Whittier, CA 90601<br>(562) 907-8719</div><div>Concept preview by Ferryline Web Studio.<br>Not affiliated with Elite Plumbing &amp; Hydro-Jetting.</div></div></footer>
+<script>
+(function(){var f=document.getElementById('f');if(!f)return;var req=[].slice.call(f.querySelectorAll('[required]'));
+function chk(el){var bad=!el.value.trim();var e=document.getElementById('e-'+el.id);if(e)e.textContent=bad?'Please fill this in.':'';el.setAttribute('aria-invalid',bad);return !bad}
+req.forEach(function(el){el.addEventListener('input',function(){chk(el)});el.addEventListener('change',function(){chk(el)})});
+f.addEventListener('submit',function(e){e.preventDefault();var ok=req.map(chk).every(Boolean);document.getElementById('ok').style.display=ok?'block':'none';if(!ok){var b=f.querySelector('[aria-invalid=true]');if(b)b.focus()}});})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>

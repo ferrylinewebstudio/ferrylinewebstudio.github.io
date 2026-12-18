@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>John's Automotive | Website concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for John's Automotive. Not the official site.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;-webkit-text-size-adjust:100%}a{color:inherit}img{max-width:100%;height:auto}
+.flb{background:#111;color:#ddd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}.flb b{color:#fff}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;width:100%}textarea{min-height:110px;resize:vertical}
+nav .btn{white-space:nowrap}header .wrap>a{min-width:0}
+.err{font-size:13px;font-weight:400;color:#b3261e}.ok{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--c:#1e1f22;--c2:#2a2c30;--r:#c8281e;--chrome:#c9ccd1;--paper:#f3f1ec;--ink:#17181a}
+body{font-family:"Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{background:var(--c);color:#fff;position:sticky;top:0;z-index:9;border-bottom:3px solid var(--r)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.logo{text-decoration:none;font-size:22px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.logo span{color:var(--r)}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;color:#d6d8dc;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font-weight:700;font-size:16px;text-decoration:none;text-transform:uppercase;letter-spacing:.06em;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.br{background:var(--r);color:#fff}.bw{border-color:#fff;color:#fff}.bk{background:var(--c);color:#fff}
+nav .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+.hero{background:var(--c);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;padding:64px 22px 76px}
+.tag{display:inline-block;border:1px solid #555;padding:5px 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--chrome);margin-bottom:18px}
+h1{font-size:clamp(40px,6.6vw,80px);line-height:.95;margin:0 0 20px;text-transform:uppercase;letter-spacing:-.01em}
+h1 span{color:var(--r)}
+.lead{font-size:19px;color:#c4c7cc;max-width:50ch;margin:0 0 28px;font-family:system-ui,sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+/* gauge */
+.gauge{background:var(--c2);border-radius:50%;aspect-ratio:1;max-width:360px;width:100%;margin:0 auto;display:grid;place-items:center;position:relative;border:10px solid #36393e;box-shadow:inset 0 0 0 2px #44474d}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%}
+.needle{transform-origin:150px 150px;animation:sw 2.6s cubic-bezier(.3,1.4,.5,1) .3s both}
+@keyframes sw{from{transform:rotate(-120deg)}to{transform:rotate(58deg)}}
+.gauge .read{position:relative;text-align:center;margin-top:110px}
+.gauge .read b{display:block;font-size:44px;line-height:1}
+.gauge .read small{color:var(--chrome);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+section{padding:80px 0}
+h2{font-size:clamp(30px,4.4vw,50px);line-height:1;text-transform:uppercase;margin:0 0 12px}
+.sub{color:#555;max-width:58ch;margin:0 0 34px;font-family:system-ui,sans-serif;font-size:17px}
+/* repair order ticket */
+.ticket{background:#fff;padding:34px 30px;position:relative;box-shadow:0 2px 0 #ddd8cd}
+.ticket:before,.ticket:after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 8px 0,transparent 7px,#fff 7.5px) 0 0/16px 12px repeat-x}
+.ticket:before{top:-12px;transform:scaleY(-1)}.ticket:after{bottom:-12px}
+.thead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px dashed #bbb;padding-bottom:14px;margin-bottom:8px;font-size:14px;color:#555}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cols h3{font-size:18px;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px;color:var(--r)}
+.cols ul{list-style:none;margin:0;padding:0;font-family:system-ui,sans-serif;font-size:15px}
+.cols li{padding:7px 0;border-bottom:1px dotted #ccc;display:flex;justify-content:space-between;gap:10px}
+.cols li:after{content:"✓";color:#888}
+.hours{background:var(--c);color:#fff}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:18px}
+td{padding:13px 0;border-bottom:1px solid #3a3d42}td:last-child{text-align:right;color:var(--chrome)}
+.closed td:last-child{color:#7c8088}
+.hours .sub{color:#b9bcc2}
+.where{font-family:system-ui,sans-serif;font-size:18px;line-height:1.6}
+.where a.big{display:block;font-size:34px;font-weight:700;text-decoration:none;margin:4px 0 18px;font-family:"Franklin Gothic Medium",Arial,sans-serif}
+form{background:#fff;padding:30px;display:grid;gap:16px;font-family:system-ui,sans-serif;max-width:760px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{padding:12px;border:1.5px solid #bdb8ad;border-radius:0;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--r);outline-offset:1px}
+.three{display:grid;grid-template-columns:.7fr 1fr 1fr;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:#666;margin:0}.ok{background:#f6e3e1;border-left:4px solid var(--r);padding:12px}
+footer{background:#0f1012;color:#8d9097;padding:40px 0;font-size:14px;font-family:system-ui,sans-serif}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}footer b{color:#fff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.gauge{max-width:280px}.cols{grid-template-columns:1fr 1fr}.hgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.cols,.two,.three{grid-template-columns:1fr}.acts .btn{flex:1 1 100%}section{padding:56px 0}.hero .wrap{padding-top:40px}.gauge{max-width:230px}.gauge .read{margin-top:80px}.gauge .read b{font-size:34px}}
+
+</style>
+</head>
+<body>
+<div class="flb"><b>Concept preview</b> made by Ferryline Web Studio for John's Automotive. Not the official site and not affiliated with John's Automotive.</div>
+<header><div class="wrap">
+<a class="logo" href="#top">John's <span>Automotive</span></a>
+<nav><a href="#services">Services</a><a href="#hours">Hours</a><a class="btn br" href="tel:+13177220442">Call</a></nav>
+</div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<div>
+<span class="tag mono">Michigan Rd · Indianapolis</span>
+<h1>Car trouble? <span>One tap</span> to reach John.</h1>
+<p class="lead">Maintenance, diagnostics and repairs for cars, hybrids and fleets, from a neighborhood shop with 110 reviews averaging 4.6 stars on Birdeye.</p>
+<div class="acts"><a class="btn br" href="tel:+13177220442">Call (317) 722-0442</a><a class="btn bw" href="#appt">Request an appointment</a></div>
+</div>
+<div class="gauge" aria-hidden="true">
+<svg viewBox="0 0 300 300"><g stroke="#6b6f76" stroke-width="3">
+<path d="M58 222 A110 110 0 1 1 242 222" fill="none" stroke="#3d4045" stroke-width="16"/>
+<path d="M200 66 A110 110 0 0 1 242 222" fill="none" stroke="#c8281e" stroke-width="16"/></g>
+<g class="needle"><path d="M150 150 L150 58" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="12" fill="#c8281e"/></g></svg>
+<div class="read"><b>4.6</b><small>110 reviews</small></div>
+</div>
+</div></section>
+<section id="services"><div class="wrap">
+<h2>The service menu</h2>
+<p class="sub">Everything from an oil change to engine replacement, written up like it should be: clearly.</p>
+<div class="ticket">
+<div class="thead mono"><span>REPAIR ORDER</span><span>JOHN'S AUTOMOTIVE · 5697 MICHIGAN RD</span></div>
+<div class="cols">
+<div><h3>Maintenance</h3><ul><li>Oil change</li><li>30K / 60K / 90K service</li><li>Tune-ups &amp; filters</li><li>Fluid exchange</li><li>Battery test &amp; replace</li><li>Safety &amp; emissions checks</li></ul></div>
+<div><h3>Engine &amp; diagnostics</h3><ul><li>Check engine light</li><li>Computer diagnostics</li><li>Engine repair &amp; replace</li><li>Fuel &amp; ignition systems</li><li>Belts &amp; hoses</li><li>Cooling system</li></ul></div>
+<div><h3>Repairs</h3><ul><li>Brakes &amp; rotors</li><li>A/C service</li><li>Steering &amp; suspension</li><li>Exhaust &amp; mufflers</li><li>Hybrid service</li><li>Fleet &amp; pre-purchase inspection</li></ul></div>
+</div></div>
+</div></section>
+<section class="hours" id="hours"><div class="wrap">
+<div class="hgrid">
+<div><h2>Hours</h2><p class="sub">One set of hours, everywhere. These come from the current site; we'd confirm the right ones with John before launch.</p>
+<table class="mono"><tr class="closed"><td>Monday</td><td>Closed</td></tr><tr><td>Tuesday</td><td>10 AM – 6 PM</td></tr><tr><td>Wednesday</td><td>10 AM – 6 PM</td></tr><tr><td>Thursday</td><td>10 AM – 6 PM</td></tr><tr><td>Friday</td><td>10 AM – 6 PM</td></tr><tr><td>Saturday</td><td>8 AM – 2 PM</td></tr><tr class="closed"><td>Sunday</td><td>Closed</td></tr></table></div>
+<div class="where"><h2>Find the shop</h2>
+<a class="big" href="tel:+13177220442">(317) 722-0442</a>
+5697 Michigan Rd<br>Indianapolis, IN 46228<br><br>
+<a class="btn br" href="https://www.google.com/maps/dir/?api=1&amp;destination=5697+Michigan+Rd+Indianapolis+IN+46228">Get directions</a></div>
+</div></div></section>
+<section id="appt"><div class="wrap">
+<h2>Request an appointment</h2>
+<p class="sub">Tell us about the car and what it's doing. John's shop will call to confirm a time.</p>
+<form id="f" novalidate>
+<div class="three">
+<label for="yr">Year<input id="yr" inputmode="numeric" placeholder="2015"></label>
+<label for="mk">Make<input id="mk" required placeholder="Honda"><span class="err" id="e-mk"></span></label>
+<label for="md">Model<input id="md" placeholder="Accord"></label>
+</div>
+<label for="job">Service<select id="job" required><option value="">Choose one</option><option>Oil change / maintenance</option><option>Check engine light</option><option>Brakes</option><option>A/C</option><option>Pre-purchase inspection</option><option>Something else</option></select><span class="err" id="e-job"></span></label>
+<label for="msg">What's it doing?<textarea id="msg" placeholder="Noises, warning lights, when it started"></textarea></label>
+<div class="two">
+<label for="nm">Name<input id="nm" required autocomplete="name"><span class="err" id="e-nm"></span></label>
+<label for="ph">Phone<input id="ph" type="tel" required autocomplete="tel"><span class="err" id="e-ph"></span></label>
+</div>
+<button class="btn bk" type="submit">Send request</button>
+<p class="note">Preview only: this demo form does not send anything.</p>
+<div class="ok" id="ok" role="status">Thanks! On the finished site, this goes straight to John's inbox.</div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b>John's Automotive</b><br>5697 Michigan Rd, Indianapolis, IN 46228<br>(317) 722-0442</div><div>Concept preview by Ferryline Web Studio.<br>Not affiliated with John's Automotive.</div></div></footer>
+<script>
+(function(){var f=document.getElementById('f');if(!f)return;var req=[].slice.call(f.querySelectorAll('[required]'));
+function chk(el){var bad=!el.value.trim();var e=document.getElementById('e-'+el.id);if(e)e.textContent=bad?'Please fill this in.':'';el.setAttribute('aria-invalid',bad);return !bad}
+req.forEach(function(el){el.addEventListener('input',function(){chk(el)});el.addEventListener('change',function(){chk(el)})});
+f.addEventListener('submit',function(e){e.preventDefault();var ok=req.map(chk).every(Boolean);document.getElementById('ok').style.display=ok?'block':'none';if(!ok){var b=f.querySelector('[aria-invalid=true]');if(b)b.focus()}});})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>
