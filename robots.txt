@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /sabato-landscaping/
+Disallow: /retro-barbershop/
+Disallow: /daves-cave-barber-shop/
 Disallow: /waterloo-upholstery/
 Disallow: /mccracken-pest-control/
 Disallow: /super-tech-automotive/

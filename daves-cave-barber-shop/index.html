@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dave's Cave Barber Shop | Website concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for Dave's Cave Barber Shop. Not the official site.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;-webkit-text-size-adjust:100%}a{color:inherit}img{max-width:100%;height:auto}
+.flb{background:#111;color:#ddd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}.flb b{color:#fff}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;width:100%}textarea{min-height:110px;resize:vertical}
+nav .btn{white-space:nowrap}header .wrap>a{min-width:0}
+.err{font-size:13px;font-weight:400;color:#b3261e}.ok{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--k:#151312;--k2:#211e1c;--st:#2d2926;--bone:#efe6d6;--red:#b3262a;--blu:#1d4e89;--ink:#efe6d6}
+body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--k);color:var(--bone);line-height:1.55}
+.disp{font-family:"Rockwell","Roboto Slab","Courier New",serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:9;background:rgba(21,19,18,.96);border-bottom:1px solid #2f2a26}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.logo{text-decoration:none;font-family:"Rockwell","Roboto Slab",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.02em}
+.logo span{color:var(--red)}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;color:#c9beac;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;letter-spacing:.04em;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.bb{background:var(--bone);color:var(--k)}.bo{border-color:var(--bone);color:var(--bone)}.br{background:var(--red);color:#fff}
+nav .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+/* the pole: a spinning barber pole stands at the cave mouth */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 70% 40%,#2b2622 0,var(--k) 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;padding-top:70px;padding-bottom:80px}
+.pre{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#a99c88;margin:0 0 16px}
+h1{font-family:"Rockwell","Roboto Slab",Georgia,serif;font-size:clamp(42px,7vw,92px);line-height:.92;margin:0 0 22px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:19px;color:#cfc4b2;max-width:48ch;margin:0 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.pole{justify-self:center;width:92px;height:min(440px,58vh);border-radius:46px;position:relative;overflow:hidden;box-shadow:0 0 0 8px #3a342f,0 0 0 12px #1b1816,0 30px 60px rgba(0,0,0,.6)}
+.pole:before{content:"";position:absolute;left:-60px;right:-60px;top:-200px;bottom:-200px;background:repeating-linear-gradient(-35deg,var(--bone) 0 22px,var(--red) 22px 44px,var(--bone) 44px 66px,var(--blu) 66px 88px);animation:spin 3s linear infinite}
+.pole:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.18) 35%,rgba(0,0,0,.05) 60%,rgba(0,0,0,.5))}
+@keyframes spin{to{transform:translateY(124px)}}
+section{padding:80px 0}
+h2{font-family:"Rockwell","Roboto Slab",Georgia,serif;font-size:clamp(32px,4.6vw,54px);line-height:1;margin:0 0 12px}
+.sub{color:#b9ad99;max-width:56ch;margin:0 0 34px;font-size:17px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:2px solid var(--bone)}
+.menu div{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px dashed #4a433d;font-size:19px}
+.menu small{display:block;color:#a99c88;font-size:14px;margin-top:2px}
+.menu b{font-family:"Rockwell",Georgia,serif;color:#a99c88;font-weight:400;font-size:15px;white-space:nowrap;align-self:center}
+.two-era{display:grid;grid-template-columns:1fr 1fr}
+.two-era div{padding:56px 40px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.two-era .old{background:var(--bone);color:var(--k)}.two-era .new{background:var(--red);color:#fff}
+.two-era b{font-family:"Rockwell",Georgia,serif;font-size:clamp(30px,4vw,48px);line-height:1}
+.two-era p{margin:10px 0 0;max-width:36ch}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.reels div{aspect-ratio:9/16;background:repeating-linear-gradient(135deg,#25211e 0 12px,#2a2622 12px 24px);border:1px solid #3a342f;display:flex;align-items:flex-end;padding:12px;font-size:13px;color:#a99c88}
+.visit{background:var(--k2)}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.vg .addr{font-family:"Rockwell",Georgia,serif;font-size:28px;line-height:1.25;margin:0 0 18px}
+form{background:var(--st);padding:28px;display:grid;gap:16px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px;color:#e3d9c8}
+input,select,textarea{padding:12px;border:1.5px solid #4d4640;background:#1c1917;color:var(--bone);border-radius:0}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--red);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:#a99c88;margin:0}.ok{background:#2f2320;border-left:4px solid var(--red);padding:12px}
+.err{color:#ff8a80}
+footer{background:#0c0b0a;color:#8f8473;padding:40px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}footer b{color:var(--bone)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.pole{height:240px;width:70px;order:-1}.menu,.vg,.two-era{grid-template-columns:1fr}.reels{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.acts .btn{flex:1 1 100%}section{padding:56px 0}.hero .wrap{padding-top:36px}.pole{height:170px;width:56px}.two-era div{padding:40px 24px;min-height:220px}}
+
+</style>
+</head>
+<body>
+<div class="flb"><b>Concept preview</b> made by Ferryline Web Studio for Dave's Cave Barber Shop. Not the official site and not affiliated with Dave's Cave Barber Shop.</div>
+<header><div class="wrap">
+<a class="logo" href="#top">Dave's <span>Cave</span></a>
+<nav><a href="#cuts">Cuts</a><a href="#visit">Visit</a><a class="btn br" href="tel:+13472195736">Call</a></nav>
+</div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<div>
+<p class="pre">Barber shop · Barlow Ave · Staten Island</p>
+<h1>Old school cuts. <em>New school</em> styles.</h1>
+<p class="lead">From old school haircuts to the most popular styles right now, Dave's Cave makes cuts that get you noticed, over and over.</p>
+<div class="acts"><a class="btn bb" href="tel:+13472195736">Call (347) 219-5736</a><a class="btn bo" href="#visit">Find the shop</a></div>
+</div>
+<div class="pole" aria-hidden="true"></div>
+</div></section>
+<section class="two-era" style="padding:0" aria-label="Styles">
+<div class="old"><b>Old school</b><p>Classic cuts, clean lines, done the way the neighborhood has always liked them.</p></div>
+<div class="new"><b>New school</b><p>Fades and the styles everyone's asking for right now.</p></div>
+</section>
+<section id="cuts"><div class="wrap">
+<h2>The chair menu</h2>
+<p class="sub">On the finished site, the shop's real services and prices go here, so people know before they walk in.</p>
+<div class="menu">
+<div><span>Haircut<small>Classic or current</small></span><b>Price set by the shop</b></div>
+<div><span>Fade<small>Low, mid or high</small></span><b>Price set by the shop</b></div>
+<div><span>Kids' cut<small>For the little ones</small></span><b>Price set by the shop</b></div>
+<div><span>Beard &amp; line-up<small>Shape and clean up</small></span><b>Price set by the shop</b></div>
+</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2>Fresh from the chair</h2>
+<p class="sub">Your reels and photos from Facebook, shown here so new customers see the work first.</p>
+<div class="reels"><div>Your reel</div><div>Your reel</div><div>Your reel</div><div>Your reel</div></div>
+</div></section>
+<section class="visit" id="visit"><div class="wrap vg">
+<div><h2>Come to the Cave</h2>
+<p class="addr">115 Barlow Avenue<br>Staten Island, NY 10308</p>
+<div class="acts"><a class="btn bb" href="https://www.google.com/maps/dir/?api=1&amp;destination=115+Barlow+Ave+Staten+Island+NY+10308">Get directions</a><a class="btn bo" href="tel:+13472195736">(347) 219-5736</a></div></div>
+<form id="f" novalidate>
+<label for="svc">Book a chair<select id="svc" required><option value="">What are you getting?</option><option>Haircut</option><option>Fade</option><option>Kids' cut</option><option>Beard &amp; line-up</option></select><span class="err" id="e-svc"></span></label>
+<label for="when">Day and time you'd like<input id="when" required placeholder="Saturday morning"><span class="err" id="e-when"></span></label>
+<div class="two">
+<label for="nm">Name<input id="nm" required autocomplete="name"><span class="err" id="e-nm"></span></label>
+<label for="ph">Phone<input id="ph" type="tel" required autocomplete="tel"><span class="err" id="e-ph"></span></label>
+</div>
+<button class="btn br" type="submit">Request a time</button>
+<p class="note">Preview only: this demo form does not send anything.</p>
+<div class="ok" id="ok" role="status">Thanks! On the finished site, this request goes straight to the shop.</div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b>Dave's Cave Barber Shop</b><br>115 Barlow Avenue, Staten Island, NY 10308<br>(347) 219-5736</div><div>Concept preview by Ferryline Web Studio.<br>Not affiliated with Dave's Cave Barber Shop.</div></div></footer>
+<script>
+(function(){var f=document.getElementById('f');if(!f)return;var req=[].slice.call(f.querySelectorAll('[required]'));
+function chk(el){var bad=!el.value.trim();var e=document.getElementById('e-'+el.id);if(e)e.textContent=bad?'Please fill this in.':'';el.setAttribute('aria-invalid',bad);return !bad}
+req.forEach(function(el){el.addEventListener('input',function(){chk(el)});el.addEventListener('change',function(){chk(el)})});
+f.addEventListener('submit',function(e){e.preventDefault();var ok=req.map(chk).every(Boolean);document.getElementById('ok').style.display=ok?'block':'none';if(!ok){var b=f.querySelector('[aria-invalid=true]');if(b)b.focus()}});})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>

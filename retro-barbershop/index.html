@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Retro Barbershop | Website concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for Retro Barbershop. Not the official site.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;-webkit-text-size-adjust:100%}a{color:inherit}img{max-width:100%;height:auto}
+.flb{background:#111;color:#ddd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}.flb b{color:#fff}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;width:100%}textarea{min-height:110px;resize:vertical}
+nav .btn{white-space:nowrap}header .wrap>a{min-width:0}
+.err{font-size:13px;font-weight:400;color:#b3261e}.ok{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--cr:#f6ecd6;--ch:#c8202f;--tl:#1f8a86;--ink:#22201c;--mint:#cfe8df}
+body{font-family:"Avenir Next","Trebuchet MS",sans-serif;background:var(--cr);color:var(--ink);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{background:var(--ink);color:var(--cr)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.logo{text-decoration:none;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:24px}
+.logo span{color:var(--ch)}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;color:#e5dac2;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:3px solid var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.bc{background:var(--ch);color:#fff}.bt{background:var(--tl);color:#fff}.bw{background:#fff;color:var(--ink)}
+nav .btn{min-height:44px;padding:0 16px;font-size:14px;box-shadow:none;border-color:var(--ch)}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+.check{height:28px;background:conic-gradient(var(--ink) 25%,#fff 0 50%,var(--ink) 0 75%,#fff 0) 0 0/28px 28px}
+.hero .wrap{text-align:center;padding-top:64px;padding-bottom:72px}
+.sign{display:inline-block;border:4px solid var(--ink);border-radius:20px;padding:34px 40px 30px;background:#fff;box-shadow:10px 10px 0 var(--tl);max-width:760px}
+.since{font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:13px;color:var(--tl);margin:0 0 6px}
+h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(46px,9vw,110px);line-height:.9;margin:0;color:var(--ch);text-shadow:3px 3px 0 var(--ink)}
+.tag{font-family:Georgia,serif;font-size:clamp(20px,2.6vw,28px);margin:16px 0 0}
+.lead{font-size:18px;max-width:52ch;margin:28px auto 26px;color:#4a463e}
+.acts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.neon{display:inline-block;margin-top:22px;font-weight:800;letter-spacing:.2em;color:var(--ch);text-transform:uppercase;font-size:14px;animation:flick 4s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%,95%{opacity:.25}94%{opacity:1}}
+section{padding:80px 0}
+h2{font-family:Georgia,serif;font-style:italic;font-size:clamp(34px,5vw,56px);line-height:1;margin:0 0 12px;color:var(--ink)}
+.sub{color:#5a554a;max-width:56ch;margin:0 0 34px;font-size:17px}
+.board{background:var(--ink);color:var(--cr);border-radius:18px;padding:34px;font-family:ui-monospace,"Courier New",monospace;box-shadow:10px 10px 0 var(--ch)}
+.board h3{margin:0 0 18px;font-family:Georgia,serif;font-style:italic;font-size:28px;color:#fff}
+.board div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dotted #6b655a;font-size:17px}
+.board span:last-child{color:var(--mint)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.word{background:var(--mint);border:4px solid var(--ink);border-radius:18px;padding:30px;box-shadow:8px 8px 0 var(--ink)}
+.word b{font-family:Georgia,serif;font-size:56px;color:var(--tl);line-height:1}
+.word p{margin:8px 0 0;font-size:18px}
+.visit{background:var(--tl);color:#fff}
+.visit h2{color:#fff}.visit .sub{color:#d7efec}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.addr{font-family:Georgia,serif;font-size:30px;line-height:1.25;margin:0 0 20px}
+form{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;padding:26px;display:grid;gap:16px}
+label{font-weight:800;font-size:14px;display:grid;gap:6px}
+input,select,textarea{padding:12px;border:2px solid var(--ink);border-radius:10px;background:#fffdf7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ch);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:#666;margin:0}.ok{background:var(--mint);border-left:4px solid var(--tl);padding:12px}
+footer{background:var(--ink);color:#bdb3a0;padding:40px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}footer b{color:#fff}
+@media(max-width:860px){.split,.vg{grid-template-columns:1fr}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.acts .btn{flex:1 1 100%}section{padding:56px 0}.sign{padding:26px 18px 22px;box-shadow:6px 6px 0 var(--tl)}.hero .wrap{padding-top:36px}.board{padding:22px}.board div{font-size:15px}}
+
+</style>
+</head>
+<body>
+<div class="flb"><b>Concept preview</b> made by Ferryline Web Studio for Retro Barbershop. Not the official site and not affiliated with Retro Barbershop.</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><span>Retro</span> Barbershop</a>
+<nav><a href="#chair">The chair</a><a href="#visit">Visit</a><a class="btn bc" href="tel:+19294076054">Call</a></nav>
+</div></header>
+<div class="check" aria-hidden="true"></div>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<div class="sign">
+<p class="since">Amboy Road · Staten Island</p>
+<h1>Retro</h1>
+<p class="tag">Barbershop</p>
+<span class="neon" aria-hidden="true">● Now cutting on Amboy Rd</span>
+</div>
+<p class="lead">A neighborhood barbershop for dads, sons and everyone in between, with 100% of Facebook reviewers recommending it.</p>
+<div class="acts"><a class="btn bc" href="tel:+19294076054">Call (929) 407-6054</a><a class="btn bw" href="#visit">Get directions</a></div>
+</div></section>
+<div class="check" aria-hidden="true"></div>
+<section id="chair"><div class="wrap split">
+<div class="board" aria-label="Services">
+<h3>The chair</h3>
+<div><span>Men's haircut</span><span>set by the shop</span></div>
+<div><span>Kids' haircut</span><span>set by the shop</span></div>
+<div><span>Fade</span><span>set by the shop</span></div>
+<div><span>Beard trim</span><span>set by the shop</span></div>
+</div>
+<div><h2>Good cuts for the whole family</h2>
+<p class="sub">Kids included. One reviewer brought their son with special needs and said he was "treated fantastic." On the finished site, the shop's real menu and prices go on the board.</p></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap split">
+<div class="word"><b>100%</b><p>of Facebook reviewers recommend Retro Barbershop (7 reviews).</p></div>
+<div><h2>What people say</h2><p class="sub">One customer said the barber fixed a bad cut their son got somewhere else: "quick, awesome job." The finished site pulls in your real reviews.</p></div>
+</div></section>
+<section class="visit" id="visit"><div class="wrap vg">
+<div><h2>Stop by</h2>
+<p class="addr">3937 Amboy Road<br>Staten Island, NY</p>
+<div class="acts" style="justify-content:flex-start"><a class="btn bw" href="https://www.google.com/maps/dir/?api=1&amp;destination=3937+Amboy+Rd+Staten+Island+NY">Get directions</a><a class="btn bc" href="tel:+19294076054">(929) 407-6054</a></div>
+<p class="sub" style="margin-top:22px">Email: <a href="mailto:retrobarbershop_ny@hotmail.com" style="color:#fff">retrobarbershop_ny@hotmail.com</a></p></div>
+<form id="f" novalidate>
+<label for="svc">What do you need?<select id="svc" required><option value="">Choose one</option><option>Men's haircut</option><option>Kids' haircut</option><option>Fade</option><option>Beard trim</option></select><span class="err" id="e-svc"></span></label>
+<label for="when">When works for you?<input id="when" required placeholder="Friday after school"><span class="err" id="e-when"></span></label>
+<div class="two">
+<label for="nm">Name<input id="nm" required autocomplete="name"><span class="err" id="e-nm"></span></label>
+<label for="ph">Phone<input id="ph" type="tel" required autocomplete="tel"><span class="err" id="e-ph"></span></label>
+</div>
+<button class="btn bt" type="submit">Request a time</button>
+<p class="note">Preview only: this demo form does not send anything.</p>
+<div class="ok" id="ok" role="status">Thanks! On the finished site, this goes straight to Retro Barbershop.</div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b>Retro Barbershop</b><br>3937 Amboy Road, Staten Island, NY<br>(929) 407-6054</div><div>Concept preview by Ferryline Web Studio.<br>Not affiliated with Retro Barbershop.</div></div></footer>
+<script>
+(function(){var f=document.getElementById('f');if(!f)return;var req=[].slice.call(f.querySelectorAll('[required]'));
+function chk(el){var bad=!el.value.trim();var e=document.getElementById('e-'+el.id);if(e)e.textContent=bad?'Please fill this in.':'';el.setAttribute('aria-invalid',bad);return !bad}
+req.forEach(function(el){el.addEventListener('input',function(){chk(el)});el.addEventListener('change',function(){chk(el)})});
+f.addEventListener('submit',function(e){e.preventDefault();var ok=req.map(chk).every(Boolean);document.getElementById('ok').style.display=ok?'block':'none';if(!ok){var b=f.querySelector('[aria-invalid=true]');if(b)b.focus()}});})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sabato Landscaping | Website concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for Sabato Landscaping. Not the official site.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;-webkit-text-size-adjust:100%}a{color:inherit}img{max-width:100%;height:auto}
+.flb{background:#111;color:#ddd;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}.flb b{color:#fff}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;width:100%}textarea{min-height:110px;resize:vertical}
+nav .btn{white-space:nowrap}header .wrap>a{min-width:0}
+.err{font-size:13px;font-weight:400;color:#b3261e}.ok{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--night:#0f1a14;--n2:#16241c;--leaf:#4f8a3c;--moss:#2f5a2a;--glow:#ffcf6b;--stone:#eef0e8;--ink:#17201a}
+body{font-family:"Gill Sans","Segoe UI",system-ui,sans-serif;background:var(--stone);color:var(--ink);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:9;background:var(--night);color:#e9efe4}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.logo{text-decoration:none;font-weight:600;font-size:20px;letter-spacing:.18em;text-transform:uppercase}
+.logo span{color:var(--glow)}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;color:#bfcdb8;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.bg{background:var(--glow);color:var(--night)}.bl{border-color:#cfe0c6;color:#fff}.bm{background:var(--moss);color:#fff}
+nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+/* dusk garden: path lights switch on one by one */
+.hero{background:linear-gradient(180deg,#1d2d3a 0,#16241c 55%,var(--night));color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:72px;padding-bottom:210px}
+.pre{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#a9c29d;margin:0 0 16px}
+h1{font-size:clamp(40px,6.6vw,80px);line-height:1;margin:0 0 20px;font-weight:600;letter-spacing:-.01em;max-width:13ch}
+h1 em{font-style:normal;color:var(--glow)}
+.lead{font-size:19px;color:#cfdcc8;max-width:50ch;margin:0 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.yard{position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1}
+.yard .lawn{position:absolute;left:-5%;right:-5%;bottom:0;height:120px;background:#1f3a1f;border-radius:50% 50% 0 0/40px 40px 0 0}
+.yard .hedge{position:absolute;bottom:80px;height:70px;border-radius:40px 40px 6px 6px;background:#244326}
+.yard .path{position:absolute;left:50%;bottom:0;width:240px;height:120px;transform:translateX(-50%);background:#3b3a33;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.yard .lamp{position:absolute;width:6px;height:26px;background:#2b2b26;bottom:var(--b)}
+.yard .lamp:before{content:"";position:absolute;left:-5px;top:-8px;width:16px;height:10px;border-radius:3px;background:#3a3a33;animation:on 6s ease-in-out infinite;animation-delay:var(--d)}
+.yard .lamp:after{content:"";position:absolute;left:-40px;top:-30px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,rgba(255,207,107,.55),transparent 65%);opacity:0;animation:halo 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes on{0%,10%{background:#3a3a33}20%,85%{background:var(--glow);box-shadow:0 0 14px var(--glow)}100%{background:#3a3a33}}
+@keyframes halo{0%,10%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}
+section{padding:80px 0}
+h2{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 12px;font-weight:600}
+.sub{color:#4d5a4f;max-width:56ch;margin:0 0 34px;font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--moss)}
+.svc div{padding:28px 22px 30px 0;border-bottom:1px solid #cfd5c6}
+.svc div+div{padding-left:22px;border-left:1px solid #cfd5c6}
+.svc i{display:block;font-style:normal;font-size:14px;letter-spacing:.14em;color:var(--leaf);font-weight:700;margin-bottom:12px}
+.svc h3{margin:0 0 6px;font-size:22px;font-weight:600}.svc p{margin:0;color:#4d5a4f;font-size:15px}
+.light{background:var(--night);color:#e9efe4}
+.light .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.light .sub{color:#b8c8b1}.light h2{color:#fff}
+.dial{aspect-ratio:1;max-width:380px;width:100%;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,207,107,.35),transparent 60%),#13211a;border:1px solid #2c4434;display:grid;place-items:center;text-align:center}
+.dial b{font-size:64px;color:var(--glow);display:block;line-height:1;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal div{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#dde3d4 0 12px,#e5eadc 12px 24px);display:flex;align-items:flex-end;padding:12px;font-size:14px;color:#5d6a5f;border-bottom:4px solid var(--leaf)}
+.req{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}
+.side{display:flex;flex-direction:column;gap:18px}
+.side small{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf)}
+.side a.n{font-size:28px;font-weight:600;text-decoration:none}
+form{background:#fff;border-radius:10px;padding:28px;display:grid;gap:16px;border:1px solid #d6dccd}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{padding:12px;border:1.5px solid #c3cab9;border-radius:6px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--glow);border-color:var(--moss)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:13px;color:#667;margin:0}.ok{background:#eaf2e3;border-left:4px solid var(--leaf);padding:12px}
+footer{background:var(--night);color:#93a58c;padding:40px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}footer b{color:#fff}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}.svc div{padding-left:0!important;border-left:0!important}.light .wrap,.req{grid-template-columns:1fr}}
+@media(max-width:560px){.svc,.two{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.acts .btn{flex:1 1 100%}section{padding:56px 0}.hero .wrap{padding-top:40px;padding-bottom:180px}.dial{max-width:240px}.dial b{font-size:48px}}
+
+</style>
+</head>
+<body>
+<div class="flb"><b>Concept preview</b> made by Ferryline Web Studio for Sabato Landscaping. Not the official site and not affiliated with Sabato Landscaping.</div>
+<header><div class="wrap">
+<a class="logo" href="#top">Sabato <span>Landscaping</span></a>
+<nav><a href="#services">Services</a><a href="#lighting">Lighting</a><a class="btn bg" href="#estimate">Free estimate</a></nav>
+</div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<p class="pre">Landscaping · Staten Island, NY</p>
+<h1>A yard that looks good <em>after dark</em>, too.</h1>
+<p class="lead">Landscape design, low-voltage outdoor lighting, and deck and patio cleaning for Staten Island homes. Estimates are free.</p>
+<div class="acts"><a class="btn bg" href="#estimate">Get a free estimate</a><a class="btn bl" href="tel:+19173703444">Call (917) 370-3444</a></div>
+</div>
+<div class="yard" aria-hidden="true"><div class="hedge" style="left:4%;width:22%"></div><div class="hedge" style="right:4%;width:24%"></div><div class="lawn"></div><div class="path"></div><span class="lamp" style="left:30%;--b:30px;--d:0s"></span><span class="lamp" style="left:38%;--b:60px;--d:0.5s"></span><span class="lamp" style="left:44%;--b:92px;--d:1s"></span><span class="lamp" style="left:70%;--b:30px;--d:0.25s"></span><span class="lamp" style="left:62%;--b:60px;--d:0.75s"></span><span class="lamp" style="left:56%;--b:92px;--d:1.25s"></span><span class="lamp" style="left:12%;--b:96px;--d:1.5s"></span><span class="lamp" style="left:88%;--b:96px;--d:1.7s"></span></div>
+</section>
+<section id="services"><div class="wrap">
+<h2>What we do</h2>
+<p class="sub">From the first sketch to the last light on the path.</p>
+<div class="svc">
+<div><i>01</i><h3>Landscape design</h3><p>Plans for planting, beds and layout that fit your yard.</p></div>
+<div><i>02</i><h3>Outdoor lighting</h3><p>Low-voltage lights for paths, plants and patios.</p></div>
+<div><i>03</i><h3>Deck &amp; patio cleaning</h3><p>Bring tired decks and patios back to life.</p></div>
+<div><i>04</i><h3>Free estimates</h3><p>Tell us about the yard and get a price before any work starts.</p></div>
+</div>
+</div></section>
+<section class="light" id="lighting"><div class="wrap">
+<div class="dial" aria-hidden="true"><div><b>12 V</b><span style="color:#b8c8b1">low-voltage lighting</span></div></div>
+<div><h2>Light the path home</h2>
+<p class="sub">Low-voltage landscape lighting makes walkways safer and shows off your plantings at night, without the cost of running high-voltage lines.</p>
+<a class="btn bg" href="#estimate">Ask about lighting</a></div>
+</div></section>
+<section><div class="wrap">
+<h2>Recent yards</h2>
+<p class="sub">On the finished site, your own project photos go here: day and night shots side by side.</p>
+<div class="gal"><div>Front yard · day</div><div>Same yard · night</div><div>Patio cleaned</div></div>
+</div></section>
+<section id="estimate" style="background:#e4e9dc"><div class="wrap">
+<h2>Get a free estimate</h2>
+<p class="sub">Tell us what you have in mind and we'll get back to you.</p>
+<div class="req">
+<div class="side">
+<div><small>Call</small><br><a class="n" href="tel:+19173703444">(917) 370-3444</a></div>
+<div><small>Email</small><br><a href="mailto:sabatolandscaping@gmail.com">sabatolandscaping@gmail.com</a></div>
+<div><small>Serving</small><br>Staten Island, NY</div>
+</div>
+<form id="f" novalidate>
+<label for="job">What do you need?<select id="job" required><option value="">Choose one</option><option>Landscape design</option><option>Outdoor lighting</option><option>Deck or patio cleaning</option><option>Something else</option></select><span class="err" id="e-job"></span></label>
+<label for="nb">Neighborhood<input id="nb" required placeholder="e.g. Great Kills"><span class="err" id="e-nb"></span></label>
+<label for="msg">Tell us about the yard<textarea id="msg" placeholder="Size, what you'd like, timing"></textarea></label>
+<div class="two">
+<label for="nm">Name<input id="nm" required autocomplete="name"><span class="err" id="e-nm"></span></label>
+<label for="ph">Phone<input id="ph" type="tel" required autocomplete="tel"><span class="err" id="e-ph"></span></label>
+</div>
+<button class="btn bm" type="submit">Request my free estimate</button>
+<p class="note">Preview only: this demo form does not send anything.</p>
+<div class="ok" id="ok" role="status">Thanks! On the finished site, this goes straight to Sabato Landscaping.</div>
+</form>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div><b>Sabato Landscaping</b><br>Staten Island, NY<br>(917) 370-3444</div><div>Concept preview by Ferryline Web Studio.<br>Not affiliated with Sabato Landscaping.</div></div></footer>
+<script>
+(function(){var f=document.getElementById('f');if(!f)return;var req=[].slice.call(f.querySelectorAll('[required]'));
+function chk(el){var bad=!el.value.trim();var e=document.getElementById('e-'+el.id);if(e)e.textContent=bad?'Please fill this in.':'';el.setAttribute('aria-invalid',bad);return !bad}
+req.forEach(function(el){el.addEventListener('input',function(){chk(el)});el.addEventListener('change',function(){chk(el)})});
+f.addEventListener('submit',function(e){e.preventDefault();var ok=req.map(chk).every(Boolean);document.getElementById('ok').style.display=ok?'block':'none';if(!ok){var b=f.querySelector('[aria-invalid=true]');if(b)b.focus()}});})();
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>
