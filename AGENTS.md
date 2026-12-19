@@ -4,13 +4,14 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 
 ## Ground rules
 - Always `git pull --rebase` from `main` first. Never restore an older homepage or overwrite the other agent's approved work.
-- The approved live homepage is the Dec 17 Reel release (marker `ferryline-reel-17`, based on commit b1a760d) plus later approved changes. Earlier harbor, sunset, orange-preview and `/preview/` builds are obsolete.
+- The approved live homepage is the Dec 19 remake (Zachary made it official on Dec 19): root index.html with its pictures and font in /home/. The Dec 17 Reel build and everything before it are retired; do not restore them. The old site/ folder is no longer used by the homepage, but other pages may still link to it, so leave it.
 - Scheduled jobs must not replace the homepage or shared files (`site/`, `img/`, `index.html`).
 - Prospect and client previews stay in their own folders, private (noindex + robots Disallow) until Zachary approves.
 - The MONI Capital preview (`/moni-capital/`) is now the Dec 18 v5 build Zachary approved (graphite + logo gold, hand-coded amount dial up to $1M). Don't redesign it unless he asks.
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-19 · Claude · Zachary approved: the homepage remake is now the live homepage. New index.html (from the private remake preview, option A) with its files in /home/img and /home/fonts. Kept from the old page: title, description, canonical, share tags, business info (JSON-LD), icons, the visit counter, the preview-request and review forms (same Google Apps Script), the live reviews feed. The free site-check section was removed at his request.
 - 2026-12-19 · Claude · Zachary approved: the new Produce Market 2000 photo storefront now lives at /produce-market-2000/ (replaces the Dec 17 text-only build). Photos stay in /produce-market-2000/next/img/; /next/ itself forwards to the main link.
 - 2026-12-19 · Claude · Built a new Produce Market 2000 preview at /produce-market-2000/next/ (private, noindex, not linked): photo storefront with all 100 items, 101 licensed Wikimedia Commons photos credited on credits.html, departments, search, quick view, cart, demo checkout, simulated register feed. The current /produce-market-2000/ is unchanged until Zachary approves the swap.
 - 2026-12-18 · Claude · Made the approved /examples-next/ upgrades live at /examples/basic/ and /examples/professional/ (all 5 Professional pages + style.css; fonts unchanged). Premium (Hush) left exactly as is, per Zachary.

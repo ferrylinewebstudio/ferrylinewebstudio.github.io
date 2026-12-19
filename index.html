@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ferryline Web Studio | Websites for Small Businesses Across the US</title>
 <meta name="description" content="Ferryline Web Studio is a small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after. Websites from $499.99 for small businesses across the US.">
 <meta name="theme-color" content="#FF5A1F">
@@ -28,499 +28,821 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="site/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="site/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className="js";if("scrollRestoration"in history)history.scrollRestoration="manual";(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash||(n&&n.type==="reload")){if(location.hash)history.replaceState(null,"",location.pathname+location.search);var t=function(){scrollTo({top:0,left:0,behavior:"instant"})};t();addEventListener("DOMContentLoaded",t);addEventListener("load",t)}})();setTimeout(function(){var h=document.querySelector(".hand");if(h)h.classList.add("ready")},6000)</script>
-<link rel="stylesheet" href="site/c.css?v=5">
-<style>.hero{padding:66px 0 3vw;background:linear-gradient(to bottom,#fff1e8 0%,#fff1e8 28%,#ffb793 52%,#ff5a1f 89%)}
-.bar2{border-radius:40px;padding-left:24px;width:94%;max-width:none}.bar2 .cta{border-radius:40px;background:#ff622a;color:#190800}
-.mast,.pitch{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;margin:0 3.5vw;pointer-events:none}
-.mast{margin-top:2vw}.hero .mast h1{font-size:20.3vw;line-height:.9;margin:0 0 0 -1vw;text-transform:none;letter-spacing:-.047em;font-weight:600;animation:up .8s both}
-.flower{width:16vw;height:16vw;color:#ff5317;animation:rotate 36s linear infinite}
-@keyframes rotate{to{transform:rotate(360deg)}}
-.pitch{margin-top:1.4vw;align-items:end}.pitch p{font-size:2vw;line-height:1.07;letter-spacing:-.034em}.pitch .mono{text-align:right}
-.hero .show{display:flex;flex-direction:column;max-width:none;gap:1.8vw;margin-top:4vw}
-.show .pop{order:0;width:38vw;align-self:center;margin:0;touch-action:pan-y;cursor:grab}.show .pick{order:1;width:93vw;align-self:center;flex-direction:row;align-items:center;gap:2vw}
-.show .hand{height:140%;left:62%}.fan{display:none}
-.show .pick-top{order:2}.pick-top span,.work .k,.work .s{display:none}.work{display:flex;flex:1;gap:8px;border:0!important}
-.hero .work button{display:flex;align-items:center;justify-content:center;border:1px solid #200d0766;border-radius:40px;padding:8px 14px;min-height:42px;gap:10px}
-.work li{flex:1}.hero .work .t{font:600 16px 'Inter Tight';text-transform:none;letter-spacing:-.02em}.hero .work .n{font-size:11px}
-.carousel{position:absolute;inset:0;pointer-events:none}.edge{border:4px solid var(--dark);background:var(--dark);border-radius:12px;overflow:hidden;position:absolute;top:50%;width:36vw;padding:0;cursor:pointer;pointer-events:auto;transition:transform .45s;transform:perspective(100vw) rotateY(var(--y)) translateY(-50%);transform-origin:50% 0}
-.edge:hover{transform:perspective(100vw) rotateY(0) translateY(-52%)}.edge img{width:100%;display:block;aspect-ratio:1.6;object-fit:cover;object-position:top}.before{right:calc(100% + 2vw);--y:18deg}.after{left:calc(100% + 2vw);--y:-18deg}.price sup{font-size:.48em;vertical-align:super}
-.arrows{display:flex;gap:6px}.arrows button{background:transparent;border:1px solid;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:22px}
-@media(max-width:1000px){.hero .work .n{display:none}.hero .work button{padding:6px 10px}.hero .work .t{font-size:13px}.show .pick{gap:8px}}
-@media(max-width:800px){.hero{padding-bottom:25px}.mast{margin-top:8vw}.pitch{margin-top:6vw}.pitch p{font-size:5.8vw}.pitch .mono{display:none}.hero .show{margin-top:26vw;gap:18px}.show .pop{width:76vw}.edge{width:72vw}.show .hand{height:151%;left:61%}.show .pick{flex-wrap:wrap;justify-content:space-between}.hero .work{order:3;flex-basis:100%;flex-wrap:wrap;gap:5px}.hero .work button{white-space:nowrap}.bar2{padding-left:14px}.hero .work li{flex:auto}.hero .work .t{font-size:14px}.show .pick-top{margin:0}.before{right:104%}.after{left:104%}}
-@media(prefers-reduced-motion:reduce){.flower{animation:none}}
-@media(max-width:800px){.hero .work{display:grid;grid-template-columns:repeat(6,1fr)}.hero .work li{grid-column:span 2}.hero .work li:nth-child(n+4){grid-column:span 3}.hero .work .t{font-size:clamp(11px,3.5vw,16px)}.hero .work button{padding:5px}.hero .show{margin-top:24vw}.pitch{margin-top:6vw}}
-:root{--pad:3.5vw}
-.band{padding:clamp(46px,5vw,100px) 0;--s-mute:#532110}
-.band.o+.band.o{border:none}
-.chapter{display:flex;align-items:center;gap:12px;margin-bottom:clamp(26px,3.2vw,68px);color:inherit}
-.chapter .flower{height:25px;width:25px;color:var(--bg);animation-duration:25s}
-.chapter i{height:1px;flex:1;background:currentColor;opacity:.28;margin-left:1vw}
-#look .chapter .flower,#contact .chapter .flower,#how .chapter .flower{color:var(--ink)}
-.band h2,.band h3,.band .plan h3,.band .price,.band .q-price{text-transform:none;font-weight:600;letter-spacing:-.05em;line-height:.98}
-.band h2{font-size:clamp(46px,6.9vw,126px)}.band .intro,.band .lede{letter-spacing:-.02em;line-height:1.28}
-.band .btn,.band .q-opt span,.picks button{border-radius:60px;font-weight:600;text-transform:none;letter-spacing:-.015em}
-.band .btn{min-height:49px;padding:12px 22px;transition:translate .25s,background .25s}.band .btn:hover{translate:0 -3px}
-#look{padding-top:2.5vw;background:linear-gradient(#ff5a1f 36%,#ff9360 76%,var(--paper))}
-#look .try input{border-radius:30px;background:var(--paper);color:var(--ink)}
-.shot{box-shadow:0 22px 42px -22px #40130477;transition:transform .45s}.shot:hover{transform:perspective(1400px) rotateY(-4deg) translateY(-5px)}
-#work,#faq,#prices,#check,#reviews{--s-bg:var(--paper);--s-mute:#643625;background:var(--paper)}
-#work .work-name{font-weight:550;font-size:clamp(28px,3vw,54px)}
-#work .lede:empty{display:none}
-#work .btn,#check .btn,.plan-c .btn,.rf .btn,.lf .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-#check{padding-top:1vw;background:linear-gradient(var(--paper) 56%,#ffba98 82%,var(--bg))}
-#check h2{font-size:clamp(42px,5.8vw,108px)}
-#check .intro{margin-bottom:24px}
-.meter{display:flex;align-items:center;justify-content:space-around;gap:3vw;height:100%;font-size:clamp(21px,2.8vw,48px);line-height:1.07;letter-spacing:-.035em}
-.meter .flower{width:40%;height:auto;animation-duration:32s}
-#how{padding-top:2vw;background:linear-gradient(var(--bg) 55%,var(--paper))}
-.head,.head.flat{border:none;padding:0;margin-bottom:3vw}
-.stops{margin-top:4vw;gap:2vw}.stops li{border-top:1px solid;padding-top:20px}.stops li:before{color:var(--ink);font-weight:550;letter-spacing:-.06em;margin-bottom:14px}
-#prices{padding-top:3vw}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5vw;border:0}
-.plan{display:flex;flex-direction:column;padding:0 0 24px;border-bottom:1px solid #36130055;gap:18px}
-.plan header,.plan .plan-b{display:flex;flex-direction:column;align-items:stretch;gap:18px;margin:0}
-.plan .plan-b{flex:1}.plan .plan-c{margin-top:auto;justify-items:start;text-align:left}
-.plan .price,.plan h3{font-size:clamp(31px,3.3vw,62px);text-align:left;white-space:normal}.plan h3{font-size:clamp(31px,3vw,62px)}
-.plan ul{columns:1}.plan li{font-size:16px}.plan .tag{display:none}.price small{margin-bottom:5px}
-.example{display:block;overflow:hidden;border-radius:12px;border:4px solid var(--ink)}.example img{width:100%;display:block;aspect-ratio:1.6;object-fit:cover;transition:scale .65s}.example:hover img{scale:1.06}
-.quote{background:linear-gradient(135deg,#ffceb3,#ff733b);border:0;border-radius:24px}
-.q-out{background:linear-gradient(145deg,#321506,#160906)}.q-out .btn{background:var(--bg);color:var(--ink)}
-.pass{border-radius:24px}.pass .price{white-space:normal}
-#reviews{padding-top:1vw}#reviews .empty{background:linear-gradient(140deg,#ffdcca,#ff9258);border:none;padding:clamp(24px,4vw,64px)}
-#reviews .empty:before{content:'“';display:block;font-size:110px;line-height:.65;font-weight:600}
-.rf,.lf{border:1px solid #300e0130;border-radius:22px;box-shadow:0 20px 56px -35px #36130055}
-.rf{background:#fffaf6}.rf input,.rf textarea,.rf select,.lf input,.lf textarea,.lf select{border:1px solid #60351970;border-radius:12px}
-#prices{background:linear-gradient(var(--paper) 0%,#ffdcca 40%,#ff9360 80%,var(--bg))}
-#reviews{background:linear-gradient(var(--bg) 0%,#ff9360 22%,#ffdcca 62%,var(--paper))}
-#faq{padding-top:1vw;background:linear-gradient(var(--paper) 10%,#ffdcca 50%,#ffc3a3)}
-#faq h2{font-size:clamp(48px,6.1vw,116px)}
-#contact{background:linear-gradient(#ffc3a3,var(--bg) 68%);--s-ink:var(--ink);--s-mute:#421809;color:var(--ink)}
-#contact .promise{color:var(--ink)}.previewnote{font-size:14px;margin-bottom:18px}
-footer{background:var(--ink);padding:4vw 0 2vw}.signature{display:flex;align-items:center;justify-content:space-between;margin:4vw 3.5vw 0 2.5vw;font-size:20.3vw;line-height:.92;font-weight:600;letter-spacing:-.047em;text-decoration:none;color:var(--paper)}.signature:hover{color:var(--bg)}
-@media(max-width:1000px){.plans{grid-template-columns:1fr}.plan{display:grid;grid-template-columns:40% 1fr;column-gap:5vw;align-items:start;padding:24px 0}.plan .example{grid-row:1/3}.plan .plan-b{grid-column:2}.band .plan header{gap:12px}.plan .price small{display:inline;margin-right:8px}.head{align-items:start;flex-direction:column;gap:15px;margin-bottom:30px}}
-@media(max-width:740px){:root{--pad:5vw}.band{padding:44px 0}.band h2{font-size:12vw}.plan{display:flex;align-items:stretch}.plan .price,.plan h3{font-size:9.2vw}.band .plan header{flex-direction:row;justify-content:space-between;align-items:end;gap:8px}.plan .price small{display:block;margin-right:0}.plan .price{text-align:right;font-size:8vw}.plan h3{font-size:8vw}.plan .plan-c{gap:9px}.plan .btn{width:100%}.stops{grid-template-columns:1fr 1fr;gap:24px 16px}.stops b{font-size:20px}.stops span{font-size:15px}.stops li:before{font-size:44px}.meter{min-height:175px}#check .chk-card{min-height:0}.chapter .flower{width:21px;height:21px}.band .btn{padding:11px 16px;font-size:15px}.band .intro{font-size:17px}.signature{margin-top:32px}.try-row{flex-wrap:wrap}.try-row input{min-width:100%}.rf,.lf{padding:18px}.pass .price{font-size:32px}.band .wrap{min-width:0}.band .copy{min-width:0}.band .shot{width:100%}.q-opts{gap:6px}.band .q-opt span{padding:0 12px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){.flower{animation:none!important}.shot:hover{transform:none}}
-#menuToggle{display:none}
-@media(max-width:1000px){
-.bar2 #menuToggle{display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--paper);height:44px;width:44px;font:24px/1 'Inter Tight';cursor:pointer}
-.bar2 .nav{display:none}
-.bar2 #menuToggle[aria-expanded=true]+.nav{display:grid;position:absolute;top:62px;left:0;right:0;padding:12px;background:var(--ink);border-radius:22px;box-shadow:0 14px 28px #3c11054a}
-.bar2 .logo span{display:none}.bar2 .cta{margin-left:0}.bar2 .logo{margin-right:auto}
-}
-@media(max-width:385px){.bar2 .cta{font-size:12px;padding:0 10px}.bar2 #menuToggle{width:32px}.bar2 .logo{font-size:17px}}
+<link rel="preload" href="home/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/fl-count.js" defer></script>
+<style>
+@font-face{font-family:"Inter Tight";src:url(home/fonts/intertight.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--o:#FF5A1F;--cream:#FFE9DC;--ink:#160B05;--paper:#FFF6F0;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--r:18px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font:500 17px/1.45 "Inter Tight",system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
+ background:linear-gradient(180deg,var(--cream) 0%,#FFE7D8 6%,#FFB48A 14%,#FFE7D8 26%,#FFB48A 38%,#FFE7D8 50%,#FFB48A 62%,#FFE7D8 74%,#FFB48A 86%,#FF5A1F 100%)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* one pressable button, used everywhere */
+.btn{--bg:var(--ink);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--bg);color:var(--fg);font:600 16px/1 "Inter Tight",sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s var(--spring),opacity .2s;-webkit-tap-highlight-color:transparent;white-space:nowrap;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.btn.o{--bg:var(--o)}
+.btn.ghost{--bg:transparent;--fg:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.light{--bg:#fff;--fg:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+/* header */
+.top{display:flex;align-items:center;gap:20px;padding:14px 0}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;padding:12px;border-radius:999px;font-size:15px;transition:background .2s}
+.nav a:hover{background:rgba(22,11,5,.07)}
+.menu{display:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);cursor:pointer;place-items:center;flex:none;z-index:41}
+.menu i,.menu i::before{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:transform .3s var(--ease)}
+.menu i::before{content:"";position:absolute;top:6px}
+.menu[aria-expanded=true] i{transform:translateY(3px) rotate(45deg)}
+.menu[aria-expanded=true] i::before{transform:translateY(-6px) rotate(-90deg)}
 
-#check .chk-form input{min-width:0;border-radius:32px}#check .chk-card{min-width:0;overflow-wrap:anywhere}.chk-site{overflow-wrap:anywhere}.lf[hidden],.rf[hidden],[hidden]{display:none!important}html{scroll-padding-top:80px}@media(max-width:600px){input,textarea,select{font-size:16px!important}.chk-form{flex-direction:column}.gauge svg{max-width:100%}}
-/* One viewport-wide trail behind the page content. */
-.hero{isolation:auto}
-.band>.wrap,footer>.wrap,footer>.signature{position:relative;z-index:3}
-body>.tr{position:fixed;z-index:2;pointer-events:none;user-select:none}
-body>.tr.on{opacity:.48}
-body>.tr.on.introTrail{opacity:1}
-@media(prefers-reduced-motion:reduce),(pointer:coarse){body>.tr{display:none}}
-</style></head>
-<body data-release="ferryline-reel-17">
+.sheet{position:fixed;inset:0;z-index:40;background:var(--o);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:90px 24px 40px;opacity:0;transition:opacity .3s}
+.sheet.open{opacity:1}
+.sheet a{font-size:40px;font-weight:700;letter-spacing:-.04em;text-decoration:none;padding:6px 0;transform:translateY(14px);opacity:0;transition:transform .5s var(--ease),opacity .4s}
+.sheet.open a{transform:none;opacity:1}
+.sheet.open a:nth-child(2){transition-delay:.04s}.sheet.open a:nth-child(3){transition-delay:.08s}.sheet.open a:nth-child(4){transition-delay:.12s}.sheet.open a:nth-child(5){transition-delay:.16s}.sheet.open a:nth-child(6){transition-delay:.2s}
+/* hero */
+.hero{padding-top:6px}
+.mark{display:flex;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(70px,19.5vw,292px);line-height:.78;letter-spacing:-.065em;font-weight:700;margin-left:-.04em;cursor:default}
+.l{display:inline-block}
+/* only the letters themselves react (not the whole headline box), the wave stays small, and the header always sits above it so its links stay reachable */
+.top{position:relative;z-index:5}
+.top:has(.menu[aria-expanded=true]){z-index:41}
+h1{pointer-events:none;width:fit-content}
+h1 .l{pointer-events:auto;transition:rotate .35s var(--spring),color .25s}
+@media (hover:hover){
+ h1:has(.l:hover) .l{animation:wave 1.1s ease-in-out infinite;animation-delay:calc(var(--i)*90ms)}
+ h1 .l:hover{rotate:-6deg;color:var(--o)}
+}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-.035em)}}
+h1.wave .l{animation:hop .6s var(--spring) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes hop{40%{transform:translateY(-.1em)}}
+.burst{width:clamp(40px,12vw,170px);flex:none;cursor:pointer;background:none;border:0;padding:0;color:var(--o);transition:transform .9s var(--ease)}
+.burst svg{width:100%;height:auto;display:block}
+.burst svg{animation:turn 40s linear infinite}
+.burst{transition:scale .5s var(--ease)}
+.burst:hover{scale:1.1}
+@keyframes turn{to{rotate:360deg}}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(18px,2.4vw,34px)}
+.intro .say{font-size:clamp(20px,1.9vw,26px);line-height:1.15;letter-spacing:-.02em;max-width:19ch}
+.where{text-align:right;font-size:15px;line-height:1.35}
+.where time{font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stage{display:grid;grid-template-columns:1fr 2.1fr 1fr;align-items:center;gap:clamp(12px,2vw,28px);margin-top:clamp(36px,6vw,86px)}
+.side{border-radius:14px;overflow:hidden;opacity:.55;transform:scale(.9);background:#000;aspect-ratio:16/10;cursor:pointer;border:0;padding:0;transition:opacity .3s,transform .5s var(--ease)}
+.side:hover{opacity:.8}
+.side img{width:100%;height:100%;object-fit:cover;object-position:top}
+.side.l2{transform-origin:right center}.side.r2{transform-origin:left center}
+.main{position:relative}
+.frame{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(60,20,0,.55);aspect-ratio:16/10}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:translateX(calc(var(--dir,1)*9%)) scale(1.05);transition:opacity .55s var(--ease),transform .95s var(--ease)}
+.slides img.on{opacity:1;transform:none;z-index:1}
+.slides img.out{opacity:0;transform:translateX(calc(var(--dir,1)*-6%)) scale(.96)}
+.scr.slides img{transform:translateY(calc(var(--dir,1)*24%))}
+.scr.slides img.out{transform:translateY(calc(var(--dir,1)*-16%)) scale(.97)}
+.scr.slides img.on{transform:none}
+.scr.slides img.fitw{height:auto;bottom:auto}
+.btn.visit{position:absolute}
+.visit{position:absolute;left:14px;bottom:14px;z-index:1;min-height:44px;padding:0 16px;font-size:14px}
+.hand{position:absolute;z-index:2;left:80%;bottom:0;height:150%;aspect-ratio:3/4;translate:-50% 0;clip-path:inset(-200% -200% 0 -200%);pointer-events:none}
+.arm{position:absolute;inset:0;transform:translateY(70%);transition:transform 1.3s var(--ease)}
+.ready .arm{transform:none}
+.arm>img{position:absolute;inset:0;z-index:2;width:100%;height:100%}
+.scr{position:absolute;z-index:1;left:31.2%;top:13.3%;width:37.2%;height:62.2%;border-radius:20px;overflow:hidden;background:#0E0A13}
+.ctls{display:flex;align-items:center;gap:10px;margin-top:22px}
+.ctl{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .35s var(--spring),background .2s}
+.ctl:hover{background:rgba(22,11,5,.08)}.ctl:active{transform:scale(.92)}
+/* chips with one sliding indicator */
+.chips{position:relative;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,246,240,.6);overflow-x:auto;scrollbar-width:none;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .5s var(--spring),width .5s var(--spring)}
+.chip{position:relative;z-index:1;flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;font:600 15px "Inter Tight",sans-serif;color:var(--ink);cursor:pointer;transition:color .3s}
+.chip[aria-pressed=true]{color:#fff}
+.txt{margin-left:auto;background:none;border:0;font:600 15px "Inter Tight",sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 6px;flex:none}
+.now{font-size:15px;margin-top:12px;min-height:22px}
+/* sections */
+.sec{padding:clamp(40px,5vw,70px) 0}
+h2{font-size:clamp(44px,7vw,104px);line-height:.9;letter-spacing:-.055em;font-weight:700}
+.lede{font-size:clamp(18px,1.5vw,20px);max-width:46ch;margin-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center}
+.panel{background:rgba(255,246,240,.65);border-radius:var(--r)}
+.browser{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(60,20,0,.5)}
+.urlbar{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#F3E6DD;font-size:14px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#D9C3B5}
+.box{flex:1;display:flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:8px;background:#fff;white-space:nowrap;overflow:hidden;min-width:0}
+.box span{overflow:hidden;text-overflow:ellipsis}
+.urlbar small{font-size:13px;opacity:.7;white-space:nowrap}
+.lab{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{font:500 16px "Inter Tight",sans-serif;color:var(--ink);background:#fff;border:2px solid transparent;border-radius:14px;min-height:50px;padding:12px 16px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(22,11,5,.1)}
+.row input{flex:1 1 220px;width:auto;min-width:0}
+.hint{font-size:15px;opacity:.75;margin-top:10px}
+/* site check */
+.chk-form{margin-top:26px}
+.err{color:#8A1600;font-size:15px;font-weight:600;margin-top:8px;min-height:1.3em}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:clamp(16px,2.5vw,30px)}
+.ring{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:14px;background:#fff;text-align:center;font-size:15px}
+.dial{position:relative;width:min(120px,100%);aspect-ratio:1}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:9}
+.dial .bg{stroke:#F3E6DD}
+.dial .fg{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.2s var(--ease),stroke .3s}
+.val{position:absolute;inset:0;display:grid;place-items:center;font-size:32px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ring.good .fg{stroke:#0E8A47}.ring.ok .fg{stroke:#C77700}.ring.bad .fg{stroke:#C8260A}
+.status{padding:0 clamp(16px,2.5vw,30px) clamp(16px,2.5vw,30px);font-size:16px}
+.spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* how it works */
+.steps{list-style:none;padding:0;display:grid;gap:8px}
+.step{width:100%;text-align:left;display:grid;grid-template-columns:44px 1fr;gap:2px 14px;padding:16px 18px;border:0;border-radius:16px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:background .25s,transform .3s var(--spring)}
+.step:hover{background:rgba(255,246,240,.5)}
+.step:active{transform:scale(.985)}
+.step b{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700;transition:background .3s,color .3s}
+.step strong{font-size:22px;letter-spacing:-.02em}
+.step span{font-size:16px;opacity:.85}
+.step[aria-pressed=true]{background:var(--paper)}
+.step[aria-pressed=true] b{background:var(--ink);color:#fff}
+.view{position:relative;aspect-ratio:16/10}
+.view img{width:100%;height:100%;object-fit:cover;object-position:top}
+.lock{width:12px;height:14px;flex:none;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--spring)}
+.s4 .lock{opacity:1;transform:none}
+.tagp,.okp{position:absolute;bottom:16px;padding:9px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:15px}
+.tagp{left:16px;background:var(--o);transition:opacity .4s,transform .5s var(--spring)}
+.s3 .tagp,.s4 .tagp{opacity:0;transform:scale(.8)}
+.note{position:absolute;padding:8px 12px;border-radius:12px 12px 12px 4px;background:#FFE24D;font-size:14px;font-weight:600;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .45s var(--spring)}
+.n1{top:22%;left:52%}.n2{top:58%;left:14%;transition-delay:.12s}
+.s2 .note{opacity:1;transform:none}
+.okp{right:16px;background:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--spring),background .3s}
+.s3 .okp,.s4 .okp{opacity:1;transform:none}
+.s4 .okp{background:#0E8A47}
+/* prices */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.plan{display:flex;flex-direction:column;padding:12px 12px 26px;border-radius:var(--r);background:var(--paper);transition:transform .35s var(--spring)}
+.plan:hover{transform:translateY(-3px)}
+.plan.dark{background:var(--ink);color:#fff}
+.plan .shot{display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#000}
+.plan .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
+.plan .shot:hover img{transform:scale(1.03)}
+.plan .in{padding:20px 14px 0;display:flex;flex-direction:column;flex:1}
+.plan h3{font-size:26px;letter-spacing:-.02em}
+.kind{font-size:13px;font-weight:600;opacity:.65;margin-top:12px}
+.amt{font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.amt sup{font-size:.45em;vertical-align:.9em;letter-spacing:0}
+.plan .sum{margin-top:10px;font-size:16px;opacity:.85}
+.plan ul{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px;font-size:16px}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:3px;top:.5em;width:11px;height:6px;border-left:2.5px solid var(--o);border-bottom:2.5px solid var(--o);transform:rotate(-45deg)}
+.pay{font-size:15px;opacity:.75;margin-top:auto}
+.btns{display:grid;gap:8px;margin-top:14px}
+.plan.dark .btn.ghost{--fg:#fff;box-shadow:inset 0 0 0 2px #fff}
+.qhead{margin-top:clamp(60px,8vw,100px)}
+h3.big{font-size:clamp(34px,4.5vw,60px);letter-spacing:-.05em;line-height:.95}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:30px;align-items:start}
+.groups{display:grid;gap:22px}
+.groups h4{font-size:14px;font-weight:600;opacity:.7;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;margin-bottom:6px;border-radius:14px;background:rgba(255,246,240,.6);cursor:pointer;transition:background .2s,transform .35s var(--spring)}
+.opt:hover{background:rgba(255,246,240,.9)}
+.opt:active{transform:scale(.985)}
+.opt input{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:0;padding:0;flex:none;border:0;border-radius:7px;box-shadow:inset 0 0 0 2px var(--ink);background:transparent;display:grid;place-items:center;margin:0}
+.opt input:checked{background:var(--ink)}
+.opt input::after{content:"";width:12px;height:7px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .35s var(--spring)}
+.opt input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.opt input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.opt span{flex:1}
+.card{position:sticky;top:20px;padding:28px;border-radius:24px;background:var(--ink);color:#fff}
+.card .k{font-size:15px;opacity:.75}
+.card .name{font-size:34px;letter-spacing:-.03em;margin-top:2px}
+.price{display:flex;align-items:baseline;font-size:clamp(56px,6vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:18px;font-variant-numeric:tabular-nums}
+.from{font-size:18px;font-weight:600;letter-spacing:0;margin-right:10px;opacity:.75}
+.odo{display:inline-flex;height:1em}
+.odo .d{display:inline-block;height:1em;overflow:hidden}
+.odo .d i{display:block;font-style:normal;transition:transform .7s var(--spring)}
+.odo .d i b{display:block;height:1em;font-weight:inherit}
+.card .split{margin-top:14px;font-size:16px;opacity:.85}
+.card .add{margin-top:6px;font-size:16px;color:#FFB48A;min-height:1.4em}
+.card .what{margin-top:12px;font-size:16px;line-height:1.4;opacity:.9}
+.card .btn{margin-top:22px;width:100%}
+.care{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center;margin-top:16px;padding:24px 26px}
+.care .amt{font-size:44px}
+.care .amt small{display:block;font-size:13px;font-weight:600;letter-spacing:0;opacity:.65;margin-bottom:4px}
+.care h3{font-size:22px;letter-spacing:-.02em}
+.care p{font-size:16px;margin-top:4px}
+.small2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;font-size:16px}
+.small2 p{padding:20px 24px}
+/* reviews */
+.rv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:16px}
+.score b{font-size:72px;letter-spacing:-.05em;line-height:1}
+.stars{display:flex;gap:3px;color:var(--o)}
+.stars svg{width:22px;height:22px;fill:currentColor}
+.quote{margin-top:36px;padding:clamp(24px,4vw,48px);background:var(--paper);border-radius:24px}
+.quote blockquote{font-size:clamp(22px,2.6vw,34px);line-height:1.2;letter-spacing:-.02em;max-width:36ch}
+.quote figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:22px;font-size:16px}
+.quote figcaption a{min-height:44px;display:inline-flex;align-items:center}
+.badge{padding:6px 12px;border-radius:999px;background:#0E8A47;color:#fff;font-size:14px;font-weight:600}
+.badge.g{background:rgba(22,11,5,.1);color:var(--ink)}
+.rvbtn{margin-top:20px}
+.rform{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.rform.open{grid-template-rows:1fr}
+.rform>div{overflow:hidden}
+.rform:not(.open)>div{visibility:hidden}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(20px,3vw,34px);margin-top:16px}
+.form .full{grid-column:1/-1}
+.form label:not(.check):not(.st){display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.form small{font-weight:500;opacity:.7}
+.msg{color:#8A1600;font-size:14px;font-weight:600;margin-top:6px}
+.msg:empty{display:none}
+.bad input:not([type=checkbox]):not([type=radio]),.bad select,.bad textarea{border-color:#C8260A}
+.rate{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;align-items:center}
+.rate input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.st{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#D9C3B5;transition:transform .3s var(--spring),color .15s}
+.st svg{width:32px;height:32px;fill:currentColor}
+.st:hover,.st:hover~.st,.rate input:checked~.st{color:var(--o)}
+.rate input:checked+.st{transform:scale(1.15)}
+.rate input:focus-visible+.st{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.word{margin-left:10px;font-size:15px;font-weight:600;order:-1}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:16px;min-height:44px}
+.check input{width:24px;height:24px;min-height:0;flex:none;margin-top:1px;accent-color:var(--ink)}
+.count{font-size:14px;opacity:.65;margin-top:6px;display:block}
+textarea{min-height:130px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.fine{font-size:14px;opacity:.75}
+.fine a{white-space:nowrap}
+.done{display:none;text-align:center;padding:clamp(28px,4vw,48px)}
+.done.on{display:block}
+.done svg{width:72px;height:72px;margin:0 auto 16px;display:block}
+.done circle{fill:none;stroke:#0E8A47;stroke-width:5;stroke-dasharray:190;stroke-dashoffset:190}
+.done path{fill:none;stroke:#0E8A47;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50}
+.done.on circle{animation:draw .6s var(--ease) forwards}
+.done.on path{animation:draw .4s .45s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:30px;letter-spacing:-.03em;margin-bottom:8px}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.qa{border-radius:16px;background:rgba(255,246,240,.6);margin-bottom:8px;transition:background .2s}
+.qa:hover{background:rgba(255,246,240,.9)}
+.qa summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 20px;font-size:19px;font-weight:600;letter-spacing:-.01em;cursor:pointer}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{position:relative;width:16px;height:16px;flex:none}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--ink);transition:transform .35s var(--spring)}
+.qa summary i::after{transform:rotate(90deg)}
+.qa.opened summary i::after{transform:rotate(0)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.qa.opened .ans{grid-template-rows:1fr}
+.ans>div{overflow:hidden}
+.ans p{padding:0 20px 18px;font-size:17px;max-width:60ch}
+/* contact */
+.cta{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(24px,5vw,70px)}
+.cta .lede{opacity:.85}
+.cta .form{padding:0;margin-top:34px}
+.cta input,.cta select,.cta textarea{background:#2A1A12;color:#fff}
+.cta input::placeholder,.cta textarea::placeholder{color:#B9A79C}
+.cta input:focus,.cta select:focus,.cta textarea:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.cta .msg{color:#FFB48A}
+.cta .bad input{border-color:#FF8A5C}
+.cta :focus-visible{outline-color:#fff}
+.cta .done circle,.cta .done path{stroke:#6EE7A0}
+.cta .fine a{color:#fff}
+.mailline{margin-top:20px;font-size:16px}
+.copy{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;translate:-50% 0;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .45s var(--spring);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+/* footer */
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:60px 0 24px;font-size:15px}
+.foot>p a{display:inline-flex;min-height:44px;align-items:center}
+.foot ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 14px;margin-top:6px}
+.foot ul a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px}
+.sig{display:block;text-decoration:none;font-size:clamp(70px,21vw,330px);font-weight:700;letter-spacing:-.065em;line-height:.8;padding:.22em 0 .08em;margin-top:-.22em;overflow:hidden;overflow:clip;overflow-clip-margin:0;margin-left:-.04em}
+.sig .l{transition:transform .45s var(--spring)}
+.sig:hover .l{transform:translateY(-.05em)}
+.sig:hover .l:nth-child(even){transform:translateY(.03em)}
+[hidden]{display:none!important}
+.arm{transform-origin:50% 100%}
+.hand{transform-origin:50% 100%}
+.ready .arm{animation:float 6s ease-in-out 1.4s infinite}
+.hand.still .arm{animation-play-state:paused}
+@keyframes float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 2.2%;rotate:-.5deg}}
+/* ===== motion: a different answer for each kind of control (transform and opacity only) ===== */
+/* solid buttons: the label rolls up and a fresh copy rolls in */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.roll{display:block;height:1.25em;line-height:1.25em;overflow:hidden}
+.roll>span{display:block;transition:transform .5s var(--ease)}
+.btn:hover .roll>span{transform:translateY(-100%)}
+/* outline buttons: ink fills up from the bottom edge */
+.btn.ghost::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);border-radius:inherit;transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s var(--ease)}
+.btn.ghost:hover::before{transform:scaleY(1)}
+.btn.ghost{transition:transform .35s var(--spring),color .3s}
+.btn.ghost:hover{--fg:var(--cream);color:var(--cream)}
+.plan.dark .btn.ghost::before{background:#fff}
+.plan.dark .btn.ghost:hover{color:var(--ink)}
+/* click: a small Ferryline star spins out from where you pressed */
+.star{position:absolute;z-index:-1;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;color:var(--o)}
+.btn.o .star,.plan.dark .star{color:#fff}
+/* top links: underline draws in from the left, leaves to the right */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.logo .l{transition:transform .4s var(--spring)}
+.logo:hover .l:nth-child(odd){transform:translateY(-3px)}.logo:hover .l:nth-child(even){transform:translateY(2px)}
+/* star in the hero: drifts a little on hover */
+
+/* arrows: nudge toward where they go */
+.ctl svg{transition:transform .35s var(--spring)}
+#prev:hover svg{transform:translateX(-3px)}#next:hover svg{transform:translateX(3px)}
+.side:hover{transform:scale(.93)}
+/* chips: text lifts on hover */
+.chip:not([aria-pressed=true]):hover{transform:translateY(-1px)}
+.chip{transition:color .3s,transform .3s var(--spring)}
+/* plan cards: the ticks redraw one by one on hover */
+.plan:hover li::before{animation:tick .45s var(--spring) both;animation-delay:calc(var(--n,0)*45ms)}
+@keyframes tick{from{transform:rotate(-45deg) scale(0)}to{transform:rotate(-45deg) scale(1)}}
+/* quote rows: the row slides a touch when ticked */
+.opt{transition:background .2s,transform .35s var(--spring)}
+.opt:has(input:checked){background:var(--paper)}
+.opt input:checked{animation:pop .4s var(--spring)}
+@keyframes pop{0%{transform:scale(.6)}}
+/* faq: the question shifts on hover, the answer rises in */
+.qa summary{transition:transform .3s var(--spring)}
+.qa summary:hover{transform:translateX(5px)}
+.qa.opened .ans p{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+/* forms: the label of the field you are in steps forward */
+.form label:not(.check):not(.st){transition:transform .3s var(--spring),color .2s}
+.f:focus-within>label:not(.check){transform:translateX(4px);color:var(--o)}
+.cta .f:focus-within>label{color:#FFB48A}
+/* how it works: the address bar types itself */
+#addr::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;background:currentColor;vertical-align:-2px;opacity:0}
+#addr.typing::after{opacity:1;animation:caret .5s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.step b{transition:background .3s,color .3s,transform .4s var(--spring)}
+.step:hover b{transform:rotate(-8deg) scale(1.06)}
+/* footer: the big Ferryline does a wave on hover */
+.sig:hover .l{animation:hop .6s var(--spring) both;animation-delay:calc(var(--i)*40ms);transform:none}
+.sig:hover .l:nth-child(even){transform:none}
+/* phone menu: the sheet drops from the top instead of fading */
+.sheet{opacity:1;transform:translateY(-100%);transition:transform .5s var(--ease)}
+.sheet.open{transform:none}
+/* copy email: the address flips to "Copied" */
+.copy{display:inline-block;transition:transform .3s var(--spring)}
+.copy:active{transform:scale(.95)}
+
+/* responsive */
+@media (max-width:980px){
+ .nav{display:none}.menu{display:grid;margin-left:auto}
+ .top>.btn{display:none}
+ .two,.faq,.qgrid{grid-template-columns:minmax(0,1fr)}
+ .plans{grid-template-columns:minmax(0,1fr)}
+ .card{position:relative;top:0}
+ .stage{grid-template-columns:1fr}.side{display:none}
+ .hand{left:72%;height:128%}
+ .intro{flex-direction:column;align-items:flex-start}.where{text-align:left}
+ .care{grid-template-columns:minmax(0,1fr)}
+ .small2{grid-template-columns:minmax(0,1fr)}
+ .browser.how{order:-1}
+ .foot{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+ .ctls{flex-wrap:wrap}.ctls .chips{order:3;flex-basis:100%}
+ .form{grid-template-columns:minmax(0,1fr)}
+ .rings{gap:10px}
+ .val{font-size:26px}
+ .row .btn{flex:1 1 100%}
+ .visit{display:none}
+ .plan .in{padding:18px 8px 0}
+}
+@media (max-width:380px){.hand{left:66%;height:120%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.arm{transform:none}.done circle,.done path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar2" id="hdr">
-  <a class="logo" href="#top" aria-label="Ferryline Web Studio, home">Ferryline<span>/ Web Studio</span></a>
-  <button type="button" id="menuToggle" aria-label="Navigation menu" aria-controls="mobileNav" aria-expanded="false">☰</button><nav id="mobileNav" class="nav" aria-label="Sections"><a href="#gallery">Our work</a><a href="#how">How it works</a><a href="#check">Free site check</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a></nav>
-  <a class="cta" href="#contact">Get a free preview</a>
+<header class="wrap top" id="top">
+  <a class="logo" href="#top">Ferryline</a>
+  <nav class="nav" aria-label="Main"><a href="#gallery">Our work</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a></nav>
+  <a class="btn o" href="#contact">Get a free preview</a>
+  <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><i></i></button>
 </header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#gallery">Our work</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#contact">Get a free preview</a>
+</div>
 
 <main id="main">
-<section class="hero" id="top" aria-labelledby="h1">
-  <div class="mast"><h1 id=h1>Ferryline</h1><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg></div>
-<div class="pitch"><p>Websites for small businesses.<br>See yours before you pay.</p><div class="mono">Staten Island, NY · <span data-clock></span> ET<br>Working across the U.S.</div></div>
-<div class="carousel"><button class="edge before" aria-label="Previous website"><img alt=""></button><button class="edge after" aria-label="Next website"><img alt=""></button></div>
-<div class="show" id="gallery">
-    <div class="pick">
-      <p class="mono pick-top"><span>[ Pick a site. It changes on the screen and on the phone. ]</span><button class="mono txtbtn" type="button" id="auto" hidden>Pause</button></p>
-      <ol class="work" aria-label="Sites to look at">
-        <li><button type="button" aria-pressed="true"><span class="cap n">01</span><span class="t">isthxtaj.com</span><span class="cap k">Music producer</span><span class="cap s live">Live</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="cap n">02</span><span class="t">Hush</span><span class="cap k">Furniture store</span><span class="cap s">Example</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="cap n">03</span><span class="t">Harbor Lights</span><span class="cap k">Bakery</span><span class="cap s">Example</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="cap n">04</span><span class="t">Bluestone</span><span class="cap k">Dog groomer</span><span class="cap s">Example</span></button></li>
-        <li><button type="button" aria-pressed="false"><span class="cap n">05</span><span class="t">Hartwell</span><span class="cap k">Masonry</span><span class="cap s">Example</span></button></li>
-      </ol>
+<section class="wrap hero" id="gallery" aria-labelledby="h1">
+  <div class="mark">
+    <h1 id="h1" aria-label="Ferryline"></h1>
+    <button class="burst" type="button" aria-label="Spin the Ferryline star"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="45" y="2" width="10" height="96" rx="5"/><rect x="45" y="2" width="10" height="96" rx="5" transform="rotate(30 50 50)"/><rect x="45" y="2" width="10" height="96" rx="5" transform="rotate(60 50 50)"/><rect x="45" y="2" width="10" height="96" rx="5" transform="rotate(90 50 50)"/><rect x="45" y="2" width="10" height="96" rx="5" transform="rotate(120 50 50)"/><rect x="45" y="2" width="10" height="96" rx="5" transform="rotate(150 50 50)"/></g></svg></button>
+  </div>
+  <div class="intro">
+    <div>
+      <p class="say">Websites for small businesses. See yours before you pay.</p>
+      <div class="acts"><a class="btn" href="#contact">Get my free preview</a><a class="btn ghost" href="#quote">Build your quote</a></div>
     </div>
-    <div class="pop"><div class="fan"><img alt="" src="site/img/basic_d.webp?v=6"><img alt="" src="site/img/premium_d.webp?v=6"></div>
-      <figure class="frame">
-        <div class="slides">
-          <img class="on" src="site/img/taj_d.webp?v=6" data-t="isthxtaj.com (live)" alt="isthxtaj.com, a dark purple music site we built" width="1280" height="800" fetchpriority="high">
-          <img data-src="site/img/premium_d.webp?v=6" data-t="Hush (example)" alt="" width="1280" height="800">
-          <img data-src="site/img/new_d.webp?v=6" data-t="Bakery (example)" alt="" width="1280" height="800">
-          <img data-src="site/img/basic_d.webp?v=6" data-t="Dog groomer (example)" alt="" width="1280" height="800">
-          <img data-src="site/img/pro_d.webp?v=6" data-t="Masonry (example)" alt="" width="1280" height="800">
-        </div>
-        <figcaption class="mono"><span id="cnt" aria-hidden="true">01 / 05</span><span id="now">isthxtaj.com (live)</span></figcaption>
-      </figure>
-      <div class="hand"><div class="arm">
-        <div class="scr slides">
-          <img class="on" src="site/img/taj_m.webp?v=6" alt="" width="585" height="1266">
-          <img data-src="site/img/premium_m.webp?v=6" alt="" width="585" height="1266">
-          <img data-src="site/img/new_m.webp?v=6" alt="" width="585" height="1266">
-          <img data-src="site/img/basic_m.webp?v=6" alt="" width="585" height="1266">
-          <img data-src="site/img/pro_m.webp?v=6" alt="" width="585" height="1266">
-        </div>
-        <picture><img id="handImg" src="site/img/hand-d.webp?v=6" alt="A hand reaching up out of the screen, holding a phone that shows the same site" width="930" height="1240" fetchpriority="high"></picture>
-      </div></div>
+    <p class="where">Staten Island, NY, <span style="white-space:nowrap"><time id="clock">--:--</time> ET</span><br>Working across the U.S.</p>
+  </div>
+  <div class="stage">
+    <button class="side l2" type="button" id="sideLb" aria-label="Show the previous site"><img id="sideL" alt="" width="1280" height="800"></button>
+    <div class="main">
+      <div class="frame"><div class="slides" id="big"></div><a class="btn light visit" id="visit" href="#" target="_blank" rel="noopener">Open this site</a></div>
+      <div class="hand" id="hand"><div class="arm"><div class="scr slides" id="small"></div><img src="home/img/hand-d.webp" alt="" width="930" height="1240" id="handImg"></div></div>
+    </div>
+    <button class="side r2" type="button" id="sideRb" aria-label="Show the next site"><img id="sideR" alt="" width="1280" height="800"></button>
+  </div>
+  <p class="now" id="now" aria-live="polite"></p>
+  <div class="ctls">
+    <button class="ctl" type="button" id="prev" aria-label="Previous site"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 3 5 9l6 6"/></svg></button>
+    <button class="ctl" type="button" id="next" aria-label="Next site"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m7 3 6 6-6 6"/></svg></button>
+    <div class="chips" id="chips" role="group" aria-label="Pick a site"><span class="pill"></span></div>
+    <button class="txt" type="button" id="pause">Pause</button>
+  </div>
+</section>
+
+
+
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works.</h2>
+    <p class="lede">Four stops from your old site to your new one. No sales calls, everything by email.</p>
+    <div class="two" style="margin-top:40px">
+      <ol class="steps" id="steps">
+        <li><button class="step" type="button" aria-pressed="true"><b>1</b><strong>Free preview</strong><span>We design a preview of your new site using the services and contact details you already have.</span></button></li>
+        <li><button class="step" type="button" aria-pressed="false"><b>2</b><strong>You look it over</strong><span>Open it on your phone, show your team, and tell us what to change. No obligation.</span></button></li>
+        <li><button class="step" type="button" aria-pressed="false"><b>3</b><strong>We make it yours</strong><span>We add your photos, logo and edits. You approve everything before launch.</span></button></li>
+        <li><button class="step" type="button" aria-pressed="false"><b>4</b><strong>You're live</strong><span>We connect your domain, turn on HTTPS and submit your site to Google.</span></button></li>
+      </ol>
+      <div class="browser how s1" id="br">
+        <div class="urlbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="box"><svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="8" rx="2" fill="#0E8A47"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#0E8A47" stroke-width="1.6"/></svg><span id="addr">ferrylinewebstudio.com/your-business</span></span></div>
+        <div class="view"><img src="home/img/new_d.webp" alt="A made-up bakery site at each step, from preview to live" width="1280" height="800" loading="lazy">
+          <span class="tagp" aria-hidden="true">Free preview</span>
+          <span class="note n1" aria-hidden="true">Add our Sunday hours</span><span class="note n2" aria-hidden="true">Use our own photos</span>
+          <span class="okp" id="okp" aria-hidden="true">Approved</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band o" id="look" aria-labelledby="look-h"><div class="chapter wrap mono"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><span>01 / Style lab</span><i></i></div><div class="wrap duo mix">
-  <div class="copy">
-    <h2 id="look-h">Try on a look.</h2>
-    <p class="lede">Pick a sample site and put your business name on it.</p>
-    <div class="picks" role="group" aria-label="Pick a business"><button type="button" data-k="new" data-style="BAKERY" aria-pressed="true">Bakery</button><button type="button" data-k="auto" data-style="AUTO BODY" aria-pressed="false">Auto body</button><button type="button" data-k="studio" data-style="MUSIC STUDIO" aria-pressed="false">Music studio</button><button type="button" data-k="land" data-style="LANDSCAPING" aria-pressed="false">Landscaping</button></div>
-    <div class="try late"><label for="tryName">Try it with your business name</label>
-      <div class="try-row"><input id="tryName" maxlength="32" autocomplete="organization" placeholder="Your business name"><a class="btn" id="tryCta" href="#contact" data-style="BAKERY">Get this for real</a></div>
-      <p>Type your name, then pick a style. The preview updates as you go.</p></div>
-    
-  </div>
-  <figure class="shot"><canvas id="lookCv" width="1280" height="800" role="img" aria-label="Made-up bakery website"></canvas><figcaption class="mono"><span id="lookUrl">harborlightsbakery.com</span><span>Made-up example</span></figcaption></figure>
-</div></section>
-
-<section class="band o" id="check" aria-labelledby="check-h"><div class="chapter wrap mono"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><span>02 / Site check</span><i></i></div><div class="wrap chk-grid">
-  <div>
-    <h2 id="check-h">How fast is your site?</h2>
-    <p class="intro">Free website check. Enter your website and see how it does on a phone: speed, accessibility and the basics Google looks for. Then see what we'd fix.</p>
-    <form class="chk-form" id="chkForm" novalidate>
-      <label class="sr" for="chkUrl">Your website address</label>
-      <input id="chkUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="yourbusiness.com" maxlength="200" required aria-describedby="chkMsg">
-      <button class="btn" type="submit" id="chkGo">Check my site</button>
-    </form>
-    <p class="chk-err" id="chkMsg" role="alert" hidden></p>
-    <p class="chk-note">Google PageSpeed Insights tests the public URL you enter. Some checks take up to two minutes.</p>
-  </div>
-  <div class="chk-card" id="chkCard" aria-live="polite">
-    <div class="meter"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><div>Mobile speed<br>Accessibility<br>Best practices<br>Search visibility</div></div>
-  </div>
-</div></section>
-
-<section class="band o" id="how" aria-labelledby="how-h"><div class="chapter wrap mono"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><span>03 / Process</span><i></i></div><div class="wrap">
-  <div class="head"><h2 id="how-h">How it works.</h2><p class="intro">Four stops from your old site to your new one. No sales calls, everything by email.</p></div>
-  <ol class="stops" id="route">
-    <li><b>Free preview</b><span>We design a preview of your new site using the services and contact details you already have.</span></li>
-    <li><b>You look it over</b><span>Open it on your phone, show your team, and tell us what to change. No obligation.</span></li>
-    <li><b>We make it yours</b><span>We add your photos, logo and edits. You approve everything before launch.</span></li>
-    <li><b>You're live</b><span>We connect your domain, turn on HTTPS and submit your site to Google.</span></li>
-  </ol>
-</div></section>
-
-<section class="band o" id="prices" aria-labelledby="prices-h"><div class="chapter wrap mono"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><span>04 / Packages</span><i></i></div><div class="wrap">
-  <div class="head flat"><h2 id="prices-h">What it costs.</h2><p class="intro">Flat prices with nothing hidden (sales tax added only where the law requires it). Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p></div>
-  <div class="plans">
-    <article class="plan"><a class="example" target="_blank" rel="noopener" href="https://ferrylinewebstudio.com/examples/basic/" aria-label="Explore Basic example"><img alt="" src="site/img/basic_d.webp?v=6"></a>
-      <header><h3>Basic</h3><p class="price"><small>One time</small>$499<sup>.99</sup></p></header>
-      <div class="plan-b">
-        <div><p class="sum">A complete, custom website for one business. The place to start.</p><p class="cap tag">Where most start</p></div>
+<section class="sec" id="prices" aria-labelledby="prices-h">
+  <div class="wrap">
+    <h2 id="prices-h">What it costs.</h2>
+    <p class="lede">Flat prices with nothing hidden (sales tax added only where the law requires it). Pay half to start and the other half once you've approved the finished site. If you don't love the free preview, you owe nothing.</p>
+    <div class="plans">
+      <article class="plan"><a class="shot" href="https://ferrylinewebstudio.com/examples/basic/" target="_blank" rel="noopener" aria-label="Open the Basic example site"><img src="home/img/basic_d.webp" alt="" width="1280" height="800" loading="lazy"></a><div class="in">
+        <h3>Basic</h3><p class="kind">One time</p><p class="amt">$499<sup>.99</sup></p><p class="sum">A complete, custom website for one business. The place to start.</p>
         <ul><li>Custom design for your business</li><li>Works on phones, tablets and computers</li><li>HTTPS, no "Not secure" warning</li><li>Tap-to-call button and contact form</li><li>Google-friendly setup and submission</li><li>Optional: we set up your own .com ($20/yr)</li><li>Two rounds of changes</li><li>You own the site once it's paid</li></ul>
-        <div class="plan-c"><p class="pay">$250 to start, $249.99 at launch</p><a class="btn" href="#contact">Start with a preview</a><a class="ex-link" href="https://ferrylinewebstudio.com/examples/basic/" target="_blank" rel="noopener">See an example Basic site <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></div>
-      </div>
-    </article>
-    <article class="plan"><a class="example" target="_blank" rel="noopener" href="https://ferrylinewebstudio.com/examples/professional/" aria-label="Explore Professional example"><img alt="" src="site/img/pro_d.webp?v=6"></a>
-      <header><h3>Professional</h3><p class="price"><small>One time</small>$999<sup>.99</sup></p></header>
-      <div class="plan-b">
-        <div><p class="sum">More room to show your work and get found locally.</p></div>
+        <p class="pay">$250 to start, $249.99 at launch</p>
+        <div class="btns"><a class="btn" href="#contact" data-plan="Basic">Start with a preview</a><a class="btn ghost" href="https://ferrylinewebstudio.com/examples/basic/" target="_blank" rel="noopener">See an example Basic site</a></div></div></article>
+      <article class="plan dark"><a class="shot" href="https://ferrylinewebstudio.com/examples/professional/" target="_blank" rel="noopener" aria-label="Open the Professional example site"><img src="home/img/pro_d.webp" alt="" width="1280" height="800" loading="lazy"></a><div class="in">
+        <h3>Professional</h3><p class="kind">One time</p><p class="amt">$999<sup>.99</sup></p><p class="sum">More room to show your work and get found locally.</p>
         <ul><li>Everything in Basic</li><li>Up to 5 pages</li><li>Photo gallery or portfolio</li><li>Google Business Profile setup</li><li>Local search setup</li><li>Three rounds of changes</li></ul>
-        <div class="plan-c"><p class="pay">$500 to start, $499.99 at launch</p><a class="btn btn-ghost" href="#contact">Start with a preview</a><a class="ex-link" href="https://ferrylinewebstudio.com/examples/professional/" target="_blank" rel="noopener">See an example Professional site <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></div>
-      </div>
-    </article>
-    <article class="plan"><a class="example" target="_blank" rel="noopener" href="https://ferrylinewebstudio.com/examples/premium/" aria-label="Explore Premium example"><img alt="" src="site/img/premium_d.webp?v=6"></a>
-      <header><h3>Premium</h3><p class="price"><small>Starting at</small>$1,999<sup>.99</sup></p></header>
-      <div class="plan-b">
-        <div><p class="sum">For businesses that need the site to do more than inform.</p></div>
+        <p class="pay">$500 to start, $499.99 at launch</p>
+        <div class="btns"><a class="btn o" href="#contact" data-plan="Professional">Start with a preview</a><a class="btn ghost" href="https://ferrylinewebstudio.com/examples/professional/" target="_blank" rel="noopener">See an example Professional site</a></div></div></article>
+      <article class="plan"><a class="shot" href="https://ferrylinewebstudio.com/examples/premium/" target="_blank" rel="noopener" aria-label="Open the Premium example site"><img src="home/img/premium_d.webp" alt="" width="1280" height="800" loading="lazy"></a><div class="in">
+        <h3>Premium</h3><p class="kind">Starting at</p><p class="amt">$1,999<sup>.99</sup></p><p class="sum">For businesses that need the site to do more than inform.</p>
         <ul><li>Everything in Professional</li><li>Online booking, menu or small store</li><li>Custom features for your business</li><li>3D scroll effects and interactive 3D scenes</li><li>Up to 10 pages</li><li>Priority turnaround</li><li>Quoted up front</li></ul>
-        <div class="plan-c"><p class="pay">Half to start, half at launch</p><a class="btn btn-ghost" href="#contact">Tell us what you need</a><a class="ex-link" href="https://ferrylinewebstudio.com/examples/premium/" target="_blank" rel="noopener">See an example Premium site <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></div>
-      </div>
-    </article>
-  </div>
-
-  <div class="quote" id="quote" role="group" aria-labelledby="quote-h">
-    <div class="q-pick">
-      <h3 id="quote-h">Build your quote</h3>
-      <p>Pick what your site needs. We'll match you to the plan that covers it.</p>
-      <div class="q-group"><span>Pages and content</span><div class="q-opts">
-        <label class="q-opt"><input type="checkbox" data-tier="1" value="Up to 5 pages"><span>Up to 5 pages</span></label>
-        <label class="q-opt"><input type="checkbox" data-tier="1" value="Photo gallery or portfolio"><span>Photo gallery or portfolio</span></label>
-        <label class="q-opt"><input type="checkbox" data-tier="2" value="Up to 10 pages"><span>Up to 10 pages</span></label>
-      </div></div>
-      <div class="q-group"><span>Getting found</span><div class="q-opts">
-        <label class="q-opt"><input type="checkbox" data-tier="1" value="Google Business Profile setup"><span>Google Business Profile setup</span></label>
-        <label class="q-opt"><input type="checkbox" data-tier="1" value="Local search setup"><span>Local search setup</span></label>
-      </div></div>
-      <div class="q-group"><span>Features</span><div class="q-opts">
-        <label class="q-opt"><input type="checkbox" data-tier="2" value="Online booking"><span>Online booking</span></label>
-        <label class="q-opt"><input type="checkbox" data-tier="2" value="Menu or small store"><span>Menu or small store</span></label>
-        <label class="q-opt"><input type="checkbox" data-tier="2" value="3D scroll effects and 3D scenes"><span>3D scroll effects and 3D scenes <em>Premium</em></span></label>
-        <label class="q-opt"><input type="checkbox" data-tier="2" value="A custom feature"><span>A custom feature</span></label>
-        <label class="q-opt"><input type="checkbox" data-tier="2" value="Priority turnaround"><span>Priority turnaround</span></label>
-      </div></div>
-      <div class="q-group"><span>Ongoing (optional)</span><div class="q-opts">
-        <label class="q-opt"><input type="checkbox" id="qCare" value="Care Plan"><span id="qCareL">Care Plan, $25/mo</span></label>
-        <label class="q-opt"><input type="checkbox" id="qDomain" value="We manage my domain"><span>We manage my domain, $20/yr</span></label>
-      </div></div>
+        <p class="pay">Half to start, half at launch</p>
+        <div class="btns"><a class="btn" href="#contact" data-plan="Premium">Tell us what you need</a><a class="btn ghost" href="https://ferrylinewebstudio.com/examples/premium/" target="_blank" rel="noopener">See an example Premium site</a></div></div></article>
     </div>
-    <div class="q-out" aria-live="polite">
-      <small>Your plan</small>
-      <div class="q-plan" id="qPlan">Basic</div>
-      <div class="q-price" id="qPrice">$499<span>.99</span></div>
-      <div class="q-split" id="qSplit">$250 to start, $249.99 at launch</div>
-      <div class="q-extra" id="qExtra" hidden></div>
-      <p class="q-why" id="qWhy">A complete custom website for one business: phone-ready, secure, with tap-to-call and a contact form.</p>
-      <a class="btn" href="#contact" id="qGo">Start with a free preview</a>
+
+    <div class="qhead" id="quote"><h3 class="big">Build your quote.</h3><p class="lede">Pick what your site needs. The plan that covers it shows up on the right.</p></div>
+    <div class="qgrid">
+      <div class="groups">
+        <div><h4>Pages and content</h4>
+          <label class="opt"><input type="checkbox" data-p="2" value="Up to 5 pages"><span>Up to 5 pages</span></label>
+          <label class="opt"><input type="checkbox" data-p="2" value="Photo gallery or portfolio"><span>Photo gallery or portfolio</span></label>
+          <label class="opt"><input type="checkbox" data-p="3" value="Up to 10 pages"><span>Up to 10 pages</span></label></div>
+        <div><h4>Getting found</h4>
+          <label class="opt"><input type="checkbox" data-p="2" value="Google Business Profile setup"><span>Google Business Profile setup</span></label>
+          <label class="opt"><input type="checkbox" data-p="2" value="Local search setup"><span>Local search setup</span></label></div>
+        <div><h4>Features</h4>
+          <label class="opt"><input type="checkbox" data-p="3" value="Online booking"><span>Online booking</span></label>
+          <label class="opt"><input type="checkbox" data-p="3" value="Menu or small store"><span>Menu or small store</span></label>
+          <label class="opt"><input type="checkbox" data-p="3" value="3D scroll effects and 3D scenes"><span>3D scroll effects and 3D scenes</span></label>
+          <label class="opt"><input type="checkbox" data-p="3" value="A custom feature"><span>A custom feature</span></label>
+          <label class="opt"><input type="checkbox" data-p="3" value="Priority turnaround"><span>Priority turnaround</span></label></div>
+        <div><h4>Ongoing (optional)</h4>
+          <label class="opt"><input type="checkbox" id="qCare" value="Care Plan"><span>Care Plan, $25/mo</span></label>
+          <label class="opt"><input type="checkbox" id="qDomain" value="We manage my domain"><span>We manage my domain, $20/yr</span></label></div>
+      </div>
+      <aside class="card" aria-live="polite">
+        <p class="k">Your plan</p>
+        <p class="name" id="pname">Basic</p>
+        <p class="price"><span class="from" id="from" hidden>from</span>$<span class="odo" id="odo"></span></p>
+        <p class="split" id="split">$250 to start, $249.99 at launch</p>
+        <p class="add" id="add"></p>
+        <p class="what" id="what">A complete custom website for one business: phone-ready, secure, with tap-to-call and a contact form.</p>
+        <a class="btn o" href="#contact" id="qGo">Start with a free preview</a>
+      </aside>
+    </div>
+
+    <div class="panel care"><p class="amt"><small>Optional</small>$25/mo</p>
+      <div><h3>Care Plan</h3><p>We keep your site checked, secure and up to date, and make small changes each month, like new hours, prices or photos. Your domain renewal is included. For Premium sites the Care Plan is $50 a month, because booking, stores and custom features take more looking after.</p></div>
+      <a class="btn ghost" href="#contact" data-plan="Care Plan">Ask about the Care Plan</a></div>
+    <div class="small2"><p class="panel"><b>Low running costs.</b> Our sites run on fast, reliable free hosting. We can register your domain in your name for $20 a year until you cancel (included in the Care Plan). Rather manage your own domain? That's fine too.</p><p class="panel"><b>No surprises.</b> If you want changes after launch, we tell you the price before doing any paid work.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="reviews" aria-labelledby="rv-h">
+  <div class="wrap">
+    <div class="rv-top">
+      <div><h2 id="rv-h">Client reviews.</h2><p class="lede">Reviews from businesses we've built sites for. Each one links to the site it's about.</p></div>
+      <div class="score"><b>5.0</b><div><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></div><p>From 1 review</p></div></div>
+    </div>
+    <figure class="quote">
+      <blockquote>I had an amazing experience with Ferryline Web Studio. They helped build and refine my website exactly the way I had envisioned it. When it came to any adjustments, they had no problems whatsoever and got them done promptly. Highly recommend.</blockquote>
+      <figcaption><b>A.J.</b><span>ishxtaj? · December 2026</span><a href="https://isthxtaj.com" target="_blank" rel="noopener nofollow">Review of isthxtaj.com</a><span class="badge">Confirmed client</span><span class="badge g">Relative, friend or employee of Ferryline</span></figcaption>
+    </figure>
+    <button class="btn ghost rvbtn" type="button" id="rvOpen" aria-expanded="false" aria-controls="rvWrap">Leave a review</button>
+    <div class="rform" id="rvWrap"><div>
+      <form class="form panel" id="rvForm" novalidate>
+        <p class="fine full">For businesses we've built a website for. Your review shows up here as soon as you send it.</p>
+        <div class="f"><label for="r-name">Your name</label><input id="r-name" maxlength="60" autocomplete="name"><p class="msg"></p></div>
+        <div class="f"><label for="r-biz">Your business</label><input id="r-biz" maxlength="80" autocomplete="organization"><p class="msg"></p></div>
+        <div class="f full"><label for="r-site">Which website did we build for you?</label><select id="r-site"><option value="">Choose your website</option><option data-id="isthxtaj">isthxtaj? (isthxtaj.com)</option><option value="other">Another website we built</option></select><p class="msg"></p></div>
+        <div class="f full" id="r-otherWrap" hidden><label for="r-other">Your website's address</label><input id="r-other" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="yourbusiness.com"><p class="msg"></p></div>
+        <div class="f full"><span class="lab" id="rateLbl">Your rating</span><div class="rate" role="radiogroup" aria-labelledby="rateLbl">
+          <input type="radio" id="r5" name="rating" value="5" data-w="Excellent"><label class="st" for="r5"><span class="sr">5 stars, excellent</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
+          <input type="radio" id="r4" name="rating" value="4" data-w="Good"><label class="st" for="r4"><span class="sr">4 stars, good</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
+          <input type="radio" id="r3" name="rating" value="3" data-w="Okay"><label class="st" for="r3"><span class="sr">3 stars, okay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
+          <input type="radio" id="r2" name="rating" value="2" data-w="Poor"><label class="st" for="r2"><span class="sr">2 stars, poor</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
+          <input type="radio" id="r1" name="rating" value="1" data-w="Bad"><label class="st" for="r1"><span class="sr">1 star, bad</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
+          <span class="word" id="rateWord" aria-hidden="true"></span>
+        </div><p class="msg"></p></div>
+        <div class="f full"><label for="r-text">Your review</label><textarea id="r-text" maxlength="1200" placeholder="How was working with us? How is the new site doing for your business?" aria-describedby="r-count"></textarea><span class="count" id="r-count">0 / 1200</span><p class="msg"></p></div>
+        <div class="f full"><label class="check"><input type="checkbox" id="r-rel"><span>I'm a relative, friend or employee of someone at Ferryline. We'll show this next to your review.</span></label></div>
+        <div class="f full"><label class="check"><input type="checkbox" id="r-ok"><span>Ferryline can post my review, name and business on this website.</span></label><p class="msg"></p></div>
+        <div class="hp" aria-hidden="true"><label for="r-hp">Leave this empty</label><input id="r-hp" tabindex="-1" autocomplete="off"></div>
+        <div class="full"><button class="btn" type="submit">Send my review</button><p class="fine" style="margin-top:12px">We only remove spam or fake reviews, never honest ones, good or bad.</p></div>
+      </form>
+      <div class="done panel" id="rvDone" role="status" tabindex="-1"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><path d="M23 37l9 9 17-19"/></svg><h3>Thanks for your review.</h3><p>It's posted above. Thank you for taking the time.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <h2 id="faq-h">Good questions.</h2>
+    <div>
+      <details class="qa"><summary>Is the preview really free?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Yes. We build it at no cost and with no obligation. If you don't like it, you don't pay anything.</p></div></div></details>
+      <details class="qa"><summary>How long does it take?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Sites usually go live within 1 to 2 weeks of your go-ahead, depending on how quickly we get your photos and feedback.</p></div></div></details>
+      <details class="qa"><summary>I already have a domain. Can I keep it?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Yes. We point your existing domain to the new site and walk you through the quick settings change.</p></div></div></details>
+      <details class="qa"><summary>Do I have to get on a call?<i aria-hidden="true"></i></summary><div class="ans"><div><p>No. Everything can be done by email, on your schedule.</p></div></div></details>
+      <details class="qa"><summary>Can you build a 3D website?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Yes. 3D scenes and scroll effects come with the Premium plan. Like everything we build, it's designed from scratch for your business, and we make sure it still loads fast and works on phones.</p></div></div></details>
+      <details class="qa"><summary>What areas do you serve?<i aria-hidden="true"></i></summary><div class="ans"><div><p>We're based on Staten Island, NY, and work with small businesses across the United States. Everything happens online, so we can build your site wherever you are.</p></div></div></details>
+      <details class="qa"><summary>What if I need changes after launch?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Email us. Small updates are quick, and we always tell you the price before any paid work. Or join the Care Plan ($25 a month, or $50 a month for Premium sites) and we'll handle small changes for you.</p></div></div></details>
     </div>
   </div>
+</section>
 
-  <div class="pass">
-    <p class="price"><small>Optional</small>$25<span>/mo</span></p>
-    <div><h3>Care Plan</h3><p>We keep your site checked, secure and up to date, and make small changes each month, like new hours, prices or photos. Your domain renewal is included. For Premium sites the Care Plan is $50 a month, because booking, stores and custom features take more looking after.</p></div>
-    <a class="btn btn-ghost" href="#contact">Ask about the Care Plan</a>
-  </div>
-  <div class="terms">
-    <p><b>Low running costs.</b> Our sites run on fast, reliable free hosting. We can register your domain in your name for $20 a year until you cancel (included in the Care Plan). Rather manage your own domain? That's fine too.</p>
-    <p><b>No surprises.</b> If you want changes after launch, we tell you the price before doing any paid work.</p>
-  </div>
-</div></section>
-
-<section class="band cream" id="reviews" aria-labelledby="rv-h"><div class="chapter wrap mono"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><span>05 / Reviews</span><i></i></div><div class="wrap">
-  <div class="head"><h2 id="rv-h">Client reviews</h2><p class="intro">Reviews from businesses we've built sites for. Each one links to the site it's about.</p></div>
-  <div class="rv-grid">
-    <div class="rv-list" id="rvList">
-      <div class="empty"><h3>No reviews posted yet.</h3><p>We only post reviews from real clients, tagged with the site we built for them. If we've built yours, you can leave the first one.</p></div>
-    </div>
-    <form class="rf" id="rf" novalidate>
-      <h3>Leave a review</h3>
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
-      <p class="fine">For businesses we've built a website for. Every honest review gets posted, good or bad.</p>
-      <div class="two">
-        <label for="f-name">Your name<input id="f-name" name="name" required autocomplete="name" maxlength="60" aria-describedby="e-name"><span class="ferr" id="e-name"></span></label>
-        <label for="f-biz">Your business<input id="f-biz" name="business" required autocomplete="organization" maxlength="80" aria-describedby="e-biz"><span class="ferr" id="e-biz"></span></label>
-      </div>
-      <label for="siteSel">Which website did we build for you?
-        <select name="site" id="siteSel" required aria-describedby="e-site"><option value="">Choose your website</option></select>
-        <span class="ferr" id="e-site"></span>
-      </label>
-      <label for="f-other" id="otherWrap" hidden>Your website's address<input id="f-other" name="other" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" maxlength="120" aria-describedby="e-other"><span class="ferr" id="e-other"></span></label>
-      <fieldset aria-describedby="e-rate">
-        <legend>Your rating</legend>
-        <div class="rate-row">
-          <div class="rate">
-            <input type="radio" id="r5" name="rating" value="5"><label for="r5" title="Excellent"><span class="sr">5 stars, excellent</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
-            <input type="radio" id="r4" name="rating" value="4"><label for="r4" title="Good"><span class="sr">4 stars, good</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
-            <input type="radio" id="r3" name="rating" value="3"><label for="r3" title="Okay"><span class="sr">3 stars, okay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
-            <input type="radio" id="r2" name="rating" value="2"><label for="r2" title="Poor"><span class="sr">2 stars, poor</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
-            <input type="radio" id="r1" name="rating" value="1"><label for="r1" title="Bad"><span class="sr">1 star, bad</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.83 5.74 6.33.92-4.58 4.47 1.08 6.31L12 17.26l-5.66 2.98 1.08-6.31L2.84 9.46l6.33-.92z"/></svg></label>
-          </div>
-          <span class="rate-word" id="rateWord" aria-hidden="true"></span>
-        </div>
-        <span class="ferr" id="e-rate"></span>
-      </fieldset>
-      <label for="f-review">Your review<textarea id="f-review" name="review" required minlength="20" maxlength="1200" placeholder="How was working with us? How is the new site doing for your business?" aria-describedby="e-review f-count"></textarea>
-        <span class="count" id="f-count">0 / 1200</span><span class="ferr" id="e-review"></span></label>
-      <label class="chk"><input type="checkbox" name="related"><span>I'm a relative, friend or employee of someone at Ferryline. <span class="hint">We'll show this next to your review.</span></span></label>
-      <label class="chk"><input type="checkbox" name="ok" aria-describedby="e-ok"><span>Ferryline can post my review, name and business on this website.</span></label>
-      <span class="ferr" id="e-ok"></span>
-      <button class="btn" type="submit">Send my review</button>
-      <div class="sent" id="sent" role="status" tabindex="-1" hidden>
-        <h4>Almost done. Send the email to finish.</h4>
-        <p>Your email app should have opened with the review filled in. Press send there. If nothing opened, use one of these:</p>
-        <div class="sent-btns">
-          <a class="btn btn-ghost" id="gmailLink" target="_blank" rel="noopener">Send with Gmail</a>
-          <button type="button" class="btn btn-ghost" id="copyBtn">Copy my review</button>
-        </div>
-        <p class="fine">If you copy it, paste it into an email to <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a>. We'll post it within a couple of days, once we've confirmed we built your site.</p>
-      </div>
-      <p class="fine" id="rvNote">Reviews only appear after we confirm we built the reviewer's website. We never edit reviews or hide bad ones.</p>
-      <div class="done" id="done" role="status" tabindex="-1" hidden><h4>Thanks, your review is live.</h4><p>You can see it with the reviews on this page. If anything looks wrong, email <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a>.</p></div>
+<section class="sec" id="contact" aria-labelledby="cta-h" style="padding-top:20px">
+  <div class="wrap"><div class="cta">
+    <h2 id="cta-h">Let's see yours.</h2>
+    <p class="lede">Tell us about your business. We'll design a free preview of your new site and email you the link. No card, no contract. Don't love the preview? You owe nothing.</p>
+    <form class="form" id="leadForm" novalidate>
+      <div class="f"><label for="l-name">Your name</label><input id="l-name" maxlength="60" autocomplete="name"><p class="msg"></p></div>
+      <div class="f"><label for="l-biz">Business name</label><input id="l-biz" maxlength="80" autocomplete="organization"><p class="msg"></p></div>
+      <div class="f"><label for="l-email">Email</label><input id="l-email" type="email" maxlength="120" autocomplete="email"><p class="msg"></p></div>
+      <div class="f"><label for="l-phone">Phone <small>(optional)</small></label><input id="l-phone" type="tel" maxlength="30" autocomplete="tel"></div>
+      <div class="f"><label for="l-site">Current website <small>(if you have one)</small></label><input id="l-site" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="160" placeholder="yourbusiness.com"></div>
+      <div class="f"><label for="l-city">City and state</label><input id="l-city" maxlength="80" autocomplete="address-level2" placeholder="Staten Island, NY"></div>
+      <div class="f full"><label for="l-notes">Anything we should know <small>(optional)</small></label><textarea id="l-notes" maxlength="1500" placeholder="Services you offer, what you'd like customers to do, sites you like..."></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="l-hp">Leave this empty</label><input id="l-hp" tabindex="-1" autocomplete="off"></div>
+      <div class="full"><button class="btn o" type="submit">Request my free preview</button><p class="fine" style="margin-top:12px">We only use this to make your preview and email you about it. Ask us to delete it any time. <a href="https://ferrylinewebstudio.com/privacy/">Privacy policy</a></p></div>
     </form>
-  </div>
-</div></section>
-
-<section class="band o" id="faq" aria-labelledby="faq-h"><div class="chapter wrap mono"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><span>06 / FAQ</span><i></i></div><div class="wrap faq-in">
-  <h2 id="faq-h">Good questions.</h2>
-  <div class="qs">
-    <details><summary>Is the preview really free?</summary><p>Yes. We build it at no cost and with no obligation. If you don't like it, you don't pay anything.</p></details>
-    <details><summary>How long does it take?</summary><p>Sites usually go live within 1 to 2 weeks of your go-ahead, depending on how quickly we get your photos and feedback.</p></details>
-    <details><summary>I already have a domain. Can I keep it?</summary><p>Yes. We point your existing domain to the new site and walk you through the quick settings change.</p></details>
-    <details><summary>Do I have to get on a call?</summary><p>No. Everything can be done by email, on your schedule.</p></details>
-    <details><summary>Can you build a 3D website?</summary><p>Yes. 3D scenes and scroll effects come with the Premium plan. Like everything we build, it's designed from scratch for your business, and we make sure it still loads fast and works on phones.</p></details>
-    <details><summary>What areas do you serve?</summary><p>We're based on Staten Island, NY, and work with small businesses across the United States. Everything happens online, so we can build your site wherever you are.</p></details>
-    <details><summary>What if I need changes after launch?</summary><p>Email us. Small updates are quick, and we always tell you the price before any paid work. Or join the Care Plan ($25 a month, or $50 a month for Premium sites) and we'll handle small changes for you.</p></details>
-  </div>
-</div></section>
-
-<section class="band dark" id="contact" aria-labelledby="cta-h"><div class="chapter wrap mono"><svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg><span>07 / Free preview</span><i></i></div><div class="wrap contact-in">
-  <div class="copy">
-    <h2 id="cta-h">Let’s see yours.</h2>
-    <p class="lede">Tell us about your business. We'll design a free preview of your new site and email you the link.</p>
-    <p class="promise">No card, no contract. Don't love the preview? You owe nothing.</p>
-  </div>
-  <div class="formcol">
-    <form class="lf" id="leadForm" novalidate>
-      <div class="grid">
-        <div><label for="lf-name">Your name</label><input id="lf-name" name="name" autocomplete="name" maxlength="60" required aria-describedby="lf-name-m"><div class="msg" id="lf-name-m"></div></div>
-        <div><label for="lf-biz">Business name</label><input id="lf-biz" name="business" autocomplete="organization" maxlength="80" required aria-describedby="lf-biz-m"><div class="msg" id="lf-biz-m"></div></div>
-        <div><label for="lf-email">Email</label><input id="lf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="lf-email-m"><div class="msg" id="lf-email-m"></div></div>
-        <div><label for="lf-phone">Phone <small>(optional)</small></label><input id="lf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
-        <div><label for="lf-site">Current website <small>(if you have one)</small></label><input id="lf-site" name="site" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="160" placeholder="yourbusiness.com"></div>
-        <div><label for="lf-city">City and state</label><input id="lf-city" name="city" autocomplete="address-level2" maxlength="80" placeholder="Staten Island, NY"></div>
-        <div class="full"><label for="lf-style">A look you liked <small>(optional)</small></label><select id="lf-style" name="style"><option value="">Let us choose what fits</option><option>Bakery: warm and friendly</option><option>Auto Body: bold and direct</option><option>Music Studio: cream and red</option><option>Landscaping: fresh and natural</option></select></div>
-        <div class="full"><label for="lf-notes">Anything we should know <small>(optional)</small></label><textarea id="lf-notes" name="notes" maxlength="1500" placeholder="Services you offer, what you'd like customers to do, sites you like..."></textarea></div>
-      </div>
-      <div class="hp" aria-hidden="true"><label for="lf-hp">Leave this empty</label><input id="lf-hp" name="website_url" tabindex="-1" autocomplete="off"></div>
-      <div class="send"><button class="btn" type="submit" id="lf-go">Request my free preview</button><p class="fine">We only use this to make your preview and email you about it. Ask us to delete it any time. <a href="https://ferrylinewebstudio.com/privacy/">Privacy policy</a></p></div>
-      <div class="lead-err" id="lf-err" role="alert" hidden></div>
-    </form>
-    <div class="lead-done" id="lf-done" role="status" tabindex="-1" hidden><h3>Request sent.</h3><p id="lf-done-p">We'll email your preview link. Keep an eye on your spam folder too, just in case.</p></div>
-    <span class="mail">Rather email? Write to <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></span>
-  </div>
-</div></section>
+    <p class="fine" id="leadErr" role="alert" hidden></p>
+    <div class="done" id="leadDone" role="status" tabindex="-1"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><path d="M23 37l9 9 17-19"/></svg><h3>Request sent.</h3><p id="leadDoneP">We'll email your preview link. Keep an eye on your spam folder too, just in case.</p></div>
+    <p class="mailline">Rather email? Write to <button class="copy" type="button" data-copy="ferrylinewebstudio@gmail.com" aria-label="Copy ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</button></p>
+  </div></div>
+</section>
 </main>
 
-<footer><div class="wrap foot">
-  <a class="logo" href="#top" aria-label="Ferryline Web Studio, back to the top">Ferryline Web Studio</a>
-  <p>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></p>
-  <div>
-    <p>&copy; 2026 Ferryline Web Studio</p>
-    <ul class="legal"><li><a href="https://ferrylinewebstudio.com/privacy/">Privacy</a></li><li><a href="https://ferrylinewebstudio.com/terms/">Terms</a></li><li><a href="https://ferrylinewebstudio.com/terms/#refunds">Refunds</a></li><li><a href="https://ferrylinewebstudio.com/cookies/">Cookies</a></li><li><a href="https://ferrylinewebstudio.com/privacy/#delete">Delete my data</a></li></ul>
+<footer class="wrap">
+  <div class="foot">
+    <p><b>Ferryline Web Studio</b><br>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></p>
+    <div><p>&copy; 2026 Ferryline Web Studio</p><ul><li><a href="https://ferrylinewebstudio.com/privacy/">Privacy</a></li><li><a href="https://ferrylinewebstudio.com/terms/">Terms</a></li><li><a href="https://ferrylinewebstudio.com/terms/#refunds">Refunds</a></li><li><a href="https://ferrylinewebstudio.com/cookies/">Cookies</a></li><li><a href="https://ferrylinewebstudio.com/privacy/#delete">Delete my data</a></li></ul></div>
     <p id="speed"></p>
   </div>
-</div><a href="#top" class="signature" aria-label="Ferryline, back to top">Ferryline<svg class=flower viewBox="-50 -50 100 100" aria-hidden=true><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(0)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(30)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(60)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(90)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(120)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(150)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(180)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(210)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(240)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(270)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(300)"/><rect x="-5" y="-49" width="10" height="50" fill="currentColor" transform="rotate(330)"/></svg></a></footer>
+  <a class="sig" id="sig" href="#top" aria-label="Ferryline, back to the top"></a>
+</footer>
+<div class="toast" id="toast" role="status"></div>
 
-<script src="site/site.js?v=11" defer></script><script src="/fl-count.js" defer></script><script>const pics={"auto_d":"site/img/auto_d.webp?v=6","basic_d":"site/img/basic_d.webp?v=6","basic_m":"site/img/basic_m.webp?v=6","hand-d":"site/img/hand-d.webp?v=6","land_d":"site/img/land_d.webp?v=6","new_d":"site/img/new_d.webp?v=6","new_m":"site/img/new_m.webp?v=6","premium_d":"site/img/premium_d.webp?v=6","premium_m":"site/img/premium_m.webp?v=6","pro_d":"site/img/pro_d.webp?v=6","pro_m":"site/img/pro_m.webp?v=6","studio_d":"site/img/studio_d.webp?v=6","taj_d":"site/img/taj_d.webp?v=6","taj_m":"site/img/taj_m.webp?v=6"};
-const q=s=>document.querySelector(s), pop=q('.pop'), rows=[...document.querySelectorAll('.work button')], keys=['taj','premium','new','basic','pro'];
-pop.prepend(q('.carousel'))
-q('.pick').insertAdjacentHTML('afterbegin','<div class="arrows"><button aria-label="Previous website">←</button><button aria-label="Next website">→</button></div>')
-function current(){return rows.findIndex(x=>x.getAttribute('aria-pressed')==='true')}
-function sides(){let i=current();q('.before img').src=pics[keys[(i+4)%5]+'_d'];q('.after img').src=pics[keys[(i+1)%5]+'_d']}
-let observer=new MutationObserver(sides);rows.forEach(r=>observer.observe(r,{attributes:true,attributeFilter:['aria-pressed']}));sides()
-function move(n){rows[(current()+n+5)%5].click()}
-q('.before').onclick=q('.arrows button').onclick=()=>move(-1)
-q('.after').onclick=q('.arrows button:last-child').onclick=()=>move(1)
-let origin;pop.onpointerdown=e=>{origin=e.clientX;if(!e.target.closest("button"))pop.setPointerCapture(e.pointerId)};pop.onpointerup=e=>{if(origin!=null&&Math.abs(e.clientX-origin)>28){move(Math.sign(origin-e.clientX))}origin=null};pop.onpointercancel=()=>origin=null;pop.ondragstart=()=>false
-;/* Ferryline 2026: the site picker on the first screen, the mouse trail, the "own look" preview .
-   Forms, reviews, the site check and the quote live in site.js. Nothing here runs on scroll. */
-(function(){
-'use strict';
-var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-/* this file's own folder: pictures and fonts sit next to it, wherever the page is */
-var B='site/';
-var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+/* one-off animations; skipped for people who turn motion off */
+const fx=(el,kf,o)=>{if(!reduce&&el&&el.animate)return el.animate(kf,o)};
+const EASE='cubic-bezier(.22,1,.36,1)',SPRING='cubic-bezier(.34,1.56,.64,1)';
+history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname);scrollTo(0,0);
 
-/* ---------- local time on Staten Island ---------- */
-(function(){
-  var el=$('[data-clock]'),f;if(!el)return;
-  try{f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}catch(e){return}
-  function tick(){el.textContent=f.format(new Date())}
-  tick();setInterval(tick,20000);
-})();
+/* letters: the wordmark hops when clicked, the footer signature on hover */
+const letters=(el,w)=>{el.innerHTML=[...w].map((c,i)=>`<span class="l" aria-hidden="true" style="--i:${i}">${c}</span>`).join('')};
+letters($('#h1'),'Ferryline');letters($('#sig'),'Ferryline');
+$('#h1').addEventListener('click',e=>{const h=e.currentTarget;h.classList.remove('wave');void h.offsetWidth;h.classList.add('wave')});
 
-/* ---------- first screen: one site at a time. The list, the framed screen and the phone all change together. ---------- */
-(function(){
-  var hero=$('.hero'),pop=$('.pop');if(!hero||!pop)return;
-  var big=$$('.frame .slides img'),sm=$$('.scr img'),rows=$$('.work button'),now=$('#now'),cnt=$('#cnt'),auto=$('#auto'),hand=$('.hand'),handImg=$('#handImg');
-  var cur=0,want=0,hold=0,paused=false,seen=true;
-  function pad(n){return (n<10?'0':'')+n}
-  function ok(m){return m.complete&&m.naturalWidth>0}
-  /* pictures after the first one are fetched only when they are about to be needed */
-  function need(k,cb){var left=0;
-    [big[k],sm[k]].forEach(function(m){
-      if(!m.getAttribute('src')&&m.dataset.src)m.src=m.dataset.src;
-      if(!ok(m)){left++;var d=function(){m.removeEventListener('load',d);m.removeEventListener('error',d);if(--left===0&&cb)cb()};m.addEventListener('load',d);m.addEventListener('error',d)}});
-    if(!left&&cb)cb()}
-  function swap(set,k){var p=set[cur],n=set[k];set.forEach(function(m){m.classList.remove('prev')});p.classList.remove('on');p.classList.add('prev');n.classList.add('on')}
-  function setProject(k,quick){want=k;rows.forEach(function(r,i){r.setAttribute('aria-pressed',i===k?'true':'false')});
-    need(k,function(){if(want!==k||k===cur)return;pop.classList.toggle('quick',!!quick);swap(big,k);swap(sm,k);cur=k;
-      now.textContent=big[k].dataset.t;cnt.textContent=pad(k+1)+' / '+pad(big.length)})}
-  function label(){if(!auto)return;auto.textContent=paused?'Play':'Pause';auto.setAttribute('aria-label',(paused?'Play':'Pause')+' the rotating sites')}
-  rows.forEach(function(r,i){
-    r.addEventListener('click',function(){paused=true;label();setProject(i,true)});
-    r.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hold=Date.now()+7000;setProject(i,true)}});
-    r.addEventListener('focus',function(){hold=Date.now()+7000;setProject(i,true)})});
-  if(auto)auto.addEventListener('click',function(){paused=!paused;hold=0;label()});
-  /* fetch the rest quietly once the page has finished loading */
-  function rest(){var k=1;(function next(){if(k>=big.length)return;need(k++,function(){setTimeout(next,150)})})()}
-  if(document.readyState==='complete')setTimeout(rest,600);else addEventListener('load',function(){setTimeout(rest,600)});
-  if(!calm){
-    if(auto){auto.hidden=false;label()}
-    if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting},{threshold:.15}).observe(pop);
-    setInterval(function(){if(!paused&&seen&&!document.hidden&&Date.now()>hold)setProject((cur+1)%big.length)},3400);
-  }
-  /* if the hand photo can't load, show the frame on its own instead of a broken picture */
-  if(hand&&handImg){var gone=function(){hand.hidden=true;pop.classList.add('nohand')},here=function(){hand.classList.add('ready')};
-    handImg.addEventListener('error',gone);handImg.addEventListener('load',here);
-    if(handImg.complete){if(handImg.naturalWidth)here();else if(handImg.currentSrc)gone()}}
 
-  if(calm||!fine)return;
-  /* the hand leans a little toward the mouse */
-  var raf=0,px=0;
-  hero.addEventListener('pointermove',function(e){px=e.clientX/innerWidth*2-1;if(!raf)raf=requestAnimationFrame(function(){raf=0;if(hand)hand.style.setProperty('--mx',px.toFixed(3))})},{passive:true});
-  /* sites follow the cursor in a line, each one chasing the one ahead, like a tail behind the whole pointer */
-  var src=['taj','premium','new','auto','pro','studio','basic','land'],pool=[],P=[],cx=0,cy=0,live=false,idle=0,raf2=0,last=0;
-  function mk(){for(var j=0;j<src.length;j++){var t=new Image();t.className='tr';t.alt='';t.decoding='async';t.width=1280;t.height=800;t.src=pics[src[j]+'_d'];document.body.appendChild(t);pool.push(t);P.push({x:cx,y:cy})}}
-  function step(now){var dt=Math.min(.05,((now-last)||16)/1000);last=now;var k=1-Math.pow(.0009,dt),moving=false;
-    for(var i=0;i<pool.length;i++){var tx=i?P[i-1].x:cx,ty=i?P[i-1].y:cy,q=P[i];q.x+=(tx-q.x)*k;q.y+=(ty-q.y)*k;if(Math.abs(tx-q.x)+Math.abs(ty-q.y)>.6)moving=true;
-      pool[i].style.transform='translate3d('+q.x.toFixed(1)+'px,'+q.y.toFixed(1)+'px,0) translate(-50%,-50%) scale('+(1-i*.07).toFixed(2)+')'}
-    raf2=(moving||live)?requestAnimationFrame(step):0}
-  function show(on){live=on;pool.forEach(function(t,i){if(!on||ok(t))t.classList.toggle('on',on)})}
-  document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;cx=e.clientX;cy=e.clientY;
-    if(!live)P.forEach(function(p){p.x=cx;p.y=cy});
-    var inHero=hero.contains(e.target);pool.forEach(function(t){t.classList.toggle('introTrail',inHero)});
-    if(!pool.length){mk();return}
-    show(true);clearTimeout(idle);idle=setTimeout(function(){show(false)},650);if(!raf2){last=performance.now();raf2=requestAnimationFrame(step)}},{passive:true});
-  function clearTrail(){clearTimeout(idle);show(false);cancelAnimationFrame(raf2);raf2=0}
-  document.documentElement.addEventListener('pointerleave',clearTrail);
-  window.addEventListener('blur',clearTrail);
-  document.addEventListener('visibilitychange',clearTrail);
-})();
+/* phone menu */
+const mb=$('#menuBtn'),sheet=$('#sheet');
+function setMenu(o){mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');mb.classList.toggle('closer',o);document.body.style.overflow=o?'hidden':'';
+ if(o){sheet.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('open')));setTimeout(()=>sheet.querySelector('a').focus(),50)}
+ else{sheet.classList.remove('open');setTimeout(()=>{if(!sheet.classList.contains('open'))sheet.hidden=true},300)}}
+mb.onclick=()=>setMenu(mb.getAttribute('aria-expanded')!=='true');
+sheet.addEventListener('click',e=>{if(e.target.tagName==='A')setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mb.getAttribute('aria-expanded')==='true'){setMenu(false);mb.focus()}});
 
-/* ---------- every business gets its own look: draws the made-up site with the visitor's own name on it ---------- */
-(function(){
-  var cv=$('#lookCv');if(!cv)return;var g=cv.getContext('2d'),urlEl=$('#lookUrl');
-  var SITES={new:{def:'Harbor Lights Bakery',lab:'Made-up bakery website'},auto:{def:'Northshore Auto Body',lab:'Made-up auto body website'},studio:{def:'Low End Studios',lab:'Made-up music studio website'},land:{def:'Greenline Landscaping',lab:'Made-up landscaping website'}};
-  /* where each site's own name sits in its picture (1280 wide), and the type it is set in */
-  var NAME={new:{x:76.8,y:25.5,f:'400 23px "Young Serif",Georgia,serif',c:'#3A2318',bg:'#FBF3E8'},
-    auto:{x:76.8,y:28.2,f:'700 25px "Barlow Condensed","Arial Narrow",Arial,sans-serif',c:'#ffffff',bg:'#101114',up:1,ls:1},
-    studio:{x:76.8,y:27.3,f:'700 21px "Space Mono",monospace',c:'#1C1410',bg:'#F3EBDD',up:1,ls:1.7},
-    land:{x:76.8,y:26.9,f:'400 23px "Young Serif",Georgia,serif',c:'#2F6B3F',bg:'#F2F6EE'}};
-  var FONTS=[['Young Serif','400','fonts/youngserif.woff2'],['Barlow Condensed','700','fonts/barlowcondensed700.woff2'],['Space Mono','700','fonts/spacemono700.woff2']];
-  var IMG={},key='new',biz='',asked=false;
-  function load(k){return IMG[k]?Promise.resolve(IMG[k]):new Promise(function(r){var i=new Image();i.decoding='async';i.onload=i.onerror=function(){IMG[k]=i;r(i)};i.src=pics[k+'_d']})}
-  function fonts(){if(asked||!window.FontFace||!document.fonts)return;asked=true;
-    [].forEach(function(f){try{new FontFace(f[0],'url('+B+f[2]+') format("woff2")',{weight:f[1]}).load().then(function(x){document.fonts.add(x);draw()},function(){})}catch(e){}})}
-  function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,28)}
-  function draw(){var s=SITES[key],im=IMG[key],label=biz||s.def;
-    if(im&&im.naturalWidth)g.drawImage(im,0,0,1280,800);else{g.fillStyle='#2B140B';g.fillRect(0,0,1280,800)}
-    if(biz&&NAME[key]&&im&&im.naturalWidth){var n=NAME[key];g.font=n.f;g.textBaseline='top';var t=n.up?biz.toUpperCase():biz,base=parseFloat(n.f.match(/(\d+)px/)[1]),fs=base;
-      if('letterSpacing' in g)g.letterSpacing=(n.ls||0)+'px';
-      while(g.measureText(t).width>470&&fs>12){fs-=1;g.font=n.f.replace(/\d+px/,fs+'px')}
-      g.fillStyle=n.bg;g.fillRect(n.x-6,n.y-8,500,fs*1.7);g.fillStyle=n.c;g.fillText(t,n.x,n.y+(base-fs)/2);if('letterSpacing' in g)g.letterSpacing='0px'}
-    if(urlEl)urlEl.textContent=(slug(label)||slug(s.def))+'.com';
-    cv.setAttribute('aria-label',s.lab+(biz?', showing the name '+biz:''))}
-  function show(k){key=k;load(k).then(function(){if(key===k)draw()})}
-  var picks=$$('.picks button'),cta=$('#tryCta'),tn=$('#tryName');
-  picks.forEach(function(b){b.addEventListener('click',function(){picks.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});if(cta)cta.dataset.style=b.dataset.style;show(b.dataset.k)})});
-  var tm=0;if(tn)tn.addEventListener('input',function(){biz=tn.value.trim().slice(0,32);if(cta)cta.dataset.biz=biz;clearTimeout(tm);tm=setTimeout(draw,100)});
-  draw();
-  /* the pictures and the three display faces load only when this part of the page comes near */
-  function start(){show(key);fonts();['auto','studio','land'].forEach(function(k,i){setTimeout(function(){load(k)},600+i*200)})}
-  start();
-})();
+/* chips with one sliding pill */
+function chipGroup(box,onPick){const pill=box.querySelector('.pill');
+ let lastX=null;
+ /* the pill stretches while it travels and settles with a squash */
+ const move=()=>{const c=box.querySelector('.chip[aria-pressed=true]');if(!c)return;pill.style.width=c.offsetWidth+'px';pill.style.transform=`translateX(${c.offsetLeft}px)`;
+  if(lastX!==null&&lastX!==c.offsetLeft)fx(pill,[{scale:'1 1'},{scale:'1.12 .82',offset:.35},{scale:'.96 1.06',offset:.75},{scale:'1 1'}],{duration:520,easing:'ease-out'});lastX=c.offsetLeft};
+ box.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));move();onPick&&onPick(c)});
+ addEventListener('resize',move);document.fonts&&document.fonts.ready.then(move);return move}
 
-})();
-</script><script>
-const toggle=document.getElementById('menuToggle')
-function menu(open){toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'}
-toggle.onclick=()=>menu(toggle.getAttribute('aria-expanded')!=='true')
-document.addEventListener('click',e=>{if(e.target!==toggle)menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus()}})
-</script><script>
-const scoreBox=document.getElementById('chkCard');
-new MutationObserver(()=>{const err=scoreBox.querySelector('.chk-err');if(err&&!scoreBox.querySelector('.fallback')){let link=document.createElement('a');link.className='btn fallback';link.href='https://pagespeed.web.dev/';link.target='_blank';link.rel='noopener';link.textContent='Try directly on PageSpeed Insights ↗';err.after(link)}}).observe(scoreBox,{childList:true});
-</script></body>
+/* gallery: the frame and the phone change together */
+const sites=[
+ {k:'taj',fit:1,d:'home/img/taj_d2.jpg',m:'home/img/taj_m2.jpg',t:'Music studio',s:'isthxtaj.com, a live client site',u:'https://isthxtaj.com'},
+ {k:'premium',t:'Furniture',s:'Premium example: a furniture store with a 3D sofa',u:'https://ferrylinewebstudio.com/examples/premium/'},
+ {k:'new',t:'Bakery',s:'Example: a neighborhood bakery',u:null},
+ {k:'basic',t:'Dog groomer',s:'Basic example: a dog groomer',u:'https://ferrylinewebstudio.com/examples/basic/'},
+ {k:'pro',t:'Masonry',s:'Professional example: a masonry company',u:'https://ferrylinewebstudio.com/examples/professional/'}];
+const big=$('#big'),small=$('#small'),chips=$('#chips');
+sites.forEach(s=>{s.d=s.d||'home/img/'+s.k+'_d.webp';s.m=s.m||'home/img/'+s.k+'_m.webp';
+ const a=new Image();a.width=1280;a.height=800;a.alt='';a.dataset.src=s.d;big.appendChild(a);
+ const b=new Image();b.alt='';if(s.fit)b.className='fitw';b.dataset.src=s.m;small.appendChild(b);
+ const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=s.t;c.setAttribute('aria-pressed','false');chips.appendChild(c)});
+const load=img=>{if(img.dataset.src){img.src=img.dataset.src;delete img.dataset.src}};
+let cur=-1,timer=null,playing=false,visible=true;
+const movePill=chipGroup(chips,c=>{go([...chips.querySelectorAll('.chip')].indexOf(c));hold()});
+/* switching: the big frame slides in from the side you are heading to, the phone screen scrolls up like a swipe, the hand nods, the side previews shuffle */
+function go(i,dir){const n=sites.length;i=(i+n)%n;if(i===cur)return;
+ if(dir==null)dir=cur<0?1:((i-cur+n)%n<=n/2?1:-1);const first=cur<0;cur=i;
+ big.style.setProperty('--dir',dir);small.style.setProperty('--dir',dir);
+ [[...big.children],[...small.children]].forEach(set=>set.forEach((im,j)=>{if(j===i)load(im);
+  if(im.classList.contains('on')&&j!==i){im.classList.remove('on');im.classList.add('out');setTimeout(()=>im.classList.remove('out'),900)}
+  if(j===i){im.classList.remove('out');im.classList.add('on')}}));
+ [...big.children].forEach((im,j)=>im.alt=j===i?sites[i].s:'');
+ const L=(i+n-1)%n,R=(i+1)%n;$('#sideL').src=sites[L].d;$('#sideR').src=sites[R].d;
+ if(!first){fx($('#sideLb'),[{transform:`scale(.84) translateX(${dir*14}px)`,opacity:.2},{}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'});
+  fx($('#sideRb'),[{transform:`scale(.84) translateX(${dir*14}px)`,opacity:.2},{}],{duration:600,delay:60,easing:'cubic-bezier(.22,1,.36,1)'});
+  fx($('.arm'),[{rotate:'0deg'},{rotate:(-.6*dir)+'deg'},{rotate:'0deg'}],{duration:700,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  fx($('#now'),[{transform:`translateY(10px)`,opacity:0},{}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})}
+ chips.querySelectorAll('.chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i));movePill();
+ $('#now').textContent=`${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}  ·  ${sites[i].s}`;const v=$('#visit');v.hidden=!sites[i].u;if(sites[i].u)v.href=sites[i].u;
+ load(big.children[R]);load(small.children[R])}
+const pauseBtn=$('#pause');
+function start(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&visible)go(cur+1)},4500);playing=true;pauseBtn.textContent='Pause'}
+function stop(){clearInterval(timer);clearTimeout(holdT);playing=false;pauseBtn.textContent='Play'}
+let holdT=0;
+/* after you pick a site yourself it stays up about 8 seconds, then the show carries on (unless you pressed Pause) */
+function hold(){if(!playing)return;clearInterval(timer);clearTimeout(holdT);holdT=setTimeout(start,3500)}
+pauseBtn.onclick=()=>playing?stop():start();
+$('#prev').onclick=$('#sideLb').onclick=()=>{go(cur-1,-1);hold()};$('#next').onclick=$('#sideRb').onclick=()=>{go(cur+1,1);hold()};
+new IntersectionObserver(e=>{visible=e[0].isIntersecting;$('#hand').classList.toggle('still',!visible)}).observe(big);
+go(0);if(reduce)pauseBtn.hidden=true;else start();
+const hi=$('#handImg'),up=()=>requestAnimationFrame(()=>$('#hand').classList.add('ready'));hi.complete?up():hi.addEventListener('load',up);
+const clock=()=>$('#clock').textContent=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/New_York'}).format(new Date());clock();setInterval(clock,20000);
+
+/* how it works: each step changes the sample site */
+/* the address bar retypes itself when the address changes, the page gives a small refresh bump, the step number pops */
+let typeT=0;
+function typeAddr(txt){const a=$('#addr');if(a.textContent===txt)return;clearInterval(typeT);if(reduce){a.textContent=txt;return}
+ let k=0;a.classList.add('typing');a.textContent='';typeT=setInterval(()=>{a.textContent=txt.slice(0,++k);if(k>=txt.length){clearInterval(typeT);setTimeout(()=>a.classList.remove('typing'),400)}},28)}
+$$('.step').forEach((b,i)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;
+ $$('.step').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));$('#br').className='browser how s'+(i+1);
+ typeAddr(i===3?'yourbusiness.com':'ferrylinewebstudio.com/your-business');$('#okp').textContent=i===3?'Live on Google':'Approved';
+ fx($('#br .view img'),[{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:500,easing:EASE});
+ fx(b.querySelector('b'),[{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:450,easing:SPRING})});
+
+/* quote: the price rolls like an odometer */
+(()=>{const odo=$('#odo');
+ const plans={1:{n:'Basic',p:'499.99',s:'$250 to start, $249.99 at launch',w:'A complete custom website for one business: phone-ready, secure, with tap-to-call and a contact form.'},
+ 2:{n:'Professional',p:'999.99',s:'$500 to start, $499.99 at launch',w:'More room to show your work and get found locally: up to 5 pages, a gallery, Google Business Profile and local search setup.'},
+ 3:{n:'Premium',p:'1,999.99',s:'Half to start, half at launch, quoted up front',w:'Booking, a menu or small store, custom features and 3D, up to 10 pages, priority turnaround.'}};
+ function setPrice(str){odo.innerHTML='';odo.setAttribute('aria-label',str);
+  [...str].forEach(ch=>{const d=document.createElement('span');d.className='d';d.setAttribute('aria-hidden','true');
+   if(/\d/.test(ch)){const col=document.createElement('i');for(let n=0;n<10;n++){const b=document.createElement('b');b.textContent=n;col.appendChild(b)}d.appendChild(col);d.dataset.v=ch}else d.textContent=ch;odo.appendChild(d)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>odo.querySelectorAll('.d[data-v]').forEach((d,k)=>{d.firstChild.style.transitionDelay=k*30+'ms';d.firstChild.style.transform=`translateY(-${d.dataset.v}em)`})))}
+ let lvl=0;
+ function update(){let l=1;$$('.opt input[data-p]:checked').forEach(x=>l=Math.max(l,+x.dataset.p));const p=plans[l],care=$('#qCare').checked,dom=$('#qDomain').checked,cp=l===3?50:25;
+  $('#qCare').nextElementSibling.textContent=`Care Plan, $${cp}/mo`;
+  $('#add').textContent=care?`+ Care Plan, $${cp}/mo`+(dom?' (domain renewal included)':''):dom?'+ domain managed by us, $20/yr':'';
+  if(l===lvl)return;const changed=lvl>0;lvl=l;
+  /* plan changes: the card gives a thump and the plan name slides up into place */
+  if(changed){fx($('.card'),[{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:500,easing:SPRING});
+   fx($('#pname'),[{transform:'translateY(60%)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:EASE})}
+  $('#pname').textContent=p.n;$('#split').textContent=p.s;$('#what').textContent=p.w;$('#from').hidden=l!==3;setPrice(p.p)}
+ $$('.opt input').forEach(x=>x.addEventListener('change',update));update();
+ $('#qGo').addEventListener('click',()=>{const picked=$$('.opt input:checked').map(x=>x.value);$('#l-notes').value=`Quote: ${$('#pname').textContent}`+(picked.length?`, with ${picked.join(', ')}.`:'.')});
+ $$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{if(!$('#l-notes').value)$('#l-notes').value='Interested in: '+a.dataset.plan+'.'}))})();
+
+/* sending: the same Google Apps Script the old homepage used (leads and reviews land in the Ferryline sheet) */
+const EP='https://script.google.com/macros/s/AKfycbwFqOOlAMbE0lwvaMs8CIgzEzZBNJsDaGHwHkopFp-qmKh-HQ9jZ1SmN20xGrIrUw2l/exec';
+const v=id=>document.getElementById(id).value.trim();
+function post(d){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+ return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:c.signal}).then(r=>r.json()).then(r=>{clearTimeout(t);if(!r||!r.ok)throw new Error((r&&r.error)||'failed');return r})}
+function busy(form,on,label){const b=form.querySelector('button[type=submit]');b.disabled=on;if(label)b.textContent=label}
+function send(form){
+ if(form.id==='leadForm'){let src='';try{src=sessionStorage.getItem('fl_src')||''}catch(x){}
+  const d={type:'lead',name:v('l-name'),business:v('l-biz'),email:v('l-email'),phone:v('l-phone'),site:v('l-site'),city:v('l-city'),style:'',notes:v('l-notes'),source:src,website_url:''};
+  const err=$('#leadErr');err.hidden=true;busy(form,true,'Sending...');
+  return post(d).then(()=>{$('#leadDoneP').textContent="We'll email your preview link to "+d.email+". Keep an eye on your spam folder too, just in case."},e=>{busy(form,false,'Request my free preview');
+   const m='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent('Free website preview request for '+d.business)+'&body='+encodeURIComponent('Name: '+d.name+'\nBusiness: '+d.business+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nCurrent website: '+d.site+'\nCity and state: '+d.city+'\n\n'+d.notes);
+   err.innerHTML='That didn\'t go through. Your details are still here, so you can try again, or <a>send them by email instead</a>.';err.querySelector('a').href=m;err.hidden=false;throw e})}
+ const sel=$('#r-site'),opt=sel.options[sel.selectedIndex],other=sel.value==='other';
+ const d={name:v('r-name'),business:v('r-biz'),site:other?v('r-other'):sel.value,project:(opt&&opt.dataset.id)||'',rating:Number($('input[name=rating]:checked').value),text:v('r-text'),related:$('#r-rel').checked,consent:true,website_url:''};
+ if(form.dataset.mail){const sub='Ferryline review from '+d.business,body='Name: '+d.name+'\nBusiness: '+d.business+'\nWebsite: '+d.site+'\nRating: '+d.rating+' / 5'+(d.related?'\nConnection: I am a relative, friend or employee of someone at Ferryline.':'')+'\n\nReview:\n'+d.text+'\n\nI agree that Ferryline Web Studio can post this review, my name and business on its website.';
+  location.href='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);return Promise.resolve()}
+ busy(form,true,'Posting...');
+ return post(d).then(r=>{busy(form,false,'Send my review');if(!r.duplicate){REVIEWS.push({name:d.name,business:d.business,project:d.project,site:d.site,rating:d.rating,text:d.text,date:new Date().toISOString().slice(0,10),connection:d.related?'Relative, friend or employee of Ferryline':''});drawReviews()}},
+  e=>{busy(form,false,'Send my review by email');form.dataset.mail='1';setErr($('#r-ok'),"We couldn't post it just now. Press the button again to send it by email instead.");throw e})}
+/* reviews: shown from the sheet, newest first, so new ones appear without editing the page */
+let REVIEWS=[];
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawReviews(){const rv=REVIEWS.filter(x=>x&&x.text&&x.name).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));if(!rv.length)return;
+ const avg=rv.reduce((s,x)=>s+Math.max(1,Math.min(5,Math.round(x.rating)||5)),0)/rv.length;
+ const sc=$('#reviews .score');sc.querySelector('b').textContent=avg.toFixed(1);sc.querySelector('.stars').setAttribute('aria-label',avg.toFixed(1)+' out of 5 stars');sc.querySelector('p').textContent='From '+rv.length+' review'+(rv.length>1?'s':'');
+ const qs=$$('#reviews .quote'),anchor=qs[0];
+ const html=rv.map(x=>{const url=x.project==='isthxtaj'?'https://isthxtaj.com':(/\./.test(x.site||'')?'https://'+String(x.site).replace(/^.*\(|\)$/g,'').replace(/^https?:\/\//,''):'');const dt=Date.parse(x.date);
+  return '<figure class="quote"><blockquote>'+esc(x.text)+'</blockquote><figcaption><b>'+esc(x.name)+'</b><span>'+esc(x.business)+(isNaN(dt)?'':' · '+new Date(dt).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}))+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener nofollow">Review of '+esc(url.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>':'')+(x.verified?'<span class="badge">Confirmed client</span>':'')+(x.connection?'<span class="badge g">'+esc(x.connection)+'</span>':'')+'</figcaption></figure>'}).join('');
+ anchor.insertAdjacentHTML('beforebegin',html);qs.forEach(q=>q.parentNode.removeChild(q))}
+fetch(EP).then(r=>r.json()).then(x=>{REVIEWS=x.reviews||[];drawReviews()}).catch(()=>{});
+/* forms: check every field, then send */
+const field=el=>el.closest('.f');
+function setErr(el,t){const f=field(el);f.classList.toggle('bad',!!t);const m=f.querySelector('.msg');if(m)m.textContent=t||'';if(t)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}
+function wire(form,rules,done){
+ const check=el=>{const t=rules[el.id](el);setErr(el,t);return !t};
+ Object.keys(rules).forEach(id=>{const el=document.getElementById(id);const ev=/radio|checkbox/.test(el.type)||el.tagName==='SELECT'?'change':'input';
+  el.addEventListener(ev,()=>{if(field(el).classList.contains('bad'))check(el)})});
+ form.addEventListener('submit',e=>{e.preventDefault();let first=null;
+  Object.keys(rules).forEach(id=>{const el=document.getElementById(id);if(el.closest('[hidden]'))return setErr(el,'');if(!check(el)&&!first)first=el});
+  if(first){form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');first.focus();return}
+  if(form.querySelector('.hp input').value)return;
+  send(form).then(()=>{form.hidden=true;done.classList.add('on');done.focus()},()=>{})})}
+const need=t=>el=>el.value.trim()?'':t;
+wire($('#leadForm'),{'l-name':need('Enter your name.'),'l-biz':need('Enter your business name.'),'l-email':el=>!el.value.trim()?'Enter your email so we can send your preview.':/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())?'':'Check your email address, like name@business.com.'},$('#leadDone'));
+wire($('#rvForm'),{'r-name':need('Enter your name.'),'r-biz':need('Enter your business name.'),'r-site':need('Choose the website we built for you.'),
+ 'r-other':el=>el.value.trim()?'':"Enter your website's address.",
+ 'r5':()=>$('input[name=rating]:checked')?'':'Pick a star rating.',
+ 'r-text':el=>el.value.trim().length<20?'Write at least 20 characters.':'',
+ 'r-ok':el=>el.checked?'':'Tick this so we can post your review.'},$('#rvDone'));
+$$('input[name=rating]').forEach(r=>r.addEventListener('change',()=>{$('#rateWord').textContent=r.dataset.w;setErr($('#r5'),'')}));
+$('#r-site').addEventListener('change',e=>{$('#r-otherWrap').hidden=e.target.value!=='other'});
+$('#r-text').addEventListener('input',e=>$('#r-count').textContent=e.target.value.length+' / 1200');
+$('#rvOpen').onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$('#rvWrap').classList.toggle('open',o);b.textContent=o?'Close the review form':'Leave a review';if(o)setTimeout(()=>$('#r-name').focus({preventScroll:true}),350)};
+
+/* faq: answers slide open and closed */
+$$('.qa').forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();
+ if(d.open){d.classList.remove('opened');setTimeout(()=>{if(!d.classList.contains('opened'))d.open=false},reduce?0:400)}
+ else{d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('opened')))}}));
+
+/* email address copies on click, falls back to the mail app */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Email address copied'),()=>location.href='mailto:'+v)}));
+
+/* ===== motion wiring ===== */
+/* solid and outline buttons get a rolling label (buttons whose words change while you use them are left alone) */
+$$('a.btn,button.btn').forEach(b=>{if(b.children.length||/^(chkGo|rvOpen)$/.test(b.id))return;const t=b.textContent;
+ b.innerHTML=`<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`});
+/* every button press throws a small spinning Ferryline star from the spot you pressed */
+const STAR='<svg viewBox="0 0 100 100"><g fill="currentColor"><rect x="44" y="4" width="12" height="92" rx="6"/><rect x="44" y="4" width="12" height="92" rx="6" transform="rotate(60 50 50)"/><rect x="44" y="4" width="12" height="92" rx="6" transform="rotate(120 50 50)"/></g></svg>';
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||reduce||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement('span');
+ s.className='star';s.innerHTML=STAR;s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';b.appendChild(s);
+ s.animate([{transform:'scale(.2) rotate(0deg)',opacity:.9},{transform:'scale(2.4) rotate(140deg)',opacity:0}],{duration:650,easing:EASE}).onfinish=()=>s.remove()});
+/* prev/next: the arrow shoots out the side and comes back in */
+['prev','next'].forEach((id,k)=>$('#'+id).addEventListener('click',e=>{const d=k?1:-1,svg=e.currentTarget.querySelector('svg');
+ fx(svg,[{transform:'none',opacity:1},{transform:`translateX(${d*16}px)`,opacity:0,offset:.45},{transform:`translateX(${-d*16}px)`,opacity:0,offset:.46},{transform:'none',opacity:1}],{duration:480,easing:EASE})}));
+/* hero star: a full spring spin when clicked */
+$('.burst').addEventListener('click',e=>fx(e.currentTarget,[{transform:'rotate(0deg)'},{transform:'rotate(120deg)'}],{duration:1100,easing:EASE}));
+/* logo letters for the hover wobble */
+letters($('.logo'),'Ferryline');$('.logo').setAttribute('aria-label','Ferryline Web Studio, back to the top');
+/* plan ticks redraw in order */
+$$('.plan li').forEach(li=>li.style.setProperty('--n',[...li.parentNode.children].indexOf(li)));
+/* stars: picking a rating makes each lit star bounce in turn */
+$$('input[name=rating]').forEach(r=>r.addEventListener('change',()=>{const v=+r.value;$$('.rate .st').reverse().forEach((st,k)=>{if(k<v)fx(st,[{transform:'scale(1)'},{transform:'scale(1.35) rotate(-12deg)'},{transform:'scale(1)'}],{duration:420,delay:k*60,easing:SPRING})})}));
+/* review form button: the form slides open and the fields rise one after another */
+$('#rvOpen').addEventListener('click',()=>{if($('#rvWrap').classList.contains('open'))$$('#rvForm>*').forEach((f,k)=>fx(f,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,delay:120+k*35,easing:EASE,fill:'backwards'}))});
+/* thank-you cards drop in with a little spring */
+new MutationObserver(m=>m.forEach(x=>{if(x.target.classList.contains('on'))fx(x.target,[{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:550,easing:SPRING})})).observe($('#leadDone'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(m=>m.forEach(x=>{if(x.target.classList.contains('on'))fx(x.target,[{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:550,easing:SPRING})})).observe($('#rvDone'),{attributes:true,attributeFilter:['class']});
+/* copy email: the address flips over to say Copied, then flips back */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>{if(reduce)return;const t=b.textContent;
+ fx(b,[{transform:'rotateX(0)'},{transform:'rotateX(90deg)'}],{duration:180,easing:'ease-in'}).onfinish=()=>{b.textContent='Copied';fx(b,[{transform:'rotateX(-90deg)'},{transform:'none'}],{duration:220,easing:EASE});
+  setTimeout(()=>{b.textContent=t;fx(b,[{opacity:0},{opacity:1}],{duration:300})},1400)}}));
+
+/* load time line in the footer, as on the live site */
+addEventListener('load',()=>setTimeout(()=>{const n=performance.getEntriesByType('navigation')[0];if(n&&n.loadEventEnd)$('#speed').textContent='This page loaded in '+(n.loadEventEnd/1000).toFixed(2)+' s.'},0));
+</script>
+</body>
 </html>
