@@ -129,6 +129,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .bar a.y{background:var(--sun);box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+/* size picker: prices change with the dog */
+.sizes{margin-top:26px;display:grid;gap:10px}
+.sizes>span{font-weight:700;font-size:14px}
+.sz{display:flex;flex-wrap:wrap;gap:8px}
+.sz button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;line-height:1.1;font-family:inherit;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,transform .16s var(--ease)}
+.sz button small{display:block;margin-top:3px;font-weight:500;font-size:12px;color:var(--mute)}
+.sz button[aria-pressed=true]{border-color:var(--ink);background:var(--sun)}
+.sz button:active{transform:scale(.97)}
+.menu .p{display:inline-block;font-variant-numeric:tabular-nums}
+.menu .p.roll{animation:roll .45s var(--ease)}
+@keyframes roll{0%{opacity:0;transform:translateY(.5em)}100%{opacity:1;transform:none}}
+.menu li .bk{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;width:auto;margin-top:6px;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font-weight:700;font-size:14px;font-family:inherit;white-space:nowrap;cursor:pointer;transition:box-shadow .2s ease,background-color .2s ease}
+.menu li .bk:hover{box-shadow:inset 0 0 0 2px var(--ink);background:var(--card)}
+/* open now */
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.open i{width:9px;height:9px;border-radius:50%;background:#8A9BA8}
+.open.on i{background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.5);animation:ping 2.4s ease-out infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+.hours .today{font-weight:700;color:inherit}.hours dt.today::after{content:" · today";color:var(--sun)}
+.openl{margin-top:10px}
+/* request sent: a little trail of paw prints walks across */
+.paws{display:flex;gap:14px;margin:6px 0 14px}
+.paws svg{width:26px;height:26px;opacity:0;transform:scale(.4) rotate(var(--r));animation:pawin .35s var(--ease) forwards}
+@keyframes pawin{to{opacity:1;transform:scale(1) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.paws svg{animation:none;opacity:1;transform:none}.open.on i{animation:none}.menu .p.roll{animation:none}}
 </style>
 </head>
 <body>
@@ -151,6 +176,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p>Dog grooming in West Brighton, Staten Island. One dog at a time, no cages, and a text when they're ready to go home.</p>
       <div class="acts"><a class="btn" href="#book">Book a groom</a><a class="btn ghost" href="#services">See prices</a></div>
       <p class="note">Booking about a week ahead</p>
+      <p class="openl"><span class="open" id="open1" data-assumed><i></i><span></span></span></p>
     </div>
     <figure class="arch"><img src="https://images.unsplash.com/photo-1772437883387-8076cf660c65?w=1100&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1772437883387-8076cf660c65?w=700&q=70&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1772437883387-8076cf660c65?w=1100&q=70&auto=format&fit=crop 1100w" sizes="(max-width:1000px) 100vw, 46vw" alt="A fluffy white dog in a blue bandana and bow tie, freshly groomed" width="1100" height="1375" fetchpriority="high">
       <figcaption class="tag"><span><b>Small and large dogs</b>Puppies from 12 weeks</span><span style="text-align:right"><b>Forest Ave</b>West Brighton</span></figcaption></figure>
@@ -161,6 +187,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div>
     <h2 class="d h2" id="sv-h">Services and prices</h2>
     <p class="lede">Every groom includes a nail trim, ear clean and a bandana. Prices depend on size and coat, and we'll confirm yours when you book.</p>
+    <div class="sizes"><span id="sz-l">How big is your dog?</span><div class="sz" role="group" aria-labelledby="sz-l">
+      <button type="button" data-z="0" aria-pressed="true">Small<small>under 20 lb</small></button>
+      <button type="button" data-z="1" aria-pressed="false">Medium<small>20 to 50 lb</small></button>
+      <button type="button" data-z="2" aria-pressed="false">Large<small>50 to 90 lb</small></button>
+      <button type="button" data-z="3" aria-pressed="false">Extra large<small>over 90 lb</small></button></div></div>
     <ul class="menu" style="margin-top:30px">
       <li><h3>Bath and tidy</h3><span class="p" data-assumed>from $55</span><p>Wash, blow-dry, brush-out, nails, ears and a tidy around the face and feet.</p></li>
       <li><h3>Full groom</h3><span class="p" data-assumed>from $80</span><p>Everything in the bath, plus a full haircut in the style you want.</p></li>
@@ -191,6 +222,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div>
     <h2 class="d h2" id="bk-h">Book a groom</h2>
     <p class="lede">Send a request and we'll text you back with a time. Or just call.</p>
+    <p style="margin-top:18px"><span class="open" id="open2" data-assumed><i></i><span></span></span></p>
     <dl class="hours"><dt>Tue to Fri</dt><dd data-assumed>8 am to 5 pm</dd><dt>Saturday</dt><dd data-assumed>8 am to 3 pm</dd><dt>Sun and Mon</dt><dd>Closed</dd></dl>
     <div class="where"><span>Forest Avenue, West Brighton, Staten Island</span><a href="tel:+17185550143">(718) 555-0143</a></div>
   </div>
@@ -199,6 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="f"><label for="p">Mobile number</label><input id="p" type="tel" autocomplete="tel" aria-describedby="p-e"><span class="err" id="p-e" role="alert"></span></div>
     <div class="f"><label for="dg">Dog's name and breed</label><input id="dg" aria-describedby="dg-e"><span class="err" id="dg-e" role="alert"></span></div>
     <div class="f"><label for="s">Service</label><select id="s"><option>Bath and tidy</option><option>Full groom</option><option>Puppy's first groom</option><option>Nails only</option></select></div>
+    <div class="f full"><label for="sz2">Size</label><select id="sz2"><option>Small, under 20 lb</option><option>Medium, 20 to 50 lb</option><option>Large, 50 to 90 lb</option><option>Extra large, over 90 lb</option></select></div>
     <div class="f full"><label for="m">Anything we should know?</label><textarea id="m" placeholder="Nervous with the dryer, preferred days, the cut you want"></textarea></div>
     <button class="btn" type="submit">Send request</button>
   </form>
@@ -215,6 +248,38 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  var a=e('n',f.n.value.trim().length>1?'':'Add your name.'),b=e('p',f.p.value.replace(/\D/g,'').length>=10?'':'Add a mobile number so we can text you.'),c=e('dg',f.dg.value.trim()?'':'Tell us who we\'re grooming.');
  if(!(a&&b&&c)){f.querySelector('[aria-invalid=true]').focus();return}
  f.innerHTML='<p class="ok" role="status">Thanks! On a real Bluestone site the groomer would text you back with a time. This example doesn\'t send or save anything.</p>'})})();
+</script>
+<script>
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* placeholder prices for this example: grooms scale with size, puppy visits and nails don't */
+  var mult=[1,1.25,1.55,1.9],items=[].slice.call(document.querySelectorAll('.menu li'));
+  items.forEach(function(li){var p=li.querySelector('.p'),m=p.textContent.match(/\d+/);li._base=m?+m[0]:0;li._scale=/from/.test(p.textContent);
+    if(/Nails/.test(li.querySelector('h3').textContent))return;var b=document.createElement('button');b.type='button';b.className='bk';b.textContent='Book this';b.setAttribute('aria-label','Book '+li.querySelector('h3').textContent);
+    b.addEventListener('click',function(){var sel=document.getElementById('s');sel.value=li.querySelector('h3').textContent;document.getElementById('sz2').selectedIndex=size;
+      document.getElementById('book').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(function(){document.getElementById('n').focus({preventScroll:true})},RM?0:650)});li.appendChild(b)});
+  var size=0,btns=[].slice.call(document.querySelectorAll('.sz button'));
+  function price(){items.forEach(function(li){var p=li.querySelector('.p'),v=li._scale?Math.round(li._base*mult[size]/5)*5:li._base,t=(li._scale&&size===0?'from ':'')+'$'+v;
+    if(p.textContent!==t){p.textContent=t;if(!RM){p.classList.remove('roll');void p.offsetWidth;p.classList.add('roll')}}})}
+  btns.forEach(function(b){b.addEventListener('click',function(){size=+b.dataset.z;btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('sz2').selectedIndex=size;price()})});
+  document.getElementById('sz2').addEventListener('change',function(e){size=e.target.selectedIndex;btns.forEach(function(x,i){x.setAttribute('aria-pressed',i===size)});price()});
+  /* open or closed right now, on New York time, from the hours listed on the page */
+  var H={2:[8,17],3:[8,17],4:[8,17],5:[8,17],6:[8,15]},D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],F=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function ampm(h){return (h%12||12)+(h<12?' am':' pm')}
+  function now(){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {d:D.indexOf(p.weekday),h:(+p.hour%24)+(+p.minute)/60}}
+  function status(){var n=now(),o=H[n.d],t;
+    if(o&&n.h>=o[0]&&n.h<o[1])t=['Open now, until '+ampm(o[1]),true];
+    else{var d=n.d,k=0;if(o&&n.h<o[0])t=['Closed, opens at '+ampm(o[0]),false];else{do{d=(d+1)%7;k++}while(!H[d]&&k<8);t=['Closed, opens '+(k===1?'tomorrow':F[d])+' at '+ampm(H[d][0]),false]}}
+    ['open1','open2'].forEach(function(id){var e=document.getElementById(id);e.classList.toggle('on',t[1]);e.querySelector('span').textContent=t[0]});
+    var dts=[].slice.call(document.querySelectorAll('.hours dt')),idx=n.d>=2&&n.d<=5?0:n.d===6?1:2;dts.forEach(function(dt,i){dt.classList.toggle('today',i===idx);dt.nextElementSibling.classList.toggle('today',i===idx)})}
+  status();setInterval(status,60000);
+  /* paw prints for the thank-you */
+  var f=document.getElementById('bf');new MutationObserver(function(){var ok=f.querySelector('.ok');if(!ok||ok.previousElementSibling)return;
+    var w=document.createElement('div');w.className='paws';w.setAttribute('aria-hidden','true');
+    for(var i=0;i<6;i++)w.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" style="--r:'+(i%2?12:-12)+'deg;animation-delay:'+(i*.16)+'s;margin-top:'+(i%2?10:0)+'px"><g fill="#17324A"><ellipse cx="6" cy="9" rx="2.2" ry="2.8"/><ellipse cx="10.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="15.5" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="20" cy="9" rx="2.2" ry="2.8"/><path d="M13 11c-3.2 0-6 3.8-6 6.4 0 2 1.6 2.6 3.2 2.6 1.2 0 1.8-.6 2.8-.6s1.6.6 2.8.6c1.6 0 3.2-.6 3.2-2.6 0-2.6-2.8-6.4-6-6.4z"/></g></svg>');
+    f.insertBefore(w,ok)}).observe(f,{childList:true});
+})();
 </script>
 </body>
 </html>
