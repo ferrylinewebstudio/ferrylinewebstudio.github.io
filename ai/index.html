@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Receptionist for Small Businesses | Ferryline AI</title>
+<meta name="description" content="An AI receptionist for small businesses. It answers every call, takes the caller's details and emails you a summary. From $199/month.">
+<link rel="canonical" href="https://ferrylinewebstudio.com/ai/">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preload" href="../home/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter Tight";src:url(../home/fonts/intertight.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--o:#FF5A1F;--cream:#FFE9DC;--ink:#160B05;--paper:#FFF6F0;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:500 17px/1.5 "Inter Tight",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--paper) 0%,var(--cream) 30%,#FFD6BF 55%,var(--cream) 80%,var(--paper) 100%);overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.btn{--bg:var(--ink);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--bg);color:var(--fg);font:600 16px/1 "Inter Tight",sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s var(--spring);white-space:nowrap;flex:none}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96);transition-duration:.08s}
+.btn.o{--bg:var(--o)}.btn.ghost{--bg:transparent;--fg:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--paper)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+.logo{font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;gap:.28em;min-height:44px}
+.logo b{color:var(--o);font-weight:700}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+h1{font-size:clamp(48px,8.4vw,118px);line-height:.92;letter-spacing:-.055em;font-weight:700}
+h2{font-size:clamp(36px,5.2vw,68px);line-height:.96;letter-spacing:-.045em;font-weight:700;margin-bottom:28px}
+.kick{font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.kick i{width:9px;height:9px;border-radius:50%;background:var(--o);display:inline-block}
+section{padding:72px 0}
+.hero{padding:44px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.lede{font-size:clamp(19px,1.7vw,22px);max-width:30ch;margin:24px 0 30px;line-height:1.35}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.fine{font-size:14px;margin-top:18px;opacity:.75}
+.demo{margin-top:14px;font-size:18px;font-weight:600}.demo a{color:var(--o);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+/* the call card */
+.call{background:var(--ink);color:#fff;border-radius:28px;padding:22px;position:relative;display:flex;flex-direction:column}
+.call-top{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-weight:700;flex:none}
+.call-top p{font-size:14px;line-height:1.3}.call-top p span{opacity:.6;display:block}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px;opacity:.7}
+.wave{display:flex;gap:4px;align-items:center;height:34px;margin:16px 0 6px}
+.wave i{width:4px;height:100%;border-radius:3px;background:var(--o);transform:scaleY(.15);transform-origin:center;transition:transform .12s linear}
+.lines{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ln{max-width:86%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.35;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.ln.on{opacity:1;transform:none}
+.ln.ai{background:rgba(255,255,255,.1);border-bottom-left-radius:5px}
+.ln.c{background:var(--o);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.ln small{display:block;font-size:11px;opacity:.6;margin-bottom:2px;letter-spacing:.03em}
+.mail{margin-top:16px;background:#fff;color:var(--ink);border-radius:18px;padding:16px 18px;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--spring);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.mail.on{opacity:1;transform:none}
+.mail p{font-size:14px;line-height:1.4}.mail b{display:block;font-size:15px;margin-bottom:4px}
+.mail .tag{display:inline-block;font-size:11px;font-weight:700;background:var(--cream);color:var(--o);padding:3px 8px;border-radius:99px;margin-bottom:8px}
+.call-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;opacity:.75}
+.pause{background:none;border:0;color:#fff;font:600 14px "Inter Tight",sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;min-width:44px;padding:0 4px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border-radius:var(--r);padding:26px;transition:transform .35s var(--spring)}
+.card:hover{transform:translateY(-2px)}
+.num{font-size:44px;font-weight:700;letter-spacing:-.05em;color:var(--o);line-height:1;margin-bottom:14px}
+.card h3{font-size:22px;letter-spacing:-.03em;margin-bottom:8px;line-height:1.15}
+.card p{font-size:16px}
+/* handles */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.list{list-style:none;padding:0;display:grid;gap:0}
+.list li{display:flex;gap:14px;padding:16px 0;border-top:2px solid var(--ink);font-size:19px;line-height:1.35}
+.list li:last-child{border-bottom:2px solid var(--ink)}
+.list li b{color:var(--o);min-width:28px}
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.price{background:var(--paper);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;transition:transform .35s var(--spring)}
+.price:hover{transform:translateY(-2px)}
+.price.hot{background:var(--ink);color:#fff}
+.price h3{font-size:24px;letter-spacing:-.03em}
+.amt{font-size:clamp(40px,4vw,52px);font-weight:700;letter-spacing:-.05em;line-height:1;margin:16px 0 4px}
+.amt span{font-size:18px;letter-spacing:0;font-weight:600}
+.setup{font-size:15px;opacity:.75;margin-bottom:18px}
+.price ul{padding-left:18px;font-size:16px;display:grid;align-content:start;gap:8px;margin-bottom:24px;flex:1}
+.price .btn{align-self:flex-start}
+.price.hot .btn{--bg:var(--o)}
+.addon{margin-top:16px;font-size:16px;background:var(--paper);border-radius:var(--r);padding:18px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+/* honest */
+.honest{background:var(--ink);color:#fff;border-radius:28px;padding:48px}
+.honest h2{color:#fff}
+.honest .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px}
+.honest h3{font-size:20px;margin-bottom:6px;letter-spacing:-.02em}.honest h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--o);margin-right:10px;vertical-align:middle}
+.honest p{opacity:.8;font-size:16px}
+/* faq */
+details{border-top:2px solid var(--ink)}details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;color:var(--o);transition:transform .35s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;max-width:62ch;font-size:17px}
+.close{text-align:center;padding:84px 0 96px}
+.close h2{margin-bottom:20px}.close p{font-size:20px;margin-bottom:28px}
+footer{padding:28px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+ .hero .wrap,.split{grid-template-columns:1fr;gap:36px}
+ .steps{grid-template-columns:1fr}.prices{grid-template-columns:1fr 1fr}
+ .honest{padding:32px 24px}.honest .grid{grid-template-columns:1fr}
+ section{padding:56px 0}
+}
+@media (max-width:480px){
+ .hero{padding:24px 0 48px}
+ .lede{margin:18px 0 22px}
+ .acts .btn{width:100%}
+ .prices{grid-template-columns:1fr}
+ header .btn{padding:0 14px}
+ .call{padding:18px;border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.ln{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="/">Ferryline <b>AI</b></a>
+ <a class="btn o" href="/#contact">Get a free demo</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="kick"><i></i>AI receptionist for small businesses</p>
+  <h1>Stop missing calls.</h1>
+  <p class="lede">It answers every call, day or night, takes the caller's details and emails you a summary within a minute.</p>
+  <div class="acts"><a class="btn o" href="/#contact">Get a free demo</a><a class="btn ghost" href="#prices">See prices</a></div>
+  <p class="fine">From $199 a month. Set up in about a day. No contract.</p>
+  <p class="demo">Hear ours now: call <a href="tel:+19294052001">(929) 405-2001</a></p>
+ </div>
+ <div class="call" aria-label="Example call between a caller and the AI receptionist">
+  <div class="call-top"><div class="av" aria-hidden="true">R</div><p>Rivera Plumbing<span>Example call · 9:42 PM</span></p><span class="timer" aria-hidden="true">0:00</span></div>
+  <div class="wave" aria-hidden="true"></div>
+  <div class="lines">
+   <p class="ln ai"><small>RECEPTIONIST</small>Thanks for calling Rivera Plumbing, you're on a recorded line with our AI assistant. How can I help?</p>
+   <p class="ln c"><small>CALLER</small>Hi, my water heater's leaking. Can someone come tomorrow?</p>
+   <p class="ln ai"><small>RECEPTIONIST</small>Sorry to hear that. I can get you on the list. What's your name and best number?</p>
+   <p class="ln c"><small>CALLER</small>Maria, 718-555-0142. Mornings are best.</p>
+   <p class="ln ai"><small>RECEPTIONIST</small>Got it, Maria. Someone will call you first thing in the morning.</p>
+  </div>
+  <div class="mail" aria-hidden="true"><span class="tag">NEW LEAD · EMAILED TO YOU</span><b>Maria: leaking water heater</b><p>718-555-0142 · wants a visit tomorrow · call back in the morning</p></div>
+  <div class="call-foot"><span>Example business and call</span><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <h2>How it works</h2>
+ <div class="steps">
+  <div class="card"><div class="num">01</div><h3>Tell us about your business</h3><p>Your hours, services, prices and the questions people always ask. It only ever says what you give it.</p></div>
+  <div class="card"><div class="num">02</div><h3>Hear it before it goes live</h3><p>We set it up, place test calls and send you the recording. Nothing goes live until you say so.</p></div>
+  <div class="card"><div class="num">03</div><h3>Forward your calls</h3><p>Send missed or after-hours calls to it, or all of them. Every call lands in your inbox as a short summary.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap split">
+ <h2>What it handles</h2>
+ <ul class="list">
+  <li><b>01</b>Answers questions about your hours, services and prices</li>
+  <li><b>02</b>Takes the caller's name, number and what they need</li>
+  <li><b>03</b>Emails you a summary and the transcript after every call</li>
+  <li><b>04</b>Passes urgent calls to your phone</li>
+  <li><b>05</b>Calls back web-form leads who ask for a call, within minutes</li>
+ </ul>
+</div></section>
+
+<section id="prices"><div class="wrap">
+ <h2>Prices</h2>
+ <div class="prices">
+  <div class="price"><h3>AI Website Chat</h3><div class="amt">$79<span>/month</span></div><p class="setup">$299 setup</p><ul><li>A chat on your site that answers visitors 24/7</li><li>Uses your own facts only</li><li>Sends you every lead</li></ul><a class="btn ghost" href="/#contact">Ask about Chat</a></div>
+  <div class="price hot"><h3>AI Receptionist</h3><div class="amt">$199<span>/month</span></div><p class="setup">$499 setup · 500 call minutes included</p><ul><li>Answers every call in a natural voice</li><li>Takes the caller's details</li><li>Emails you each call's summary</li><li>25¢ a minute past 500</li></ul><a class="btn" href="/#contact">Get a free demo</a></div>
+  <div class="price"><h3>AI Front Desk</h3><div class="amt">$249<span>/month</span></div><p class="setup">$699 setup</p><ul><li>Receptionist and Website Chat together</li><li>A monthly report of calls and leads</li></ul><a class="btn ghost" href="/#contact">Ask about Front Desk</a></div>
+  <div class="price"><h3>Fast callbacks</h3><div class="amt">$99<span>/month</span></div><p class="setup">No setup fee</p><ul><li>Calls back web-form leads who ask for a call</li><li>Within minutes, any hour</li><li>Only people who ticked "call me"</li></ul><a class="btn ghost" href="/#contact">Ask about callbacks</a></div>
+ </div>
+ <p class="fine">Ferryline website clients get setup at half price. Cancel any month.</p>
+</div></section>
+
+<section><div class="wrap"><div class="honest">
+ <h2>Honest by design</h2>
+ <div class="grid">
+  <div><h3>It says what it is</h3><p>One short line at the start of each call, then it gets on with helping. If someone asks, it answers honestly.</p></div>
+  <div><h3>No robocalls</h3><p>It never cold-calls anyone. It only calls people who asked to be called.</p></div>
+  <div><h3>Your facts only</h3><p>It doesn't make up prices or promises. Anything it doesn't know goes to you.</p></div>
+  <div><h3>Your calls stay yours</h3><p>Recordings are announced, and call details go only to you.</p></div>
+ </div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+ <h2>Questions</h2>
+ <details><summary>Will callers know it's AI?</summary><p>Yes. It says so once, in its greeting, then talks like a calm front-desk person. Most callers just want their problem handled, and it does that.</p></details>
+ <details><summary>Do I need a new phone number?</summary><p>No. You can forward your existing number to it, for every call or only the ones you miss. It can also have its own number.</p></details>
+ <details><summary>What if a caller needs me right away?</summary><p>You choose what counts as urgent, and it passes those calls straight to your phone.</p></details>
+ <details><summary>How long does setup take?</summary><p>About a day once we have your details. You hear a test call before it goes live.</p></details>
+</div></section>
+
+<section class="close"><div class="wrap">
+ <h2>Hear it on your own business.</h2>
+ <p>Call ours at <a href="tel:+19294052001" style="color:var(--o);font-weight:600">(929) 405-2001</a>, or we'll set up a free demo with your name and services.</p>
+ <a class="btn o" href="/#contact">Get a free demo</a>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Ferryline AI is a service of <a href="/">Ferryline Web Studio</a>, Staten Island, NY</span><span><a href="tel:+19294052001">(929) 405-2001</a> · <a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></span></div></footer>
+<script>
+(()=>{const card=document.querySelector('.call'),lines=[...card.querySelectorAll('.ln')],mail=card.querySelector('.mail'),wave=card.querySelector('.wave'),timer=card.querySelector('.timer'),btn=card.querySelector('.pause');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(let i=0;i<26;i++)wave.appendChild(document.createElement('i'));const bars=[...wave.children];
+if(reduce){lines.forEach(l=>l.classList.add('on'));mail.classList.add('on');btn.hidden=true;return}
+let step=0,next=0,paused=false,visible=true,t0=performance.now(),secs=0,raf=0,last=0,speaking=null;
+const plan=[1200,2600,2600,2800,2600,2600,3800];
+function reset(){lines.forEach(l=>l.classList.remove('on'));mail.classList.remove('on');step=0;secs=0}
+function advance(){if(step<lines.length){lines[step].classList.add('on');speaking=lines[step];step++}else if(step===lines.length){mail.classList.add('on');speaking=null;step++}else{reset()}}
+function loop(now){raf=requestAnimationFrame(loop);if(paused||!visible)return;const dt=now-last;last=now;if(dt>200)return;
+ next-=dt;if(next<=0){advance();next=plan[Math.min(step,plan.length-1)]}
+ secs+=dt/1000;timer.textContent=Math.floor(secs/60)+':'+String(Math.floor(secs%60)).padStart(2,'0');
+ const talk=speaking?1:.15,isC=speaking&&speaking.classList.contains('c');
+ bars.forEach((b,i)=>{const v=talk===1?(.25+.75*Math.abs(Math.sin(now/(isC?140:190)+i*.7)*Math.sin(now/530+i*.3))):.12;b.style.transform='scaleY('+v.toFixed(2)+')'})}
+last=performance.now();next=plan[0];raf=requestAnimationFrame(loop);
+new IntersectionObserver(e=>{visible=e[0].isIntersecting;last=performance.now()}).observe(card);
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+btn.addEventListener('click',()=>{paused=!paused;btn.textContent=paused?'Play':'Pause';btn.setAttribute('aria-pressed',paused);last=performance.now()});
+})();
+</script>
+</body>
+</html>
