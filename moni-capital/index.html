@@ -262,7 +262,7 @@ select.in{appearance:none;-webkit-appearance:none;background:#161712 url("data:i
   .race-head p{justify-self:start}
   .rc-grid{grid-template-columns:minmax(0,1fr)}
   .rc-copy{position:static}
-  .printer{max-width:480px}
+  .printer{max-width:480px;width:100%;margin-inline:auto}
   .ft{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
@@ -671,7 +671,12 @@ $$('.chip').forEach(function(c){c.addEventListener('click',function(){var on=c.g
 
 /* ===== receipt prints as you scroll ===== */
 if(HAS&&!RM){gsap.registerPlugin(ScrollTrigger);
-  gsap.fromTo('#rcpt',{yPercent:-88},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.printer',start:'top 75%',end:'bottom 70%',scrub:.6}});
+  ScrollTrigger.matchMedia({
+    /* phones: hold the printer in the middle of the screen while the whole receipt feeds out */
+    '(max-width:900px)':function(){gsap.fromTo('#rcpt',{yPercent:-100},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.printer',start:'center 54%',end:'+=520',pin:true,scrub:.5,anticipatePin:1}})},
+    /* computers: the receipt is fully printed by the time it reaches the middle of the screen */
+    '(min-width:901px)':function(){gsap.fromTo('#rcpt',{yPercent:-100},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.printer',start:'top 80%',end:'center 55%',scrub:.5}})}
+  });
   addEventListener('load',function(){ScrollTrigger.refresh()})}
 
 /* doc keyboard */
