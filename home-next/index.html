@@ -527,6 +527,8 @@ new MutationObserver(()=>{const err=scoreBox.querySelector('.chk-err');if(err&&!
      Everything animates transform/opacity only, skips on reduced motion, and never blocks a click. -->
 <style>
 .chapter i{display:none}
+main#main>section{background:none!important}
+main#main{background:#ff5a1f}
 .fx-addr{position:fixed;left:0;top:0;z-index:10000;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:9px;background:#120703;color:#FFE7DA;font:500 12px/1 "Geist Mono",ui-monospace,monospace;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-200px,-200px) scale(.85);transition:opacity .18s ease;box-shadow:0 6px 18px rgba(18,7,3,.22)}
 .fx-addr.on{opacity:1}
 .fx-addr .d{display:flex;gap:3px}.fx-addr .d i{width:6px;height:6px;border-radius:50%;background:#FFE7DA;opacity:.45}
@@ -562,6 +564,20 @@ new MutationObserver(()=>{const err=scoreBox.querySelector('.chk-err');if(err&&!
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
 var layer=document.createElement('div');layer.className='fx-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
 document.querySelector('#fxPv button').onclick=function(){document.getElementById('fxPv').remove()};
+
+/* 0. One continuous background down the whole page. Same colours at the same places as before, but every change
+      now runs across a whole section, so no part of the page flips from orange to cream. Re-measured on resize. */
+(function(){var main=document.getElementById('main');if(!main)return;
+  var C='#fff1e8',O='#ff5a1f',P='#ffc3a3',last='';
+  /* colour where each section meets the next, copied from the approved Reel homepage */
+  var seams={look:O,check:C,how:O,prices:C,reviews:O,faq:C,contact:P};
+  function paint(){var secs=[].slice.call(main.children).filter(function(e){return e.tagName==='SECTION'});if(!secs.length)return;
+    var top=main.getBoundingClientRect().top+scrollY,H=main.offsetHeight,stops=[C+' 0px'];
+    var hero=secs[0];stops.push(C+' '+Math.round(hero.offsetHeight*.28)+'px');
+    secs.slice(1).forEach(function(s){var c=seams[s.id];if(c)stops.push(c+' '+Math.round(s.getBoundingClientRect().top+scrollY-top)+'px')});
+    stops.push(O+' '+H+'px');var g='linear-gradient(to bottom,'+stops.join(',')+')';
+    if(g!==last){main.style.backgroundImage=g;last=g}}
+  paint();addEventListener('load',paint);if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(paint)}).observe(main)})();
 
 /* 1. Every click on a button fires a tiny version of the Ferryline starburst from the exact spot you clicked */
 function burst(x,y,opt){if(RM)return;opt=opt||{};var n=opt.n||12,len=opt.len||22,dist=opt.dist||26,col=opt.c||'#ff5317';
