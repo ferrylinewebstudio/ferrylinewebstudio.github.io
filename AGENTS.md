@@ -11,6 +11,7 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-19 · Claude · Zachary approved: the new Produce Market 2000 photo storefront now lives at /produce-market-2000/ (replaces the Dec 17 text-only build). Photos stay in /produce-market-2000/next/img/; /next/ itself forwards to the main link.
 - 2026-12-19 · Claude · Built a new Produce Market 2000 preview at /produce-market-2000/next/ (private, noindex, not linked): photo storefront with all 100 items, 101 licensed Wikimedia Commons photos credited on credits.html, departments, search, quick view, cart, demo checkout, simulated register feed. The current /produce-market-2000/ is unchanged until Zachary approves the swap.
 - 2026-12-18 · Claude · Made the approved /examples-next/ upgrades live at /examples/basic/ and /examples/professional/ (all 5 Professional pages + style.css; fonts unchanged). Premium (Hush) left exactly as is, per Zachary.
 - 2026-12-18 · Claude · Added private Premium example /examples-next/premium-watch/ (Orrin 3D watch: softbox-lit real materials, world time, chronograph, Higgsfield photos, demo reserve form). noindex; covered by the existing /examples-next/ robots Disallow. Live /examples/ unchanged.
