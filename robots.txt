@@ -60,5 +60,6 @@ Disallow: /victory-nursery/
 Disallow: /moni-capital/
 Disallow: /plyo-athletics/
 Disallow: /preview/
+Disallow: /home-next/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
