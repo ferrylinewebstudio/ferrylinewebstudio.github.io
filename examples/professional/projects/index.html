@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="../style.css?v=1">
+<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,14 @@
 (function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');document.body.style.overflow='';b.focus()}})})();
 (function(){var cs=document.querySelectorAll('.chips button'),ts=[].slice.call(document.querySelectorAll('.grid .tile')),d=document.getElementById('lb'),im=d.querySelector('img'),cap=d.querySelector('p'),cur=0;
-cs.forEach(function(c){c.addEventListener('click',function(){cs.forEach(function(x){x.setAttribute('aria-pressed',x===c)});ts.forEach(function(t){t.hidden=c.dataset.f!=='all'&&t.dataset.t!==c.dataset.f})})});
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+cs.forEach(function(c){c.addEventListener('click',function(){cs.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+ var before=new Map();ts.forEach(function(t){if(!t.hidden)before.set(t,t.getBoundingClientRect())});
+ ts.forEach(function(t){t.hidden=c.dataset.f!=='all'&&t.dataset.t!==c.dataset.f});
+ if(RM||!Element.prototype.animate)return;
+ ts.forEach(function(t,i){if(t.hidden)return;var a=t.getBoundingClientRect(),b=before.get(t);
+  if(b){var dx=b.left-a.left,dy=b.top-a.top;if(dx||dy)t.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:520,easing:'cubic-bezier(.23,1,.32,1)'})}
+  else t.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:420,delay:i*25,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'})})})});
 function vis(){return ts.filter(function(t){return!t.hidden})}
 function show(t){cur=vis().indexOf(t);im.src=t.dataset.src;im.alt=t.querySelector('img').alt;cap.textContent=t.querySelector('.cap').firstChild.textContent+', '+t.querySelector('.cap span').textContent}
 ts.forEach(function(t){t.addEventListener('click',function(){show(t);d.showModal()})});
