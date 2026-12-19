@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Orrin · The chronograph set to your time (example site)</title>
+<meta name="description" content="Example of a Ferryline Premium site: a made-up watch brand whose 3D watch shows the visitor's own time.">
+<meta name="theme-color" content="#12110e">
+<link rel="icon" href="/favicon.ico?v=4">
+<link rel="preload" href="./fonts/bodoni-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./models/ChronographWatch.glb" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"https://ferrylinewebstudio.com/examples/premium/vendor/three.module.js"}}</script>
+<script>if('scrollRestoration'in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);addEventListener('DOMContentLoaded',()=>scrollTo(0,0));</script>
+<style>
+@font-face{font-family:Bodoni;src:url(./fonts/bodoni.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Bodoni;src:url(./fonts/bodoni-i.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Outfit;src:url(./fonts/outfit.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:JBM;src:url(./fonts/jbmono.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--bg:#12110e;--ink:#ebe4d4;--mute:#9e978a;--line:rgba(235,228,212,.12);--ghost:#1c1a16;--acc:#d4a454;--accInk:#16120a;--pad:clamp(22px,5vw,72px);--max:1240px}
+html[data-v="0"]{--bg:#e9e9e6;--ink:#1a1b1c;--mute:#5e6266;--line:rgba(26,27,28,.12);--ghost:#dcdcd8;--acc:#b8231f;--accInk:#fff}
+html[data-v="2"]{--bg:#101814;--ink:#e3eadf;--mute:#93a598;--line:rgba(227,234,223,.12);--ghost:#17241d;--acc:#a3c9a8;--accInk:#0f1813}
+html[data-v="3"]{--bg:#170c0b;--ink:#f2e5e0;--mute:#b39c96;--line:rgba(242,229,224,.12);--ghost:#261412;--acc:#e5604a;--accInk:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);transition:background-color .9s ease;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.65 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .9s ease,color .9s ease;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.ex{position:relative;z-index:5;text-align:center;font-size:12px;letter-spacing:.04em;color:var(--mute);padding:9px var(--pad);border-bottom:1px solid var(--line)}
+.ex a{text-decoration:underline;text-underline-offset:3px}
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad)}
+.logo{font:italic 600 30px/1 Bodoni,serif;text-decoration:none;letter-spacing:-.01em}
+.nav nav{display:flex;gap:34px;font-size:14px;letter-spacing:.02em}
+.nav nav a{text-decoration:none;color:var(--mute);transition:color .3s}
+.nav nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;font:400 14px/1 Outfit,sans-serif;text-decoration:none;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:99px;padding:0 20px;height:44px;transition:background-color .3s,color .3s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#gl.on{opacity:var(--glo,1);transition:none}
+main{position:relative}
+.hero{position:relative;overflow:clip;min-height:calc(100svh - 118px);display:grid;grid-template-columns:1fr auto;align-items:end;padding:0 var(--pad) clamp(32px,6vh,64px);gap:24px}
+.bigtime{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);z-index:0;text-align:center;font:italic 500 min(32vw,50vh)/.8 Bodoni,serif;letter-spacing:-.04em;color:var(--ghost);transition:color .9s ease;white-space:nowrap;user-select:none;font-variant-numeric:lining-nums tabular-nums}
+.bigtime i{font-style:italic;animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero-copy,.buy{position:relative;z-index:3}
+h1{font:400 clamp(42px,5.2vw,80px)/.98 Bodoni,serif;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--acc);transition:color .9s}
+.hero-copy p{margin-top:14px;max-width:32ch;color:var(--mute)}
+.buy{display:grid;justify-items:end;gap:14px;text-align:right}
+.vname{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sw{display:flex;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:none;cursor:pointer;display:grid;place-items:center;transition:border-color .3s,transform .2s}
+.sw button:hover{transform:translateY(-2px)}
+.sw button i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.sw button[aria-checked=true]{border-color:var(--acc);border-width:2px}
+.price{font:400 32px/1 Bodoni,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;border:0;background:var(--acc);color:var(--accInk);font:500 15px/1 Outfit,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background-color .9s,color .9s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+h2{font:400 clamp(44px,5.6vw,88px)/.95 Bodoni,serif;letter-spacing:-.02em;margin:16px 0 20px}
+.lead{color:var(--mute);max-width:36ch}
+/* the story: the watch docks on the right (top on phones) while these hold still */
+.pin{position:relative}
+#worldwrap{height:190vh}
+#chronowrap{height:200vh}
+.stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0 var(--pad)}
+.copy{position:relative;z-index:3;width:min(46%,520px);will-change:opacity}
+.cities{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px;margin-top:26px}
+.cities button{min-width:64px;height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mute);font:500 13px/1 JBM,monospace;letter-spacing:.08em;cursor:pointer;transition:color .3s,border-color .3s,background-color .3s}
+.cities button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.cities button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.read{margin-top:30px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.read b{font:italic 400 clamp(60px,7vw,104px)/1 Bodoni,serif;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.read span{color:var(--mute)}
+output{display:block;margin:26px 0 22px;font:400 clamp(56px,7vw,104px)/1 JBM,monospace;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+output small{font-size:.45em;color:var(--mute);letter-spacing:0}
+.ctl{display:flex;gap:12px;flex-wrap:wrap}
+.laps{list-style:none;margin-top:18px;font-size:15px;color:var(--mute);display:grid;gap:4px;min-height:84px}
+.laps li{display:flex;gap:20px}
+.laps b{color:var(--ink);font-weight:400;font-family:JBM,monospace;font-size:14px}
+/* sections after the story */
+.sec{position:relative;z-index:3;padding:clamp(110px,16vh,190px) var(--pad)}
+.in{max-width:var(--max);margin:0 auto}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,6vh,72px)}
+.head h2{margin-bottom:0}
+.head .lead{justify-self:end}
+.ph{overflow:hidden;border-radius:6px;background:var(--ghost)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.025)}
+.wide{aspect-ratio:16/9}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);margin:clamp(14px,2vw,28px) 0}
+.pair .ph{aspect-ratio:4/5}
+.specs{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+dl{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line)}
+dt,dd{padding:20px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);padding-right:40px;font-size:15px}
+dd{text-align:right}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+form{display:grid;gap:18px}
+label{display:grid;gap:8px;font-size:14px;color:var(--mute)}
+input,select{font:400 17px/1.3 Outfit,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent);padding:12px 0;border-radius:0;outline:none;transition:border-color .3s}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--mute) 50%) right 6px center/7px 7px no-repeat,transparent}
+select option{color:#111}
+input:focus,select:focus{border-color:var(--acc)}
+.err{color:var(--acc);font-size:13px;min-height:18px;margin-top:-4px}
+.done{font:italic 400 28px/1.3 Bodoni,serif;color:var(--ink)}
+footer{position:relative;z-index:3;padding:40px var(--pad) 44px;font-size:13px;line-height:1.75;color:var(--mute);border-top:1px solid var(--line)}
+footer .in{display:grid;gap:6px}
+.loading{position:absolute;left:50%;top:44%;z-index:3;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:opacity .4s}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width:860px){
+  .nav nav{display:none}
+  .logo{font-size:27px}
+  .ex{font-size:11px}
+  .ex .u{display:none}
+  .hero{grid-template-columns:1fr;align-content:end;min-height:calc(100svh - 104px);padding-bottom:22px;gap:18px}
+  .bigtime{top:28%;font-size:40vw}
+  h1{font-size:42px}
+  .loading{top:30%}
+  .hero-copy p{margin-top:8px;font-size:16px}
+  .buy{justify-items:start;text-align:left;grid-template-columns:auto 1fr;align-items:center;gap:12px 16px}
+  .buy .vname,.buy .sw{grid-column:1/-1}
+  .buy .btn{justify-self:end}
+  .price{font-size:30px}
+  @media (max-height:760px){.hero{gap:12px}h1{font-size:38px}.hero-copy p{font-size:15px}}
+  .stick{align-items:flex-end;padding-bottom:max(26px,4vh)}
+  .copy{width:100%}
+  h2{font-size:44px;margin:8px 0 10px}
+  .lead{font-size:16px}
+  .cities{grid-template-columns:repeat(4,1fr);margin-top:16px}
+  .cities button{min-width:0;padding:0}
+  .read{margin-top:16px;gap:12px}
+  .read b{font-size:58px}
+  output{margin:14px 0;font-size:56px}
+  .laps{min-height:0;margin-top:12px}
+  .head,.specs,.res{grid-template-columns:1fr;gap:20px}
+  .head .lead{justify-self:start}
+  .pair{grid-template-columns:1fr}
+  .wide{aspect-ratio:4/3}
+  dt{padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){*,.bigtime i{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="ex">Example of a Ferryline Premium site<span class="u"> · Orrin is a made-up brand</span><span class="u"> · <a href="https://ferrylinewebstudio.com/">ferrylinewebstudio.com</a></span></p>
+<header class="nav">
+  <a class="logo" href="#top">Orrin</a>
+  <nav aria-label="Main"><a href="#world">World time</a><a href="#chrono">Chronograph</a><a href="#wrist">On the wrist</a><a href="#details">Details</a></nav>
+  <a class="pill" href="#reserve">Reserve</a>
+</header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+  <section id="top" class="hero">
+    <div class="bigtime" aria-hidden="true"><span id="hh">--</span><i>:</i><span id="mm">--</span></div>
+    <p class="loading" id="loading">Setting the watch</p>
+    <div class="hero-copy">
+      <h1>The Orrin <em>Chronograph</em></h1>
+      <p id="tz">Its hands are set to your time, right where you are.</p>
+    </div>
+    <div class="buy">
+      <p class="vname">Finish · <span id="vname">Midnight</span></p>
+      <div class="sw" role="radiogroup" aria-label="Finish">
+        <button type="button" role="radio" aria-checked="false" aria-label="Polar" data-i="0" style="--c:#e9ecee"><i></i></button>
+        <button type="button" role="radio" aria-checked="true" aria-label="Midnight" data-i="1" style="--c:linear-gradient(135deg,#1a1814 45%,#d4a454 46%)"><i></i></button>
+        <button type="button" role="radio" aria-checked="false" aria-label="Forest" data-i="2" style="--c:#2d5433"><i></i></button>
+        <button type="button" role="radio" aria-checked="false" aria-label="Signal" data-i="3" style="--c:#b0171a"><i></i></button>
+      </div>
+      <p class="price">$1,850</p>
+      <a class="btn" href="#reserve">Reserve yours</a>
+    </div>
+  </section>
+
+  <div class="pin" id="worldwrap">
+    <section id="world" class="stick" aria-labelledby="wh">
+      <div class="copy">
+        <p class="k">World time</p>
+        <h2 id="wh">Every city on <em>the bezel.</em></h2>
+        <p class="lead">Pick a city. The hands on the watch move to its time.</p>
+        <div class="cities" id="cities">
+          <button type="button" aria-pressed="true" data-z="">HERE</button>
+          <button type="button" aria-pressed="false" data-z="America/New_York" data-n="New York">NYC</button>
+          <button type="button" aria-pressed="false" data-z="Europe/London" data-n="London">LON</button>
+          <button type="button" aria-pressed="false" data-z="Europe/Paris" data-n="Paris">PAR</button>
+          <button type="button" aria-pressed="false" data-z="Asia/Dubai" data-n="Dubai">DXB</button>
+          <button type="button" aria-pressed="false" data-z="Asia/Hong_Kong" data-n="Hong Kong">HKG</button>
+          <button type="button" aria-pressed="false" data-z="Asia/Tokyo" data-n="Tokyo">TYO</button>
+          <button type="button" aria-pressed="false" data-z="Australia/Sydney" data-n="Sydney">SYD</button>
+        </div>
+        <p class="read" aria-live="polite"><b id="ztime">--:--</b><span id="zname">Your time</span></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="pin" id="chronowrap">
+    <section id="chrono" class="stick" aria-labelledby="chh">
+      <div class="copy">
+        <p class="k">The chronograph</p>
+        <h2 id="chh">Time <em>anything.</em></h2>
+        <p class="lead">Press start. The centre hand sweeps off the seconds while it runs.</p>
+        <output id="read" aria-live="off">00:00<small>.0</small></output>
+        <div class="ctl"><button type="button" class="btn" id="go">Start</button><button type="button" class="btn ghost" id="rs">Reset</button></div>
+        <ol class="laps" id="laps" aria-label="Laps"></ol>
+      </div>
+    </section>
+  </div>
+
+  <section id="wrist" class="sec" aria-labelledby="wrh">
+    <div class="in">
+      <div class="head">
+        <div><p class="k">On the wrist</p><h2 id="wrh">Made to be <em>worn.</em></h2></div>
+        <p class="lead">Brushed case, sapphire crystal, a soft resin strap. It goes where you go.</p>
+      </div>
+      <div class="ph wide"><img src="img/w0-s.jpg" srcset="img/w0-s.jpg 1100w, img/w0.jpg 2200w" sizes="(max-width:1240px) 100vw, 1240px" width="2200" height="1238" alt="The Orrin chronograph on a wrist, hand on the wooden wheel of an old car" loading="lazy" decoding="async"></div>
+      <div class="pair">
+        <div class="ph"><img src="img/w1-s.jpg" srcset="img/w1-s.jpg 1000w, img/w1.jpg 1700w" sizes="(max-width:860px) 100vw, 610px" width="1700" height="2126" alt="Close-up of the dial, gold numerals and the right-hand crown" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="img/w2-s.jpg" srcset="img/w2-s.jpg 1000w, img/w2.jpg 1700w" sizes="(max-width:860px) 100vw, 610px" width="1700" height="2126" alt="The watch on a walnut desk beside a leather notebook and a cup of coffee" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="ph wide"><img src="img/w3-s.jpg" srcset="img/w3-s.jpg 1100w, img/w3.jpg 2200w" sizes="(max-width:1240px) 100vw, 1240px" width="2200" height="1238" alt="The watch on a hiker's wrist on a misty mountain ridge" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section id="details" class="sec" aria-labelledby="dh">
+    <div class="in specs">
+      <div><p class="k">Details</p><h2 id="dh">Built for <em>the long run.</em></h2></div>
+      <dl>
+        <dt>Case</dt><dd>46 mm, brushed and plated</dd>
+        <dt>Crystal</dt><dd>Sapphire</dd>
+        <dt>Water</dt><dd>200 m</dd>
+        <dt>Movement</dt><dd>Quartz chronograph, tenths of a second</dd>
+        <dt>Bezel</dt><dd>World time, printed cities</dd>
+        <dt>Strap</dt><dd>Resin, steel buckle</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="reserve" class="sec" aria-labelledby="rh">
+    <div class="in res">
+      <div><p class="k">Reserve</p><h2 id="rh">Reserve <em>yours.</em></h2><p class="lead">$1,850. Nothing to pay now. We write when your finish is ready to ship.</p></div>
+      <form id="form" novalidate>
+        <label>Name<input id="fn" name="name" autocomplete="name"></label>
+        <p class="err" id="fn-e"></p>
+        <label>Email<input id="fe" name="email" type="email" autocomplete="email" inputmode="email"></label>
+        <p class="err" id="fe-e"></p>
+        <label>Finish<select id="ff" name="finish"><option value="0">Polar</option><option value="1" selected>Midnight</option><option value="2">Forest</option><option value="3">Signal</option></select></label>
+        <div><button class="btn" type="submit">Reserve</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="in">
+    <p>Example site built by Ferryline Web Studio. Orrin, its prices and its products are made up; nothing here is for sale and the form sends nothing.</p>
+    <p>Watch model: “Chronograph Watch” from the Khronos glTF Sample Assets, based on “Chronograph Watch Mudmaster” by graphiccompressor, CC BY 4.0; logos removed and finishes renamed. Photos made with Higgsfield AI for this example.</p>
+  </div>
+</footer>
+<script type="module">
+import {THREE, stage, load, softboxEnv, variants, ease, easeOut, clamp, lerp, reduced} from './stage.js';
+
+const $ = s => document.querySelector(s);
+const canvas = $('#gl');
+const S = stage(canvas, {fov: 26, exposure: 1, env: 0.03});
+S.r.toneMapping = THREE.NeutralToneMapping; S.r.toneMappingExposure = 1.0;
+softboxEnv(S);
+const key = new THREE.DirectionalLight(0xfff4e6, 1.6); key.position.set(4, 6, 8); S.scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfe8ff, .6); rim.position.set(-6, -2, -4); S.scene.add(rim);
+
+// the visitor's own time, and any city on the bezel
+const pad = n => String(n).padStart(2, '0');
+let zone = '', zoneName = '', fmtZ = null, zh = 0, zm = 0;
+function zoneHM(d) {
+  if (!zone) return [d.getHours(), d.getMinutes()];
+  const p = fmtZ.formatToParts(d), g = t => +p.find(x => x.type === t).value;
+  return [g('hour') % 24, g('minute')];
+}
+function clock() {
+  const d = new Date();
+  $('#hh').textContent = pad(d.getHours()); $('#mm').textContent = pad(d.getMinutes());
+  [zh, zm] = zoneHM(d);
+  $('#ztime').textContent = pad(zh) + ':' + pad(zm);
+  const day = new Intl.DateTimeFormat('en-US', {weekday: 'long', timeZone: zone || undefined}).format(d);
+  $('#zname').textContent = (zone ? zoneName : 'Your time') + ' · ' + day;
+}
+clock(); setInterval(clock, 1000);
+try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; if (z) $('#tz').textContent = 'Its hands are set to your time, right now, in ' + z.split('/').pop().replace(/_/g, ' ') + '.'; } catch (e) {}
+
+const rig = new THREE.Group(), turn = new THREE.Group();
+rig.add(turn); S.scene.add(rig);
+let hands = {}, t0 = 0;
+
+const gltf = await load('./models/ChronographWatch.glb');
+const watch = gltf.scene;
+turn.add(watch);
+watch.traverse(o => {
+  if (/^Hand[ _](Hours|Minutes|Seconds|Setting)$/.test(o.name)) hands[o.name.split(/[ _]/)[1]] = o;
+  if (!o.isMesh) return;
+  const m = o.material;
+  // remove the logos: plain metal on the backplate and clasp, paint out the dial mark
+  if (m && /Backplate|Clasp/.test(m.name)) { m.map = null; m.normalMap = null; m.color.set(0x9a9da1); m.metalness = 1; m.roughness = .32; m.needsUpdate = true; }
+  if (m && m.name === 'Watch Face') {
+    const poly = [[555, 1535], [580, 1622], [685, 1595], [800, 1515], [845, 1440], [810, 1390], [740, 1412], [655, 1478], [570, 1510]];
+    [m.map, m.metalnessMap, m.roughnessMap, m.aoMap].forEach(tx => {
+      if (!tx || !tx.image || tx.image.tagName === 'CANVAS') return;
+      const img = tx.image, c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0);
+      const k = img.width / 2048, px = g.getImageData(600 * k, 1450 * k, 1, 1).data;
+      g.fillStyle = 'rgb(' + px[0] + ',' + px[1] + ',' + px[2] + ')'; g.beginPath();
+      poly.forEach(([x, y], i) => i ? g.lineTo(x * k, y * k) : g.moveTo(x * k, y * k));
+      g.closePath(); g.fill();
+      tx.image = c; tx.needsUpdate = true;
+    });
+  }
+});
+const V = variants(gltf);
+const names = ['Polar', 'Midnight', 'Forest', 'Signal'];
+
+// real materials: brushed metal, rubber strap, sapphire crystal
+const aniso = S.r.capabilities.getMaxAnisotropy(), done = new Map();
+function real(m) {
+  if (!m) return m;
+  if (done.has(m)) return done.get(m);
+  const p = new THREE.MeshPhysicalMaterial();
+  if (m.isMeshPhysicalMaterial) p.copy(m); else THREE.MeshStandardMaterial.prototype.copy.call(p, m);
+  p.name = m.name;
+  [p.map, p.normalMap, p.aoMap, p.roughnessMap, p.metalnessMap].forEach(t => { if (t) { t.anisotropy = aniso; t.needsUpdate = true; } });
+  const n = m.name;
+  if (p.metalness > .5 && /Hand Color/.test(n)) { p.roughness = .4; p.envMapIntensity = .55; }
+  else if (/Band Carbon/.test(n)) { // the strap: resin, never a woven metal
+    if (/Gold/.test(n)) p.color.setRGB(.035, .032, .03); p.metalness = 0; p.roughness = .6; p.sheen = .4; p.sheenRoughness = .7; p.sheenColor.setRGB(.22, .22, .22); p.specularIntensity = .4; if (p.normalMap) p.normalScale.set(.25, .25); }
+  else if (p.metalness > .5 && /Bezel/.test(n)) { p.roughness = .3; p.anisotropy = .25; p.anisotropyRotation = Math.PI / 2; }
+  else if (n === 'Hand Metal') { p.color.setRGB(.55, .55, .57); p.roughness = .28; p.envMapIntensity = .8; }
+  else if (n === 'Hand Plastic') { p.color.setRGB(.02, .02, .02); }
+  else if (/Clasp/.test(n)) { p.metalness = 1; p.roughness = .5; p.color.setRGB(.42, .42, .44); p.envMapIntensity = .45; }
+  else if (/Button Metal|Backplate/.test(n) && p.metalness > .5) { p.roughness = .3; p.color.setRGB(.55, .55, .57); p.anisotropy = .4; p.envMapIntensity = .8; }
+  else if (/Plastic|Carbon/.test(n) && p.metalness < .5) { p.roughness = .62; p.sheen = .4; p.sheenRoughness = .7; p.sheenColor.setRGB(.25, .25, .25); p.specularIntensity = .4; }
+  else if (n === 'Watch Face') { p.roughness = Math.max(p.roughness, .35); }
+  if (/Gold/.test(n) && p.metalness > .5 && !/Band/.test(n)) p.color.setRGB(1, .7, .33);
+  if (n === 'Glass Face') { p.transparent = false; p.opacity = 1; p.transmission = 1; p.thickness = .2; p.color.set(0xffffff); p.metalness = 0; p.roughness = 0; p.ior = 1.77; p.specularIntensity = 1; p.envMapIntensity = 1.6; }
+  done.set(m, p); return p;
+}
+async function realVariant(i) { const list = await V.prepare(i); list.forEach(e => e[1] = real(e[1])); return list; }
+(await realVariant(1)).forEach(([o, m]) => o.material = m);
+watch.traverse(o => { if (o.isMesh) o.material = real(o.material); });
+Promise.all([0, 2, 3].map(realVariant)).then(() => [0, 2, 3].forEach(i => V.prepare(i)));
+
+// two places only: centre (hero), then docked for the story
+const UNITS = 4.4;
+function pose(which) {
+  const ph = S.W < 861;
+  if (which === 0) return ph ? {fx: .5, fy: .3, px: Math.min(S.W * .58, S.H * .27), rx: .12, ry: -.18}
+                             : {fx: .5, fy: .5, px: Math.min(S.H * .5, S.W * .36), rx: .12, ry: -.22};
+  return ph ? {fx: .5, fy: .23, px: Math.min(S.W * .56, S.H * .27), rx: .08, ry: -.2}
+            : {fx: .7, fy: .52, px: Math.min(S.H * .56, S.W * .34), rx: .08, ry: -.2};
+}
+
+let running = false, startAt = 0, elapsed = 0, laps = [];
+const chronoMs = () => running ? elapsed + performance.now() - startAt : elapsed;
+function fmt(ms) { const t = Math.floor(ms / 100), s = Math.floor(t / 10); return pad(Math.floor(s / 60)) + ':' + pad(s % 60) + '<small>.' + (t % 10) + '</small>'; }
+
+const TAU = Math.PI * 2, wrapPI = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
+let curH = 0, curM = 0, last = 0, click = 0;
+function setHands(now, k) {
+  const d = new Date();
+  const s = d.getSeconds() + (reduced ? 0 : d.getMilliseconds() / 1000);
+  const m = zm + s / 60, h = (zh % 12) + m / 60;
+  const tH = (h / 12) * TAU, tM = (m / 60) * TAU;
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (k < 1) { const sp = easeOut(k); curH = tH * sp; curM = tM * sp - (1 - sp) * TAU; }
+  else { const f = reduced ? 1 : 1 - Math.exp(-dt / .28); curH += wrapPI(tH - curH) * f; curM += wrapPI(tM - curM) * f; }
+  // the hands are modelled at 10:10 (hour hand at -55 deg, minute hand at +60 deg), so offset each
+  hands.Hours.rotation.y = curH + .96; hands.Minutes.rotation.y = curM - 1.047;
+  const c = chronoMs();
+  hands.Seconds.rotation.y = ((running || elapsed > 0) ? (c / 60000) * TAU : (s / 60) * TAU) * easeOut(k);
+}
+
+const heroEl = $('.hero'), ww = $('#worldwrap'), cw = $('#chronowrap');
+const copies = [...document.querySelectorAll('.stick .copy')];
+function frame(now) {
+  if (!t0) t0 = now;
+  const introK = reduced ? 1 : clamp((now - t0) / 2200);
+  const y = scrollY, H = S.H;
+  const t = ease(clamp(y / Math.max(1, ww.offsetTop)));
+  const p0 = pose(0), p1 = pose(1);
+  S.place(rig, lerp(p0.fx, p1.fx, t), lerp(p0.fy, p1.fy, t), lerp(p0.px, p1.px, t), UNITS);
+  // a small turn toward the pushers for the chronograph
+  const c = ease(clamp((y - (cw.offsetTop - H)) / H));
+  const ki = easeOut(introK);
+  turn.rotation.x = lerp(p0.rx, p1.rx, t) + (1 - ki) * .5;
+  turn.rotation.y = lerp(p0.ry, p1.ry, t) - c * (S.W < 861 ? .14 : .32) - (1 - ki) * 1.7;
+  rig.position.y -= (1 - ki) * S.vh * .05;
+  click *= .86; turn.rotation.z = click * .02;
+  setHands(now, introK);
+  const end = cw.offsetTop + cw.offsetHeight - H;
+  canvas.style.setProperty('--glo', 1 - clamp((y - end) / (H * .45)));
+  heroEl.style.opacity = 1 - clamp((y - H * .06) / (H * .3));
+  // each story block fades in as it arrives and out as it leaves
+  copies.forEach(el => { const r = el.parentNode.parentNode.getBoundingClientRect(); el.style.opacity = Math.min(clamp((H - r.top) / (H * .45) - .35), clamp((r.bottom - H * .55) / (H * .35))); });
+  if (running) $('#read').innerHTML = fmt(chronoMs());
+  S.r.render(S.scene, S.cam);
+}
+
+S.size();
+addEventListener('resize', () => S.size());
+let visible = true;
+new IntersectionObserver(e => { visible = e[0].isIntersecting; loop(); }).observe($('#top').parentNode.querySelector('#chronowrap'));
+const loop = () => S.r.setAnimationLoop(document.hidden || (!visible && scrollY > cw.offsetTop) ? null : frame);
+document.addEventListener('visibilitychange', loop);
+S.r.compile(S.scene, S.cam);
+loop();
+canvas.classList.add('on');
+$('#loading').style.opacity = 0;
+
+// finishes: the whole page changes with the watch
+async function finish(i) {
+  document.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-checked', +x.dataset.i === i));
+  $('#vname').textContent = names[i]; $('#ff').value = i;
+  document.documentElement.dataset.v = i;
+  (await realVariant(i)).forEach(([o, m]) => o.material = m);
+  click = 1;
+}
+document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => finish(+b.dataset.i)));
+$('#ff').addEventListener('change', e => finish(+e.target.value));
+
+// world time
+document.querySelectorAll('#cities button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#cities button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  zone = b.dataset.z; zoneName = b.dataset.n || '';
+  fmtZ = zone ? new Intl.DateTimeFormat('en-US', {timeZone: zone, hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}) : null;
+  clock(); click = 1;
+}));
+
+// chronograph
+$('#go').addEventListener('click', () => {
+  if (running) { elapsed += performance.now() - startAt; running = false; $('#go').textContent = 'Start'; $('#rs').textContent = 'Reset'; }
+  else { startAt = performance.now(); running = true; $('#go').textContent = 'Stop'; $('#rs').textContent = 'Lap'; }
+  click = 1; $('#read').innerHTML = fmt(chronoMs());
+});
+$('#rs').addEventListener('click', () => {
+  if (running) { laps.unshift(chronoMs()); laps = laps.slice(0, 3); }
+  else { elapsed = 0; laps = []; $('#read').innerHTML = fmt(0); }
+  $('#laps').innerHTML = laps.map((l, i) => '<li><span>Lap ' + (laps.length - i) + '</span><b>' + fmt(l).replace(/<\/?small>/g, '') + '</b></li>').join('');
+  click = 1;
+});
+
+// reserve (demo only: nothing is sent)
+const F = $('#form'), rules = {fn: v => v.trim().length > 1 || 'Please add your name.', fe: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Please add a valid email.'};
+const check = id => { const r = rules[id]($('#' + id).value); $('#' + id + '-e').textContent = r === true ? '' : r; return r === true; };
+Object.keys(rules).forEach(id => $('#' + id).addEventListener('input', () => { if ($('#' + id + '-e').textContent) check(id); }));
+F.addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = Object.keys(rules).map(check).every(Boolean);
+  if (!ok) { F.querySelector('.err:not(:empty)').previousElementSibling.querySelector('input').focus(); return; }
+  F.innerHTML = '<p class="done">Thank you. This is an example site, so nothing was sent.</p>';
+});
+document.documentElement.style.scrollBehavior = 'smooth';
+</script>
+</body>
+</html>
