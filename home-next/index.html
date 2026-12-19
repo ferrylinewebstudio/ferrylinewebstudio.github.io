@@ -720,7 +720,153 @@ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecti
       var fx=[];if(P){(P.categories.performance.auditRefs||[]).forEach(function(r){var a=P.audits[r.id];if(a&&a.score!==null&&a.score<.9&&PLAIN[r.id])fx.push({t:PLAIN[r.id],w:(a.details&&a.details.overallSavingsMs)||r.weight*100||1})});if(!/^https:/.test(P.finalDisplayedUrl||P.finalUrl||url))fx.unshift({t:PLAIN['is-on-https'],w:1e6})}
       if(Q){['seo','accessibility','best-practices'].forEach(function(k){var c=Q.categories[k];if(!c)return;(c.auditRefs||[]).forEach(function(r){var a=Q.audits[r.id];if(a&&a.score===0&&r.weight>0&&PLAIN[r.id])fx.push({t:PLAIN[r.id],w:r.weight*40})})})}
       fx.sort(function(a,b){return b.w-a.w});var seen={},list=[];fx.forEach(function(x){if(!seen[x.t]&&list.length<4){seen[x.t]=1;list.push(x.t)}});
-      if(list.length)html+='<div class="fixes"><h3>What we\'d fix first</h3><ul>'+list.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+      if(list.length)html+='<div class="fixes"><h3>'+(P&&(P.categories.performance.score||0)>=.9?'Small things we+list.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+      html+='<a class="btn or" href="#contact" id="chkCta">Get a free preview that fixes this</a>';$('#pMore').innerHTML=html;
+      $('#chkCta').addEventListener('click',function(){var s=$('#lf-site');if(!s.value)s.value=host})}
+    run(url,['performance'],1).then(function(L){if(me!==job)return;P=L;setMain(L.categories.performance.score||0);$('#pSite').textContent='Results for '+host+', tested as a phone';more();if(Q)done()},
+      function(er){if(me!==job)return;dial.classList.remove('measuring');$('#pScore').textContent='–';$('#pWord').textContent=er.msg;if(Q)done();else if(!Q)setTimeout(function(){if(!Q)done()},0)});
+    run(url,['accessibility','best-practices','seo'],1).then(function(L){if(me!==job)return;Q=L;setSub('sA',L.categories.accessibility?L.categories.accessibility.score:null);setSub('sB',L.categories['best-practices']?L.categories['best-practices'].score:null);setSub('sS',L.categories.seo?L.categories.seo.score:null);more();if(P)done()},
+      function(){if(me!==job)return;['sA','sB','sS'].forEach(function(id){$('#'+id+'v').textContent='n/a'});done()});
+  });
+})();
+
+/* ===== how it works: one site, four stops ===== */
+var stage4=$('#stage'),stepsL=$$('#steps li'),dots=$$('.dotsbar i'),URLS=['ferrylinewebstudio.com/bluestone','ferrylinewebstudio.com/bluestone','ferrylinewebstudio.com/bluestone','bluestonedoggrooming.com'];
+function setStep(n){if(+stage4.dataset.step===n)return;stage4.dataset.step=n;stepsL.forEach(function(l,i){l.classList.toggle('on',i===n)});dots.forEach(function(d,i){d.classList.toggle('on',i<=n)});
+  var u=$('#howUrl');u.style.opacity=0;setTimeout(function(){u.textContent=URLS[n];u.style.opacity=1},200)}
+if(window.gsap&&window.ScrollTrigger&&!RM){gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({trigger:'#howPin',start:'top top',end:'+=240%',pin:true,anticipatePin:1,snap:{snapTo:[0,1/3,2/3,1],duration:{min:.2,max:.5},delay:.05,ease:'power1.inOut'},onUpdate:function(st){setStep(Math.min(3,Math.round(st.progress*3)))}});
+  addEventListener('load',function(){ScrollTrigger.refresh()})}
+else{stage4.dataset.step=3;stepsL.forEach(function(l){l.classList.add('on')});$('#howUrl').textContent=URLS[3];dots.forEach(function(d){d.classList.add('on')})}
+
+/* ===== prices: the quote is the price list ===== */
+(function(){
+  var TI=[{n:'Basic',lab:'one time',p:'$499',c:'.99',s:'$250 to start, $249.99 at launch',ex:['basic','Basic','basic_d'],inc:['Custom design for your business','Works on phones, tablets and computers','HTTPS, no "Not secure" warning','Tap-to-call button and contact form','Google-friendly setup and submission','Two rounds of changes','You own the site once it\'s paid']},
+          {n:'Professional',lab:'one time',p:'$999',c:'.99',s:'$500 to start, $499.99 at launch',ex:['professional','Professional','pro_d'],inc:['Everything in Basic','Up to 5 pages','Photo gallery or portfolio','Google Business Profile setup','Local search setup','Three rounds of changes']},
+          {n:'Premium',lab:'starting at',p:'$1,999',c:'.99',s:'Half to start, half at launch. Exact price quoted up front.',ex:['premium','Premium','premium_d'],inc:['Everything in Professional','Online booking, menu or small store','Custom features for your business','3D scroll effects and interactive 3D scenes','Up to 10 pages','Priority turnaround']}];
+  var boxes=$$('#quote input[data-tier]'),care=$('#qCare'),domb=$('#qDomain'),shown=-1;
+  function show(t){var x=TI[t];$$('.tiers button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.t===t)});
+    if(t!==shown){var a=$('#bAmt');a.innerHTML=x.p+'<sup>'+x.c+'</sup>';a.classList.remove('swap');void a.offsetWidth;a.classList.add('swap');shown=t}
+    $('#bLab').textContent=x.n+' · '+x.lab;$('#bSplit').textContent=x.s;$('#bIncl').innerHTML=x.inc.map(function(i){return'<li>'+esc(i)+'</li>'}).join('');
+    $('#bEx').href='https://ferrylinewebstudio.com/examples/'+x.ex[0]+'/';$('#bExT').textContent='See an example '+x.ex[1]+' site ↗';$('#bExImg').src='https://ferrylinewebstudio.com/site/img/'+x.ex[2]+'.webp?v=6';
+    $("#qbarT").textContent=x.n+" · "+x.p+x.c+(t===2?"+":"");
+    var cp=t===2?50:25;$('#qCareL').textContent='Care Plan, $'+cp+'/mo';var ex=[];if(care.checked)ex.push('+ $'+cp+'/mo Care Plan (domain renewal included)');if(domb.checked)ex.push('+ $20/yr for your domain');$('#bExtra').hidden=!ex.length;$('#bExtra').innerHTML=ex.map(esc).join('<br>')}
+  function need(){var t=0;boxes.forEach(function(b){if(b.checked)t=Math.max(t,+b.dataset.tier)});domb.disabled=care.checked;if(care.checked)domb.checked=false;return t}
+  function upd(){show(need())}
+  boxes.concat([care,domb]).forEach(function(b){b.addEventListener('change',upd)});
+  $$('.tiers button').forEach(function(b){b.addEventListener('click',function(){need();show(+b.dataset.t)})});
+  upd();
+  var qb=$("#qbar");new IntersectionObserver(function(es){es.forEach(function(e){qb.classList.toggle("on",e.isIntersecting)})},{rootMargin:"0px 0px -30% 0px"}).observe($("#quote"));
+  qb.addEventListener("click",function(e){e.preventDefault();$(".bill").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
+})();
+
+/* ===== reviews ===== */
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbwFqOOlAMbE0lwvaMs8CIgzEzZBNJsDaGHwHkopFp-qmKh-HQ9jZ1SmN20xGrIrUw2l/exec';
+  var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
+  function stars(n){return'<span class="stars" role="img" aria-label="'+n+' out of 5 stars">'+new Array(n+1).join(star)+'</span>'}
+  var rate=$('#rate');for(var i=5;i>=1;i--)rate.insertAdjacentHTML('beforeend','<input type="radio" name="rating" id="r'+i+'" value="'+i+'"><label for="r'+i+'"><span class="sr">'+i+' stars</span>'+star+'</label>');
+  var bare=function(u){return String(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'')};
+  var D={projects:[],reviews:[]};
+  function fmt(d){var t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+  function render(){var rv=D.reviews.filter(function(x){return x&&x.text});if(!rv.length)return;var byId={};D.projects.forEach(function(p){byId[p.id]=p});
+    var avg=rv.reduce(function(s,x){return s+(+x.rating||5)},0)/rv.length;$('#rvScore').textContent=avg.toFixed(1);$('#rvStars').innerHTML=stars(Math.round(avg)).replace('class="stars"','class="stars" style="margin-top:8px"');
+    $('#rvCount').textContent=rv.length+' review'+(rv.length>1?'s':'')+' from clients. Reviews come only from businesses we\'ve built sites for, and each one links to the site it\'s about.';
+    function card(x,big){var p=byId[x.project],url=p&&p.url?p.url:(x.site&&/\./.test(x.site)?'https://'+bare(String(x.site).replace(/^.*\(|\)$/g,'')):'');var n=Math.max(1,Math.min(5,Math.round(+x.rating)||5));
+      return (big?'':'<article>')+stars(n)+'<'+(big?'blockquote':'p')+'>'+esc(x.text)+'</'+(big?'blockquote':'p')+'><div class="who">'+esc(x.name)+'<small>'+esc(x.business||'')+(x.date?' · '+esc(fmt(x.date)):'')+'</small></div><div class="rtags">'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener nofollow">Review of '+esc(bare(url))+'</a>':'')+(x.verified?'<span>Confirmed client</span>':'')+(x.connection?'<span>'+esc(x.connection)+'</span>':'')+'</div>'+(big?'':'</article>')}
+    $('#rvBig').innerHTML='<h2 class="h" id="rv-h">Client reviews</h2><div style="margin-top:30px">'+card(rv[0],true)+'</div>';$('#rvMore').innerHTML=rv.slice(1).map(function(x){return card(x,false)}).join('')}
+  fetch('https://ferrylinewebstudio.com/reviews.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return{projects:[{id:'isthxtaj',name:'isthxtaj?',url:'https://isthxtaj.com'}],reviews:[]}}).then(function(d){D.projects=d.projects||[];D.reviews=d.reviews||[];
+    var sel=$('#rfSite');D.projects.forEach(function(p){sel.insertAdjacentHTML('beforeend','<option>'+esc(p.name+' ('+bare(p.url)+')')+'</option>')});sel.insertAdjacentHTML('beforeend','<option>Another website we built</option>');render();
+    fetch(EP).then(function(r){return r.json()}).then(function(x){D.reviews=D.reviews.concat(x.reviews||[]);render()}).catch(function(){})});
+  var open=$('#rvOpen'),rf=$('#rf');open.addEventListener('click',function(){var o=!rf.classList.contains('open');rf.classList.toggle('open',o);open.setAttribute('aria-expanded',o);open.textContent=o?'Close the form':'Leave a review';if(o){$('input',rf).focus();if(window.ScrollTrigger)ScrollTrigger.refresh()}});
+})();
+
+/* ===== forms (preview: validate, never send) ===== */
+function msgFor(f){if(f.type==='checkbox')return'Please tick this box.';if(f.type==='email')return f.value?'That email doesn\'t look right.':'Please enter your email.';if(f.tagName==='SELECT')return'Please choose one.';if(f.minLength>0&&f.value.trim().length<f.minLength)return'Please write at least '+f.minLength+' characters.';return'Please fill this in.'}
+function check(f){var ok=f.type==='checkbox'?f.checked:(f.checkValidity()&&f.value.trim()!=='');var w=f.closest('.fld');if(w){w.classList.toggle('bad',!ok);var e=$('.err',w);if(e)e.textContent=ok?'':msgFor(f)}return ok}
+function wire(form,done,extra){form.addEventListener('submit',function(e){e.preventDefault();var first=null;$$('[required]',form).forEach(function(f){if(!check(f)&&!first)first=f});if(extra&&!extra()&&!first)first=$('input[name=rating]',form);
+  if(first){first.focus();return}$('#'+done).hidden=false;form.querySelectorAll('button[type=submit]')[0].disabled=true});
+  form.addEventListener('input',function(e){if(e.target.closest('.fld.bad'))check(e.target)});form.addEventListener('change',function(e){if(e.target.closest('.fld.bad'))check(e.target)})}
+wire($('#leadForm'),'lfDone');
+wire($('#rf'),'rfDone',function(){var ok=!!$('input[name=rating]:checked',$('#rf'));$('#rateErr').textContent=ok?'':'Please pick a rating.';return ok});
+})();
+</script>
+</body>
+</html>
+d still fix':'What we+list.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+      html+='<a class="btn or" href="#contact" id="chkCta">Get a free preview that fixes this</a>';$('#pMore').innerHTML=html;
+      $('#chkCta').addEventListener('click',function(){var s=$('#lf-site');if(!s.value)s.value=host})}
+    run(url,['performance'],1).then(function(L){if(me!==job)return;P=L;setMain(L.categories.performance.score||0);$('#pSite').textContent='Results for '+host+', tested as a phone';more();if(Q)done()},
+      function(er){if(me!==job)return;dial.classList.remove('measuring');$('#pScore').textContent='–';$('#pWord').textContent=er.msg;if(Q)done();else if(!Q)setTimeout(function(){if(!Q)done()},0)});
+    run(url,['accessibility','best-practices','seo'],1).then(function(L){if(me!==job)return;Q=L;setSub('sA',L.categories.accessibility?L.categories.accessibility.score:null);setSub('sB',L.categories['best-practices']?L.categories['best-practices'].score:null);setSub('sS',L.categories.seo?L.categories.seo.score:null);more();if(P)done()},
+      function(){if(me!==job)return;['sA','sB','sS'].forEach(function(id){$('#'+id+'v').textContent='n/a'});done()});
+  });
+})();
+
+/* ===== how it works: one site, four stops ===== */
+var stage4=$('#stage'),stepsL=$$('#steps li'),dots=$$('.dotsbar i'),URLS=['ferrylinewebstudio.com/bluestone','ferrylinewebstudio.com/bluestone','ferrylinewebstudio.com/bluestone','bluestonedoggrooming.com'];
+function setStep(n){if(+stage4.dataset.step===n)return;stage4.dataset.step=n;stepsL.forEach(function(l,i){l.classList.toggle('on',i===n)});dots.forEach(function(d,i){d.classList.toggle('on',i<=n)});
+  var u=$('#howUrl');u.style.opacity=0;setTimeout(function(){u.textContent=URLS[n];u.style.opacity=1},200)}
+if(window.gsap&&window.ScrollTrigger&&!RM){gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({trigger:'#howPin',start:'top top',end:'+=240%',pin:true,anticipatePin:1,snap:{snapTo:[0,1/3,2/3,1],duration:{min:.2,max:.5},delay:.05,ease:'power1.inOut'},onUpdate:function(st){setStep(Math.min(3,Math.round(st.progress*3)))}});
+  addEventListener('load',function(){ScrollTrigger.refresh()})}
+else{stage4.dataset.step=3;stepsL.forEach(function(l){l.classList.add('on')});$('#howUrl').textContent=URLS[3];dots.forEach(function(d){d.classList.add('on')})}
+
+/* ===== prices: the quote is the price list ===== */
+(function(){
+  var TI=[{n:'Basic',lab:'one time',p:'$499',c:'.99',s:'$250 to start, $249.99 at launch',ex:['basic','Basic','basic_d'],inc:['Custom design for your business','Works on phones, tablets and computers','HTTPS, no "Not secure" warning','Tap-to-call button and contact form','Google-friendly setup and submission','Two rounds of changes','You own the site once it\'s paid']},
+          {n:'Professional',lab:'one time',p:'$999',c:'.99',s:'$500 to start, $499.99 at launch',ex:['professional','Professional','pro_d'],inc:['Everything in Basic','Up to 5 pages','Photo gallery or portfolio','Google Business Profile setup','Local search setup','Three rounds of changes']},
+          {n:'Premium',lab:'starting at',p:'$1,999',c:'.99',s:'Half to start, half at launch. Exact price quoted up front.',ex:['premium','Premium','premium_d'],inc:['Everything in Professional','Online booking, menu or small store','Custom features for your business','3D scroll effects and interactive 3D scenes','Up to 10 pages','Priority turnaround']}];
+  var boxes=$$('#quote input[data-tier]'),care=$('#qCare'),domb=$('#qDomain'),shown=-1;
+  function show(t){var x=TI[t];$$('.tiers button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.t===t)});
+    if(t!==shown){var a=$('#bAmt');a.innerHTML=x.p+'<sup>'+x.c+'</sup>';a.classList.remove('swap');void a.offsetWidth;a.classList.add('swap');shown=t}
+    $('#bLab').textContent=x.n+' · '+x.lab;$('#bSplit').textContent=x.s;$('#bIncl').innerHTML=x.inc.map(function(i){return'<li>'+esc(i)+'</li>'}).join('');
+    $('#bEx').href='https://ferrylinewebstudio.com/examples/'+x.ex[0]+'/';$('#bExT').textContent='See an example '+x.ex[1]+' site ↗';$('#bExImg').src='https://ferrylinewebstudio.com/site/img/'+x.ex[2]+'.webp?v=6';
+    $("#qbarT").textContent=x.n+" · "+x.p+x.c+(t===2?"+":"");
+    var cp=t===2?50:25;$('#qCareL').textContent='Care Plan, $'+cp+'/mo';var ex=[];if(care.checked)ex.push('+ $'+cp+'/mo Care Plan (domain renewal included)');if(domb.checked)ex.push('+ $20/yr for your domain');$('#bExtra').hidden=!ex.length;$('#bExtra').innerHTML=ex.map(esc).join('<br>')}
+  function need(){var t=0;boxes.forEach(function(b){if(b.checked)t=Math.max(t,+b.dataset.tier)});domb.disabled=care.checked;if(care.checked)domb.checked=false;return t}
+  function upd(){show(need())}
+  boxes.concat([care,domb]).forEach(function(b){b.addEventListener('change',upd)});
+  $$('.tiers button').forEach(function(b){b.addEventListener('click',function(){need();show(+b.dataset.t)})});
+  upd();
+  var qb=$("#qbar");new IntersectionObserver(function(es){es.forEach(function(e){qb.classList.toggle("on",e.isIntersecting)})},{rootMargin:"0px 0px -30% 0px"}).observe($("#quote"));
+  qb.addEventListener("click",function(e){e.preventDefault();$(".bill").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
+})();
+
+/* ===== reviews ===== */
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbwFqOOlAMbE0lwvaMs8CIgzEzZBNJsDaGHwHkopFp-qmKh-HQ9jZ1SmN20xGrIrUw2l/exec';
+  var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
+  function stars(n){return'<span class="stars" role="img" aria-label="'+n+' out of 5 stars">'+new Array(n+1).join(star)+'</span>'}
+  var rate=$('#rate');for(var i=5;i>=1;i--)rate.insertAdjacentHTML('beforeend','<input type="radio" name="rating" id="r'+i+'" value="'+i+'"><label for="r'+i+'"><span class="sr">'+i+' stars</span>'+star+'</label>');
+  var bare=function(u){return String(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'')};
+  var D={projects:[],reviews:[]};
+  function fmt(d){var t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+  function render(){var rv=D.reviews.filter(function(x){return x&&x.text});if(!rv.length)return;var byId={};D.projects.forEach(function(p){byId[p.id]=p});
+    var avg=rv.reduce(function(s,x){return s+(+x.rating||5)},0)/rv.length;$('#rvScore').textContent=avg.toFixed(1);$('#rvStars').innerHTML=stars(Math.round(avg)).replace('class="stars"','class="stars" style="margin-top:8px"');
+    $('#rvCount').textContent=rv.length+' review'+(rv.length>1?'s':'')+' from clients. Reviews come only from businesses we\'ve built sites for, and each one links to the site it\'s about.';
+    function card(x,big){var p=byId[x.project],url=p&&p.url?p.url:(x.site&&/\./.test(x.site)?'https://'+bare(String(x.site).replace(/^.*\(|\)$/g,'')):'');var n=Math.max(1,Math.min(5,Math.round(+x.rating)||5));
+      return (big?'':'<article>')+stars(n)+'<'+(big?'blockquote':'p')+'>'+esc(x.text)+'</'+(big?'blockquote':'p')+'><div class="who">'+esc(x.name)+'<small>'+esc(x.business||'')+(x.date?' · '+esc(fmt(x.date)):'')+'</small></div><div class="rtags">'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener nofollow">Review of '+esc(bare(url))+'</a>':'')+(x.verified?'<span>Confirmed client</span>':'')+(x.connection?'<span>'+esc(x.connection)+'</span>':'')+'</div>'+(big?'':'</article>')}
+    $('#rvBig').innerHTML='<h2 class="h" id="rv-h">Client reviews</h2><div style="margin-top:30px">'+card(rv[0],true)+'</div>';$('#rvMore').innerHTML=rv.slice(1).map(function(x){return card(x,false)}).join('')}
+  fetch('https://ferrylinewebstudio.com/reviews.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return{projects:[{id:'isthxtaj',name:'isthxtaj?',url:'https://isthxtaj.com'}],reviews:[]}}).then(function(d){D.projects=d.projects||[];D.reviews=d.reviews||[];
+    var sel=$('#rfSite');D.projects.forEach(function(p){sel.insertAdjacentHTML('beforeend','<option>'+esc(p.name+' ('+bare(p.url)+')')+'</option>')});sel.insertAdjacentHTML('beforeend','<option>Another website we built</option>');render();
+    fetch(EP).then(function(r){return r.json()}).then(function(x){D.reviews=D.reviews.concat(x.reviews||[]);render()}).catch(function(){})});
+  var open=$('#rvOpen'),rf=$('#rf');open.addEventListener('click',function(){var o=!rf.classList.contains('open');rf.classList.toggle('open',o);open.setAttribute('aria-expanded',o);open.textContent=o?'Close the form':'Leave a review';if(o){$('input',rf).focus();if(window.ScrollTrigger)ScrollTrigger.refresh()}});
+})();
+
+/* ===== forms (preview: validate, never send) ===== */
+function msgFor(f){if(f.type==='checkbox')return'Please tick this box.';if(f.type==='email')return f.value?'That email doesn\'t look right.':'Please enter your email.';if(f.tagName==='SELECT')return'Please choose one.';if(f.minLength>0&&f.value.trim().length<f.minLength)return'Please write at least '+f.minLength+' characters.';return'Please fill this in.'}
+function check(f){var ok=f.type==='checkbox'?f.checked:(f.checkValidity()&&f.value.trim()!=='');var w=f.closest('.fld');if(w){w.classList.toggle('bad',!ok);var e=$('.err',w);if(e)e.textContent=ok?'':msgFor(f)}return ok}
+function wire(form,done,extra){form.addEventListener('submit',function(e){e.preventDefault();var first=null;$$('[required]',form).forEach(function(f){if(!check(f)&&!first)first=f});if(extra&&!extra()&&!first)first=$('input[name=rating]',form);
+  if(first){first.focus();return}$('#'+done).hidden=false;form.querySelectorAll('button[type=submit]')[0].disabled=true});
+  form.addEventListener('input',function(e){if(e.target.closest('.fld.bad'))check(e.target)});form.addEventListener('change',function(e){if(e.target.closest('.fld.bad'))check(e.target)})}
+wire($('#leadForm'),'lfDone');
+wire($('#rf'),'rfDone',function(){var ok=!!$('input[name=rating]:checked',$('#rf'));$('#rateErr').textContent=ok?'':'Please pick a rating.';return ok});
+})();
+</script>
+</body>
+</html>
+d fix first')+'</h3><ul>'+list.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
       html+='<a class="btn or" href="#contact" id="chkCta">Get a free preview that fixes this</a>';$('#pMore').innerHTML=html;
       $('#chkCta').addEventListener('click',function(){var s=$('#lf-site');if(!s.value)s.value=host})}
     run(url,['performance'],1).then(function(L){if(me!==job)return;P=L;setMain(L.categories.performance.score||0);$('#pSite').textContent='Results for '+host+', tested as a phone';more();if(Q)done()},
