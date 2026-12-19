@@ -526,6 +526,13 @@ new MutationObserver(()=>{const err=scoreBox.querySelector('.chk-err');if(err&&!
 </script><!-- Ferryline preview · hand-coded interaction layer. Sits on top of the approved Reel layout without moving anything.
      Everything animates transform/opacity only, skips on reduced motion, and never blocks a click. -->
 <style>
+.chapter i{display:none}
+.fx-addr{position:fixed;left:0;top:0;z-index:10000;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:9px;background:#120703;color:#FFE7DA;font:500 12px/1 "Geist Mono",ui-monospace,monospace;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-200px,-200px) scale(.85);transition:opacity .18s ease;box-shadow:0 6px 18px rgba(18,7,3,.22)}
+.fx-addr.on{opacity:1}
+.fx-addr .d{display:flex;gap:3px}.fx-addr .d i{width:6px;height:6px;border-radius:50%;background:#FFE7DA;opacity:.45}
+.fx-addr svg{width:10px;height:12px;flex:none}
+.fx-addr b{font-weight:500}
+.fx-addr em{font-style:normal;opacity:.55}
 .fx-layer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
 .fx-ray{position:absolute;left:0;top:0;width:4px;border-radius:3px;background:var(--fx-c,#ff5317);transform-origin:50% 100%;will-change:transform,opacity}
 .fx-ring{position:absolute;left:0;top:0;border-radius:50%;border:2px solid var(--fx-c,#ff5317);will-change:transform,opacity}
@@ -544,7 +551,6 @@ new MutationObserver(()=>{const err=scoreBox.querySelector('.chk-err');if(err&&!
 @keyframes fxTick{0%{transform:scale(.9)}100%{transform:none}}
 .qs details[open]>p,.qs details[open]>div{animation:fxOpen .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes fxOpen{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
-.fx-mag{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .fx-pv{position:fixed;left:10px;bottom:10px;z-index:9998;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:99px;background:#120703;color:#FFE7DA;font:600 12px/1.2 "Inter Tight",Arial,sans-serif;max-width:calc(100% - 20px)}
 .fx-pv button{width:30px;height:30px;border:0;border-radius:50%;background:#2B140B;color:#FFE7DA;cursor:pointer;font-size:15px;line-height:1}
 @media (prefers-reduced-motion:reduce){.fx-l,.q-price.fx-roll,.q-plan.fx-roll,.q-opt input:checked+span,.qs details[open]>p{animation:none!important;transition:none!important}}
@@ -584,11 +590,24 @@ if(h1&&!RM){var word=h1.textContent;h1.setAttribute('aria-label',word);h1.innerH
   if(FINE)L.forEach(function(s){s.addEventListener('pointerenter',function(){hop(s)})});
   h1.addEventListener('click',function(e){var hit=L.indexOf(e.target);L.forEach(function(s,i){hop(s,Math.abs(i-(hit<0?0:hit))*55)})})}
 
-/* 4. The header button leans toward your cursor when you get close (computers only) */
-if(FINE&&!RM)document.querySelectorAll('.bar2 .cta, #contact .btn[type=submit], #qGo').forEach(function(b){b.classList.add('fx-mag');
-  var box=b.parentNode;function mv(e){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy);
-    b.style.transform=d<110?'translate('+(dx*.18).toFixed(1)+'px,'+(dy*.25).toFixed(1)+'px)':''}
-  addEventListener('pointermove',mv,{passive:true});b.addEventListener('pointerleave',function(){b.style.transform=''})});
+/* 4. Point at any website on the page and the cursor carries a little browser address bar with that site's web address */
+if(FINE&&!RM){var bar=document.createElement('div');bar.className='fx-addr';bar.setAttribute('aria-hidden','true');
+  bar.innerHTML='<span class="d"><i></i><i></i><i></i></span><svg viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="#3DDC84"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" fill="none" stroke="#3DDC84" stroke-width="1.6"/></svg><b></b><em></em>';
+  document.body.appendChild(bar);var bt=bar.querySelector('b'),be=bar.querySelector('em');
+  var host=function(u){return String(u).replace(/^https?:\/\//,'').replace(/\/$/,'')};
+  var T=[
+    ['.pop .frame,.pop .hand,.carousel .edge',function(){var t=(document.getElementById('now')||{}).textContent||'';var m=t.match(/^(.*?)\s*\((live|example)\)/i);if(!m)return[t,''];return m[2].toLowerCase()==='live'?[m[1],'live site']:['ferrylinewebstudio.com/examples',m[1]]}],
+    ['.plan .example',function(el){return[host(el.href),'open example']}],
+    ['#look .shot',function(){return[(document.getElementById('lookUrl')||{}).textContent||'',(document.getElementById('tryName')||{}).value?'your name on it':'made-up example']}],
+    ['#check .chk-card',function(){var v=(document.getElementById('chkUrl')||{}).value;return[v?host(v):'yourbusiness.com',v?'checking':'test yours']}]];
+  var x=-200,y=-200,tx=-200,ty=-200,on=false,raf=0;
+  function loop(){x+=(tx-x)*.28;y+=(ty-y)*.28;bar.style.transform='translate('+(x+16).toFixed(1)+'px,'+(y+18).toFixed(1)+'px)';if(Math.abs(tx-x)+Math.abs(ty-y)>.3)raf=requestAnimationFrame(loop);else raf=0}
+  addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;var hit=null,lab=null;
+    for(var i=0;i<T.length;i++){var el=e.target.closest&&e.target.closest(T[i][0]);if(el){hit=el;lab=T[i][1](el);break}}
+    if(hit&&lab[0]){if(!on){x=tx;y=ty}bt.textContent=lab[0];be.textContent=lab[1]?'· '+lab[1]:'';on=true;bar.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)}
+    else if(on){on=false;bar.classList.remove('on')}},{passive:true});
+  document.addEventListener('pointerleave',function(){on=false;bar.classList.remove('on')});
+  addEventListener('scroll',function(){if(on){on=false;bar.classList.remove('on')}},{passive:true})}
 
 /* 5. Quote builder: the plan name and price roll in when they change, and ticked boxes pop */
 ['qPrice','qPlan'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var last=el.textContent;
