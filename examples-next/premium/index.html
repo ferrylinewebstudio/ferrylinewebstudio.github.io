@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-c="champagne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hush · The velvet sofa in five colours (example site)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example of a Ferryline Premium website for a made-up furniture brand: one velvet sofa in 3D that turns as you scroll, with the whole page changing colour with the fabric you pick.">
+<meta name="theme-color" content="#E8DAC3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preload" href="https://ferrylinewebstudio.com/examples/premium/fonts/iserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://ferrylinewebstudio.com/examples/premium/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="https://ferrylinewebstudio.com/examples/premium/vendor/three.module.js"><link rel="modulepreload" href="https://ferrylinewebstudio.com/examples/premium/vendor/three.core.js">
+<link rel="preload" href="https://ferrylinewebstudio.com/examples/premium/model/sofa.gltf" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"https://ferrylinewebstudio.com/examples/premium/vendor/three.module.js"}}</script>
+<script>document.documentElement.classList.add('js');if('scrollRestoration'in history)history.scrollRestoration='manual';</script>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(https://ferrylinewebstudio.com/examples/premium/fonts/iserif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(https://ferrylinewebstudio.com/examples/premium/fonts/iserif-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Geist;src:url(https://ferrylinewebstudio.com/examples/premium/fonts/geist.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(https://ferrylinewebstudio.com/examples/premium/fonts/geistmono.woff2) format("woff2");font-weight:500;font-display:swap}
+
+/* each fabric is its own room: one wall colour, one ink, one accent kept for the buy button and the bag */
+:root{--bg:#E8DAC3;--ink:#2B2116;--acc:#8A5A24;--onacc:#FFF6E6;
+  --soft:color-mix(in oklab,var(--ink) 66%,var(--bg));--line:color-mix(in oklab,var(--ink) 18%,var(--bg));--word:color-mix(in oklab,var(--ink) 11%,var(--bg));--panel:color-mix(in oklab,var(--ink) 5%,var(--bg));
+  --gx:clamp(18px,4.4vw,64px);--serif:"Instrument Serif","Times New Roman",serif;--sans:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1)}
+[data-c=navy]{--bg:#16223B;--ink:#EFE7D6;--acc:#D9B26A;--onacc:#16223B}
+[data-c=gray]{--bg:#A9ACA6;--ink:#161917;--acc:#2C3631;--onacc:#F1F2EE}
+[data-c=black]{--bg:#141312;--ink:#EEE8DF;--acc:#C9A36A;--onacc:#141312}
+[data-c=pink]{--bg:#D9A5A0;--ink:#3A1A1C;--acc:#7E2730;--onacc:#FFF1EF}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);transition:background-color .9s var(--inout)}
+body{margin:0;color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:color .9s var(--inout)}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit}img,canvas{display:block;max-width:100%}img{height:auto}
+button,input,select{font:inherit;color:inherit}
+.mono{font:500 11.5px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;padding:12px 16px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none}.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:30;transition:background-color .3s ease,box-shadow .3s ease;display:flex;align-items:center;gap:18px;height:68px;padding:0 var(--gx)}
+.hd.solid{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.brand{font:italic 400 30px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.hd nav{display:flex;gap:4px}
+.hd nav a{display:flex;align-items:center;height:44px;padding:0 12px;text-decoration:none;font-size:14.5px;border-radius:99px;transition:background-color .2s ease}
+.bagbtn{display:flex;align-items:center;gap:9px;height:44px;padding:0 6px 0 18px;border:1px solid var(--line);border-radius:99px;background:none;cursor:pointer;font-size:14.5px;transition:transform .16s var(--out),border-color .2s ease}
+.bagbtn b{display:grid;place-items:center;min-width:32px;height:32px;border-radius:99px;background:var(--ink);color:var(--bg);font:500 12px var(--mono);transition:background-color .9s var(--inout),color .9s var(--inout)}
+.bagbtn:active{transform:scale(.97)}
+@media (hover:hover){.hd nav a:hover{background:var(--panel)}.bagbtn:hover{border-color:var(--ink)}}
+
+/* the stage: the giant word sits behind the sofa, the sofa sits behind the words */
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none}
+.word{position:absolute;left:0;right:0;top:50%;display:flex;justify-content:center;white-space:nowrap;font:italic 400 var(--wf,22vw)/.8 var(--serif);letter-spacing:-.045em;color:var(--word);transform:translateY(calc(-58% + var(--wy,0px))) scale(var(--ws,1));transition:color .9s var(--inout);will-change:transform}
+.word .w{display:inline-flex;overflow:hidden;padding:0 .04em .12em}
+.word .w span{display:inline-block;transform:translateY(0);transition:transform .8s var(--out)}
+.word .w span.out{transform:translateY(-110%);transition:transform .45s var(--inout)}
+.word .w span.in{transform:translateY(110%);transition:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
+#cv.ready{opacity:var(--co,1)}
+.still{position:absolute;left:50%;top:52%;width:min(78vw,980px);transform:translate(-50%,-50%);display:none}
+.no3d .still{display:block}.no3d #cv{display:none}
+
+main{position:relative;z-index:2}
+section{position:relative;min-height:100vh;min-height:100svh;padding:110px var(--gx) clamp(26px,4vw,52px)}
+
+/* 1 */
+.top{display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}
+.top h1{max-width:13ch;font:400 clamp(34px,3.6vw,58px)/1 var(--serif);letter-spacing:-.015em}
+.top h1 em{font-style:italic}
+.top .sub{margin-top:14px;max-width:34ch;color:var(--soft)}
+.pick{display:grid;justify-items:end;gap:14px}
+.pick .mono{color:var(--soft)}
+.sw{display:flex;gap:10px}
+.sw button{position:relative;width:44px;height:44px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer}
+.sw button::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .25s var(--out)}
+.sw button::after{content:"";position:absolute;inset:1px;border-radius:50%;border:1.5px solid var(--ink);opacity:0;transform:scale(.8);transition:opacity .25s ease,transform .3s var(--out)}
+.sw button[aria-pressed=true]::after{opacity:1;transform:scale(1)}
+@media (hover:hover){.sw button:hover::before{transform:scale(1.08)}}
+.price{font:400 clamp(30px,2.6vw,42px)/1 var(--serif)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--acc);color:var(--onacc);font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;transition:transform .16s var(--out),background-color .9s var(--inout),color .9s var(--inout),filter .2s ease}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (hover:hover){.btn:hover{filter:brightness(1.08)}.btn.ghost:hover{background:var(--panel)}}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--soft)}
+
+/* 2 and 3: one short line and three facts, set off to the side of the sofa */
+.side{display:grid;align-content:center;justify-items:start;gap:22px;margin-left:auto;max-width:440px}
+.side.l{margin-left:0;margin-right:auto}
+.side h2{font:400 clamp(44px,5.4vw,92px)/.92 var(--serif);letter-spacing:-.02em}
+.side h2 em{font-style:italic}
+.side p{color:var(--soft);max-width:34ch}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:10px 34px;border-top:1px solid var(--line);padding-top:18px}
+.facts b{display:block;font:400 clamp(34px,3vw,48px)/1 var(--serif)}
+.facts span{display:block;margin-top:6px;color:var(--soft)}
+#low,#velvet{display:grid}
+#velvet{align-content:end}
+
+/* 4: the five rooms, pinned and pulled sideways like a strip of film */
+#colours{min-height:auto;padding:0;height:340vh;background:var(--bg);transition:background-color .9s var(--inout)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto 1fr;align-content:center;gap:clamp(18px,3vh,34px);overflow:hidden;padding:clamp(86px,11vh,120px) 0 clamp(24px,5vh,56px)}
+.strip-h{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--gx)}
+.strip-h h2{font:400 clamp(44px,5.4vw,92px)/.92 var(--serif);letter-spacing:-.02em}
+.strip-h h2 em{font-style:italic}
+.strip-h p{color:var(--soft);max-width:30ch}
+.track{display:flex;gap:clamp(12px,1.6vw,24px);padding:0 var(--gx);will-change:transform;align-self:center}
+.room{position:relative;flex:none;display:flex;flex-direction:column;justify-content:space-between;width:min(58vw,calc((100svh - 260px)*1.6));aspect-ratio:16/10;padding:clamp(14px,1.6vw,24px);border:0;border-radius:6px;background:var(--rb);color:var(--ri);text-align:left;cursor:pointer;overflow:hidden;transition:transform .5s var(--out)}
+.room img{position:absolute;left:50%;top:52%;width:86%;transform:translate(-50%,-50%);transition:transform .8s var(--out);pointer-events:none}
+.room i{position:relative;z-index:1;font:italic 400 clamp(44px,6vw,110px)/.8 var(--serif);letter-spacing:-.03em}
+.room .mono{position:relative;z-index:1;display:flex;justify-content:space-between}
+.room[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ri)}
+@media (hover:hover){.room:hover img{transform:translate(-50%,-50%) scale(1.03)}}
+
+/* 5: order */
+#order{display:grid;grid-template-columns:1fr minmax(0,480px);align-items:center}
+.buy{grid-column:2;display:grid;gap:22px;padding:clamp(22px,2.4vw,34px);border-radius:8px;background:color-mix(in oklab,var(--bg) 86%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+.buy h2{font:400 clamp(40px,4vw,64px)/.95 var(--serif)}
+.buy h2 em{font-style:italic}
+.row{display:grid;gap:10px}
+.row>.mono{display:flex;justify-content:space-between;color:var(--soft)}
+.row>.mono b{font-weight:500;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14.5px;transition:border-color .2s ease,background-color .2s ease}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
+.total{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.total .price{font-size:clamp(36px,3vw,48px)}
+.buy .btn{width:100%}
+.small{font-size:13.5px;color:var(--soft)}
+
+/* 6: swatches and showroom */
+#visit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,90px);align-content:center;background:var(--bg);transition:background-color .9s var(--inout)}
+#visit h2{font:400 clamp(44px,5vw,84px)/.92 var(--serif);letter-spacing:-.02em;margin-bottom:18px}
+#visit h2 em{font-style:italic}
+#visit p{color:var(--soft);max-width:38ch}
+.form{display:grid;gap:12px;margin-top:26px;max-width:460px}
+.form label{display:grid;gap:6px;font-size:14px}
+.form input{min-height:52px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:color-mix(in oklab,var(--bg) 70%,#fff);font-size:16px}
+.form input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.form .err{color:var(--acc);font-size:13.5px;min-height:1em}
+.form .ok{padding:14px 16px;border-radius:8px;background:var(--panel)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:8px 30px;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.hours dt{color:var(--soft)}.hours dd{margin:0}
+.room-photo{margin-top:26px;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--panel)}
+.room-photo img{width:100%;height:100%;object-fit:cover}
+
+/* footer: the name set across the whole width */
+footer{position:relative;z-index:2;padding:40px var(--gx) 26px;background:var(--bg);transition:background-color .9s var(--inout);border-top:1px solid var(--line)}
+.big{font:italic 400 clamp(120px,31vw,560px)/.74 var(--serif);letter-spacing:-.05em;margin:0 -.02em;padding-bottom:.08em}
+.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;margin-top:26px;color:var(--soft);font-size:13.5px}
+.fl p{max-width:70ch}
+
+/* bag */
+dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100vw);height:100%;max-height:none;padding:28px;border:0;background:var(--bg);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.18);transform:translateX(100%);transition:transform .45s var(--out),display .45s allow-discrete,overlay .45s allow-discrete}
+dialog[open]{transform:none}
+@starting-style{dialog[open]{transform:translateX(100%)}}
+dialog::backdrop{background:rgba(0,0,0,.28)}
+.bag-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.bag-h h2{font:400 40px/1 var(--serif)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:20px}
+.line{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .th{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--tb)}
+.line .th img{width:170%;max-width:none;margin:10% 0 0 -35%}
+.line small{display:block;color:var(--soft)}
+.line button{border:0;background:none;text-decoration:underline;cursor:pointer;min-height:44px;color:var(--soft)}
+.empty{color:var(--soft)}
+.bag-f{margin-top:22px;display:grid;gap:12px}
+.note{font-size:13.5px;color:var(--soft)}
+
+/* reveal: the hero enters once; nothing else fades in on scroll */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js .top h1,.js .top .sub,.js .pick{animation:rise 1s var(--out) both}.js .top .sub{animation-delay:.08s}.js .pick{animation-delay:.16s}
+
+/* grab to turn: the first two screens are a turntable */
+.turn{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}.turn.dragging{cursor:grabbing}
+.hint{position:absolute;left:50%;top:67%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:var(--soft);pointer-events:none;transition:opacity .6s ease}
+.hint svg{width:34px;height:12px}.hint.gone{opacity:0}
+.no3d .hint{display:none}
+/* colour change: the new room sweeps out from the swatch you pressed */
+.sweep{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;transform:scale(0)}
+/* the sofa comes apart while this section is pinned */
+#parts{min-height:auto;height:260vh;padding:0}
+.pp{position:sticky;top:0;height:100vh;height:100svh;padding:110px var(--gx) 40px;overflow:hidden}
+.pp-t{max-width:440px;display:grid;gap:18px}
+.pp-t h2{font:400 clamp(44px,5.4vw,92px)/.92 var(--serif);letter-spacing:-.02em}.pp-t h2 em{font-style:italic}
+.pp-t p{color:var(--soft);max-width:32ch}
+.pl li{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform,opacity}
+.pl li::before{content:"";position:absolute;top:0;width:58px;height:1px;background:var(--ink)}
+.pl li i{position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px color-mix(in oklab,var(--bg) 70%,transparent)}
+.pl li b{display:block;margin-top:-.62em;font:400 clamp(24px,2vw,32px)/1 var(--serif)}
+.pl li span{display:block;margin-top:6px;font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.pl li.r{padding-left:68px}.pl li.r::before{left:4px}.pl li.r i{left:-4px}
+.pl li.l{padding-right:68px;text-align:right}.pl li.l::before{right:4px}.pl li.l i{right:-4px}
+.no3d .pl{display:grid;gap:18px;margin-top:30px}.no3d .pl li{position:static;opacity:1;padding:0;transform:none!important}.no3d .pl li::before,.no3d .pl li i{display:none}
+@media (max-width:700px){.pl{position:absolute;left:var(--gx);right:var(--gx);bottom:max(9vh,40px);display:grid;gap:16px}.pl li,.pl li.l,.pl li.r{position:relative;padding:0 0 0 22px!important;text-align:left;transform:none!important;white-space:normal}.pl li::before{display:none}.pl li i,.pl li.l i,.pl li.r i{left:0;right:auto;top:.45em}.pl li b{margin-top:0;font-size:24px}.hint{top:44%;bottom:auto;white-space:nowrap}}
+@media (max-width:1000px){
+  .hd nav{display:none}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+  #colours{height:auto}.pin{position:static;height:auto;padding:90px 0 60px}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gx);scrollbar-width:none;transform:none!important}
+  .track::-webkit-scrollbar{display:none}.room{width:82vw;scroll-snap-align:start}
+  #order{grid-template-columns:1fr;align-content:end}.buy{grid-column:1}
+  #visit{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  section{padding-top:84px}
+  .top{grid-template-columns:1fr;align-content:end}
+  .pick{justify-items:start}
+  .side,.side.l{margin:0;align-content:end;max-width:none}
+  #low{align-content:end}
+  .strip-h{flex-direction:column;align-items:start}
+  .word{top:30%}
+  .still{top:30%;width:112vw}
+  .cue{display:none}
+  #order{padding-top:52vh}
+  .hours{grid-template-columns:1fr;gap:2px}.hours dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+  <a class="brand" href="#top" aria-label="Hush, back to top">Hush</a>
+  <nav aria-label="Sections"><a href="#low">The sofa</a><a href="#colours">Colours</a><a href="#order">Order</a><a href="#visit">Showroom</a></nav>
+  <button class="bagbtn" type="button" id="bagOpen" aria-haspopup="dialog">Bag <b id="bagN">0</b></button>
+</header>
+
+<div class="stage" aria-hidden="true">
+  <div class="word" id="word"><span class="w"><span>Champagne</span></span></div>
+  <img class="still" id="still" src="https://ferrylinewebstudio.com/examples/premium/stills/champagne.webp" alt="" width="1200" height="480">
+  <canvas id="cv"></canvas>
+</div>
+
+<main id="main">
+<section class="top" id="top" data-k="top" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">The <em>Hush</em> sofa, in five velvets.</h1>
+    <p class="sub">Low, deep and made to order. Pick a colour and the room changes with it.</p>
+  </div>
+  <div class="pick">
+    <span class="mono" id="cName">Champagne velvet</span>
+    <div class="sw" role="group" aria-label="Velvet colour" data-sw></div>
+    <span class="price">$2,480</span>
+    <a class="btn" href="#order">Order the Hush</a>
+  </div>
+  <span class="hint mono" id="hint" aria-hidden="true"><svg viewBox="0 0 34 12"><path d="M1 6h32M6 1L1 6l5 5M28 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span id="hintT">Drag the sofa to turn it</span></span>
+  <span class="cue mono">Made-up brand · <a href="/#prices">Ferryline example site</a></span>
+</section>
+
+<section id="low" data-k="low" aria-labelledby="low-h">
+  <div class="side">
+    <h2 id="low-h">Sit low. <em>Sink in.</em></h2>
+    <p>A deep seat and soft arms, built for long evenings and lying down.</p>
+    <dl class="facts"><div><b>86″</b><span>Wide</span></div><div><b>40″</b><span>Deep</span></div><div><b>31″</b><span>High</span></div></dl>
+  </div>
+</section>
+
+<section id="velvet" data-k="velvet" aria-labelledby="vel-h">
+  <div class="side l">
+    <h2 id="vel-h">Velvet that <em>moves</em> with the light.</h2>
+    <p>The pile catches light at every angle, so the colour shifts as you walk past.</p>
+  </div>
+</section>
+
+<section id="parts" data-k="parts" aria-labelledby="parts-h">
+  <div class="pp">
+    <div class="pp-t"><h2 id="parts-h">Three parts. <em>One sofa.</em></h2><p>Keep scrolling and it comes apart: the velvet body, the legs, and the metal tips they stand on.</p></div>
+    <ul class="pl" id="pl">
+      <li data-p="f" class="r"><i></i><b>Velvet body</b><span>Seat, back and arm in one curve</span></li>
+      <li data-p="l" class="l"><i></i><b>Legs</b><span>Black oak, walnut or brass</span></li>
+      <li data-p="t" class="r"><i></i><b>Metal tips</b><span>One on every leg</span></li>
+    </ul>
+  </div>
+</section>
+<section id="colours" data-k="colours" aria-labelledby="col-h">
+  <div class="pin"><div class="strip-h"><h2 id="col-h">Five <em>rooms.</em></h2><p>Every colour comes with its own room. Tap one to try it.</p></div>
+  <div class="track" id="strip"></div></div>
+</section>
+
+<section id="order" data-k="order" aria-labelledby="ord-h">
+  <div class="buy">
+    <h2 id="ord-h">Make it <em>yours.</em></h2>
+    <div class="row"><span class="mono">Velvet <b id="oColour">Champagne</b></span><div class="sw" role="group" aria-label="Velvet colour" data-sw></div></div>
+    <div class="row"><span class="mono">Legs <b id="oLegs">Black oak</b></span>
+      <div class="seg" id="legs" role="group" aria-label="Leg finish"><button type="button" data-l="black" aria-pressed="true">Black oak</button><button type="button" data-l="walnut" aria-pressed="false">Walnut</button><button type="button" data-l="brass" aria-pressed="false">Brass +$120</button></div></div>
+    <div class="total"><span class="mono">Total</span><span class="price" id="oPrice">$2,480</span></div>
+    <button class="btn" type="button" id="add">Add to bag</button>
+    <p class="small">Made to order in about 6 weeks. Free delivery in New York City.</p>
+  </div>
+</section>
+
+<section id="visit" aria-labelledby="vis-h">
+  <div>
+    <h2 id="vis-h">Not sure yet? <em>Feel it first.</em></h2>
+    <p>We'll mail you all five velvets, free.</p>
+    <form class="form" id="swForm" novalidate>
+      <label for="swEmail">Email</label>
+      <input id="swEmail" type="email" autocomplete="email" required aria-describedby="swErr">
+      <span class="err" id="swErr" role="alert"></span>
+      <button class="btn" type="submit">Send me the swatches</button>
+    </form>
+  </div>
+  <div>
+    <h2>Or come <em>sit on it.</em></h2>
+    <p>Van Brunt Street, Red Hook, Brooklyn.</p>
+    <dl class="hours"><dt>Thu to Sat</dt><dd data-assumed>11 am to 7 pm</dd><dt>Sun</dt><dd data-assumed>12 to 5 pm</dd></dl>
+    <div class="room-photo"><img src="https://ferrylinewebstudio.com/examples/premium/stills/room.webp" alt="The Hush sofa in pale pink against a soft pink wall" loading="lazy" width="1600" height="900"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Hush</p>
+  <div class="fl">
+    <p>Hush is a made-up brand. This page is an example of a Ferryline Premium website: nothing here is for sale and the forms don't send anything. 3D sofa model "Glam Velvet Sofa" by Wayfair, CC BY 4.0, from the Khronos glTF sample assets.</p>
+    <p><a href="/">Back to Ferryline Web Studio</a></p>
+  </div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bag-h">
+  <div class="bag-h"><h2 id="bag-h">Your bag</h2><button class="x" type="button" id="bagClose" aria-label="Close bag">×</button></div>
+  <div id="bagList"></div>
+  <div class="bag-f"><div class="total"><span class="mono">Total</span><span class="price" id="bagTot">$0</span></div>
+  <button class="btn" type="button" id="checkout">Check out</button><p class="note" id="coNote" role="status"></p></div>
+</dialog>
+
+<script>
+/* ---------- page: colours, legs, bag, swatch form (no 3D needed) ---------- */
+(function(){
+  var C={champagne:{n:'Champagne',sw:'#D9C29B',bg:'#E8DAC3',ink:'#2B2116'},navy:{n:'Navy',sw:'#26365C',bg:'#16223B',ink:'#EFE7D6'},gray:{n:'Gray',sw:'#D4D6D2',bg:'#A9ACA6',ink:'#1D201E'},black:{n:'Black',sw:'#1E1D1C',bg:'#141312',ink:'#EEE8DF'},pink:{n:'Pale Pink',sw:'#EBCFCB',bg:'#D9A5A0',ink:'#3B1D1F'}};
+  var L={black:['Black oak',0],walnut:['Walnut',0],brass:['Brass',120]};
+  var keys=Object.keys(C),cur='champagne',legs='black',bag=[];
+  var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var money=function(n){return '$'+n.toLocaleString('en-US')};
+  window.HUSH={C:C,L:L,get c(){return cur},get legs(){return legs}};
+  /* swatches */
+  $$('[data-sw]').forEach(function(g){keys.forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.c=k;b.style.setProperty('--sw',C[k].sw);b.setAttribute('aria-label',C[k].n);b.setAttribute('aria-pressed',k===cur);b.addEventListener('click',function(){set(k)});g.appendChild(b)})});
+  /* strip of rooms */
+  var strip=$('#strip');keys.forEach(function(k,i){var b=document.createElement('button');b.type='button';b.className='room';b.dataset.c=k;b.style.setProperty('--rb',C[k].bg);b.style.setProperty('--ri',C[k].ink);b.setAttribute('aria-pressed',k===cur);
+    b.innerHTML='<span class="mono"><span>0'+(i+1)+' / 05</span><span>'+(k===cur?'On':'Try it')+'</span></span><img src="https://ferrylinewebstudio.com/examples/premium/stills/'+k+'.webp" alt="" loading="lazy" width="1200" height="480"><i>'+C[k].n+'</i>';
+    b.setAttribute('aria-label','Try the sofa in '+C[k].n);b.addEventListener('click',function(){set(k)});strip.appendChild(b)});
+  /* the giant word rolls over to the new name */
+  var word=$('#word');
+  function rollWord(name){var old=word.querySelector('.w span'),w=word.querySelector('.w');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){old.textContent=name;fit();return}
+    old.classList.add('out');var n=document.createElement('span');n.className='in';n.textContent=name;
+    setTimeout(function(){w.replaceChild(n,old);fit();requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.remove('in')})})},300)}
+  var lp=null;document.addEventListener('pointerdown',function(e){lp=[e.clientX,e.clientY]},true);document.addEventListener('keydown',function(){lp=null},true);
+  function sweep(col){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;var x=lp?lp[0]:innerWidth/2,y=lp?lp[1]:innerHeight/2,r=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+4;
+    var h=document.documentElement,old=getComputedStyle(h).backgroundColor;h.style.transition='none';h.style.backgroundColor=old;
+    var d=document.createElement('div');d.className='sweep';d.style.cssText='left:'+(x-r)+'px;top:'+(y-r)+'px;width:'+2*r+'px;height:'+2*r+'px;background:'+col;document.body.appendChild(d);
+    d.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:820,easing:'cubic-bezier(.77,0,.175,1)',fill:'forwards'}).onfinish=function(){h.style.backgroundColor='';requestAnimationFrame(function(){d.remove();h.style.transition=''})}}
+  function set(k){if(k===cur||!C[k])return;sweep(C[k].bg);cur=k;document.documentElement.dataset.c=k;
+    document.querySelector('meta[name=theme-color]').content=C[k].bg;
+    $$('[data-c]').forEach(function(b){if(b.tagName==='BUTTON'){b.setAttribute('aria-pressed',b.dataset.c===k);var t=b.querySelector('.mono span:last-child');if(t)t.textContent=b.dataset.c===k?'On':'Try it'}});
+    $('#cName').textContent=C[k].n+' velvet';$('#oColour').textContent=C[k].n;$('#still').src='https://ferrylinewebstudio.com/examples/premium/stills/'+k+'.webp';
+    rollWord(C[k].n);document.dispatchEvent(new CustomEvent('hush:colour',{detail:k}))}
+  /* legs */
+  $$('#legs button').forEach(function(b){b.addEventListener('click',function(){legs=b.dataset.l;$$('#legs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#oLegs').textContent=L[legs][0];$('#oPrice').textContent=money(2480+L[legs][1]);document.dispatchEvent(new CustomEvent('hush:legs',{detail:legs}))})});
+  /* bag */
+  var dlg=$('#bag');
+  function draw(){var list=$('#bagList'),t=0;list.innerHTML='';
+    if(!bag.length){list.innerHTML='<p class="empty">Your bag is empty.</p>'}
+    bag.forEach(function(it,i){t+=it.p;var d=document.createElement('div');d.className='line';d.style.setProperty('--tb',C[it.c].bg);
+      d.innerHTML='<div class="th"><img src="https://ferrylinewebstudio.com/examples/premium/stills/'+it.c+'.webp" alt="" width="1200" height="480"></div><div>Hush sofa<small>'+C[it.c].n+' velvet, '+L[it.l][0].toLowerCase()+' legs</small><button type="button">Remove</button></div><span>'+money(it.p)+'</span>';
+      d.querySelector('button').addEventListener('click',function(){bag.splice(i,1);draw()});list.appendChild(d)});
+    $('#bagTot').textContent=money(t);$('#bagN').textContent=bag.length;$('#coNote').textContent=''}
+  $('#add').addEventListener('click',function(){bag.push({c:cur,l:legs,p:2480+L[legs][1]});draw();dlg.showModal()});
+  $('#bagOpen').addEventListener('click',function(){draw();dlg.showModal()});
+  $('#bagClose').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  $('#checkout').addEventListener('click',function(){$('#coNote').textContent=bag.length?'This is an example site, so checkout is turned off. A real Hush site would take you to a secure payment page here.':'Add the sofa first.'});
+  /* swatch form: checks the address, sends nothing */
+  var f=$('#swForm'),em=$('#swEmail'),er=$('#swErr');
+  em.addEventListener('input',function(){er.textContent='';em.removeAttribute('aria-invalid')});
+  f.addEventListener('submit',function(e){e.preventDefault();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){er.textContent='Add an email address like name@example.com.';em.setAttribute('aria-invalid','true');em.focus();return}
+    f.innerHTML='<p class="ok" role="status">Thanks. On a real Hush site your five swatches would be on their way. This example doesn\'t send or save anything.</p>'});
+  /* the giant word is sized to fill the width it has */
+  function fit(){var sp=word.querySelector('.w span');if(!sp)return;word.style.setProperty('--wf','100px');var w=sp.getBoundingClientRect().width||1;var f=Math.min(100*innerWidth*.94/w,innerHeight*.42);word.style.setProperty('--wf',f.toFixed(1)+'px')}
+  window.HUSH.fit=fit;if(document.fonts)document.fonts.ready.then(fit);fit();var ft=0;addEventListener('resize',function(){clearTimeout(ft);ft=setTimeout(fit,120)},{passive:true});
+  /* header turns solid once the page moves; the film strip slides sideways while its section is pinned */
+  var hd=$('.hd'),film=$('#colours'),track=$('#strip'),raf=0;
+  function onScroll(){raf=0;hd.classList.toggle('solid',scrollY>40);
+    if(innerWidth>=1000){var r=film.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var run=film.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/run));var max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-max*p).toFixed(1)+'px,0,0)'}}
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});addEventListener('resize',onScroll,{passive:true});onScroll();
+  /* ?c=navy opens a colour directly */
+  var q=new URLSearchParams(location.search).get('c');if(q&&C[q])set(q);
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'https://ferrylinewebstudio.com/examples/premium/vendor/addons/GLTFLoader.js';
+import {RoomEnvironment} from 'https://ferrylinewebstudio.com/examples/premium/vendor/addons/RoomEnvironment.js';
+
+const cv=document.getElementById('cv'),root=document.documentElement,H=window.HUSH;
+const still=new URLSearchParams(location.search).get('still');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!!still;
+function fail(){root.classList.add('no3d')}
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:!!still})}catch(e){fail();throw e}
+R.setPixelRatio(Math.min(devicePixelRatio,still?2:1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,50);cam.position.set(0,.55,6.2);cam.lookAt(0,-.05,0);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.6;
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-2.5,4,3);scene.add(key);
+const rim=new THREE.DirectionalLight(0xfff1e0,1.1);rim.position.set(3,2,-3);scene.add(rim);
+
+/* soft contact shadow drawn once into a small texture */
+const sc=document.createElement('canvas');sc.width=256;sc.height=128;const sg=sc.getContext('2d');
+const gr=sg.createRadialGradient(128,64,4,128,64,124);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.55,'rgba(0,0,0,.22)');gr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=gr;sg.fillRect(0,0,256,128);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.002;
+
+const pivot=new THREE.Group(),sofa=new THREE.Group();pivot.add(sofa);scene.add(pivot);
+let fabric,legsMat,variants={},parser,ready=false;const PT={};
+const LEG={black:[.02,.02,.02,.42],walnut:[.11,.055,.028,.5],brass:[.62,.45,.2,.28]};
+
+new GLTFLoader().load('https://ferrylinewebstudio.com/examples/premium/model/sofa.gltf',async g=>{
+  parser=g.parser;const m=g.scene;
+  m.traverse(o=>{if(o.isMesh){if(o.name.includes('fabric'))fabric=o;if(o.name.includes('legs'))legsMat=o.material;
+    const k=o.name.includes('fabric')?'f':o.name.includes('feet')?'t':'l';PT[k]={o,y:o.position.y}}});
+  /* label anchors: the top of the back, and the front leg with its metal tip */
+  const pos=PT.f.o.geometry.attributes.position,lp=PT.l.o.geometry.attributes.position,tp=PT.t.o.geometry.attributes.position;
+  let top=0;for(let i=1;i<pos.count;i++)if(pos.getY(i)>pos.getY(top))top=i;
+  let fl=0;for(let i=1;i<lp.count;i++)if(lp.getZ(i)-lp.getX(i)>lp.getZ(fl)-lp.getX(fl))fl=i;
+  let ft=0;for(let i=1;i<tp.count;i++)if(tp.getZ(i)-tp.getX(i)>tp.getZ(ft)-tp.getX(ft))ft=i;
+  PT.f.a=new THREE.Vector3(pos.getX(top),pos.getY(top),pos.getZ(top));
+  PT.l.o.geometry.computeBoundingBox();const lb=PT.l.o.geometry.boundingBox;PT.l.a=new THREE.Vector3(lp.getX(fl),(lb.min.y+lb.max.y)*.55,lp.getZ(fl));
+  PT.t.a=new THREE.Vector3(tp.getX(ft),tp.getY(ft),tp.getZ(ft));
+  /* each variant maps to its own glTF material; load them all now so switching is instant */
+  const map=parser.json.meshes[1].primitives[0].extensions.KHR_materials_variants.mappings;
+  const names=['champagne','navy','gray','black','pink'];
+  await Promise.all(map.map(async mp=>{const mat=await parser.getDependency('material',mp.material);/* soften the sheen so the light colours keep their colour */if('sheen'in mat)mat.sheen=.5;variants[names[mp.variants[0]]]=mat}));
+  const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3());
+  m.position.set(-c.x,-box.min.y,-c.z);sofa.add(m);sofa.add(shadow);sofa.position.y=-.4;
+  setColour(H.c,true);setLegs(H.legs);ready=true;size();cv.classList.add('ready');frame();
+  if(still)document.title='STILL-READY';
+},undefined,fail);
+
+function setColour(k,now){if(!fabric||!variants[k])return;fabric.material=variants[k];dirty=true}
+function setLegs(k){if(!legsMat)return;const v=LEG[k];legsMat.color.setRGB(v[0],v[1],v[2],THREE.SRGBColorSpace);legsMat.roughness=v[3];legsMat.metalness=k==='brass'?1:0;dirty=true}
+document.addEventListener('hush:colour',e=>{setColour(e.detail);spin=.9});
+document.addEventListener('hush:legs',e=>setLegs(e.detail));
+
+/* where the sofa sits for each part of the page: turn, sideways, up/down, size, how visible */
+const K={
+  wide:{top:[-.5,0,0,1,1],low:[-1.15,-.82,.04,.92,1],velvet:[.35,1.05,-.3,1.75,1],parts:[-.28,.28,-.12,1.25,1],colours:[-.2,0,.2,.8,0],order:[-.62,-.78,0,.9,1],visit:[-.62,-.78,0,.9,0]},
+  narrow:{top:[-.5,-.1,.5,.74,1],low:[-1.2,0,.5,.72,1],velvet:[.35,.12,.3,1.2,1],parts:[-.28,0,-.28,.68,1],colours:[-.2,0,.5,.6,0],order:[-.62,0,.55,.74,1],visit:[-.62,0,.55,.74,0]}};
+const secs=['top','low','velvet','parts','colours','order','visit'].map(id=>document.getElementById(id));
+let narrow=innerWidth<1000,dirty=true,spin=0,mx=0,my=0;
+function size(){const w=innerWidth,h=innerHeight;if(cv.width!==Math.round(w*R.getPixelRatio())||cv.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  measure();narrow=w<1000;/* keep the sofa inside narrow screens */cam.position.z=w/h<.8?8.4:w/h<1.2?7:6.2;dirty=true}
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,120)},{passive:true});
+/* grab and turn the sofa on the first two screens; it glides on, then settles back to its pose */
+let turn=0,tv=0,drag=null,upAt=0;const hint=document.getElementById('hint');
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('hintT').textContent='Swipe the sofa to turn it';
+['top','low'].forEach(id=>{const z=document.getElementById(id);z.classList.add('turn');
+  z.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('a,button,input,label,select,dialog'))return;drag={x:e.clientX,id:e.pointerId,t:performance.now(),z};tv=0;z.classList.add('dragging');frame()})});
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;drag.z.classList.remove('dragging');drag=null;upAt=performance.now();if(hint)hint.classList.add('gone');frame()}
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const now=performance.now(),d=(e.clientX-drag.x)/Math.max(innerWidth,600)*Math.PI*1.8;drag.x=e.clientX;turn+=d;tv=d*16/Math.max(8,now-drag.t);drag.t=now;frame()},{passive:true});
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+/* section tops are measured once per resize, never during scrolling */
+let tops=[];function measure(){tops=secs.map(e=>e.offsetTop);if(typeof partsEl!=='undefined'&&partsEl){partsTop=partsEl.offsetTop;partsH=partsEl.offsetHeight}}addEventListener('load',measure);setTimeout(measure,1200);
+function target(){if(!tops.length)measure();const y=scrollY+innerHeight*.5,k=narrow?K.narrow:K.wide;let i=0;
+  for(let j=0;j<secs.length;j++)if(tops[j]<=y)i=j;
+  const ib=Math.min(i+1,secs.length-1),a=secs[i],b=secs[ib];const A=k[a.id],B=k[b.id];
+  /* hold each pose for the middle of its part, then glide to the next one */
+  const span=tops[ib]-tops[i]||1,raw=Math.min(1,Math.max(0,(y-tops[i])/span)),h=a.id==='parts'?.62:.45,t=ease(Math.min(1,Math.max(0,(raw-h)/(1-h))));
+  return A.map((v,n)=>v+(B[n]-v)*t)}
+const partsEl=document.getElementById('parts'),labs=[...document.querySelectorAll('#pl li')].map(el=>({el,k:el.dataset.p,l:el.classList.contains('l')})),V=new THREE.Vector3();let ex=0,labsOn=false,partsTop=0,partsH=1;
+const cur=[-.5,0,0,1,1],wordEl=document.getElementById('word');let last=performance.now(),vis=true,running=false;
+document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis)frame()});
+function frame(){if(running||!ready)return;running=true;requestAnimationFrame(tick)}
+function tick(now){running=false;if(!vis)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  const T=target(),f=calm?1:1-Math.pow(.0016,dt);let moving=false;
+  for(let n=0;n<5;n++){const d=T[n]-cur[n];if(Math.abs(d)>.0005)moving=true;cur[n]+=d*f}
+  if(spin>.001){spin*=Math.pow(.12,dt);moving=true}
+  const sway=calm?0:Math.sin(now/2600)*.035;
+  if(drag)moving=true;else if(Math.abs(tv)>.0002){turn+=tv*dt*60;tv*=Math.pow(.04,dt);moving=true}
+  else if(Math.abs(turn)>.0005){if(Math.abs(turn)>Math.PI)turn=Math.atan2(Math.sin(turn),Math.cos(turn));if(now-upAt>1400){turn*=Math.pow(.22,dt)}moving=true}
+  pivot.rotation.y=cur[0]+sway+spin*Math.PI*2*.35+turn;
+  /* pull the sofa apart while the parts section is pinned */
+  {const H2=partsH-innerHeight,p=H2>0?(scrollY-partsTop)/H2:0,E=Math.min(1,Math.max(0,(p-.06)/.5));ex+=(E-ex)*(calm?1:1-Math.pow(.004,dt));if(Math.abs(E-ex)>.0008)moving=true;
+    if(PT.f){PT.f.o.position.y=PT.f.y+ex*.3;PT.l.o.position.y=PT.l.y-ex*.015;PT.t.o.position.y=PT.t.y-ex*.11}
+    const lv=Math.min(1,Math.max(0,ex*1.6-.4))*Math.min(1,Math.max(0,(1-p)/.08))*(p>-.2?1:0);
+    if(lv>.005&&PT.f){pivot.rotation.y=pivot.rotation.y;pivot.position.set(cur[1],cur[2],0);pivot.scale.setScalar(cur[3]);scene.updateMatrixWorld();
+      labs.forEach(L=>{const q=PT[L.k];V.copy(q.a).applyMatrix4(q.o.matrixWorld).project(cam);let x=(V.x+1)/2*innerWidth,y=(1-V.y)/2*innerHeight;
+        const w=L.el.offsetWidth,left=L.l?x-w>=10:x+w>innerWidth-14;if(left!==L.cur){L.cur=left;L.el.classList.toggle('l',left);L.el.classList.toggle('r',!left)}if(left)x-=L.el.offsetWidth;L.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';L.el.style.opacity=lv.toFixed(3)})}
+    else if(labsOn)labs.forEach(L=>L.el.style.opacity=0);labsOn=lv>.005}
+  pivot.position.set(cur[1],cur[2],0);pivot.scale.setScalar(cur[3]);
+  cv.style.setProperty('--co',cur[4].toFixed(3));
+  /* the word drifts a little slower than the page */
+  const w=wordEl;w.style.setProperty('--wy',(narrow?0:-Math.min(scrollY,innerHeight)*.1).toFixed(1)+'px');w.style.opacity=cur[4].toFixed(3);
+  if(cur[4]>.01)R.render(scene,cam);
+  if(!calm&&cur[4]>.01||moving)frame()}
+addEventListener('scroll',frame,{passive:true});
+if(still){/* used only to make the still pictures */const p={front:[-.42,0,0,1.18,1]}[still]||[-.42,0,0,1.18,1];Object.assign(K.wide,{top:p});}
+</script>
+</body>
+</html>
