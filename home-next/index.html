@@ -529,12 +529,15 @@ new MutationObserver(()=>{const err=scoreBox.querySelector('.chk-err');if(err&&!
 .chapter i{display:none}
 main#main>section{background:none!important}
 main#main{background:#ff5a1f}
-.fx-addr{position:fixed;left:0;top:0;z-index:10000;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:9px;background:#120703;color:#FFE7DA;font:500 12px/1 "Geist Mono",ui-monospace,monospace;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-200px,-200px) scale(.85);transition:opacity .18s ease;box-shadow:0 6px 18px rgba(18,7,3,.22)}
-.fx-addr.on{opacity:1}
-.fx-addr .d{display:flex;gap:3px}.fx-addr .d i{width:6px;height:6px;border-radius:50%;background:#FFE7DA;opacity:.45}
-.fx-addr svg{width:10px;height:12px;flex:none}
-.fx-addr b{font-weight:500}
-.fx-addr em{font-style:normal;opacity:.55}
+body>.tr{display:none!important}
+.fx-co{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;opacity:0;transform:translate3d(-300px,-300px,0);transition:opacity .25s ease}
+.fx-co.on{opacity:1}
+.fx-co>svg{position:absolute;left:-14px;top:-16px;width:16px;height:18px;filter:drop-shadow(0 2px 3px rgba(18,7,3,.25))}
+.fx-co .tag{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:4px 13px 13px 13px;background:#FF5A1F;color:#120703;font:600 12px/1 "Inter Tight",system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 16px rgba(18,7,3,.18)}
+.fx-co .tag .lk{display:none;width:10px;height:12px}
+.fx-co .tag em{font-style:normal;opacity:.55;font-weight:500}
+.fx-co .tag.url{background:#120703;color:#FFE7DA;font:500 12px/1 "Geist Mono",ui-monospace,monospace}
+.fx-co .tag.url .lk{display:block}
 .fx-layer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
 .fx-ray{position:absolute;left:0;top:0;width:4px;border-radius:3px;background:var(--fx-c,#ff5317);transform-origin:50% 100%;will-change:transform,opacity}
 .fx-ring{position:absolute;left:0;top:0;border-radius:50%;border:2px solid var(--fx-c,#ff5317);will-change:transform,opacity}
@@ -606,24 +609,36 @@ if(h1&&!RM){var word=h1.textContent;h1.setAttribute('aria-label',word);h1.innerH
   if(FINE)L.forEach(function(s){s.addEventListener('pointerenter',function(){hop(s)})});
   h1.addEventListener('click',function(e){var hit=L.indexOf(e.target);L.forEach(function(s,i){hop(s,Math.abs(i-(hit<0?0:hit))*55)})})}
 
-/* 4. Point at any website on the page and the cursor carries a little browser address bar with that site's web address */
-if(FINE&&!RM){var bar=document.createElement('div');bar.className='fx-addr';bar.setAttribute('aria-hidden','true');
-  bar.innerHTML='<span class="d"><i></i><i></i><i></i></span><svg viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="#3DDC84"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" fill="none" stroke="#3DDC84" stroke-width="1.6"/></svg><b></b><em></em>';
-  document.body.appendChild(bar);var bt=bar.querySelector('b'),be=bar.querySelector('em');
+/* 4. Replaces the old trail of little site pictures. A second cursor follows yours, like a teammate's cursor in a
+      design tool, with a name tag. Over a site picture the tag shows that site's web address. Mouse only. */
+if(FINE&&!RM){var bar=document.createElement('div');bar.className='fx-co';bar.setAttribute('aria-hidden','true');
+  bar.innerHTML='<svg viewBox="0 0 16 18"><path d="M1.5 1.5l12.6 6.2-5.6 1.6-2.4 5.6z" fill="#FF5A1F" stroke="#120703" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="tag"><svg class="lk" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="#3DDC84"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" fill="none" stroke="#3DDC84" stroke-width="1.6"/></svg><b>Zachary · Ferryline</b><em></em></span>';
+  document.body.appendChild(bar);var tag=bar.querySelector('.tag'),bt=bar.querySelector('b'),be=bar.querySelector('em');
   var host=function(u){return String(u).replace(/^https?:\/\//,'').replace(/\/$/,'')};
   var T=[
-    ['.pop .frame,.pop .hand,.carousel .edge',function(){var t=(document.getElementById('now')||{}).textContent||'';var m=t.match(/^(.*?)\s*\((live|example)\)/i);if(!m)return[t,''];return m[2].toLowerCase()==='live'?[m[1],'live site']:['ferrylinewebstudio.com/examples',m[1]]}],
+    ['.pop .frame,.pop .hand,.carousel .edge',function(el){
+      /* name the picture actually under the mouse: a side card by its own image, the middle one by the current slide */
+      var key;if(el.classList.contains('edge')){var im=el.querySelector('img');key=im&&(im.getAttribute('src')||'').split('/').pop().split('_')[0]}
+      else{var cur=document.querySelector('.pop .slides img.on')||document.querySelector('.pop .slides img:not([data-src])');key=cur&&(cur.getAttribute('src')||'').split('/').pop().split('_')[0]}
+      var U={taj:['isthxtaj.com','live site'],basic:['ferrylinewebstudio.com/examples/basic','example'],pro:['ferrylinewebstudio.com/examples/professional','example'],premium:['ferrylinewebstudio.com/examples/premium','example']};
+      if(key&&U[key])return U[key];
+      var sl=[].slice.call(document.querySelectorAll('.pop .slides img')).filter(function(i){return((i.getAttribute('src')||i.getAttribute('data-src')||'').split('/').pop().split('_')[0])===key})[0];
+      var t=sl&&sl.getAttribute('data-t');return t?[t.replace(/\s*\((live|example)\)/i,''),'example site']:null}],
     ['.plan .example',function(el){return[host(el.href),'open example']}],
-    ['#look .shot',function(){return[(document.getElementById('lookUrl')||{}).textContent||'',(document.getElementById('tryName')||{}).value?'your name on it':'made-up example']}],
+    ['#look .shot',function(){var u=(document.getElementById('lookUrl')||{}).textContent;return u?[u,'made-up example']:null}],
     ['#check .chk-card',function(){var v=(document.getElementById('chkUrl')||{}).value;return[v?host(v):'yourbusiness.com',v?'checking':'test yours']}]];
-  var x=-200,y=-200,tx=-200,ty=-200,on=false,raf=0;
-  function loop(){x+=(tx-x)*.28;y+=(ty-y)*.28;bar.style.transform='translate('+(x+16).toFixed(1)+'px,'+(y+18).toFixed(1)+'px)';if(Math.abs(tx-x)+Math.abs(ty-y)>.3)raf=requestAnimationFrame(loop);else raf=0}
-  addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;var hit=null,lab=null;
-    for(var i=0;i<T.length;i++){var el=e.target.closest&&e.target.closest(T[i][0]);if(el){hit=el;lab=T[i][1](el);break}}
-    if(hit&&lab[0]){if(!on){x=tx;y=ty}bt.textContent=lab[0];be.textContent=lab[1]?'· '+lab[1]:'';on=true;bar.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)}
-    else if(on){on=false;bar.classList.remove('on')}},{passive:true});
-  document.addEventListener('pointerleave',function(){on=false;bar.classList.remove('on')});
-  addEventListener('scroll',function(){if(on){on=false;bar.classList.remove('on')}},{passive:true})}
+  var bw=170,x=-300,y=-300,tx=-300,ty=-300,on=false,raf=0,idle=0,last=0;
+  function loop(now){var dt=Math.min(.05,((now-last)||16)/1000);last=now;var k=1-Math.pow(.004,dt);x+=(tx-x)*k;y+=(ty-y)*k;
+    bar.style.transform='translate3d('+Math.min(x+26,innerWidth-bw-10).toFixed(1)+'px,'+(y+22).toFixed(1)+'px,0)';
+    raf=(on||Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0}
+  function hide(){on=false;bar.classList.remove('on')}
+  addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;
+    var lab=null;for(var i=0;i<T.length;i++){var el=e.target.closest&&e.target.closest(T[i][0]);if(el){lab=T[i][1](el);break}}
+    if(lab){bt.textContent=lab[0];be.textContent=lab[1]?'· '+lab[1]:'';tag.classList.add('url')}else{bt.textContent='Zachary · Ferryline';be.textContent='';tag.classList.remove('url')}
+    bw=tag.offsetWidth||bw;if(!on){if(!bar.classList.contains('on')){x=tx-60;y=ty-40}on=true;bar.classList.add('on')}
+    clearTimeout(idle);idle=setTimeout(hide,1400);if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}},{passive:true});
+  document.documentElement.addEventListener('pointerleave',hide);addEventListener('blur',hide);
+  document.addEventListener('visibilitychange',hide)}
 
 /* 5. Quote builder: the plan name and price roll in when they change, and ticked boxes pop */
 ['qPrice','qPlan'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var last=el.textContent;
