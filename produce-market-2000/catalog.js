@@ -93,7 +93,7 @@ window.PM_ITEMS = [
   ['s01',"Za'atar",'spices','Israel','4 oz',3.99,24],
   ['s02','Sumac','spices','Turkey','4 oz',3.99,18],
   ['s03','Sweet paprika','spices','Hungary','4 oz',3.49,26],
-  ['s04','Ground cumin','spices','India','4 oz',2.99,30],
+  ['s04','Cumin seeds','spices','India','4 oz',2.99,30],
   ['s05','Turmeric','spices','India','4 oz',2.99,22],
   ['s06','Baharat blend','spices','Israel','4 oz',4.49,9],
   ['p01','Extra virgin olive oil','pantry','Spain','1 liter',11.99,20],
@@ -115,7 +115,7 @@ window.PM_ITEMS = [
   ['z04','Frozen jachnun','frozen','Israel','6 pack',7.99,0],
   ['z05','Mixed berries','frozen','Chile','16 oz',4.99,18],
   ['r01','Sparkling water, lemon','drinks','Italy','1 liter',1.99,40],
-  ['r02','Orange juice, fresh squeezed','drinks','Made in store','half gallon',6.99,9],
+  ['r02','Orange juice, not from concentrate','drinks','Florida','half gallon',6.99,9],
   ['r03','Pomegranate juice','drinks','Israel','1 liter',5.99,12],
   ['r04','Spring water','drinks','New York','24 pack',5.99,20],
   ['r05','Iced tea, peach','drinks','Israel','1.5 liter',2.49,26]
