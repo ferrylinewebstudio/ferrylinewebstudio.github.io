@@ -392,6 +392,37 @@ textarea{min-height:130px;resize:vertical}
 /* footer: the big Ferryline does a wave on hover */
 .sig:hover .l{animation:hop .6s var(--spring) both;animation-delay:calc(var(--i)*40ms);transform:none}
 .sig:hover .l:nth-child(even){transform:none}
+/* Ferryline AI section */
+.ainew{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-size:15px;text-decoration:none}
+.ainew b{background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.ainew:hover{text-decoration:underline;text-underline-offset:4px}
+.aiband{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(24px,5vw,64px)}
+.aitop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.aikick{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--o);margin-bottom:14px}
+.aiband .lede{opacity:.85}
+.aiacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.aiband .btn.ghost{--fg:#fff;box-shadow:inset 0 0 0 2px #fff}
+.aifine{font-size:14px;opacity:.65;margin-top:16px}
+.aimail{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.aim-h{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding-bottom:14px;border-bottom:1px solid rgba(22,11,5,.12)}
+.aim-h span:last-child{margin-left:auto;font-weight:500;font-size:12px;opacity:.55;text-transform:uppercase;letter-spacing:.05em}
+.aidot{width:10px;height:10px;border-radius:50%;background:var(--o);flex:none}
+.aimail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:16px 0 0;font-size:16px}
+.aimail dt{opacity:.55}
+.aimail dd{margin:0;font-weight:600}
+.aim-f{font-size:14px;opacity:.6;margin-top:16px}
+.aisvc{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.aisvc button{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#2A1A12;color:#fff;border:0;border-radius:var(--r);padding:20px;font:inherit;cursor:pointer;transition:transform .35s var(--spring),background .2s}
+.aisvc button:hover{background:#352218;transform:translateY(-2px)}
+.aisvc strong{font-size:18px;letter-spacing:-.02em}
+.aip{font-size:30px;font-weight:700;letter-spacing:-.04em}
+.aip small{font-size:15px;font-weight:500;opacity:.7;letter-spacing:0}
+.aid{font-size:15px;line-height:1.35;opacity:.8}
+.aiadd{margin-top:auto;padding-top:10px;font-size:15px;font-weight:600;color:var(--o)}
+.aisvc button.on .aiadd{color:#fff}
+.aisvc button.on{box-shadow:inset 0 0 0 2px var(--o)}
+@media (max-width:980px){.aitop{grid-template-columns:minmax(0,1fr)}.aisvc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.aisvc{grid-template-columns:minmax(0,1fr)}.aiacts .btn{flex:1 1 100%}}
 /* phone menu: the sheet drops from the top instead of fading */
 .sheet{opacity:1;transform:translateY(-100%);transition:transform .5s var(--ease)}
 .sheet.open{transform:none}
@@ -432,12 +463,12 @@ textarea{min-height:130px;resize:vertical}
 
 <header class="wrap top" id="top">
   <a class="logo" href="#top">Ferryline</a>
-  <nav class="nav" aria-label="Main"><a href="#gallery">Our work</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#gallery">Our work</a><a href="#how">How it works</a><a href="#ai">AI receptionist</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a></nav>
   <a class="btn o" href="#contact">Get a free preview</a>
   <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><i></i></button>
 </header>
 <div class="sheet" id="sheet" hidden>
-  <a href="#gallery">Our work</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#contact">Get a free preview</a>
+  <a href="#gallery">Our work</a><a href="#how">How it works</a><a href="#ai">AI receptionist</a><a href="#prices">Prices</a><a href="#contact">Get a free preview</a>
 </div>
 
 <main id="main">
@@ -450,6 +481,7 @@ textarea{min-height:130px;resize:vertical}
     <div>
       <p class="say">Websites for small businesses. See yours before you pay.</p>
       <div class="acts"><a class="btn" href="#contact">Get my free preview</a><a class="btn ghost" href="#quote">Build your quote</a></div>
+      <a class="ainew" href="#ai"><b>New</b> AI receptionist: never miss a call</a>
     </div>
     <p class="where">Staten Island, NY, <span style="white-space:nowrap"><time id="clock">--:--</time> ET</span><br>Working across the U.S.</p>
   </div>
@@ -492,6 +524,37 @@ textarea{min-height:130px;resize:vertical}
       </div>
     </div>
   </div>
+</section>
+
+<section class="sec" id="ai" aria-labelledby="ai-h">
+  <div class="wrap"><div class="aiband">
+    <div class="aitop">
+      <div>
+        <p class="aikick">Ferryline AI</p>
+        <h2 id="ai-h">Never miss a call.</h2>
+        <p class="lede">An AI receptionist for your business, on its own or with your new site. It answers every call, day or night, takes the caller's details and emails you a summary within a minute.</p>
+        <div class="aiacts"><a class="btn o" href="tel:+19294052001">Call ours: (929) 405-2001</a><a class="btn ghost" href="/ai/">How it works</a></div>
+        <p class="aifine">It tells callers it's an AI assistant. It never pretends to be a person.</p>
+      </div>
+      <div class="aimail" aria-label="Example of the email you get after a call">
+        <p class="aim-h"><span class="aidot" aria-hidden="true"></span>New lead from your AI receptionist <span>Example</span></p>
+        <dl>
+          <dt>Caller</dt><dd>Maria</dd>
+          <dt>Number</dt><dd>718-555-0142</dd>
+          <dt>Needs</dt><dd>Leaking water heater, wants a visit tomorrow</dd>
+          <dt>Call back</dt><dd>Tomorrow morning</dd>
+        </dl>
+        <p class="aim-f">Call taken at 9:42 PM, after hours.</p>
+      </div>
+    </div>
+    <ul class="aisvc">
+      <li><button type="button" data-pick="rec"><strong>AI Receptionist</strong><span class="aip">$199<small>/mo</small></span><span class="aid">Answers your calls and sends you every lead.</span><span class="aiadd">Add to my quote</span></button></li>
+      <li><button type="button" data-pick="chat"><strong>AI Website Chat</strong><span class="aip">$79<small>/mo</small></span><span class="aid">Answers visitors on your site, any hour.</span><span class="aiadd">Add to my quote</span></button></li>
+      <li><button type="button" data-pick="desk"><strong>AI Front Desk</strong><span class="aip">$249<small>/mo</small></span><span class="aid">Calls and chat together, plus a monthly report.</span><span class="aiadd">Add to my quote</span></button></li>
+      <li><button type="button" data-pick="cb"><strong>Fast callbacks</strong><span class="aip">$99<small>/mo</small></span><span class="aid">Calls back form leads who ask for a call.</span><span class="aiadd">Add to my quote</span></button></li>
+    </ul>
+    <p class="aifine">Setup is half price when we build your site. No contract.</p>
+  </div></div>
 </section>
 
 <section class="sec" id="prices" aria-labelledby="prices-h">
@@ -755,6 +818,8 @@ $$('.step').forEach((b,i)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='t
  $$('.opt input[data-ai]').forEach(x=>x.addEventListener('change',()=>{if(!x.checked)return;const k=x.dataset.ai;
    $$('.opt input[data-ai]').forEach(y=>{const j=y.dataset.ai;if(k==='desk'&&(j==='rec'||j==='chat'))y.checked=false;if((k==='rec'||k==='chat')&&j==='desk')y.checked=false})}));
  $$('.opt input').forEach(x=>x.addEventListener('change',update));update();
+/* AI section: "Add to my quote" ticks the matching box in the quote builder */
+document.querySelectorAll('.aisvc [data-pick]').forEach(b=>b.addEventListener('click',()=>{const box=document.querySelector('input[data-ai="'+b.dataset.pick+'"]');if(!box)return;if(!box.checked)box.click();document.querySelectorAll('.aisvc [data-pick]').forEach(x=>{const y=document.querySelector('input[data-ai="'+x.dataset.pick+'"]');x.classList.toggle('on',!!(y&&y.checked));x.querySelector('.aiadd').textContent=y&&y.checked?'Added to your quote':'Add to my quote'});document.getElementById('quote').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
  $('#qGo').addEventListener('click',()=>{const picked=$$('.opt input:checked').map(x=>x.value);$('#l-notes').value=`Quote: ${$('#pname').textContent}`+(picked.length?`, with ${picked.join(', ')}.`:'.')});
  $$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{if(!$('#l-notes').value)$('#l-notes').value='Interested in: '+a.dataset.plan+'.'}))})();
 
