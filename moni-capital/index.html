@@ -1,123 +1,714 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MONI Capital | Website concept preview</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Concept preview by Ferryline Web Studio for MONI Capital LLC, 60 Park Place, Newark, NJ.">
-<meta name="theme-color" content="#070912">
-<link rel="icon" href="img/emblem-sm.png">
-<script>document.documentElement.className+=" js"</script>
+<title>MONI Capital | Business Funding · Merchant Advances | Concept preview</title>
+<meta name="description" content="Concept preview by Ferryline Web Studio for MONI Capital LLC. Not the official MONI Capital website.">
+<meta name="theme-color" content="#11120F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=12162149">
-<link rel="preload" as="image" href="img/still.webp" media="(min-width:861px)">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Martian+Mono:wdth,wght@75..100,300..600&display=swap" rel="stylesheet">
+<style>
+/* MONI Capital · "The Counter"
+   70 graphite #11120F · 20 slab #1B1C18 / receipt paper #F1EDE3 · 10 MONI logo gold #CFA557
+   Archivo (variable width) + Martian Mono. Every visual is drawn in code: dial, ruler, race chart, receipt. */
+:root{
+  --bg:#11120F;--bg2:#1B1C18;--bg3:#24251F;
+  --line:rgba(236,231,220,.12);--line2:rgba(236,231,220,.22);
+  --tx:#ECE7DC;--mu:#97938A;--ac:#CFA557;--ac2:#E2BE73;--paper:#F1EDE3;--ink:#16160F;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Archivo",system-ui,sans-serif;
+  --mono:"Martian Mono",ui-monospace,Menlo,monospace;
+  --wrap:min(1320px,100% - 80px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 var(--sans);font-stretch:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ac);color:var(--ink);padding:12px 16px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.mono{font-family:var(--mono);font-stretch:85%;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+h2.h{font:700 clamp(40px,6vw,96px)/.9 var(--sans);font-stretch:68%;letter-spacing:-.01em;text-transform:uppercase;margin:0}
+.sec{padding:150px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex:none;min-height:56px;padding:0 26px;border:0;border-radius:0;font:600 15px/1 var(--sans);font-stretch:100%;letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn .ar{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn-gold{background:var(--ac);color:var(--ink)}
+.btn-gold:hover{background:var(--ac2)}
+.btn-ghost{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--tx)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:#2A2A21}
+.link{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease);padding-bottom:2px}
+.link:hover{background-size:100% 1px}
+
+/* banner + header */
+.pv{position:relative;z-index:40;background:#080806;color:#A9A59B;font-size:12.5px;line-height:1.4;text-align:center;padding:7px 14px}
+.pv b{color:var(--tx);font-weight:600}.pv a{color:var(--ac)}
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:40px;height:72px}
+.hd .logo{display:inline-flex;align-items:center;min-height:44px}
+.hd .logo img{height:36px;width:auto}
+.hd nav{display:flex;gap:30px}
+.hd nav a{font-size:14.5px;color:#C9C4B9;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hd nav a:hover{color:var(--tx)}
+.hd .right{margin-left:auto;display:flex;align-items:center;gap:22px}
+.hd .tel{font-family:var(--mono);font-stretch:85%;font-size:13px;color:#C9C4B9;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hd .btn{min-height:44px;padding:0 20px;font-size:14px}
+
+/* ======== HERO: the counter ======== */
+.hero{padding:64px 0 0;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.hero h1{font:600 clamp(28px,3.2vw,46px)/1.05 var(--sans);font-stretch:80%;margin:0;max-width:18ch}
+.hero h1 span{color:var(--mu)}
+.hero-top .mono{color:var(--mu);text-align:right;line-height:1.8}
+.counter{position:relative;margin:28px 0 0;font:800 clamp(92px,19.5vw,300px)/1 var(--sans);font-stretch:62%;letter-spacing:-.01em;display:flex;align-items:flex-start;user-select:none;-webkit-user-select:none}
+.counter .sym{opacity:1;margin-right:.02em}
+.counter .slot{display:inline-block;height:.86em;overflow:hidden;width:.48em;text-align:center}
+.counter .col{display:block;transition:transform .7s var(--ease)}
+.counter.fast .col{transition-duration:.16s}
+.counter .col i{display:block;height:.86em;line-height:.86;font-style:normal}
+.counter .slot.lead,.counter .com.lead{display:none}
+.counter .slot.lead .col{transition:transform .7s var(--ease)}
+.counter .com{display:inline-block;width:.18em;height:.86em;line-height:.86;text-align:center}
+.counter .slot,.counter .com{transition:color .5s}
+/* ruler */
+.ruler{user-select:none;-webkit-user-select:none;position:relative;height:96px;margin-top:22px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);overflow:hidden;cursor:grab;touch-action:pan-y;outline:none}
+.ruler:active{cursor:grabbing}
+.ruler:focus-visible{box-shadow:inset 0 0 0 2px var(--ac)}
+.tape{position:absolute;top:0;bottom:0;left:50%;will-change:transform;
+  background:
+   repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 16px) 0 0/100% 22px no-repeat}
+.tape b::before{content:"";position:absolute;left:50%;bottom:calc(100% + 8px);width:1px;height:40px;background:var(--tx)}
+.tape b{position:absolute;top:50px;transform:translateX(-50%);font:500 11px var(--mono);font-stretch:85%;color:var(--mu);white-space:nowrap}
+.needle{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ac);pointer-events:none}
+.needle::before{content:"";position:absolute;left:50%;top:0;border:7px solid transparent;border-top-color:var(--ac);transform:translateX(-50%)}
+.ruler-hint{position:absolute;right:0;bottom:8px;font:500 11px var(--mono);font-stretch:85%;color:var(--mu);pointer-events:none;padding:0 12px;background:var(--bg)}
+.hero-act{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center;margin:28px 0 0;padding-bottom:64px;border-bottom:1px solid var(--line)}
+.hero-act .facts{justify-self:end;display:flex;gap:28px;color:#C9C4B9;font-size:14.5px}
+.hero-act .facts span{display:flex;align-items:center;gap:10px}
+.hero-act .facts span::before{content:"";width:7px;height:7px;background:var(--ac)}
+#goBtn{min-width:260px}
+
+/* ======== RACE ======== */
+.race-head{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end}
+.race-head p{color:#C9C4B9;font-size:18px;margin:0;max-width:440px;justify-self:end}
+.race{margin-top:80px}
+.axis{position:relative;height:28px;margin-left:220px;border-bottom:1px solid var(--line2)}
+.axis span{white-space:nowrap;position:absolute;bottom:8px;transform:translateX(-50%);font:500 11px var(--mono);font-stretch:85%;color:var(--mu)}
+.axis span:first-child{transform:none}
+.lane{display:grid;grid-template-columns:220px 1fr;align-items:center;border-bottom:1px solid var(--line);min-height:128px}
+.lane .who{padding-right:24px}
+.lane .who b{display:block;font:700 26px/1 var(--sans);font-stretch:70%;text-transform:uppercase}
+.lane .who small{display:block;margin-top:8px;font:500 11px/1.6 var(--mono);font-stretch:85%;color:var(--mu);text-transform:uppercase}
+.track{position:relative;height:128px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / 9)) 0 0/100% 100%}
+.fill{position:absolute;left:0;top:50%;height:22px;margin-top:-11px;transform-origin:left;transform:scaleX(0)}
+.fill.bank{width:100%;background:linear-gradient(90deg,#3A3B33 0 33.33%,transparent 33.33%),repeating-linear-gradient(-45deg,#3A3B33 0 6px,transparent 6px 12px);transition:transform 3.2s cubic-bezier(.45,.05,.4,1)}
+.fill.moni{width:1.6%;background:var(--ac);transition:transform .5s var(--ease)}
+.race.go .fill{transform:none}
+.tag{position:absolute;top:50%;transform:translate(14px,-50%);font:600 12px var(--mono);font-stretch:85%;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .4s}
+.tag.moni{left:1.6%;color:var(--ac);transition-delay:.45s}
+.tag.bank{left:33.33%;color:var(--mu);transform:translate(10px,calc(-50% - 26px));transition-delay:1.4s}
+.race.go .tag{opacity:1}
+.race-note{margin-top:18px;font:500 11px var(--mono);font-stretch:85%;color:var(--mu);text-transform:uppercase}
+
+/* ======== MATCHER ======== */
+.match{background:var(--bg2);border-block:1px solid var(--line)}
+.m-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}
+.m-q p{color:#C9C4B9;font-size:17px;max-width:400px;margin:24px 0 34px}
+.chips{display:grid;gap:10px}
+.chip{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 20px;background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--line2);color:var(--tx);font:500 17px var(--sans);text-align:left;cursor:pointer;transition:box-shadow .25s,background .25s,color .25s}
+.chip::after{content:"";width:14px;height:14px;box-shadow:inset 0 0 0 1px var(--line2);transition:background .25s,box-shadow .25s}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--tx)}
+.chip[aria-pressed=true]{background:var(--tx);color:var(--ink);box-shadow:none}
+.chip[aria-pressed=true]::after{background:var(--ac);box-shadow:none}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.plist li{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line2);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.plist h3{margin:0;font:700 clamp(26px,2.6vw,38px)/1 var(--sans);font-stretch:68%;text-transform:uppercase}
+.plist p{grid-column:1;margin:0;color:var(--mu);font-size:15.5px;max-width:480px}
+.plist .btn{grid-column:2;grid-row:1/3;min-height:48px;padding:0 18px;font-size:14px}
+.plist.filtering li{opacity:.22}
+.plist.filtering li.hit{opacity:1;transform:translateX(10px)}
+
+/* ======== RECEIPT ======== */
+.rc-grid{display:grid;grid-template-columns:1fr 520px;gap:90px;align-items:start}
+.rc-copy{position:sticky;top:140px}
+.rc-copy p{color:#C9C4B9;font-size:18px;max-width:420px;margin:26px 0 34px}
+.printer{position:relative;padding-top:26px}
+.printer::before{content:"";position:absolute;left:-16px;right:-16px;top:0;height:30px;background:#2A2B25;box-shadow:inset 0 -6px 0 #0B0B09;z-index:2}
+.paper-clip{overflow:hidden;position:relative}
+.receipt{min-width:0;background:var(--paper);color:var(--ink);font:500 13px/1.7 var(--mono);font-stretch:85%;padding:36px 34px 46px;position:relative;will-change:transform;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.receipt .rh{text-align:center;border-bottom:1px dashed #9A9586;padding-bottom:18px;margin-bottom:18px}
+.receipt .rh img{height:34px;width:auto;margin:0 auto 10px;filter:brightness(0) saturate(0)}
+.receipt .rh div{font-size:11px;letter-spacing:.06em;color:#5E5A4F}
+.receipt ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.receipt li{display:flex;gap:10px;padding:8px 0;counter-increment:s;text-transform:uppercase}
+.receipt li::before{content:counter(s,decimal-leading-zero);color:#8A8577}
+.receipt li span{flex:1;overflow:hidden;white-space:nowrap}
+.receipt li span::after{content:" ........................................................................";color:#B5AF9F}
+.receipt li em{font-style:normal;flex:none}
+.receipt .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #9A9586;border-bottom:1px dashed #9A9586;margin-top:16px;padding:16px 0;font-size:14px;text-transform:uppercase}
+.receipt .tot b{font:800 44px/1 var(--sans);font-stretch:62%}
+.receipt .stamp{margin:26px auto 0;width:max-content;padding:10px 18px;border:2px solid #9C7A2F;color:#9C7A2F;font-weight:600;letter-spacing:.14em;transform:rotate(-4deg);text-transform:uppercase}
+.receipt .fine{margin-top:22px;text-align:center;font-size:10.5px;color:#7A7567}
+
+/* ======== PARTNERS ======== */
+.part .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.part p.lede{color:#C9C4B9;font-size:17px;max-width:470px;margin:26px 0}
+.part ul{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}
+.part ul li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
+.part ul li span{font:500 11px var(--mono);font-stretch:85%;color:var(--mu);text-transform:uppercase}
+.part .btns{display:flex;flex-wrap:wrap;gap:12px}
+.doc{background:var(--paper);color:var(--ink);padding:44px 44px 36px;cursor:pointer;transition:transform .5s var(--ease);position:relative}
+.doc:hover{transform:translateY(-4px)}
+.doc .ph{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.doc .ph img{height:28px;width:auto;filter:brightness(0) saturate(0)}
+.doc .ph span{font:600 11px var(--mono);font-stretch:85%;text-transform:uppercase}
+.doc h3{font:700 30px/1 var(--sans);font-stretch:68%;text-transform:uppercase;margin:0 0 22px}
+.doc ol{margin:0;padding:0;list-style:none;display:grid;gap:15px;counter-reset:c}
+.doc ol li{counter-increment:c;font:500 12px var(--mono);font-stretch:85%;text-transform:uppercase}
+.doc ol li::before{content:counter(c,decimal-leading-zero) "  "}
+.doc .bl{display:block;height:7px;background:#DED8C8;margin-top:8px}
+.doc .sg{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px}
+.doc .sg span{border-top:1px solid var(--ink);padding-top:8px;font:500 10.5px var(--mono);color:#5E5A4F;text-transform:uppercase}
+
+/* ======== CLOSE + FOOTER ======== */
+.close{border-top:1px solid var(--line);padding:120px 0 110px}
+.close .wrap{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.close h2.h{font-size:clamp(48px,8vw,140px)}
+.close .btns{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:#0A0A08;padding:70px 0 36px;color:var(--mu);font-size:14.5px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.ft>div>img{height:36px;width:auto;margin-bottom:20px}
+.ft h3{font:600 11px/1 var(--mono);font-stretch:85%;text-transform:uppercase;color:var(--tx);margin:8px 0 14px}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ft a:hover{color:var(--tx)}
+.ft address{font-style:normal}
+.legal{margin-top:54px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.65;display:grid;gap:10px}
+.legal p{margin:0}
+
+/* ======== DIALOGS (application, agreement, partner) ======== */
+dialog{border:0;padding:0;background:transparent;color:var(--tx);max-width:100vw;max-height:100dvh;width:100%;height:100%}
+dialog::backdrop{background:rgba(2,10,8,.8)}
+.sheet{width:min(780px,100%);height:100%;margin-left:auto;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column}
+dialog[open] .sheet{animation:slide .45s var(--ease)}
+@keyframes slide{from{transform:translateX(48px);opacity:0}}
+.sh-top{display:flex;align-items:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line)}
+.sh-top h2{font:400 28px/1.1 var(--serif);margin:0}
+.x{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--tx);font-size:22px;cursor:pointer;transition:border-color .25s}
+.x:hover{border-color:var(--ac)}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:18px 28px 0}
+.prog span{font-size:12.5px;color:var(--mu);border-top:2px solid var(--line);padding-top:9px;transition:border-color .3s,color .3s}
+.prog span.on{color:var(--tx);border-color:var(--ac)}
+.sh-body{flex:1;overflow:auto;padding:24px 28px 34px;overscroll-behavior:contain}
+.sh-body h3{font:400 32px/1.1 var(--serif);margin:0 0 6px}
+.sh-body .sub{color:var(--mu);margin:0 0 24px;font-size:15px}
+.demo{background:var(--bg2);border:1px solid var(--line);padding:11px 15px;font-size:13.5px;color:#C6D1CA;margin:0 0 24px}
+.sh-foot{display:flex;gap:10px;padding:16px 28px;border-top:1px solid var(--line);background:var(--bg)}
+.sh-foot .btn-gold{margin-left:auto}
+.sh-foot .btn{min-height:50px}
+fieldset{border:0;margin:0;padding:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;min-width:0}
+.fld>span{font-size:13px;color:var(--mu);font-weight:500;letter-spacing:.01em}
+.fld>span i{font-style:normal;opacity:.7}
+.in{width:100%;min-height:50px;padding:12px 14px;border:1px solid rgba(241,235,221,.16);background:#161712;color:var(--tx);font:16px/1.3 var(--sans);transition:border-color .2s}
+.in:hover{border-color:rgba(241,235,221,.3)}
+textarea.in{min-height:92px;resize:vertical}
+.in:focus{outline:none;border-color:var(--ac)}
+select.in{appearance:none;-webkit-appearance:none;background:#161712 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D9BD84' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center no-repeat;padding-right:40px}
+.fld.bad .in{border-color:#E39B83}
+.err{display:none;color:#F0AE98;font-size:13px;font-style:normal}
+.fld.bad .err{display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:14.5px;color:#C6D1CA;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ac)}
+.drop{border:1px dashed rgba(217,189,132,.35);padding:16px;margin-bottom:12px}
+.drop input{font:16px var(--sans);color:var(--mu);width:100%;min-height:44px}
+.done{text-align:center;padding:40px 10px}
+
+.done h3{font-size:40px}
+.agree{background:#FBF8F1;color:#11231D;padding:32px;font-size:14px}
+.agree h3{color:#11231D;font-size:26px}
+.agree ol{padding-left:20px;display:grid;gap:14px}
+.agree .blank{display:block;height:9px;margin-top:6px;background:#ECE4D2}
+.agree .blank.s{width:60%}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.sh-top,.sh-body,.sh-foot{padding-left:18px;padding-right:18px}.prog{padding:14px 18px 0}.prog span{font-size:11px}.sh-top h2{font-size:23px}}
+.sh-top h2,.sh-body h3{font-weight:700;font-stretch:70%;text-transform:uppercase;letter-spacing:0}
+.done img{width:110px;height:auto;margin:0 auto 22px}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width:1100px){
+  .hero-act{grid-template-columns:auto auto}
+  .hero-act .facts{grid-column:1/-1;justify-self:start;flex-wrap:wrap;gap:10px 24px}
+  .rc-grid{grid-template-columns:1fr 440px;gap:50px}
+  .m-grid{gap:50px}
+}
+@media (max-width:900px){
+  .hd nav,.hd .tel{display:none}
+  .race-head,.m-grid,.part .wrap{grid-template-columns:minmax(0,1fr)}
+  .race-head p{justify-self:start}
+  .rc-grid{grid-template-columns:minmax(0,1fr)}
+  .rc-copy{position:static}
+  .printer{max-width:480px}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--wrap:calc(100% - 40px)}
+  .pv{font-size:11.5px;padding:6px 10px}
+  .hd{height:64px;gap:12px}.hd .logo img{height:30px}
+  .sec{padding:96px 0}
+  .hero{padding-top:30px}
+  .hero-top{display:block}
+  .hero-top .mono{display:none}
+  .hero h1{font-size:30px}
+  .counter{margin-top:20px;font-size:min(18.5vw,100px)}
+  .ruler{height:84px;margin-top:16px}
+  .tape b{top:44px}
+  .ruler-hint{display:none}
+  .hero-act{grid-template-columns:1fr;margin-top:18px;padding-bottom:44px}
+  .hero-act .btn{width:100%}
+  #goBtn{min-width:0}
+  .hero-act .facts{flex-direction:column;gap:8px;font-size:14px}
+  .race{margin-top:48px}
+  .axis{margin-left:0}
+  .lane{grid-template-columns:1fr;min-height:0;padding-top:18px}
+  .track{height:84px}
+  .chip{font-size:16px}
+  .plist li{grid-template-columns:1fr}
+  .plist .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:10px}
+  .plist.filtering li.hit{transform:none}
+  .printer::before{left:-6px;right:-6px}
+  .receipt li em{display:none}
+  .receipt{padding:28px 20px 40px;font-size:11.5px}
+  .receipt .tot b{font-size:36px}
+  .doc{padding:28px 22px}
+  .part .btns .btn,.close .btns .btn{flex:1 1 100%}
+  .close{padding:90px 0}
+  .ft{grid-template-columns:1fr}
+}
+@media (max-width:640px) and (max-height:780px){
+  .hero h1{font-size:26px}
+  .counter{font-size:min(17.5vw,88px)}
+  .ruler{height:72px}.tape b{top:38px}
+  .hero-act .facts{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;transition-delay:0s!important}
+}
+</style>
 </head>
 <body>
-<div class="concept"><span class="cl">Concept preview made by <strong>Ferryline Web Studio</strong> for MONI Capital LLC. This is not their official website and is not affiliated with them.</span><span class="cs">Concept preview by <strong>Ferryline Web Studio</strong>. Not MONI Capital's official site.</span> <a href="https://ferrylinewebstudio.com">About this preview</a></div>
-<header class="top">
-  <div class="nav">
-    <a class="brand" href="./" aria-label="MONI Capital home"><img src="img/logo-sm.png" alt="MONI Capital" width="400" height="122"></a>
-    <nav class="links" aria-label="Main"><a href="#options">Funding options</a><a href="#how">How it works</a><a href="partners/">ISOs &amp; brokers</a></nav>
-    <div class="right"><a class="tel" href="tel:+18622981918" aria-label="Call (862) 298-1918"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>(862) 298-1918</span></a><a class="btn btn-gold" href="apply/">Apply</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="pv" id="pv">Concept preview made by <b>Ferryline Web Studio</b> for MONI Capital LLC. Not MONI Capital's official website and not affiliated with them. <a href="#about">About this preview</a></div>
+
+<header class="top" id="top">
+  <div class="wrap hd">
+    <a class="logo" href="#main" aria-label="MONI Capital, back to top"><img src="logo-sm.png" alt="MONI Capital" width="400" height="122"></a>
+    <nav aria-label="Main"><a class="link" href="#race">Why MONI</a><a class="link" href="#programs">Programs</a><a class="link" href="#receipt">How it works</a><a class="link" href="#partners">ISOs &amp; brokers</a></nav>
+    <div class="right">
+      <a class="tel" href="tel:+18622981918">(862) 298-1918</a>
+      <button class="btn btn-gold" type="button" data-open="apply">Apply</button>
+    </div>
   </div>
 </header>
-<main id="top">
-<section class="hero">
-  <div class="w">
-    <div class="hero-top">
-      <div><p class="eyebrow">The royalty of funding</p>
-      <h1>Funding the businesses that move America <em>forward.</em></h1>
-      <p class="lead">Merchant advances, working capital and growth funding for U.S. businesses. Soft credit check only, so applying never affects your score.</p></div>
-      <img class="crown" src="img/still.webp" alt="" width="900" height="720" fetchpriority="high">
-    </div>
-    <div class="choose" id="apply">
-      <div class="choose-h"><h2>Apply for funding</h2><p>Two ways in. Pick yours.</p></div>
-      <div class="doors">
-        <a class="door door-a" href="apply/"><span class="who">Business owners</span><span class="what">I need funding for my business</span><span class="more"><span>Apply in minutes. Soft credit check only.</span><span class="arr" aria-hidden="true">&rarr;</span></span></a>
-        <a class="door door-b" href="partners/"><span class="who">ISOs, brokers &amp; funders</span><span class="what">I want to send MONI deals</span><span class="more"><span>Read the ISO agreement, sign it, submit your merchants.</span><span class="arr" aria-hidden="true">&rarr;</span></span></a>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1 id="h1">Business funding up to $1,000,000. <span>Set the amount you need.</span></h1>
+        <div class="mono" aria-hidden="true">MONI Capital LLC<br>Newark, NJ · Funding nationwide</div>
+      </div>
+      <div class="counter" id="counter" aria-hidden="true"></div>
+      <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Funding amount" aria-valuemin="5000" aria-valuemax="1000000" aria-valuenow="100000">
+        <div class="tape" id="tape"></div>
+        <div class="needle"></div>
+        <span class="ruler-hint">Drag · or use ← →</span>
+      </div>
+      <div class="hero-act">
+        <button class="btn btn-gold" type="button" id="goBtn" data-open="apply">Apply for $100,000 <span class="ar">→</span></button>
+        <button class="btn btn-ghost" type="button" data-open="partner">I'm an ISO or broker</button>
+        <div class="facts"><span>Same-day decision</span><span>Funded within 24 hrs of approval</span><span>Soft credit check</span></div>
       </div>
     </div>
-  </div>
-</section>
-<div class="w"><ul class="stats" aria-label="MONI Capital at a glance"><li><b>$1M</b>Funding limit</li><li><b>92%</b>Average approval rate</li><li><b>24 hrs</b>From acceptance to funded</li></ul></div>
+  </section>
 
-<section class="sec" id="options" aria-labelledby="opt-h">
-  <div class="w">
-    <div class="sec-h rv"><p class="eyebrow">Funding options</p><h2 id="opt-h">Six ways to fund <em>what&rsquo;s next.</em></h2></div>
-    <div class="fos rv"><a class="fo" href="apply/?product=Merchant%20Advance"><span class="n">01</span><h3>Merchant Advance</h3><p>You focus on the business. We invest in its growth with capital that flexes to your revenue.</p><span class="go">Apply for Merchant Advance <span class="ar" aria-hidden="true">&rarr;</span></span></a><a class="fo" href="apply/?product=Short-Term%20Funding"><span class="n">02</span><h3>Short-Term Funding</h3><p>Need it for days or months? We assemble a financing package shaped to your timeline.</p><span class="go">Apply for Short-Term Funding <span class="ar" aria-hidden="true">&rarr;</span></span></a><a class="fo" href="apply/?product=Working%20Capital"><span class="n">03</span><h3>Working Capital</h3><p>Quick access to funds that cover day-to-day operations and the expenses that keep you moving.</p><span class="go">Apply for Working Capital <span class="ar" aria-hidden="true">&rarr;</span></span></a><a class="fo" href="apply/?product=Alternative%20Financing"><span class="n">04</span><h3>Alternative Financing</h3><p>Non-traditional funding solutions tailored to businesses the banks tend to overlook.</p><span class="go">Apply for Alternative Financing <span class="ar" aria-hidden="true">&rarr;</span></span></a><a class="fo" href="apply/?product=Small%20Business%20Funding"><span class="n">05</span><h3>Small Business Funding</h3><p>Whether you are just starting out or well established, we help your business grow.</p><span class="go">Apply for Small Business Funding <span class="ar" aria-hidden="true">&rarr;</span></span></a><a class="fo" href="apply/?product=Growth%20Capital"><span class="n">06</span><h3>Growth Capital</h3><p>Scalable funding to help you hire, expand and elevate, built to grow alongside you.</p><span class="go">Apply for Growth Capital <span class="ar" aria-hidden="true">&rarr;</span></span></a></div>
-  </div>
-</section>
-
-<section class="sec band amount" id="amount" aria-labelledby="amt-h">
-  <div class="w split">
-    <div class="rv"><p class="eyebrow">Your number</p><h2 id="amt-h">How much do you <em>need?</em></h2><p class="lead">Slide to your amount and start the application with it filled in.</p></div>
-    <div class="rv"><output class="big" id="amtBig" for="amt">$100K</output>
-      <div class="slider"><label class="sr" for="amt">Funding amount</label><input id="amt" type="range" min="0" max="10" step="1" value="5"><div class="ticks" aria-hidden="true"><span>$5K</span><span>$1M</span></div></div>
-      <a class="btn btn-gold" id="amtGo" href="apply/?amount=100000">Apply for $100K <span class="ar" aria-hidden="true">&rarr;</span></a>
-      <p class="fine">Funding up to $1M. Amounts vary by qualification.</p></div>
-  </div>
-</section>
-
-<section class="sec" id="how" aria-labelledby="how-h">
-  <div class="w">
-    <div class="sec-h rv"><p class="eyebrow">How it works</p><h2 id="how-h">From application to funded in <em>five steps.</em></h2></div>
-    <ol class="steps"><li><b>1</b><h3>Apply in minutes</h3><p>A short application and a soft credit check. Applying never affects your score.</p></li><li><b>2</b><h3>Get matched</h3><p>We review your revenue and goals, then assemble the funding options that fit.</p></li><li><b>3</b><h3>Review your offer</h3><p>A dedicated specialist walks you through your terms in plain language.</p></li><li><b>4</b><h3>Get verified</h3><p>A quick identity and bank check confirms your details.</p></li><li><b>5</b><h3>Get funded</h3><p>Accept, and receive capital the same day, within 24 hours.</p></li></ol>
-  </div>
-</section>
-
-<section class="sec band" id="compare" aria-labelledby="cmp-h">
-  <div class="w">
-    <div class="sec-h rv"><p class="eyebrow">MONI Capital vs. a bank loan</p><h2 id="cmp-h">Approved the same day. <em>Not in 2&ndash;8 weeks.</em></h2></div>
-    <table class="cmp rv"><caption class="sr">MONI Capital compared with a bank loan</caption>
-      <thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col" class="us">MONI Capital</th><th scope="col">Bank loan</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Approval time</th><td class="us"><b>Same day</b></td><td>2&ndash;8 weeks</td></tr>
-        <tr><th scope="row">Time to funding</th><td class="us"><b>As fast as 24 hrs</b></td><td>30&ndash;90 days</td></tr>
-        <tr><th scope="row">Credit requirement</th><td class="us"><b>Flexible</b></td><td>Excellent</td></tr>
-        <tr><th scope="row">Paperwork</th><td class="us"><b>Minimal</b></td><td>Extensive</td></tr>
-      </tbody></table>
-  </div>
-</section>
-
-<section class="sec" id="partners" aria-labelledby="par-h">
-  <div class="w split">
-    <div class="rv"><p class="eyebrow">For ISOs, brokers &amp; funders</p><h2 id="par-h">Send us your <em>deals.</em></h2><p class="lead">Bring us your merchant submissions and get them funded fast. Read the ISO agreement before you sign anything.</p>
-      <ul class="perks"><li>Same-day funding</li><li>A dedicated rep from submission to close</li><li>Fast-paying commissions</li></ul>
-      <div class="acts"><a class="btn btn-gold" href="partners/#agreement">See the ISO agreement <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn btn-line" href="partners/#deal">Submit a deal</a></div></div>
-    <div class="rv"><div class="paper" aria-hidden="true"><p class="p-t">ISO Agreement</p><p class="p-s">MONI Capital LLC</p><i></i><i></i><i class="s"></i><i class="h"></i><i></i><i></i><i class="s"></i><i class="h"></i><i></i><i class="s"></i><p class="ink">Your name</p><div class="sgn"><span>Signature</span><span>Date</span></div></div></div>
-  </div>
-</section>
-
-<section class="cta" aria-labelledby="cta-h">
-  <div class="w rv"><h2 id="cta-h">Ready to fund your next <em>move?</em></h2><p class="lead">Apply in minutes with a soft credit check that never affects your score.</p>
-  <div class="acts"><a class="btn btn-gold" href="apply/">Apply for funding <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn btn-line" href="tel:+18622981918">Call (862) 298-1918</a></div></div>
-</section>
-</main>
-<footer class="site">
-  <div class="w">
-    <div class="fgrid">
-      <div><img src="img/logo-sm.png" alt="MONI Capital" width="400" height="122" loading="lazy"><p>60 Park Place, Floor 21<br>Newark, NJ 07102</p><p style="margin-top:8px"><a href="tel:+18622981918">(862) 298-1918</a><br><a href="mailto:subs@monicapitalllc.com">subs@monicapitalllc.com</a></p></div>
-      <div><h4>Funding</h4><ul><li><a href="apply/">Apply for funding</a></li><li><a href="#options">Funding options</a></li><li><a href="#how">How it works</a></li></ul></div>
-      <div><h4>Partners &amp; legal</h4><ul><li><a href="partners/">ISOs &amp; brokers</a></li><li><a href="partners/#agreement">ISO agreement</a></li><li><a href="legal/#privacy">Privacy policy</a></li><li><a href="legal/#terms">Terms of service</a></li></ul></div>
+  <section class="sec" id="race" aria-labelledby="race-h">
+    <div class="wrap">
+      <div class="race-head">
+        <h2 class="h" id="race-h">Same money.<br>Different calendar.</h2>
+        <p>A bank loan usually takes two to eight weeks to approve and 30 to 90 days to fund. MONI decides the same day and funds as fast as 24 hours.</p>
+      </div>
+      <div class="race" id="raceChart" role="img" aria-label="Timeline: MONI funds as fast as 24 hours; a bank loan typically funds in 30 to 90 days.">
+        <div class="axis" aria-hidden="true"><span style="left:0">Day 0</span><span style="left:33.33%">Day 30</span><span style="left:66.66%">Day 60</span><span style="left:100%;transform:translateX(-100%)">Day 90</span></div>
+        <div class="lane" aria-hidden="true"><div class="who"><b>MONI Capital</b><small>Decision same day</small></div><div class="track"><div class="fill moni"></div><span class="tag moni">Funded · as fast as 24 hrs</span></div></div>
+        <div class="lane" aria-hidden="true"><div class="who"><b>Bank loan</b><small>Approval 2–8 weeks</small></div><div class="track"><div class="fill bank"></div><span class="tag bank">Funding typically day 30–90</span></div></div>
+        <div class="race-note">Typical timelines. Your terms depend on qualification.</div>
+      </div>
     </div>
-    <div class="legal"><p>MONI Capital LLC is a funding broker and referral partner, not a direct lender or bank. All funding is subject to approval. Funding amounts, rates, and timelines vary by qualification. Nothing on this site constitutes financial, legal, or tax advice.</p><p>&copy; 2026 MONI Capital LLC. Concept preview by <a href="https://ferrylinewebstudio.com">Ferryline Web Studio</a>.</p></div>
+  </section>
+
+  <section class="sec match" id="programs" aria-labelledby="pr-h">
+    <div class="wrap m-grid">
+      <div class="m-q">
+        <h2 class="h" id="pr-h">What's the money for?</h2>
+        <p>Pick what you need it for and the programs that fit light up. Six programs, one application.</p>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" aria-pressed="false" data-m="2,3">Day-to-day costs and cash flow</button>
+          <button class="chip" type="button" aria-pressed="false" data-m="6,5">Hiring, expansion and growth</button>
+          <button class="chip" type="button" aria-pressed="false" data-m="1">Repaying as sales come in</button>
+          <button class="chip" type="button" aria-pressed="false" data-m="4">The bank already said no</button>
+        </div>
+      </div>
+      <ul class="plist" id="plist"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="receipt" aria-labelledby="rc-h">
+    <div class="wrap rc-grid">
+      <div class="rc-copy">
+        <h2 class="h" id="rc-h">Five steps.<br>One receipt.</h2>
+        <p>A short application, a soft credit check and one specialist who walks you through every term. The amount you set at the top prints at the bottom.</p>
+        <button class="btn btn-gold" type="button" data-open="apply">Start the application <span class="ar">→</span></button>
+      </div>
+      <div class="printer">
+        <div class="paper-clip">
+          <div class="receipt" id="rcpt">
+            <div class="rh"><img src="logo-sm.png" alt="MONI Capital" width="400" height="122"><div>60 PARK PLACE, FL 21 · NEWARK NJ<br>SAMPLE FUNDING RECEIPT</div></div>
+            <ol>
+              <li><span>Apply online</span><em>Minutes</em></li>
+              <li><span>Soft credit check</span><em>No score impact</em></li>
+              <li><span>Get matched</span><em>Options that fit</em></li>
+              <li><span>Review offer w/ specialist</span><em>Plain terms</em></li>
+              <li><span>Verify ID + bank</span><em>Quick check</em></li>
+              <li><span>Funded after approval</span><em>Within 24 hrs</em></li>
+            </ol>
+            <div class="tot"><span>Amount requested</span><b id="rcAmt">$100,000</b></div>
+            <div class="stamp">Decision same day</div>
+            <div class="fine">SAMPLE ONLY · NOT AN OFFER OF CREDIT<br>ALL FUNDING SUBJECT TO APPROVAL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec part" id="partners" aria-labelledby="part-h">
+    <div class="wrap">
+      <div>
+        <h2 class="h" id="part-h">ISOs, brokers, funders: read it first.</h2>
+        <p class="lede">See exactly what partnering with MONI Capital looks like before you sign anything. Sign online, then submit merchants with their statements in one form.</p>
+        <ul><li>Same-day funding for approved merchants <span>Merchants</span></li><li>One dedicated rep from submission to close <span>Support</span></li><li>Fast-paying commissions on every funded deal <span>Payouts</span></li></ul>
+        <div class="btns">
+          <button class="btn btn-gold" type="button" data-open="partner">Become a partner <span class="ar">→</span></button>
+          <button class="btn btn-ghost" type="button" data-open="agreement">Read the ISO agreement</button>
+        </div>
+      </div>
+      <div class="doc" role="button" tabindex="0" data-open="agreement" aria-label="Open the ISO agreement">
+        <div class="ph"><img src="logo-sm.png" alt="" width="400" height="122"><span>ISO Agreement</span></div>
+        <h3>Independent Sales Organization Agreement</h3>
+        <ol>
+          <li>Relationship<span class="bl"></span></li>
+          <li>Submissions<span class="bl" style="width:88%"></span></li>
+          <li>Review and funding<span class="bl" style="width:72%"></span></li>
+          <li>Commissions<span class="bl" style="width:80%"></span></li>
+          <li>Confidentiality<span class="bl" style="width:64%"></span></li>
+        </ol>
+        <div class="sg"><span>ISO signature</span><span>MONI Capital LLC</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 class="h" id="close-h">Apply today.<br>Hear back today.</h2>
+      <div class="btns">
+        <button class="btn btn-gold" type="button" data-open="apply">Apply for funding <span class="ar">→</span></button>
+        <a class="btn btn-ghost" href="tel:+18622981918">Call (862) 298-1918</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><img src="logo-sm.png" alt="MONI Capital" width="400" height="122">
+        <address>60 Park Place, Floor 21<br>Newark, NJ 07102</address>
+        <p style="margin:8px 0 0"><a class="link" href="tel:+18622981918">(862) 298-1918</a><br><a class="link" href="mailto:subs@monicapitalllc.com">subs@monicapitalllc.com</a></p></div>
+      <div><h3>Funding</h3><ul><li><a href="#main" data-open="apply">Apply for funding</a></li><li><a href="#programs">Programs</a></li><li><a href="#receipt">How it works</a></li></ul></div>
+      <div><h3>Partners</h3><ul><li><a href="#partners">ISOs &amp; brokers</a></li><li><a href="#partners" data-open="agreement">ISO agreement</a></li><li><a href="#partners" data-open="partner">Become a partner</a></li></ul></div>
+      <div><h3>Legal</h3><ul><li><a href="legal.html#privacy">Privacy policy</a></li><li><a href="legal.html#terms">Terms of service</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>MONI Capital LLC is a funding broker and referral partner, not a direct lender or bank. All funding is subject to approval. Funding amounts, rates and timelines vary by qualification. Nothing on this site constitutes financial, legal or tax advice. © 2026 MONI Capital LLC.</p>
+      <p id="about">About this preview: a free concept made by <a class="link" href="https://ferrylinewebstudio.com">Ferryline Web Studio</a> to show MONI Capital what a new website could look like. It is not MONI Capital's website and is not affiliated with them. Every form here is a demo: nothing you type or upload leaves your device.</p>
+    </div>
   </div>
 </footer>
-<script>(function(){if(!location.hash)return;var t=0;['wheel','touchstart','keydown'].forEach(function(e){addEventListener(e,function(){t=1},{once:true,passive:true})});function go(){if(t)return;var el=document.getElementById(location.hash.slice(1));if(el){var s=document.documentElement.style,b=s.scrollBehavior;s.scrollBehavior='auto';el.scrollIntoView();s.scrollBehavior=b}}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('load',go)})();</script>
+
+<!-- Application sheet -->
+<dialog id="dlg-apply" aria-labelledby="ap-title">
+  <div class="sheet">
+    <div class="sh-top"><h2 id="ap-title">Apply for funding</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="prog" id="apProg"><span class="on">Funding</span><span>Business</span><span>Owner</span><span>Documents &amp; sign</span></div>
+    <form class="sh-body" id="apForm" novalidate>
+      <p class="demo">Preview only. This application works, but nothing you type or upload leaves your device or is saved anywhere.</p>
+
+      <fieldset data-step="0">
+        <h3>The funding</h3><p class="sub">Tell us what you need and how the business is doing.</p>
+        <div class="grid2">
+          <label class="fld"><span>Amount needed</span><select class="in" name="amount" id="f-amount" required><option value="">Select…</option></select><em class="err">Choose an amount.</em></label>
+          <label class="fld"><span>Funding type</span><select class="in" name="type" id="f-type"><option>No preference</option><option>Merchant Advance</option><option>Short-Term Funding</option><option>Working Capital</option><option>Alternative Financing</option><option>Small Business Funding</option><option>Growth Capital</option></select></label>
+          <label class="fld"><span>Time in business</span><select class="in" name="time" id="f-time" required><option value="">Select…</option><option>Less than 6 months</option><option>6–12 months</option><option>1–2 years</option><option>2–5 years</option><option>5+ years</option></select><em class="err">Choose how long you've been in business.</em></label>
+          <label class="fld"><span>Monthly revenue</span><select class="in" name="rev" required><option value="">Select…</option><option>Under $10K</option><option>$10K–$25K</option><option>$25K–$50K</option><option>$50K–$100K</option><option>$100K–$250K</option><option>$250K+</option></select><em class="err">Choose your monthly revenue.</em></label>
+        </div>
+        <label class="fld"><span>What will you use it for? <i>(optional)</i></span><textarea class="in" name="use"></textarea></label>
+        <label class="fld"><span>Do you have an open merchant advance right now?</span><select class="in" name="open"><option>No</option><option>Yes</option></select></label>
+      </fieldset>
+
+      <fieldset data-step="1" hidden>
+        <h3>The business</h3><p class="sub">As it appears on your business registration and bank account.</p>
+        <label class="fld"><span>Legal business name</span><input class="in" name="legal" required autocomplete="organization"><em class="err">Enter the legal business name.</em></label>
+        <div class="grid2">
+          <label class="fld"><span>DBA <i>(if different)</i></span><input class="in" name="dba"></label>
+          <label class="fld"><span>Entity type</span><select class="in" name="entity" required><option value="">Select…</option><option>LLC</option><option>Corporation</option><option>S-Corp</option><option>Partnership</option><option>Sole proprietor</option></select><em class="err">Choose an entity type.</em></label>
+          <label class="fld"><span>EIN (Tax ID)</span><input class="in" name="ein" required inputmode="numeric" placeholder="12-3456789" pattern="\d{2}-?\d{7}"><em class="err">Enter a 9-digit EIN.</em></label>
+          <label class="fld"><span>Business phone</span><input class="in" name="bphone" type="tel" required autocomplete="tel"><em class="err">Enter a phone number.</em></label>
+        </div>
+        <label class="fld"><span>Business street address</span><input class="in" name="street" required autocomplete="street-address"><em class="err">Enter the street address.</em></label>
+        <div class="grid2">
+          <label class="fld"><span>City</span><input class="in" name="city" required autocomplete="address-level2"><em class="err">Enter the city.</em></label>
+          <label class="fld"><span>State · ZIP</span><input class="in" name="zip" required placeholder="NJ 07102"><em class="err">Enter state and ZIP.</em></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-step="2" hidden>
+        <h3>The owner</h3><p class="sub">The majority owner signing for the business.</p>
+        <div class="grid2">
+          <label class="fld"><span>First name</span><input class="in" name="first" required autocomplete="given-name"><em class="err">Enter a first name.</em></label>
+          <label class="fld"><span>Last name</span><input class="in" name="last" required autocomplete="family-name"><em class="err">Enter a last name.</em></label>
+          <label class="fld"><span>Date of birth</span><input class="in" name="dob" type="date" required><em class="err">Enter a date of birth.</em></label>
+          <label class="fld"><span>Ownership %</span><input class="in" name="own" required inputmode="numeric" pattern="([1-9]\d?|100)"><em class="err">Enter 1 to 100.</em></label>
+          <label class="fld"><span>Social Security number</span><input class="in" name="ssn" required inputmode="numeric" autocomplete="off" pattern="\d{3}-?\d{2}-?\d{4}"><em class="err">Enter a 9-digit SSN.</em></label>
+          <label class="fld"><span>Mobile phone</span><input class="in" name="mobile" type="tel" required autocomplete="tel"><em class="err">Enter a mobile number.</em></label>
+        </div>
+        <label class="fld"><span>Email</span><input class="in" name="email" type="email" required autocomplete="email"><em class="err">Enter a valid email.</em></label>
+        <p class="sub" style="margin-top:-4px">The SSN is used for a soft credit check only.</p>
+      </fieldset>
+
+      <fieldset data-step="3" hidden>
+        <h3>Documents &amp; sign</h3><p class="sub">Your 4 most recent business bank statements. PDF, JPG, PNG or HEIC. On a phone you can take a photo.</p>
+        <label class="fld drop"><span>Bank statements (all 4 required)</span><input type="file" name="stmts" multiple accept=".pdf,.jpg,.jpeg,.png,.heic" required data-min="4"><em class="err">Add all 4 statements.</em></label>
+        <label class="fld drop"><span>Other documents <i>(optional: voided check, driver's license, payoff letter)</i></span><input type="file" name="other" multiple accept=".pdf,.jpg,.jpeg,.png,.heic"></label>
+        <div class="fld"><label class="chk"><input type="checkbox" name="c1" required> I certify that the information in this application and the documents I provided are true and complete.</label><em class="err">Please confirm.</em></div>
+        <div class="fld"><label class="chk"><input type="checkbox" name="c2" required> I authorize MONI Capital LLC and its funding partners to obtain a soft credit inquiry and verify the information in this application.</label><em class="err">Please confirm.</em></div>
+        <label class="chk"><input type="checkbox" name="c3"> MONI Capital may contact me about this application by phone, text or email. (optional)</label>
+        <label class="fld"><span>Signature: type your full name</span><input class="in" name="sig" required autocomplete="name"><em class="err">Type your full name to sign.</em></label>
+      </fieldset>
+
+      <div class="done" data-step="4" hidden>
+        <img src="emblem-sm.png" alt="" width="400" height="316">
+        <h3>Application received.</h3>
+        <p class="sub">A dedicated specialist reviews it and reaches out to walk you through your options.</p>
+        <p class="demo" style="text-align:left">Preview: nothing was sent or saved, and everything you entered has been cleared.</p>
+      </div>
+    </form>
+    <div class="sh-foot"><button class="btn btn-line" type="button" id="apBack">Back</button><button class="btn btn-gold" type="button" id="apNext">Continue →</button></div>
+  </div>
+</dialog>
+
+<!-- ISO agreement sheet -->
+<dialog id="dlg-agreement" aria-labelledby="ag-title">
+  <div class="sheet">
+    <div class="sh-top"><h2 id="ag-title">ISO agreement</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="sh-body">
+      <p class="demo">Layout only. MONI Capital's own ISO agreement goes here before launch; the shaded lines show where its terms sit.</p>
+      <div class="agree">
+        <h3>Independent Sales Organization Agreement</h3>
+        <p style="color:#6B6455;margin:4px 0 18px">MONI Capital LLC · 60 Park Place, Floor 21, Newark, NJ 07102</p>
+        <ol>
+          <li><b>Relationship</b><span class="blank"></span><span class="blank s"></span></li>
+          <li><b>Submissions</b><span class="blank"></span><span class="blank s"></span></li>
+          <li><b>Review and funding</b><span class="blank"></span></li>
+          <li><b>Commissions</b><span class="blank"></span><span class="blank s"></span></li>
+          <li><b>Adjustments</b><span class="blank s"></span></li>
+          <li><b>Conduct</b><span class="blank"></span></li>
+          <li><b>Confidentiality</b><span class="blank"></span><span class="blank s"></span></li>
+          <li><b>Term</b><span class="blank s"></span></li>
+          <li><b>Governing law</b><span class="blank s"></span></li>
+        </ol>
+        <p style="margin:22px 0 0"><b>Schedule A: Commissions</b><span class="blank"></span></p>
+      </div>
+    </div>
+    <div class="sh-foot"><button class="btn btn-line" type="button" data-close>Close</button><button class="btn btn-gold" type="button" data-open="partner">Sign &amp; become a partner →</button></div>
+  </div>
+</dialog>
+
+<!-- Partner sheet -->
+<dialog id="dlg-partner" aria-labelledby="pa-title">
+  <div class="sheet">
+    <div class="sh-top"><h2 id="pa-title">Become a partner</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <form class="sh-body" id="paForm" novalidate>
+      <p class="demo">Preview only. This form works, but nothing you type leaves your device or is saved anywhere.</p>
+      <div data-step="0">
+        <h3>Your shop</h3><p class="sub">Tell us about your ISO or brokerage, then sign.</p>
+        <div class="grid2">
+          <label class="fld"><span>Company name</span><input class="in" name="co" required autocomplete="organization"><em class="err">Enter your company name.</em></label>
+          <label class="fld"><span>Your name</span><input class="in" name="nm" required autocomplete="name"><em class="err">Enter your name.</em></label>
+          <label class="fld"><span>Email</span><input class="in" type="email" name="em" required autocomplete="email"><em class="err">Enter a valid email.</em></label>
+          <label class="fld"><span>Phone</span><input class="in" type="tel" name="ph" required autocomplete="tel"><em class="err">Enter a phone number.</em></label>
+          <label class="fld"><span>Website</span><input class="in" type="url" name="web" placeholder="https://"><em class="err">Enter a full web address.</em></label>
+          <label class="fld"><span>Years in the funding space</span><select class="in" name="yrs" required><option value="">Select…</option><option>Less than 1</option><option>1–2</option><option>3–5</option><option>5+</option></select><em class="err">Choose one.</em></label>
+        </div>
+        <label class="fld"><span>Deals you submit per month</span><select class="in" name="vol" required><option value="">Select…</option><option>1–5</option><option>6–15</option><option>16–40</option><option>40+</option></select><em class="err">Choose one.</em></label>
+        <div class="fld"><label class="chk"><input type="checkbox" name="read" required> I have read the ISO agreement.</label><em class="err">Please confirm you've read it.</em></div>
+        <label class="fld"><span>Signature: type your full name</span><input class="in" name="sig" required><em class="err">Type your full name to sign.</em></label>
+      </div>
+      <div class="done" data-step="1" hidden>
+        <img src="emblem-sm.png" alt="" width="400" height="316">
+        <h3>Welcome aboard.</h3>
+        <p class="sub">A partner rep reaches out to set you up for your first submission.</p>
+        <p class="demo" style="text-align:left">Preview: nothing was sent or saved.</p>
+      </div>
+    </form>
+    <div class="sh-foot"><button class="btn btn-line" type="button" data-close>Cancel</button><button class="btn btn-gold" type="button" id="paSend">Sign &amp; submit →</button></div>
+  </div>
+</dialog>
+
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="lenis.min.js"></script>
 <script>
 (function(){
-var AMT=[5e3,1e4,25e3,5e4,75e3,1e5,15e4,25e4,5e5,75e4,1e6],amt=document.getElementById('amt'),big=document.getElementById('amtBig'),go=document.getElementById('amtGo');
-function short(v){return v>=1e6?'$1M':'$'+(v/1e3)+'K'}
-function setAmt(){var i=+amt.value,v=AMT[i];big.textContent=short(v);amt.setAttribute('aria-valuetext','$'+v.toLocaleString('en-US'));amt.style.setProperty('--p',(i*10)+'%');go.href='apply/?amount='+v;go.firstChild.nodeValue='Apply for '+short(v)+' '}
-if(amt){amt.addEventListener('input',setAmt);setAmt()}
-var els=document.querySelectorAll('.rv,.steps');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.1});[].forEach.call(els,function(el){io.observe(el)})}
-else[].forEach.call(els,function(el){el.classList.add('in')});
-})();
+history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname);
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var HAS=!!(window.gsap&&window.ScrollTrigger);
+var fmt=function(v){return '$'+v.toLocaleString('en-US')};
 
+/* smooth scroll */
+var lenis=null;
+if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});
+  if(HAS){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
+  else{(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}}
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){if(a.dataset.open)return;var id=a.getAttribute('href');var t=id==='#main'?0:$(id);if(t===null)return;e.preventDefault();if(lenis)lenis.scrollTo(t,{offset:id==='#main'?0:-72,duration:1.3});else if(t===0)scrollTo(0,0);else t.scrollIntoView()})});
+
+/* ===== the counter: six mechanical digit wheels ===== */
+var value=100000;
+var counter=$('#counter');
+var html='<span class="sym">$</span>';
+for(var i=0;i<7;i++){if(i===1||i===4)html+='<span class="com">,</span>';html+='<span class="slot" data-i="'+i+'"><span class="col">'+'0123456789'.split('').map(function(d){return '<i>'+d+'</i>'}).join('')+'</span></span>'}
+counter.innerHTML=html;
+var slots=$$('.slot',counter),commas=$$('.com',counter);
+function renderCounter(v){var s=String(v).padStart(7,'0'),lead=true;
+  slots.forEach(function(sl,i){var d=+s[i];if(d!==0||i===6)lead=false;sl.classList.toggle('lead',lead);sl.firstChild.style.transform='translateY('+(-d*10)+'%)'});
+  commas[0].classList.toggle('lead',v<1e6);commas[1].classList.toggle('lead',v<1000)}
+/* ruler: $5K steps to $100K, then $25K steps to $1M, so the whole range is one comfortable drag */
+var STOPS=[];for(var a=5000;a<=100000;a+=5000)STOPS.push(a);for(a=125000;a<=1000000;a+=25000)STOPS.push(a);
+var MIN=STOPS[0],MAX=STOPS[STOPS.length-1],N=STOPS.length-1;
+var ruler=$("#ruler"),tape=$("#tape"),TICK=matchMedia('(max-width:640px)').matches?12:16,idx=STOPS.indexOf(100000),pos=idx;
+ruler.setAttribute('data-lenis-prevent','');
+tape.style.width=(N*TICK+1)+'px';tape.style.backgroundSize='100% 22px';
+var MAJ=[25000,50000,75000,100000,250000,500000,750000];
+tape.innerHTML=STOPS.map(function(v,i){return MAJ.indexOf(v)>-1||i===N?'<b style="left:'+(i*TICK)+'px">'+(v>=1e6?'$1M':'$'+(v/1e3)+'K')+'</b>':''}).join('');
+function nearestIdx(v){var b=0;STOPS.forEach(function(s,i){if(Math.abs(s-v)<Math.abs(STOPS[b]-v))b=i});return b}
+var shown=-1;
+function paint(){tape.style.transform='translate3d('+(-pos*TICK)+'px,0,0)';var i=Math.max(0,Math.min(N,Math.round(pos)));if(i!==shown){shown=i;idx=i;show(STOPS[i])}}
+function show(v){value=v;renderCounter(v);ruler.setAttribute('aria-valuenow',v);ruler.setAttribute('aria-valuetext',fmt(v));$('#goBtn').firstChild.nodeValue='Apply for '+fmt(v)+' ';$('#rcAmt').textContent=fmt(v)}
+var anim=null;
+function glide(to,ms){cancelAnimationFrame(anim);to=Math.max(0,Math.min(N,to));var from=pos,t0=performance.now();ms=RM?0:ms;
+  (function step(t){var k=ms?Math.min(1,(t-t0)/ms):1;k=1-Math.pow(1-k,3);pos=from+(to-from)*k;paint();if(k<1)anim=requestAnimationFrame(step);else{counter.classList.remove('fast')}})(t0)}
+function setIdx(i,ms){glide(Math.round(Math.max(0,Math.min(N,i))),ms==null?380:ms)}
+function setValue(v){setIdx(nearestIdx(v))}
+var drag=null;
+ruler.addEventListener('pointerdown',function(e){if(e.button>0)return;cancelAnimationFrame(anim);counter.classList.add('fast');drag={x:e.clientX,p:pos,moved:false,hist:[[e.timeStamp,e.clientX]]};ruler.setPointerCapture(e.pointerId);e.preventDefault()});
+ruler.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;
+  var p=drag.p-dx/TICK;if(p<0)p=p/3;if(p>N)p=N+(p-N)/3;pos=p;paint();drag.hist.push([e.timeStamp,e.clientX]);if(drag.hist.length>6)drag.hist.shift()});
+function endDrag(e){if(!drag)return;var d=drag;drag=null;
+  if(!d.moved){var r=ruler.getBoundingClientRect();setIdx(pos+(e.clientX-(r.left+r.width/2))/TICK,420);return}
+  var h=d.hist,a=h[0],b=h[h.length-1],dt=b[0]-a[0],v=(dt>0&&e.timeStamp-b[0]<80)?(b[1]-a[1])/dt:0; /* px per ms */
+  var throwTicks=Math.max(-12,Math.min(12,-v*170/TICK));setIdx(pos+throwTicks,Math.min(900,420+Math.abs(throwTicks)*14))}
+ruler.addEventListener('pointerup',endDrag);ruler.addEventListener('pointercancel',endDrag);ruler.addEventListener('lostpointercapture',endDrag);
+ruler.addEventListener('keydown',function(e){var m={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:4,PageDown:-4}[e.key];
+  if(e.key==='Home'){e.preventDefault();setIdx(0)}else if(e.key==='End'){e.preventDefault();setIdx(N)}else if(m){e.preventDefault();counter.classList.add('fast');setIdx(idx+m,220)}});
+var wAcc=0;ruler.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();cancelAnimationFrame(anim);counter.classList.add('fast');wAcc+=e.deltaX/TICK;var p=Math.max(0,Math.min(N,pos+wAcc));wAcc=0;pos=p;paint();clearTimeout(ruler._w);ruler._w=setTimeout(function(){setIdx(pos,260)},120)}},{passive:false});
+/* opening: the wheels spin up from zero to $100,000 */
+renderCounter(0);pos=0;tape.style.transform='translate3d(0,0,0)';
+setTimeout(function(){glide(STOPS.indexOf(100000),RM?0:1100)},RM?0:350);
+
+/* ===== race chart ===== */
+var race=$('#raceChart');
+if(RM)race.classList.add('go');else new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){race.classList.add('go');o.disconnect()}})},{threshold:.45}).observe(race);
+
+/* ===== programs + matcher ===== */
+var P=[['Merchant Advance','Capital that flexes to your revenue. You run the business; MONI invests in its growth.'],
+ ['Working Capital','Quick access to funds for day-to-day operations and the expenses that keep you moving.'],
+ ['Short-Term Funding','Need it for days or months? A financing package shaped to your timeline.'],
+ ['Alternative Financing','Non-traditional funding for businesses the banks tend to overlook.'],
+ ['Small Business Funding','Whether you are just starting out or well established, funding to help you grow.'],
+ ['Growth Capital','Scalable funding to hire, expand and elevate, built to grow alongside you.']];
+/* chip data-m uses 1-based positions in this order: 1 Merchant, 2 Working, 3 Short-Term, 4 Alternative, 5 Small Business, 6 Growth */
+
+var pl=$('#plist'),chosen='';
+P.forEach(function(p,i){var li=document.createElement('li');li.dataset.n=i+1;li.innerHTML='<h3>'+p[0]+'</h3><p>'+p[1]+'</p><button class="btn btn-ghost" type="button">Apply <span class="ar">→</span></button>';li.querySelector('button').setAttribute('aria-label','Apply for '+p[0]);li.querySelector('button').addEventListener('click',function(){chosen=p[0];openD('apply')});pl.appendChild(li)});
+$$('.chip').forEach(function(c){c.addEventListener('click',function(){var on=c.getAttribute('aria-pressed')!=='true';$$('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+  if(on){c.setAttribute('aria-pressed','true');var m=c.dataset.m.split(',');pl.classList.add('filtering');$$('li',pl).forEach(function(li){li.classList.toggle('hit',m.indexOf(li.dataset.n)>-1)})}
+  else{pl.classList.remove('filtering');$$('li',pl).forEach(function(li){li.classList.remove('hit')})}})});
+
+/* ===== receipt prints as you scroll ===== */
+if(HAS&&!RM){gsap.registerPlugin(ScrollTrigger);
+  gsap.fromTo('#rcpt',{yPercent:-88},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.printer',start:'top 75%',end:'bottom 70%',scrub:.6}});
+  addEventListener('load',function(){ScrollTrigger.refresh()})}
+
+/* doc keyboard */
+$$('.doc').forEach(function(p){p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openD('agreement')}})});
+
+/* ===== dialogs ===== */
+var AMT=[[5e3,25e3,'$5K–$25K'],[25e3,5e4,'$25K–$50K'],[5e4,1e5,'$50K–$100K'],[1e5,25e4,'$100K–$250K'],[25e4,5e5,'$250K–$500K'],[5e5,1e6,'$500K–$1M']];
+var fa=$('#f-amount');AMT.forEach(function(v){var o=document.createElement('option');o.value=v[2];o.textContent=v[2];fa.appendChild(o)});
+function nearest(v){for(var i=0;i<AMT.length;i++){if(v<AMT[i][1])return AMT[i][2]}return AMT[AMT.length-1][2]}
+function openD(n){$$('dialog[open]').forEach(function(d){d.close()});var d=$('#dlg-'+n);
+  if(n==='apply'){resetApply();fa.value=nearest(value);$('#f-type').value=chosen||'No preference';chosen=''}
+  if(n==='partner'){resetForm($('#paForm'));showPa(0)}
+  d.showModal();if(lenis)lenis.stop();document.documentElement.style.overflow='hidden'}
+$$('dialog').forEach(function(d){$$('.sh-body',d).forEach(function(b){b.setAttribute('data-lenis-prevent','')});d.addEventListener('close',function(){document.documentElement.style.overflow='';if(lenis)lenis.start()});d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+document.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){e.preventDefault();openD(o.dataset.open);return}var c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
+
+function check(f){var ok;
+  if(f.type==='checkbox')ok=f.checked;
+  else if(f.type==='file')ok=f.files.length>=(+f.dataset.min||1);
+  else ok=f.checkValidity()&&f.value.trim()!=='';
+  if(!f.required)ok=!f.value||f.type==='file'||f.type==='checkbox'||f.checkValidity();
+  var w=f.closest('.fld');if(w)w.classList.toggle('bad',!ok);return ok}
+function checkAll(scope){var first=null;$$('input,select,textarea',scope).forEach(function(f){if(!check(f)&&!first)first=f});if(first)first.focus();return !first}
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.fld.bad'))check(e.target)});
+document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.fld.bad'))check(e.target)});
+function resetForm(f){f.reset();$$('.bad',f).forEach(function(x){x.classList.remove('bad')})}
+var ap=$('#apForm'),step=0,st=$$('[data-step]',ap),pg=$$('#apProg span'),nx=$('#apNext'),bk=$('#apBack');
+function showStep(n){step=n;st.forEach(function(s,i){s.hidden=i!==n});pg.forEach(function(p,i){p.classList.toggle('on',i<=n)});
+  bk.style.visibility=(n===0||n===4)?'hidden':'visible';nx.textContent=n===3?'Sign & submit →':n===4?'Done':'Continue →';
+  $('#apProg').style.display=n===4?'none':'';var b=$('#dlg-apply .sh-body');if(b)b.scrollTop=0}
+function resetApply(){resetForm(ap);showStep(0)}
+nx.addEventListener('click',function(){if(step===4){$('#dlg-apply').close();return}if(!checkAll(st[step]))return;if(step===3){resetForm(ap);showStep(4)}else showStep(step+1)});
+bk.addEventListener('click',function(){if(step>0)showStep(step-1)});
+var pa=$('#paForm'),ps=$('#paSend');
+function showPa(n){$$('[data-step]',pa).forEach(function(s,i){s.hidden=i!==n});ps.textContent=n?'Done':'Sign & submit →';ps.dataset.done=n}
+ps.addEventListener('click',function(){if(ps.dataset.done==='1'){$('#dlg-partner').close();return}if(!checkAll($('[data-step="0"]',pa)))return;resetForm(pa);showPa(1)});
+})();
 </script>
 </body>
 </html>
