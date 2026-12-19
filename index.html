@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Ferryline Web Studio">
 <meta name="twitter:description" content="We build your new website first. You decide after. Websites from $499.99.">
 <meta name="twitter:image" content="https://ferrylinewebstudio.com/og.jpg?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ferryline Web Studio","url":"https://ferrylinewebstudio.com/","email":"ferrylinewebstudio@gmail.com","image":"https://ferrylinewebstudio.com/og.jpg?v=2","logo":"https://ferrylinewebstudio.com/icon-512.png","description":"Small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after.","address":{"@type":"PostalAddress","streetAddress":"19 Keating Pl","addressLocality":"Staten Island","addressRegion":"NY","postalCode":"10314","addressCountry":"US"},"areaServed":"US","priceRange":"$499.99 - $1,999.99+"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ferryline Web Studio","url":"https://ferrylinewebstudio.com/","email":"ferrylinewebstudio@gmail.com","telephone":"+1-929-405-2001","image":"https://ferrylinewebstudio.com/og.jpg?v=2","logo":"https://ferrylinewebstudio.com/icon-512.png","description":"Small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after.","address":{"@type":"PostalAddress","streetAddress":"19 Keating Pl","addressLocality":"Staten Island","addressRegion":"NY","postalCode":"10314","addressCountry":"US"},"areaServed":"US","priceRange":"$499.99 - $1,999.99+"}</script>
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
 <link rel="icon" type="image/png" sizes="144x144" href="/icon-144.png?v=4">
@@ -316,7 +316,7 @@ textarea{min-height:130px;resize:vertical}
 .cta :focus-visible{outline-color:#fff}
 .cta .done circle,.cta .done path{stroke:#6EE7A0}
 .cta .fine a{color:#fff}
-.mailline{margin-top:20px;font-size:16px}
+.mailline{margin-top:20px;font-size:16px}#add{white-space:pre-line}@media (min-width:861px){body{overflow:visible;overflow-x:clip}.qgrid>.card{position:sticky;top:96px;align-self:start}}.aihint{font-size:14px;margin-top:8px;opacity:.8}.aihint a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}.tel{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}.mailline .tel{display:inline;padding:12px 0;min-height:0}
 .copy{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
 .toast{position:fixed;left:50%;bottom:24px;z-index:60;translate:-50% 0;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .45s var(--spring);pointer-events:none}
 .toast.on{opacity:1;transform:none}
@@ -535,6 +535,12 @@ textarea{min-height:130px;resize:vertical}
         <div><h4>Ongoing (optional)</h4>
           <label class="opt"><input type="checkbox" id="qCare" value="Care Plan"><span>Care Plan, $25/mo</span></label>
           <label class="opt"><input type="checkbox" id="qDomain" value="We manage my domain"><span>We manage my domain, $20/yr</span></label></div>
+        <div><h4>AI add-ons (optional)</h4>
+          <label class="opt"><input type="checkbox" data-ai="rec" data-m="199" data-s="499" value="AI Receptionist"><span>AI Receptionist, $199/mo</span></label>
+          <label class="opt"><input type="checkbox" data-ai="chat" data-m="79" data-s="299" value="AI Website Chat"><span>AI Website Chat, $79/mo</span></label>
+          <label class="opt"><input type="checkbox" data-ai="desk" data-m="249" data-s="699" value="AI Front Desk"><span>AI Front Desk (both), $249/mo</span></label>
+          <label class="opt"><input type="checkbox" data-ai="cb" data-m="99" data-s="0" value="Fast callbacks"><span>Fast callbacks, $99/mo</span></label>
+          <p class="aihint">Setup is half price with your site. <a href="/ai/">How the AI works</a></p></div>
       </div>
       <aside class="card" aria-live="polite">
         <p class="k">Your plan</p>
@@ -624,13 +630,14 @@ textarea{min-height:130px;resize:vertical}
     <p class="fine" id="leadErr" role="alert" hidden></p>
     <div class="done" id="leadDone" role="status" tabindex="-1"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><path d="M23 37l9 9 17-19"/></svg><h3>Request sent.</h3><p id="leadDoneP">We'll email your preview link. Keep an eye on your spam folder too, just in case.</p></div>
     <p class="mailline">Rather email? Write to <button class="copy" type="button" data-copy="ferrylinewebstudio@gmail.com" aria-label="Copy ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</button></p>
+    <p class="mailline" style="margin-top:4px">Rather talk? Call <a class="tel" href="tel:+19294052001">(929) 405-2001</a>. Our AI receptionist picks up any time and passes your details to Zachary.</p>
   </div></div>
 </section>
 </main>
 
 <footer class="wrap">
   <div class="foot">
-    <p><b>Ferryline Web Studio</b><br>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a></p>
+    <p><b>Ferryline Web Studio</b><br>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a><br><a class="tel" href="tel:+19294052001">(929) 405-2001</a></p>
     <div><p>&copy; 2026 Ferryline Web Studio</p><ul><li><a href="https://ferrylinewebstudio.com/privacy/">Privacy</a></li><li><a href="https://ferrylinewebstudio.com/terms/">Terms</a></li><li><a href="https://ferrylinewebstudio.com/terms/#refunds">Refunds</a></li><li><a href="https://ferrylinewebstudio.com/cookies/">Cookies</a></li><li><a href="https://ferrylinewebstudio.com/privacy/#delete">Delete my data</a></li></ul></div>
     <p id="speed"></p>
   </div>
@@ -738,12 +745,15 @@ $$('.step').forEach((b,i)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='t
  let lvl=0;
  function update(){let l=1;$$('.opt input[data-p]:checked').forEach(x=>l=Math.max(l,+x.dataset.p));const p=plans[l],care=$('#qCare').checked,dom=$('#qDomain').checked,cp=l===3?50:25;
   $('#qCare').nextElementSibling.textContent=`Care Plan, $${cp}/mo`;
-  $('#add').textContent=care?`+ Care Plan, $${cp}/mo`+(dom?' (domain renewal included)':''):dom?'+ domain managed by us, $20/yr':'';
+  const ai=$$('.opt input[data-ai]:checked').map(x=>`+ ${x.value}, $${x.dataset.m}/mo`+(+x.dataset.s?`, $${(x.dataset.s/2).toFixed(2)} setup`:''));
+  $('#add').textContent=[care?`+ Care Plan, $${cp}/mo`+(dom?' (domain renewal included)':''):dom?'+ domain managed by us, $20/yr':'',...ai].filter(Boolean).join('\n');
   if(l===lvl)return;const changed=lvl>0;lvl=l;
   /* plan changes: the card gives a thump and the plan name slides up into place */
   if(changed){fx($('.card'),[{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:500,easing:SPRING});
    fx($('#pname'),[{transform:'translateY(60%)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:EASE})}
   $('#pname').textContent=p.n;$('#split').textContent=p.s;$('#what').textContent=p.w;$('#from').hidden=l!==3;setPrice(p.p)}
+ $$('.opt input[data-ai]').forEach(x=>x.addEventListener('change',()=>{if(!x.checked)return;const k=x.dataset.ai;
+   $$('.opt input[data-ai]').forEach(y=>{const j=y.dataset.ai;if(k==='desk'&&(j==='rec'||j==='chat'))y.checked=false;if((k==='rec'||k==='chat')&&j==='desk')y.checked=false})}));
  $$('.opt input').forEach(x=>x.addEventListener('change',update));update();
  $('#qGo').addEventListener('click',()=>{const picked=$$('.opt input:checked').map(x=>x.value);$('#l-notes').value=`Quote: ${$('#pname').textContent}`+(picked.length?`, with ${picked.join(', ')}.`:'.')});
  $$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{if(!$('#l-notes').value)$('#l-notes').value='Interested in: '+a.dataset.plan+'.'}))})();
