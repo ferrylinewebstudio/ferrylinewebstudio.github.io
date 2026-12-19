@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free estimate · Hartwell Stoneworks (example site)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Ask for a free masonry estimate. Example form on a Ferryline example site for a made-up company; it sends nothing.">
+<meta name="theme-color" content="#ECE8E0">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="preload" href="https://ferrylinewebstudio.com/examples/professional/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="ex">Example of a Ferryline Professional site (up to 5 pages). Hartwell Stoneworks is a made-up business. <a href="/#contact">Get your own free preview</a></p>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="../" aria-label="Hartwell Stoneworks, home"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect x="0" y="0" width="20" height="8" fill="#1E2124"/><rect x="23" y="0" width="11" height="8" fill="#A3401C"/><rect x="0" y="11" width="9" height="8" fill="#1E2124"/><rect x="12" y="11" width="22" height="8" fill="#1E2124"/><rect x="0" y="22" width="15" height="8" fill="#1E2124"/><rect x="18" y="22" width="16" height="8" fill="#1E2124"/></svg><div><b>Hartwell</b><span>Stoneworks</span></div></a>
+  <nav class="nav" id="nav" aria-label="Pages"><a href="../">Home</a><a href="../services/">Services</a><a href="../projects/">Projects</a><a href="../about/">About</a><a href="../estimate/" aria-current=page>Free estimate</a></nav>
+  <a class="tel" href="tel:+17185550187">(718) 555-0187</a>
+  <a class="btn" href="../estimate/">Free estimate</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 1h22M0 7h22M0 13h22" stroke="currentColor" stroke-width="2"/></svg></button>
+</div></header>
+<main id="main">
+<div class="ph"><div class="wrap"><h1 class="x">Free estimate</h1><p>Tell us a little about the job. We'll set up a visit and give you a written price. No obligation.</p></div></div>
+<section style="padding-top:clamp(36px,4vw,60px)"><div class="wrap est">
+<div class="bp" id="bp">
+  <div>
+    <h2 class="x">Ballpark it first</h2>
+    <p class="lede">Move the sliders for a rough range before we visit. Your written price comes after we've seen the site.</p>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Kind of work">
+        <button type="button" data-k="patios" aria-pressed="true">Patio</button><button type="button" data-k="walls" aria-pressed="false">Wall</button><button type="button" data-k="steps" aria-pressed="false">Steps</button><button type="button" data-k="repairs" aria-pressed="false">Repair</button>
+      </div>
+      <label for="bpSize"><span id="bpSzL">Size</span> <b id="bpSzV"></b></label>
+      <input type="range" id="bpSize" min="0" max="100" step="1" value="40">
+      <div class="seg" role="group" aria-label="Material" id="bpMat"></div>
+    </div>
+  </div>
+  <div class="out" aria-live="polite">
+    <small>Rough range for this example</small>
+    <span class="rng" id="bpOut">$0</span>
+    <small id="bpNote"></small>
+    <button type="button" class="btn lt use" id="bpUse">Use this in my request</button>
+  </div>
+</div>
+<form id="ef" novalidate>
+  <div class="f"><label for="nm">Name</label><input id="nm" name="nm" autocomplete="name" aria-describedby="nm-e"><span class="err" id="nm-e" role="alert"></span></div>
+  <div class="f"><label for="hood">Neighborhood</label><select id="hood" name="hood" aria-describedby="hood-e"><option value="">Choose one</option><optgroup label="Staten Island"><option>St. George</option><option>Todt Hill</option><option>Great Kills</option><option>Tottenville</option><option>Westerleigh</option><option>Other Staten Island</option></optgroup><optgroup label="Brooklyn"><option>Bay Ridge</option><option>Dyker Heights</option><option>Park Slope</option><option>Other Brooklyn</option></optgroup></select><span class="err" id="hood-e" role="alert"></span></div>
+  <div class="f"><label for="ph">Phone</label><input id="ph" name="ph" type="tel" autocomplete="tel" aria-describedby="ph-e"><span class="err" id="ph-e" role="alert"></span></div>
+  <div class="f"><label for="em">Email</label><input id="em" name="em" type="email" autocomplete="email"></div>
+  <fieldset aria-describedby="type-e"><legend>What do you need?</legend><div class="opts"><label><input type="radio" name="type" value="patios"><span>Patio</span></label><label><input type="radio" name="type" value="walls"><span>Wall</span></label><label><input type="radio" name="type" value="steps"><span>Steps</span></label><label><input type="radio" name="type" value="repairs"><span>Repair</span></label><label><input type="radio" name="type" value="other"><span>Something else</span></label></div><span class="err" id="type-e" role="alert"></span></fieldset>
+  <fieldset><legend>When would you like to start?</legend><div class="opts"><label><input type="radio" name="when" value="asap"><span>As soon as possible</span></label><label><input type="radio" name="when" value="month"><span>In the next month</span></label><label><input type="radio" name="when" value="season"><span>This season</span></label><label><input type="radio" name="when" value="later"><span>Just planning</span></label></div></fieldset>
+  <div class="f full"><label for="ab">About the job</label><textarea id="ab" name="ab" placeholder="Size, materials you like, anything that's broken"></textarea></div>
+  <div class="f full"><label for="pf">Photos (optional)</label><input id="pf" name="pf" type="file" accept="image/*" multiple></div>
+  <button class="btn" type="submit">Send my request <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+</form>
+<aside class="side" aria-labelledby="nx-h"><h2 id="nx-h" class="x" style="font-size:clamp(28px,2.4vw,38px)">What happens next</h2>
+<ol><li>We call or email within a day to set up a visit.</li><li>We measure and talk through options on site.</li><li>You get a written price and a start date.</li></ol>
+<p>Rather talk? Call <a href="tel:+17185550187">(718) 555-0187</a>, Monday to Saturday, 7 am to 6 pm.</p></aside>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap">
+  <p class="big x" aria-hidden="true">Hartwell</p>
+  <div class="cols">
+    <div><h3>Hartwell Stoneworks</h3><p>Stone walls, patios, steps and brick repair on Staten Island and in Brooklyn.</p></div>
+    <div><h3>Pages</h3><a href="../">Home</a><a href="../services/">Services</a><a href="../projects/">Projects</a><a href="../about/">About</a><a href="../estimate/">Free estimate</a></div>
+    <div><h3>Contact</h3><a href="tel:+17185550187">(718) 555-0187</a><a href="mailto:hello@hartwell.example">hello@hartwell.example</a></div>
+    <div><h3>Hours</h3><p>Mon to Sat<br>7 am to 6 pm</p></div>
+  </div>
+  <div class="fine"><span>Hartwell Stoneworks is a made-up business. Photos are free stock images from Unsplash; a real site shows the owner's own jobs.</span><a href="/">Example site by Ferryline Web Studio</a></div>
+</div></footer>
+<nav class="callbar" aria-label="Quick contact"><a href="tel:+17185550187">Call</a><a class="e" href="../estimate/">Free estimate</a></nav>
+<script>
+(function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');document.body.style.overflow='';b.focus()}})})();
+(function(){var f=document.getElementById('ef');var q=new URLSearchParams(location.search).get('type');if(q){var r=f.querySelector('input[name=type][value="'+q+'"]');if(r)r.checked=true}
+function err(id,m){var e=document.getElementById(id),s=document.getElementById(id+'-e');if(e)e.setAttribute('aria-invalid',m?'true':'false');s.textContent=m||''}
+f.querySelectorAll('input,textarea,select').forEach(function(i){i.addEventListener('input',function(){var s=document.getElementById((i.name==='type'?'type':i.id)+'-e');if(s){s.textContent='';i.removeAttribute('aria-invalid')}})});
+f.addEventListener('submit',function(e){e.preventDefault();var first=null,ok=true;
+ function chk(id,c,m){if(!c){err(id,m);ok=false;if(!first)first=document.getElementById(id)||f.querySelector('input[name=type]')}else err(id,'')}
+ chk('nm',f.nm.value.trim().length>1,'Add your name.');
+ var ph=f.ph.value.replace(/\D/g,''),em=f.em.value.trim();chk('ph',ph.length>=10||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em),'Add a phone number or an email so we can reach you.');
+ chk('hood',f.hood.value!=='','Pick your neighborhood.');
+ chk('type',!!f.querySelector('input[name=type]:checked'),'Pick the kind of work.');
+ if(!ok){first.focus();return}
+ f.innerHTML='<p class="done" role="status"><b>Thanks, '+f.nm.value.trim().split(' ')[0].replace(/[<>&]/g,'')+'.</b><br>On a real Hartwell site this would go straight to the crew, and they would call or email within a day. This example doesn\'t send or save anything.</p>'})})();
+</script>
+<script>
+(function(){
+  /* made-up example numbers, per square foot, linear foot, step or job */
+  var J={patios:{u:'sq ft',min:80,max:800,step:10,def:300,m:[['Concrete pavers',22,32],['Bluestone',35,50],['Natural stone',42,62]]},
+         walls:{u:'linear ft',min:10,max:200,step:5,def:50,m:[['Block',70,110],['Fieldstone',120,180],['Stone veneer',95,150]]},
+         steps:{u:'steps',min:2,max:14,step:1,def:4,m:[['Brick',650,900],['Bluestone treads',900,1300],['Natural stone',1100,1600]]},
+         repairs:{u:'',min:0,max:2,step:1,def:0,lab:['Small, a few bricks or one step','Medium, a section of wall or stoop','Large, a full rebuild of one area'],m:[['Repointing',[400,900,2500],[900,2400,6000]],['Brick replacement',[500,1200,3000],[1100,2800,7500]]]}};
+  var k='patios',mi=0,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sz=document.getElementById('bpSize'),out=document.getElementById('bpOut'),mat=document.getElementById('bpMat');
+  function fmt(n){n=Math.round(n/50)*50;return '$'+n.toLocaleString('en-US')}
+  function val(){var j=J[k];return k==='repairs'?+sz.value:Math.round((j.min+(j.max-j.min)*sz.value/100)/j.step)*j.step}
+  function range(){var j=J[k],v=val(),m=j.m[mi];if(k==='repairs')return[m[1][v],m[2][v]];var lo=v*m[1],hi=v*m[2];return[lo,hi]}
+  var shown=[0,0],raf=0;
+  function draw(){var j=J[k],v=val();document.getElementById('bpSzV').textContent=k==='repairs'?j.lab[v]:v+' '+j.u;
+    var r=range();if(RM){shown=r;out.textContent=fmt(r[0])+' to '+fmt(r[1]);return}
+    var from=shown.slice(),t0=performance.now();cancelAnimationFrame(raf);
+    (function go(now){var p=Math.min(1,(now-t0)/380),e=1-Math.pow(1-p,3);shown=[from[0]+(r[0]-from[0])*e,from[1]+(r[1]-from[1])*e];out.textContent=fmt(shown[0])+' to '+fmt(shown[1]);if(p<1)raf=requestAnimationFrame(go)})(t0)}
+  function mats(){mat.innerHTML='';J[k].m.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m[0];b.setAttribute('aria-pressed',i===mi);b.addEventListener('click',function(){mi=i;[].forEach.call(mat.children,function(x,n){x.setAttribute('aria-pressed',n===i)});draw()});mat.appendChild(b)})}
+  function kind(n){k=n;mi=0;var j=J[k];if(k==='repairs'){sz.min=0;sz.max=2;sz.step=1;sz.value=0}else{sz.min=0;sz.max=100;sz.step=1;sz.value=Math.round((j.def-j.min)/(j.max-j.min)*100)}
+    document.getElementById('bpSzL').textContent=k==='repairs'?'How big':'Size';
+    [].forEach.call(document.querySelectorAll('#bp [data-k]'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});mats();draw()}
+  [].forEach.call(document.querySelectorAll('#bp [data-k]'),function(b){b.addEventListener('click',function(){kind(b.dataset.k)})});
+  sz.addEventListener('input',draw);
+  document.getElementById('bpNote').textContent='Example numbers only. Every job is priced in writing after a visit.';
+  /* carry the choice into the request form */
+  document.getElementById('bpUse').addEventListener('click',function(){var f=document.getElementById('ef');if(!f||!f.ab)return;
+    var r=f.querySelector('input[name=type][value="'+k+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('input',{bubbles:true}))}
+    var line='Ballpark: '+J[k].m[mi][0]+', '+document.getElementById('bpSzV').textContent+' ('+out.textContent+').';
+    f.ab.value=f.ab.value.replace(/^Ballpark:.*\n?/,'');f.ab.value=line+(f.ab.value?'\n'+f.ab.value:'');
+    f.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(function(){f.nm.focus({preventScroll:true})},RM?0:600)});
+  var q=new URLSearchParams(location.search).get('type');kind(J[q]?q:'patios');
+})();
+</script>
+</body>
+</html>
