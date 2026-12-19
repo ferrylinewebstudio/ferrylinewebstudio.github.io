@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="../style.css?v=1">
+<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,26 @@
 <main id="main">
 <div class="ph"><div class="wrap"><h1 class="x">Free estimate</h1><p>Tell us a little about the job. We'll set up a visit and give you a written price. No obligation.</p></div></div>
 <section style="padding-top:clamp(36px,4vw,60px)"><div class="wrap est">
+<div class="bp" id="bp">
+  <div>
+    <h2 class="x">Ballpark it first</h2>
+    <p class="lede">Move the sliders for a rough range before we visit. Your written price comes after we've seen the site.</p>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Kind of work">
+        <button type="button" data-k="patios" aria-pressed="true">Patio</button><button type="button" data-k="walls" aria-pressed="false">Wall</button><button type="button" data-k="steps" aria-pressed="false">Steps</button><button type="button" data-k="repairs" aria-pressed="false">Repair</button>
+      </div>
+      <label for="bpSize"><span id="bpSzL">Size</span> <b id="bpSzV"></b></label>
+      <input type="range" id="bpSize" min="0" max="100" step="1" value="40">
+      <div class="seg" role="group" aria-label="Material" id="bpMat"></div>
+    </div>
+  </div>
+  <div class="out" aria-live="polite">
+    <small>Rough range for this example</small>
+    <span class="rng" id="bpOut">$0</span>
+    <small id="bpNote"></small>
+    <button type="button" class="btn lt use" id="bpUse">Use this in my request</button>
+  </div>
+</div>
 <form id="ef" novalidate>
   <div class="f"><label for="nm">Name</label><input id="nm" name="nm" autocomplete="name" aria-describedby="nm-e"><span class="err" id="nm-e" role="alert"></span></div>
   <div class="f"><label for="hood">Neighborhood</label><select id="hood" name="hood" aria-describedby="hood-e"><option value="">Choose one</option><optgroup label="Staten Island"><option>St. George</option><option>Todt Hill</option><option>Great Kills</option><option>Tottenville</option><option>Westerleigh</option><option>Other Staten Island</option></optgroup><optgroup label="Brooklyn"><option>Bay Ridge</option><option>Dyker Heights</option><option>Park Slope</option><option>Other Brooklyn</option></optgroup></select><span class="err" id="hood-e" role="alert"></span></div>
@@ -66,6 +86,39 @@ f.addEventListener('submit',function(e){e.preventDefault();var first=null,ok=tru
  chk('type',!!f.querySelector('input[name=type]:checked'),'Pick the kind of work.');
  if(!ok){first.focus();return}
  f.innerHTML='<p class="done" role="status"><b>Thanks, '+f.nm.value.trim().split(' ')[0].replace(/[<>&]/g,'')+'.</b><br>On a real Hartwell site this would go straight to the crew, and they would call or email within a day. This example doesn\'t send or save anything.</p>'})})();
+</script>
+<script>
+(function(){
+  /* made-up example numbers, per square foot, linear foot, step or job */
+  var J={patios:{u:'sq ft',min:80,max:800,step:10,def:300,m:[['Concrete pavers',22,32],['Bluestone',35,50],['Natural stone',42,62]]},
+         walls:{u:'linear ft',min:10,max:200,step:5,def:50,m:[['Block',70,110],['Fieldstone',120,180],['Stone veneer',95,150]]},
+         steps:{u:'steps',min:2,max:14,step:1,def:4,m:[['Brick',650,900],['Bluestone treads',900,1300],['Natural stone',1100,1600]]},
+         repairs:{u:'',min:0,max:2,step:1,def:0,lab:['Small, a few bricks or one step','Medium, a section of wall or stoop','Large, a full rebuild of one area'],m:[['Repointing',[400,900,2500],[900,2400,6000]],['Brick replacement',[500,1200,3000],[1100,2800,7500]]]}};
+  var k='patios',mi=0,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sz=document.getElementById('bpSize'),out=document.getElementById('bpOut'),mat=document.getElementById('bpMat');
+  function fmt(n){n=Math.round(n/50)*50;return '$'+n.toLocaleString('en-US')}
+  function val(){var j=J[k];return k==='repairs'?+sz.value:Math.round((j.min+(j.max-j.min)*sz.value/100)/j.step)*j.step}
+  function range(){var j=J[k],v=val(),m=j.m[mi];if(k==='repairs')return[m[1][v],m[2][v]];var lo=v*m[1],hi=v*m[2];return[lo,hi]}
+  var shown=[0,0],raf=0;
+  function draw(){var j=J[k],v=val();document.getElementById('bpSzV').textContent=k==='repairs'?j.lab[v]:v+' '+j.u;
+    var r=range();if(RM){shown=r;out.textContent=fmt(r[0])+' to '+fmt(r[1]);return}
+    var from=shown.slice(),t0=performance.now();cancelAnimationFrame(raf);
+    (function go(now){var p=Math.min(1,(now-t0)/380),e=1-Math.pow(1-p,3);shown=[from[0]+(r[0]-from[0])*e,from[1]+(r[1]-from[1])*e];out.textContent=fmt(shown[0])+' to '+fmt(shown[1]);if(p<1)raf=requestAnimationFrame(go)})(t0)}
+  function mats(){mat.innerHTML='';J[k].m.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m[0];b.setAttribute('aria-pressed',i===mi);b.addEventListener('click',function(){mi=i;[].forEach.call(mat.children,function(x,n){x.setAttribute('aria-pressed',n===i)});draw()});mat.appendChild(b)})}
+  function kind(n){k=n;mi=0;var j=J[k];if(k==='repairs'){sz.min=0;sz.max=2;sz.step=1;sz.value=0}else{sz.min=0;sz.max=100;sz.step=1;sz.value=Math.round((j.def-j.min)/(j.max-j.min)*100)}
+    document.getElementById('bpSzL').textContent=k==='repairs'?'How big':'Size';
+    [].forEach.call(document.querySelectorAll('#bp [data-k]'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});mats();draw()}
+  [].forEach.call(document.querySelectorAll('#bp [data-k]'),function(b){b.addEventListener('click',function(){kind(b.dataset.k)})});
+  sz.addEventListener('input',draw);
+  document.getElementById('bpNote').textContent='Example numbers only. Every job is priced in writing after a visit.';
+  /* carry the choice into the request form */
+  document.getElementById('bpUse').addEventListener('click',function(){var f=document.getElementById('ef');if(!f||!f.ab)return;
+    var r=f.querySelector('input[name=type][value="'+k+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('input',{bubbles:true}))}
+    var line='Ballpark: '+J[k].m[mi][0]+', '+document.getElementById('bpSzV').textContent+' ('+out.textContent+').';
+    f.ab.value=f.ab.value.replace(/^Ballpark:.*\n?/,'');f.ab.value=line+(f.ab.value?'\n'+f.ab.value:'');
+    f.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});setTimeout(function(){f.nm.focus({preventScroll:true})},RM?0:600)});
+  var q=new URLSearchParams(location.search).get('type');kind(J[q]?q:'patios');
+})();
 </script>
 </body>
 </html>
