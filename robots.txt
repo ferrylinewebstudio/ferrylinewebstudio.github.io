@@ -61,5 +61,6 @@ Disallow: /moni-capital/
 Disallow: /plyo-athletics/
 Disallow: /preview/
 Disallow: /home-next/
+Disallow: /examples-next/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
