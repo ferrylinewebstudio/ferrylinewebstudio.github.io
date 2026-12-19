@@ -228,3 +228,35 @@ form .btn{grid-column:1/-1;justify-self:start}
   .peek{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+/* ---- Dec 18 upgrade ---- */
+/* hero: each letter is laid like a stone, dropping into its course and settling */
+.hero h1 span{animation:none}
+.hero h1 .st{display:inline-block;animation:lay .7s cubic-bezier(.3,1.25,.5,1) both;animation-delay:calc(var(--i)*45ms + 120ms)}
+.hero h1 .r .st{animation-delay:calc(var(--i)*45ms + 520ms)}
+@keyframes lay{0%{opacity:0;transform:translateY(-.55em) rotate(var(--t,-4deg))}55%{opacity:1}100%{opacity:1;transform:none}}
+/* services: a photo for every kind of work, right in its row */
+@media (min-width:701px){.idx a{grid-template-columns:60px minmax(0,1fr) minmax(0,1.1fr) 132px 40px}.idx .th{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--line)}.idx .th img{width:100%;height:100%;object-fit:cover}}
+.idx .th img{transition:transform .6s var(--ease)}
+@media (hover:hover){.idx a:hover .th img{transform:scale(1.07)}}
+/* ballpark calculator */
+.bp{background:var(--slate);color:var(--paper);padding:clamp(22px,3vw,40px);margin-bottom:clamp(30px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
+.bp h2{font-size:clamp(30px,3.6vw,54px)}
+.bp .lede{color:#BDB7AC;margin-top:10px;max-width:44ch}
+.bp .ctl{display:grid;gap:18px;margin-top:24px}
+.bp .seg{display:flex;flex-wrap:wrap;gap:8px}
+.bp .seg button{min-height:44px;padding:0 16px;border:1.5px solid #4A4E52;background:none;color:inherit;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.bp .seg button[aria-pressed=true]{border-color:var(--paper);background:#33373A}
+.bp label{display:grid;gap:8px;font-weight:600;font-size:14.5px}
+.bp label b{font-weight:600;color:#BDB7AC}
+.bp input[type=range]{width:100%;accent-color:var(--rust);min-height:44px}
+.bp .out{border-top:1.5px solid #4A4E52;padding-top:18px}
+.bp .out small{display:block;color:#BDB7AC;font-size:13px}
+.bp .rng{display:block;font-stretch:125%;font-weight:800;font-size:clamp(32px,3.4vw,56px);line-height:1;letter-spacing:-.02em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.bp .use{margin-top:18px}
+@media (max-width:900px){.bp{grid-template-columns:1fr}}
+.hero h1 .wd{display:inline-block;white-space:nowrap}
+@media (max-width:700px){.idx .th{grid-column:1;grid-row:1/span 2;align-self:center}.idx h3,.idx p{grid-column:2}.idx .ar{grid-column:3;grid-row:1/span 2}}
+/* projects: tiles glide to their new places when you filter */
+.grid .tile{will-change:transform}
+@media (prefers-reduced-motion:reduce){.hero h1 .st{animation:none}}
