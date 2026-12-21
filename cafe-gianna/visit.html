@@ -9,11 +9,11 @@
 <meta property="og:title" content="Hours & directions · Cafe Gianna · Staten Island">
 <meta property="og:description" content="Cafe Gianna hours, address and parking: 4076c Hylan Blvd, Staten Island. Open 6:30 AM daily, parking in the back, dogs welcome.">
 <meta property="og:image" content="img/awning-drink.jpg">
-<meta name="theme-color" content="#151211">
+<meta name="theme-color" content="#121110">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Yellowtail&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,14 +29,16 @@
 <main id="main">
 <section class="menu-head">
   <div class="wrap">
-    <p class="kicker" data-enter>Visit</p>
-    <h1 data-enter="2" style="font-size:clamp(52px,7.6vw,104px)">Come by <span class="script">for a cup</span></h1>
-    <p class="status" data-status data-enter="3" style="margin:22px 0 0"><i></i><span>Open from 6:30 AM</span></p>
+    <div class="plaque big" data-enter>
+      <p class="kicker">Visit</p>
+      <h1 style="font-size:clamp(52px,7.6vw,104px)">Come by <span class="script c-o">for a cup</span></h1>
+      <p class="status" data-status style="margin:22px 0 0"><i></i><span>Open from 6:30 AM</span></p>
+    </div>
   </div>
 </section>
 <section class="tight">
   <div class="wrap visit-g">
-    <div>
+    <div class="plaque big">
       <p class="kicker">Address</p>
       <p class="addr">4076c Hylan Blvd</p>
       <p style="margin:0 0 22px">Staten Island, NY 10308 · (718) 255-4140</p>
@@ -48,29 +50,31 @@
         <li><b>Holidays</b><span>Open Christmas Eve and Christmas Day. Holiday hours go up on Instagram.</span></li>
       </ul>
     </div>
-    <div>
-      <p class="kicker">Hours</p>
-      <table class="hours" style="margin-top:10px">
-        <tr data-day="1"><td>Monday</td><td>6:30 AM – 8 PM</td></tr>
-        <tr data-day="2"><td>Tuesday</td><td>6:30 AM – 8 PM</td></tr>
-        <tr data-day="3"><td>Wednesday</td><td>6:30 AM – 8 PM</td></tr>
-        <tr data-day="4"><td>Thursday</td><td>6:30 AM – 8 PM</td></tr>
-        <tr data-day="5"><td>Friday</td><td>6:30 AM – 8 PM</td></tr>
-        <tr data-day="6"><td>Saturday</td><td>6:30 AM – 8 PM</td></tr>
-        <tr data-day="0"><td>Sunday</td><td>6:30 AM – 6 PM</td></tr>
-      </table>
-      <img class="visit-pic" src="img/storefront.jpg" alt="Cafe Gianna storefront on Hylan Blvd" loading="lazy" style="margin-top:30px;aspect-ratio:4/3;object-position:50% 35%">
+    <div class="col">
+      <div class="plaque big">
+        <p class="kicker">Hours</p>
+        <table class="hours">
+          <tr data-day="1"><td>Monday</td><td>6:30 AM – 8 PM</td></tr>
+          <tr data-day="2"><td>Tuesday</td><td>6:30 AM – 8 PM</td></tr>
+          <tr data-day="3"><td>Wednesday</td><td>6:30 AM – 8 PM</td></tr>
+          <tr data-day="4"><td>Thursday</td><td>6:30 AM – 8 PM</td></tr>
+          <tr data-day="5"><td>Friday</td><td>6:30 AM – 8 PM</td></tr>
+          <tr data-day="6"><td>Saturday</td><td>6:30 AM – 8 PM</td></tr>
+          <tr data-day="0"><td>Sunday</td><td>6:30 AM – 6 PM</td></tr>
+        </table>
+      </div>
+      <div class="print"><img class="visit-pic" src="img/storefront.jpg" alt="Cafe Gianna storefront on Hylan Blvd" loading="lazy" style="object-position:50% 35%"></div>
     </div>
   </div>
 </section>
-<section aria-labelledby="ms-h">
+<section class="brick" aria-labelledby="ms-h">
   <div class="wrap visit-g">
-    <div>
+    <div class="plaque big">
       <p class="kicker">Questions</p>
-      <h2 id="ms-h">Send the shop <span class="script">a note</span></h2>
+      <h2 id="ms-h">Send the shop <span class="script c-y">a note</span></h2>
       <p class="lede" style="margin-top:18px">Asking about a big coffee order for the office, a gift certificate or holiday hours? Leave a message and the shop gets back to you.</p>
     </div>
-    <div>
+    <div class="plaque big">
       <form id="msg" novalidate>
         <div class="two">
           <div class="f"><label for="nm">Name</label><input id="nm" name="nm" autocomplete="name" required data-msg="Add your name."><span class="err" id="nm-e"></span></div>
@@ -78,7 +82,7 @@
         </div>
         <div class="f"><label for="tx">Message</label><textarea id="tx" name="tx" required data-msg="Write a short message."></textarea><span class="err" id="tx-e"></span></div>
         <button class="btn btn-red" type="submit">Send message</button>
-        <p style="font-size:13px;color:var(--ink-2);margin-top:12px">Demo form: in this preview nothing is sent or saved.</p>
+        <p style="font-size:13px;color:var(--chalk-2);margin:12px 0 0">Demo form: in this preview nothing is sent or saved.</p>
       </form>
       <div class="sent" role="status"><b>Preview only.</b> On the live site this message would go straight to Cafe Gianna. Nothing was sent.</div>
     </div>
@@ -101,6 +105,6 @@
 </footer>
 <div class="pbar"><a class="btn btn-red" href="menu.html">See the menu</a><a class="btn btn-line" href="#" data-demo="Ordering ahead would open here once the site is live. This is a concept preview.">Order ahead</a></div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="site.js?v=10"></script>
+<script src="site.js?v=20"></script>
 </body>
 </html>
