@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Richmond Hill Bagels | Website concept preview</title>
+<meta name="description" content="Concept website preview by Ferryline Web Studio for a 24-hour bagel shop and deli on Richmond Hill Rd, Staten Island.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--crust:#2b1509;--bake:#5a2c10;--dough:#f3bd62;--pale:#fbe3b4;--red:#c92a17}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.5 "Instrument Sans",Arial,sans-serif;color:var(--crust);background:var(--dough);overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.note{background:var(--crust);color:var(--pale);font-size:13px;line-height:1.4;padding:9px 24px;text-align:center}
+h1,h2{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:min(720px,calc(100svh - 38px))}
+.say{padding:30px 48px 44px max(24px,calc((100vw - 1180px)/2 + 24px));display:flex;flex-direction:column}
+.name{font-weight:700;font-size:19px}
+.say h1{font-size:clamp(42px,5.7vw,82px);margin:auto 0 20px;padding-top:36px}
+.now{font-size:20px;font-weight:600;margin-bottom:26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:27px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn.b{background:var(--crust);color:var(--pale)}
+.btn:active{transform:scale(.97)}
+.pic{background:#6b665f;min-height:300px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.menu{background:var(--crust);color:var(--pale);padding:64px 0 60px}
+h2{font-size:clamp(32px,4.2vw,56px)}
+.menu .lead{margin:12px 0 26px;max-width:36em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--bake);color:var(--pale);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--dough);color:var(--crust)}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:330px;align-content:start}
+.items button{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;text-align:left;border:0;border-radius:14px;background:#3d200f;color:var(--pale);padding:16px 18px;min-height:64px}
+.items b{display:block;font-size:19px;line-height:1.25}.items small{display:block;font-size:15px;line-height:1.4;margin-top:4px;color:#e6c791}
+.items i{flex:none;font-style:normal;font-weight:700;font-size:15px;min-width:52px;text-align:center;border-radius:14px;padding:3px 10px;background:var(--bake)}
+.items .on{background:var(--dough);color:var(--crust)}.items .on small{color:var(--bake)}.items .on i{background:var(--red);color:#fff}
+.order{display:grid;grid-template-columns:.95fr 1.05fr}
+.order .pic{min-height:520px}
+.list{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:60px max(24px,calc((100vw - 1180px)/2 + 24px)) 60px 56px}
+#list{width:100%}.list ul{list-style:none;padding:0;margin:22px 0}
+.list li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px;padding:3px 0}
+.list li span{flex:1}
+.list li button{width:44px;height:44px;border:0;border-radius:50%;background:var(--pale);font-size:22px;font-weight:700;line-height:1}
+.list li em{font-style:normal;min-width:26px;text-align:center}
+.empty{margin:18px 0 26px;font-size:19px;max-width:28em}
+.visit{background:var(--pale);padding:60px 0}
+.visit .w{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.visit p{font-size:20px;margin-top:16px}
+.about{background:var(--pale);margin-top:-1px;padding:0 0 110px;font-size:15px}.about p{max-width:62em}
+.bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,120px);transition:transform .25s;z-index:5;visibility:hidden}
+.bar.up{transform:translate(-50%,0);visibility:visible}
+@media(max-width:1000px){.items{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+.hero,.order,.visit .w{grid-template-columns:1fr}
+.hero{min-height:0}.say{padding:20px 22px 26px}.say h1{font-size:clamp(38px,11.4vw,54px);padding-top:26px;margin:0 0 14px}.now{font-size:18px;margin-bottom:18px}
+.acts .btn{flex:1}.pic{height:46svh}.order .pic{min-height:0;height:300px}
+.w{padding:0 22px}.menu{padding:46px 0}.items{grid-template-columns:1fr;min-height:0}.list{padding:44px 22px}.visit{padding:44px 0 36px}.visit .w{gap:26px}.list .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Concept preview made by <strong>Ferryline Web Studio</strong> for Richmond Hill Bagels. Not their official website and not affiliated with them.</div>
+<main>
+<section class="hero">
+<div class="say"><div class="name">Richmond Hill Bagels</div>
+<h1>Bagels and heroes, 24&nbsp;hours a&nbsp;day.</h1>
+<p class="now" id="now">Open 24 hours on Richmond Hill Rd, Staten Island.</p>
+<div class="acts"><a class="btn" href="tel:+17184943354">Call the shop</a><a class="btn b" href="#menu">See the menu</a></div></div>
+<div class="pic"><img alt="Sesame and plain bagels on a baking tray" fetchpriority="high" src="https://images.unsplash.com/photo-1627308595260-6fad84c40413?auto=format&fit=crop&w=1100&h=1200&q=75" srcset="https://images.unsplash.com/photo-1627308595260-6fad84c40413?auto=format&fit=crop&w=800&h=700&q=70 800w,https://images.unsplash.com/photo-1627308595260-6fad84c40413?auto=format&fit=crop&w=1400&h=1500&q=75 1400w" sizes="(max-width:760px) 100vw, 50vw"></div>
+</section>
+<section class="menu" id="menu"><div class="w">
+<h2>What are you getting?</h2>
+<p class="lead">Tap what you want. It goes on a list you can read out when you call.</p>
+<div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
+<div class="items" id="items" role="tabpanel"></div>
+</div></section>
+<section class="order" id="order">
+<div class="pic"><img loading="lazy" alt="A roast beef hero with lettuce and tomato" src="https://images.unsplash.com/photo-1554433607-66b5efe9d304?auto=format&fit=crop&w=1100&h=1000&crop=bottom&q=75"></div>
+<div class="list"><h2>Your order</h2><div id="list" aria-live="polite"></div><a class="btn" href="tel:+17184943354">Call it in: (718) 494-3354</a></div>
+</section>
+<section class="visit"><div class="w">
+<div><h2>51 Richmond Hill Rd</h2><p>Staten Island, NY 10314<br>Open 24 hours, every day. Takeout and delivery.</p></div>
+<div class="acts"><a class="btn b" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Richmond+Hill+Bagels+Corp+51+Richmond+Hill+Rd+Staten+Island+NY+10314">Get directions</a></div>
+</div></section>
+<section class="about"><div class="w"><p>About this preview: built by <a href="https://ferrylinewebstudio.com">Ferryline Web Studio</a> as a free concept using public information (Google and Grubhub, December 2026). Not affiliated with or endorsed by the shop. Menu items need the owner's check, and prices are left out until the shop confirms them. The food photos are samples, to be replaced with the shop's own: bagels by Vicky Ng, hero from Unsplash.</p></div></section>
+</main>
+<a class="btn bar" id="bar" href="#order"></a>
+<script>
+const M={"Signature sandwiches":[["The Classic","Prosciutto, fresh mozzarella, sun-dried tomatoes"],["The Supreme","Prosciutto, hot soppressata, hot capicola, fresh mozzarella, roasted peppers"],["The Italia","Grilled chicken, sautéed broccoli rabe, fresh mozzarella, roasted peppers"],["The Cowboy","Pastrami, pepper jack, lettuce, tomato, red onion, roasted peppers, chipotle mayo"],["The Club","Ovengold turkey, bacon, lettuce, tomato, American cheese"],["Roast Beef Supreme","Roast beef, melted Swiss, tomato, onion"],["The California","Ovengold turkey, avocado, lettuce, tomato"],["The American","Roast beef, ham, Ovengold turkey, American cheese"],["BLT","Bacon, lettuce, tomato"]],
+"Bagels and eggs":[["2 Eggs, Meat and Cheese"],["2 Eggs with Cheese"],["2 Eggs with Meat"],["Bagel with Butter"],["Bagel with Cream Cheese"],["Bagel with Flavored Cream Cheese"],["Bagel, Cream Cheese and Bacon"],["Bagel, Cream Cheese and Lox"],["Grilled Cheese"]],
+"Hot food":[["Grilled Chicken","By the pound"],["Fried Chicken","By the pound"],["Chicken Wings","By the pound"],["Meatballs","By the pound"],["Rice Ball","Each"],["Beef Patty","Each"]],
+"Salads":[["Grilled Chicken Caesar"],["Tomato and Mozzarella"],["Tri-Color Tortellini"],["Macaroni Salad","Homemade"],["Potato Salad","Homemade"],["Coleslaw","Homemade"],["Chicken Salad"],["Tuna Salad"],["Shrimp Salad"]]};
+const $=i=>document.getElementById(i),L=new Map();let cur=Object.keys(M)[0];
+Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('role','tab');b.onclick=()=>{cur=k;draw()};$('tabs').append(b)});
+function draw(){[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.textContent===cur));
+$('items').replaceChildren(...M[cur].map(([n,d])=>{const b=document.createElement('button'),q=L.get(n)||0;b.className=q?'on':'';b.innerHTML='<span><b></b></span><i></i>';b.querySelector('b').textContent=n;if(d){const s=document.createElement('small');s.textContent=d;b.firstChild.append(s)}b.lastChild.textContent=q?q+' on list':'Add';b.onclick=()=>{const at=[...$('items').children].indexOf(b);L.set(n,q+1);draw();$('items').children[at].focus({preventScroll:true})};return b}));
+const t=[...L.values()].reduce((a,b)=>a+b,0);
+if(!t){const p=document.createElement('p');p.className='empty';p.textContent='Nothing yet. Pick a sandwich or a bagel above, then call it in and pick it up any time, day or night.';$('list').replaceChildren(p)}
+else{const u=document.createElement('ul');L.forEach((q,n)=>{const li=document.createElement('li');li.innerHTML='<span></span><button>−</button><em></em><button>+</button>';li.firstChild.textContent=n;li.querySelector('em').textContent=q;const[a,b]=li.querySelectorAll('button');a.setAttribute('aria-label','One less '+n);b.setAttribute('aria-label','One more '+n);a.onclick=()=>{q>1?L.set(n,q-1):L.delete(n);draw()};b.onclick=()=>{L.set(n,q+1);draw()};u.append(li)});$('list').replaceChildren(u)}
+$('bar').textContent='See your list ('+t+')';bar()}
+let near=false;function bar(){$('bar').classList.toggle('up',L.size>0&&!near)}
+new IntersectionObserver(e=>{near=e[0].isIntersecting||e[0].boundingClientRect.top<0;bar()},{threshold:.15}).observe($('order'));
+function tick(){const t=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});$('now').textContent="It's "+t+" on Staten Island, and the shop is open."}
+tick();setInterval(tick,15000);draw();
+</script>
+</body>
+</html>
