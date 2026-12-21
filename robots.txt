@@ -64,5 +64,6 @@ Disallow: /preview/
 Disallow: /home-next/
 Disallow: /examples-next/
 Disallow: /cafe-gianna/
+Disallow: /better-buy-muffler/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
