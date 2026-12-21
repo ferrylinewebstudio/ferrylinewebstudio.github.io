@@ -11,6 +11,7 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-21 · Claude · New private prospect preview /cafe-gianna/ (Cafe Gianna, 4076c Hylan Blvd, Staten Island), Professional tier: 4 pages (home, menu, gallery, visit), the shop's own photos, real Square prices, drink builder from their counter board. noindex + robots Disallow, concept banner, demo-only buttons and form. No homepage changes.
 - 2026-12-21 · Claude · Zachary approved: Instagram link (@ferrylinewebstudio) added to the homepage footer under the phone number, plus sameAs in the JSON-LD. Nothing else on the homepage changed.
 - 2026-12-20 · Claude · New private prospect preview /richmond-hill-bagels/ (Richmond Hill Bagels, 51 Richmond Hill Rd, Staten Island): noindex + robots Disallow, concept banner, build-a-list menu, tap-to-call. No homepage changes.
 - 2026-12-19 · Claude · Zachary approved: site phone number changed from (929) 405-2001 (Vapi) to Ferryline's fixed Bland line (332) 301-4089 on the homepage (JSON-LD, AI section button, contact line, footer) and /ai/. Tested inbound before the switch.

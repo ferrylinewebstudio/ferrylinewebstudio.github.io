@@ -63,5 +63,6 @@ Disallow: /richmond-hill-bagels/
 Disallow: /preview/
 Disallow: /home-next/
 Disallow: /examples-next/
+Disallow: /cafe-gianna/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
