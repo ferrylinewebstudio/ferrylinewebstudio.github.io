@@ -59,6 +59,7 @@ Disallow: /two-brothers/
 Disallow: /victory-nursery/
 Disallow: /moni-capital/
 Disallow: /plyo-athletics/
+Disallow: /richmond-hill-bagels/
 Disallow: /preview/
 Disallow: /home-next/
 Disallow: /examples-next/
