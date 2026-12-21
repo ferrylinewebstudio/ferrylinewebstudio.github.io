@@ -11,6 +11,7 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-21 · Claude · New private prospect preview /better-buy-muffler/ (Better Buy Muffler Brake and Tires, Marathon, FL): one page, noindex + robots Disallow line, concept banner, demo-only booking form. First-contact email sent. No homepage changes.
 - 2026-12-21 · Claude · /cafe-gianna/ preview rethemed to match the shop interior: grey barnwood page, red brick bands, black chalkboard plaques with cut corners and neon chalk lettering (Caveat Brush), awning header kept, red buttons only. Files: site.css, site.js, index/menu/gallery/visit.html (?v=20). No content or facts changed.
 - 2026-12-21 · Claude · New private prospect preview /cafe-gianna/ (Cafe Gianna, 4076c Hylan Blvd, Staten Island), Professional tier: 4 pages (home, menu, gallery, visit), the shop's own photos, real Square prices, drink builder from their counter board. noindex + robots Disallow, concept banner, demo-only buttons and form. No homepage changes.
 - 2026-12-21 · Claude · Zachary approved: Instagram link (@ferrylinewebstudio) added to the homepage footer under the phone number, plus sameAs in the JSON-LD. Nothing else on the homepage changed.
