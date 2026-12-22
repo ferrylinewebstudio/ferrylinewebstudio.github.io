@@ -6,534 +6,611 @@
 <meta name="robots" content="noindex,nofollow">
 <title>A &amp; J Landscaping of SI Inc | concept preview by Ferryline Web Studio</title>
 <meta name="description" content="Concept website preview for A &amp; J Landscaping of SI Inc, landscaping and lawn care in Staten Island, NY.">
-<meta name="theme-color" content="#eaf4f8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2374c247' d='M0 0h32v32H0z'/%3E%3Cpath fill='%235eb138' d='M8 0h8v32H8zM24 0h8v32h-8z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#10291a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M20 20l9 9' stroke='%2310291a' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='10' fill='%2369b03f' stroke='%2310291a' stroke-width='4'/%3E%3C/svg%3E">
 <script>document.documentElement.className='js'</script>
 <style>
-:root{--sky:#eaf4f8;--paper:#f8fcfd;--g1:#74c247;--g2:#5eb138;--pale:#d9eed4;--ink:#0c2e16;--mid:#2c5236;--sun:#ffcb1f;
---head:Futura,"Futura PT","Century Gothic","URW Gothic","Trebuchet MS",sans-serif;--body:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
---pad:clamp(20px,4vw,56px);--max:1320px;--edge:max(var(--pad),calc((100vw - var(--max))/2))}
+:root{--deep:#10291a;--leaf:#1c4527;--dew:#e6f1dd;--dew2:#d3e6c6;--soil:#2b1d14;--soil2:#3c2a1d;--flag:#ff6a2b;--ink:#10291a;--mid:#36533d;
+--head:"Avenir Next Condensed","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;--body:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--pad:clamp(18px,4vw,56px)}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font:400 17px/1.55 var(--body);color:var(--ink);background:var(--sky);overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-button,input,textarea{font:inherit;color:inherit;border-radius:0}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
-h1{font-size:clamp(39px,5.7vw,84px)}
-h2{font-size:clamp(31px,4vw,56px)}
-h1:focus{outline:none}
-p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-[hidden]{display:none!important}
-.in{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad)}
-.pv{background:var(--ink);color:#e4f1e4;font-size:13px;line-height:1.35;text-align:center;padding:8px var(--pad)}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--sun);padding:12px;z-index:30}
+html{font-synthesis:none;-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--deep)}
+body{font:500 17px/1.5 var(--body);color:var(--ink);background:var(--dew);overflow-x:clip}
+h1,h2,h3,.cond{font-family:var(--head);font-weight:700;line-height:1;letter-spacing:-.005em;text-wrap:balance}
+h1:focus,h2:focus,.sent:focus{outline:none}
+img,canvas{display:block}ul{list-style:none;padding:0}button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--flag);outline-offset:3px;border-radius:4px}
+.in{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:50}.skip:focus{left:8px}
+.pv{background:var(--soil);color:#f3e6d8;font-size:12.5px;line-height:1.35;text-align:center;padding:7px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--flag);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;text-align:center;cursor:pointer;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.tx{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;cursor:pointer}
+@media(hover:hover){.btn:not(.ghost):hover{background:#ff8048}.btn.ghost:hover{background:rgba(127,190,100,.22)}.tx:hover{text-decoration-color:var(--flag)}}
 
-/* the stripes: two greens, laid like mower passes */
-.lawn{position:relative;background:var(--g1);isolation:isolate}
-.bands{position:absolute;inset:0;display:flex;z-index:-1;overflow:hidden}
-.bands i{flex:1}
-.bands i:nth-child(even){background:var(--g2);transform-origin:50% 100%}
-.bands i:nth-child(4n){transform-origin:50% 0}
-.js .mow i:nth-child(even){animation:mow .9s cubic-bezier(.3,.1,.2,1) both}
-.js .mow i:nth-child(4n){animation-delay:.16s}.js .mow i:nth-child(6n){animation-delay:.3s}.js .mow i:nth-child(8n){animation-delay:.42s}
-@keyframes mow{from{transform:scaleY(0)}}
-
-header{position:sticky;top:0;z-index:20;background:var(--sky)}
-.bar{display:flex;align-items:center;gap:28px;min-height:76px}
-.mark{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px;margin-right:auto}
-.mark svg{width:92px;height:40px;flex:none}
-.mark span{font:700 14px/1.15 var(--head);letter-spacing:-.01em}
-nav{display:flex;gap:4px}
-nav a{display:flex;align-items:center;min-height:46px;padding:0 13px;text-decoration:none;font-weight:600;font-size:16px}
-nav a[aria-current]{background:linear-gradient(90deg,var(--g1) 50%,var(--g2) 50%)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;background:var(--sun);color:var(--ink);border:0;font:700 17px/1.2 var(--body);text-decoration:none;cursor:pointer;flex:none}
-.btn.dark{background:var(--ink);color:#fff}
-.tel{min-height:46px;padding:8px 18px;font-size:16px;white-space:nowrap}
-.menu{display:none}
-.txt{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
-@media(hover:hover){.btn:hover{background:#ffd84f}.btn.dark:hover{background:#1c4a29}nav a:not([aria-current]):hover{background:var(--pale)}}
-
-/* home */
-.hero .in{display:grid;grid-template-columns:repeat(10,1fr);align-items:end;padding-inline:0;max-width:none}
-.hero .say{grid-column:1/6;padding:clamp(40px,5vw,76px) 0 clamp(40px,5vw,72px) var(--edge)}
-.hero .say p{font-size:clamp(18px,1.5vw,21px);max-width:33em;margin:22px 0 28px;font-weight:500}
-.hero .go{display:flex;flex-wrap:wrap;gap:12px}
-.hero figure{grid-column:6/11;align-self:stretch;margin-left:0}
-.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;min-height:500px}
-.sec{padding-block:clamp(48px,5.6vw,76px)}
-.lead{font-size:clamp(18px,1.5vw,20px);max-width:38em;margin-top:16px}
-
-.signs{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;padding:0}
-.sign{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);width:100%;height:100%;min-height:290px;padding:26px 18px 24px clamp(16px,1.7vw,26px);border:0;background:var(--g1);text-align:left;text-decoration:none;cursor:pointer;touch-action:manipulation}
-li:nth-child(even)>.sign{background:var(--g2)}
-.sign::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sun);transform:scaleY(0);transform-origin:50% 100%;transition:transform .42s cubic-bezier(.3,.1,.2,1)}
-li:nth-child(even)>.sign::before{transform-origin:50% 0}
-.sign[aria-pressed=true]::before{transform:none}
-li:nth-child(even)>.sign::before{background:#f7bd05}
-.sign svg{width:min(120px,80%);height:auto;overflow:visible}
-.sign[aria-pressed=true] svg [stroke="#ffe071"]{stroke:#a87700}.sign[aria-pressed=true] circle{fill:#fff}
-.sign b{display:block;font:700 clamp(21px,1.95vw,27px)/1.08 var(--head);letter-spacing:-.025em}
-.sign small{display:block;font-size:16px;line-height:1.35;margin-top:8px;font-weight:500}
-.sign:focus-visible{outline-offset:-6px}
-@media(hover:hover){a.sign:hover::before{transform:scaleY(.045)}.sign[aria-pressed=false]:hover::before{transform:scaleY(.045)}}
-
-.duo{display:grid;grid-template-columns:5fr 7fr;align-items:stretch}
-.duo .pic{position:relative;min-height:520px}
-.duo .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.passes{list-style:none;padding:0;display:grid;grid-auto-rows:1fr}
-.passes a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 28px;align-items:center;height:100%;min-height:92px;padding:16px var(--pad) 16px clamp(22px,3vw,44px);text-decoration:none;background:var(--g1)}
-.passes li:nth-child(even) a{background:var(--g2)}
-.passes b{font:700 clamp(23px,2.3vw,33px)/1.05 var(--head);letter-spacing:-.03em}
-.passes span{font-weight:500;line-height:1.4}
-@media(hover:hover){.passes a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}}
-
-.who{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,80px);align-items:stretch}
-.who p{margin-top:18px;max-width:36em}
-.who .pic{position:relative;min-height:380px}
-.who .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.said{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
-.said blockquote{font:700 21px/1.25 var(--head);letter-spacing:-.02em}
-.said cite{display:block;font:500 16px/1.4 var(--body);letter-spacing:0;margin-top:10px;color:var(--mid)}
-.call .in{padding-block:clamp(44px,5vw,68px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:end}
-.call .num{display:inline-block;font:700 clamp(39px,7.4vw,106px)/1 var(--head);letter-spacing:-.045em;text-decoration:none;white-space:nowrap;padding:6px 0}
-.call p{font-weight:500;font-size:18px}
-
-.row{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between}
-.trio{display:grid;grid-template-columns:4fr 3fr 4fr;gap:clamp(12px,1.6vw,22px);margin-top:26px}
-.trio img{width:100%;height:clamp(200px,24vw,340px);object-fit:cover}
-
-/* lawn check */
-.top{padding-block:clamp(30px,4vw,54px) clamp(24px,2.8vw,38px)}
-.see{position:sticky;bottom:0;z-index:5;display:none}
-.js .see{display:block}
-.see button{width:100%;min-height:60px;border:0;background:var(--ink);color:#fff;font:700 18px/1.2 var(--body);cursor:pointer}
-.see button:disabled{color:#bcd3c0;cursor:default}
-.see button:focus-visible{outline-color:var(--sun);outline-offset:-6px}
-.fits{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);align-items:start;scroll-margin-top:76px}
-.fits:focus{outline:none}
-.fits>*{min-width:0}
-.res{list-style:none;padding:0;margin-top:24px}
-.res li{background:var(--g1);padding:24px clamp(20px,2.4vw,34px) 14px}
-.res li.alt{background:var(--g2)}
-.res h3{font-size:clamp(25px,2.5vw,35px)}
-.res p{margin-top:10px;font-weight:500;max-width:40em}
-.hint{margin-top:18px;max-width:34em;font-size:18px}
-.ask{background:var(--paper);padding:clamp(22px,2.6vw,36px)}
-.fld{margin-bottom:18px}
-.ask label{display:block;font-weight:700;margin-bottom:6px}
-.ask input,.ask textarea{width:100%;min-height:52px;padding:12px 14px;font-size:17px;border:2px solid #5d7d66;background:#fff;-webkit-appearance:none;appearance:none}
-.ask textarea{resize:vertical;line-height:1.45;display:block}
-.ask [aria-invalid=true]{border-color:#b3261e}
-.err{color:#a11d16;font-weight:600;font-size:16px;margin-top:6px}
-.ask .btn{width:100%}
-.ask .btn:disabled{opacity:1}
-.small{font-size:15px;color:var(--mid);margin-top:12px}
-.sent{margin-top:16px;padding:18px 20px;background:var(--pale);font-weight:500}
-.sent b{display:block;font:700 22px/1.15 var(--head);margin-bottom:6px;letter-spacing:-.02em}
-.ask h2{font-size:clamp(27px,2.5vw,36px);margin-bottom:20px}
-
-/* services */
-.svc{background:var(--g1);scroll-margin-top:76px}
-.svc.d{background:var(--g2)}
-.svc .in{display:grid;grid-template-columns:4fr 5fr 3fr;gap:20px clamp(28px,4vw,64px);padding-block:0;padding-right:0;padding-left:var(--edge);max-width:none;align-items:stretch;min-height:270px}
-.svc h2{padding-block:clamp(34px,3.6vw,52px)}
-.svc .t{padding-block:clamp(36px,3.8vw,52px);font-size:clamp(17px,1.45vw,19px);font-weight:500;max-width:39em}
-.svc .t p+p,.svc .t ul{margin-top:12px}
-.svc .t ul{padding-left:20px;columns:2;column-gap:28px}
-.svc .ph{position:relative;min-height:240px}
-.svc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.svc.core{background:var(--paper)}
-.svc.core .fig{grid-column:2/-1}
-.core .fig{padding:clamp(36px,3.8vw,52px) var(--edge) clamp(36px,3.8vw,52px) 0;display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,3vw,48px);align-items:start}
-.core .t{padding:0}
-.core svg{width:100%;height:auto;display:block}
-.core figcaption{font-size:16px;color:var(--mid);margin-top:10px}
-
-/* gallery */
-.gal{position:relative;isolation:isolate;padding-block:0 clamp(48px,5.6vw,76px)}
-.gal .bands{background:var(--pale)}.gal .bands i:nth-child(even){background:var(--g1)}
-.shots{list-style:none;padding-inline:0;padding-block:clamp(28px,3.4vw,48px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,22px)}
-.shots li{grid-column:span 4}
-.shots li.h{grid-column:span 6}.shots li.w{grid-column:span 7}.shots li.n{grid-column:span 5}
-.shots button{display:block;position:relative;width:100%;height:100%;padding:0;border:0;background:var(--g2);cursor:zoom-in;aspect-ratio:4/3}
-.shots .w button,.shots .n button{aspect-ratio:auto;height:clamp(300px,33vw,470px)}
-.shots img{width:100%;height:100%;object-fit:cover}
-dialog{border:0;padding:0;background:var(--ink);color:#fff;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none}
-dialog::backdrop{background:var(--ink)}
-.box{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:14px clamp(14px,3vw,40px) 20px}
-.box>div{display:flex;gap:10px;justify-content:space-between;align-items:center}
-.box .mid{min-height:0;justify-content:center;padding-block:12px}
-.box .mid img{max-width:100%;max-height:100%;width:auto;object-fit:contain}
-.box button{min-width:48px;min-height:50px;padding:0 16px;flex:none;border:0;background:#1d4a2a;color:#fff;font-weight:700;cursor:pointer}
-.box button:focus-visible{outline-color:var(--sun)}
-.box p{font-size:17px}
-
-/* contact */
-.reach{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,80px);align-items:start}
-.reach>*{min-width:0}
-.big{display:block;width:fit-content;font:700 clamp(33px,4.6vw,66px)/1.05 var(--head);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;padding:7px 0}
-.lab{font-weight:600;margin-top:20px;color:var(--mid)}
-.mail{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:clamp(17px,1.7vw,22px);text-underline-offset:5px;overflow-wrap:anywhere}
-.week{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;padding:0;margin-top:14px}
-.week li{background:var(--g1);height:190px;display:flex;flex-direction:column;justify-content:space-between;padding:14px 6px 14px clamp(7px,1vw,16px);font-weight:600;font-size:clamp(15px,1.2vw,17px);line-height:1.25}
-.week li:nth-child(even){background:var(--g2)}
-.week li.off{background:var(--paper);height:96px;align-self:end;color:var(--mid)}
-.week li.off:last-child{background:var(--pale)}
-
-footer{position:relative;isolation:isolate;background:var(--ink);color:#dcebdd;font-size:16px}
-footer .in{padding-block:38px 34px;display:grid;grid-template-columns:5fr 4fr 5fr;gap:24px 48px}
-footer a{display:inline-flex;align-items:center;min-height:44px}
-footer strong{font:700 21px/1.2 var(--head);color:#fff;display:block;margin-bottom:6px}
-footer .fn{font-size:15px}
-footer .ln{display:grid;grid-template-columns:auto auto;gap:0 28px;align-content:start;justify-content:start}
-footer :focus-visible{outline-color:var(--sun)}
+header{background:var(--deep);color:#eef6e6;position:relative;z-index:10}
+.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:28px;min-height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:48px}
+.mark svg{width:44px;height:44px;flex:none}
+.mark b{font:700 27px/1 var(--head);display:block;letter-spacing:0}.mark span{font-size:12.5px;line-height:1.2;display:block;font-weight:600}
+nav{display:flex;justify-content:flex-end;gap:6px}
+nav a{display:flex;align-items:center;min-height:48px;padding:0 13px;text-decoration:none;font-weight:650;font-size:16px;white-space:nowrap;position:relative}
+nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:8px;height:3px;background:var(--flag);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+nav a[aria-current]::after{transform:scaleX(1)}
+nav i{font-style:normal;background:var(--flag);color:var(--ink);font-size:13px;font-weight:800;min-width:21px;line-height:21px;padding:0 5px;text-align:center;margin-left:7px;border-radius:3px}
+.tel{display:flex;align-items:center;min-height:48px;font:700 23px/1 var(--head);text-decoration:none;white-space:nowrap}
 
 .js .view{display:none}.js .view.on{display:block}
 
-@media(max-width:1080px){
- nav a{padding:0 9px;font-size:15px}.mark span{display:none}
- .signs{grid-template-columns:repeat(3,1fr)}.sign{min-height:230px;gap:30px}
- .signs li:nth-child(n+4):nth-child(even)>.sign{background:var(--g1)}.signs li:nth-child(n+4):nth-child(odd)>.sign{background:var(--g2)}
- .svc .in,.svc.core .in{grid-template-columns:1fr 1fr;padding-right:var(--pad);min-height:0;padding-bottom:36px}
- .svc h2,.svc.core h2{grid-column:1/-1;padding-block:36px 0}.svc .t{padding-block:0}
- .svc.core .fig{grid-column:1/-1;padding:0}
- .svc:not(.core):not(.has) .t{grid-column:1/-1}
- footer .in{grid-template-columns:1fr 1fr}footer .fn{grid-column:1/-1}
+/* the lawn */
+.hunt{display:flex;flex-direction:column;height:calc(100svh - 98px);min-height:590px;max-height:940px}
+.lawn{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(#a9d3da,#d5e9d8 32%,#eef4d9 48%);user-select:none;-webkit-user-select:none}
+.lawn>canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lawn h1{position:absolute;left:0;right:0;text-align:center;color:var(--ink);font-size:min(10vw,18svh,140px);line-height:.86;letter-spacing:-.01em;white-space:nowrap;z-index:1;pointer-events:none}
+.lawn h1 br{display:none}
+#cback{z-index:0}#cfront{z-index:2}
+.lens{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);z-index:5;will-change:transform;touch-action:none;cursor:grab;border-radius:50%;-webkit-tap-highlight-color:transparent;outline-offset:14px}
+.lens:focus-visible{border-radius:50%}
+.lens .glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#dfeccb;isolation:isolate}
+.lens .glass canvas,.lens .glass img{position:absolute;left:0;top:0;max-width:none;will-change:transform;transform-origin:0 0;pointer-events:none}
+.lens .shine{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -10px 26px rgba(8,30,14,.38),inset 0 12px 22px rgba(255,255,255,.28);}
+.lens .shine::after{content:"";position:absolute;inset:7%;border-radius:50%;border:5px solid transparent;border-top-color:rgba(255,255,255,.5);transform:rotate(-38deg);clip-path:inset(0 12% 60% 12%)}
+.lens .rim{position:absolute;inset:-9px;border-radius:50%;border:10px solid var(--deep);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 0 1px rgba(230,241,221,.4)}
+.lens .rim.hot{inset:-9px;border-color:var(--flag);opacity:0;transition:opacity .2s;box-shadow:none}
+.lens.hit .rim.hot{opacity:1}
+.lens .stick{position:absolute;left:50%;top:50%;width:22px;height:calc(var(--d)*.62);margin-left:-11px;transform-origin:50% 0;transform:rotate(-42deg) translateY(calc(var(--d)/2 + 6px));border-radius:4px 4px 12px 12px;background:linear-gradient(90deg,#0a1c11,#2c5a38 40%,#10291a)}
+.lens .stick::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:15px;background:var(--flag);border-radius:3px}
+.lens .no{position:absolute;left:50%;top:-24px;transform:translate(-50%,8px) scale(.6);opacity:0;transition:transform .3s cubic-bezier(.2,1.5,.4,1),opacity .15s;background:var(--flag);color:var(--ink);font:700 21px/34px var(--head);min-width:44px;padding:0 9px;text-align:center;border-radius:3px;white-space:nowrap}
+.lens.hit .no{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover) and (pointer:fine){.lens{pointer-events:none}}
+.lens.drag{cursor:grabbing}
+.flagb{position:absolute;left:0;top:0;width:46px;height:62px;margin:-58px 0 0 -10px;z-index:3;border:0;background:none;padding:0;cursor:pointer}
+.flagb i{position:absolute;left:9px;top:6px;bottom:2px;width:3px;background:#f3f7ea;border-radius:2px;transform-origin:50% 100%;animation:pole .35s both}
+.flagb b{position:absolute;left:12px;top:6px;width:34px;height:25px;background:var(--flag);color:var(--ink);font:700 18px/25px var(--head);text-align:center;transform-origin:0 50%;animation:cloth .4s .18s cubic-bezier(.2,1.5,.4,1) both;clip-path:polygon(0 0,100% 8%,92% 50%,100% 94%,0 100%)}
+.flagb.off b{background:#f3f7ea}
+@keyframes pole{from{transform:scaleY(0)}}@keyframes cloth{from{transform:scaleX(0)}}
+.soil{background:var(--soil);color:#f7ecdf;position:relative;z-index:4;flex:none}
+.soil::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 6% 74%,#4a3526 0 5px,transparent 6px),radial-gradient(circle at 47% 90%,#4a3526 0 7px,transparent 8px),radial-gradient(circle at 73% 14%,#463122 0 4px,transparent 5px),radial-gradient(circle at 95% 60%,#4a3526 0 8px,transparent 9px),radial-gradient(circle at 30% 12%,#463122 0 3px,transparent 4px);pointer-events:none}
+.soil .in{position:relative;display:grid;grid-template-columns:1fr auto;gap:8px 40px;align-items:center;min-height:168px;padding-block:14px}
+.soil h2{font-size:30px;margin-bottom:4px}
+.soil p{max-width:62ch;line-height:1.42}
+.soil .act{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.soil .links{display:flex;gap:0 24px;flex-wrap:wrap}
+.soil .tx{font-size:16px}
+
+.sec{padding-block:clamp(44px,5vw,68px)}
+h2{font-size:clamp(33px,4.3vw,56px)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:56ch;color:var(--mid);margin-top:10px}
+
+/* round glasses */
+.disc{display:block;border-radius:50%;overflow:hidden;aspect-ratio:1;position:relative;background:#4f8f38;border:7px solid var(--deep)}
+.disc canvas,.disc img{width:100%;height:100%;object-fit:cover}
+.disc canvas+canvas{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.disc.well canvas+canvas{opacity:1}
+.picks{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:28px}
+.pick{position:relative;display:block;text-align:center;cursor:pointer;width:100%;background:none;border:0;padding:0}
+.pick input{position:absolute;opacity:0;left:50%;top:40%;width:44px;height:44px;margin:-22px}
+.pick .disc{transition:transform .25s;max-width:150px;margin:0 auto}
+.pick b{display:block;font-size:16px;line-height:1.22;margin-top:11px;font-weight:700}
+.pick .tab{position:absolute;left:50%;top:-10px;transform:translateX(-50%) scale(.5);opacity:0;background:var(--flag);color:var(--ink);font:700 15px/25px var(--head);padding:0 9px;border-radius:3px;transition:transform .25s cubic-bezier(.2,1.5,.4,1),opacity .15s;z-index:1;white-space:nowrap}
+.pick[aria-pressed=true] .disc,.pick input:checked~.disc{border-color:var(--flag)}
+.pick[aria-pressed=true] .tab,.pick input:checked~.tab{opacity:1;transform:translateX(-50%)}
+.pick input:focus-visible~.disc{outline:3px solid var(--deep);outline-offset:4px}
+@media(hover:hover){.pick:hover .disc{transform:translateY(-4px)}}
+.after{display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap;margin-top:26px}
+
+.visit{background:var(--deep);color:#eaf4e2}
+.visit .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,76px);align-items:center}
+.visit p{color:#c9dcc5;margin-top:14px;max-width:52ch}
+.visit .big{position:relative;margin-bottom:8%;margin-right:8%}
+.big .disc{border-width:12px;border-color:#2c5a38}
+.big::after{content:"";position:absolute;left:calc(85.4% - 14px);top:85%;width:28px;height:25%;border-radius:4px 4px 13px 13px;transform:rotate(-45deg);background:#2c5a38;z-index:0;transform-origin:50% 0}
+.big .disc{z-index:1}
+.quotes{display:grid;grid-template-columns:1fr 1.5fr;gap:24px clamp(28px,5vw,76px);align-items:end}
+blockquote p{font:700 clamp(27px,3.4vw,45px)/1.03 var(--head);text-wrap:balance}
+blockquote cite{display:block;font-style:normal;margin-top:10px;color:var(--mid);font-size:16px}
+.strip{padding-bottom:0;display:grid;grid-template-columns:1.7fr 1.1fr 1.3fr;gap:6px;margin-top:0}
+.strip a{display:block;overflow:hidden;height:clamp(190px,27vw,390px)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+@media(hover:hover){.strip a:hover img{transform:scale(1.04)}}
+
+/* page tops */
+.top{background:linear-gradient(#a9d3da,#e9f3d9);position:relative;padding-top:clamp(30px,4vw,52px);padding-bottom:clamp(64px,7vw,92px)}
+.top h1{font-size:clamp(44px,7.4vw,98px);letter-spacing:-.02em;line-height:.9}
+.top p{font-size:clamp(17px,1.5vw,20px);max-width:54ch;margin-top:14px}
+[data-v=photos] .top,[data-v=estimate] .top{padding-top:22px;padding-bottom:60px}[data-v=photos] .top h1,[data-v=estimate] .top h1{font-size:clamp(42px,5.4vw,70px)}[data-v=photos] .top p,[data-v=estimate] .top p{margin-top:6px}
+.edge{position:absolute;left:0;bottom:-1px;width:100%;height:58px;pointer-events:none}
+
+.svc{padding-block:clamp(34px,4vw,54px)}
+.svc .in{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:clamp(24px,5.5vw,84px);align-items:center}
+.svc:nth-of-type(odd) .in{grid-template-columns:1fr minmax(0,430px)}.svc:nth-of-type(odd) .look{order:2}
+.svc.dk{background:var(--leaf);color:#eaf4e2}.svc.dk .lead,.svc.dk p{color:#cfe0c9}.svc.dk .disc{border-color:var(--deep)}
+.svc p{margin-top:12px;max-width:54ch}
+.look .disc{border-width:12px}
+.sw{display:flex;justify-content:center;margin-top:14px}
+.sw button{min-height:46px;padding:0 18px;border:2px solid currentColor;background:none;font-weight:700;font-size:16px;cursor:pointer}
+.sw button:first-child{border-radius:6px 0 0 6px;border-right:0}.sw button:last-child{border-radius:0 6px 6px 0}
+.sw button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.svc.dk .sw button[aria-pressed=true]{background:var(--dew);color:var(--ink);border-color:var(--dew)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kinds button{min-height:46px;padding:6px 15px;border:0;border-radius:4px;background:rgba(230,241,221,.13);font-weight:700;font-size:16px;cursor:pointer}
+.kinds button[aria-pressed=true]{background:var(--dew);color:var(--ink)}
+.say{min-height:5.2em}
+.does{columns:2;column-gap:28px;margin-top:16px;max-width:460px}.does li{padding:4px 0;font-weight:650;break-inside:avoid}
+.svc .after{margin-top:16px}
+
+/* photos */
+.phot{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(24px,4vw,56px);align-items:start}
+.pbox{display:grid;align-items:start;justify-items:start;min-height:min(62svh,600px)}
+.pst{position:relative;overflow:hidden;width:min(100%,calc(var(--ar)*min(62svh,600px)),800px);aspect-ratio:var(--ar);background:var(--dew2);user-select:none;-webkit-user-select:none}
+.pst>img{width:100%;height:100%;-webkit-user-drag:none}
+.spots{display:grid;gap:8px;margin-top:18px}
+.spots button{display:flex;align-items:center;gap:12px;min-height:52px;width:100%;text-align:left;padding:8px 14px;border:0;border-radius:5px;background:#fff;font-weight:650;font-size:16px;line-height:1.25;cursor:pointer}
+.spots button::before{content:"";width:16px;height:16px;border-radius:50%;border:4px solid var(--deep);flex:none}
+.spots button[aria-pressed=true]{background:var(--deep);color:#fff}.spots button[aria-pressed=true]::before{border-color:var(--flag)}
+.thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:26px}
+.thumbs button{border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.thumbs .disc{border-width:5px;transition:transform .2s}
+.thumbs button[aria-pressed=true] .disc{border-color:var(--flag);transform:scale(1.05)}
+
+/* estimate */
+.est{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.est h2{font-size:clamp(29px,3vw,40px)}
+.est .picks{grid-template-columns:repeat(3,1fr);gap:22px 14px;margin-top:24px}
+.fld{margin-top:18px}.fld label,.kind legend{display:block;font-weight:700;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;min-height:52px;padding:12px 14px;font-size:17px;border:2px solid #6d8a70;border-radius:5px;background:#fff}
+.fld textarea{resize:vertical;min-height:104px;display:block}
+[aria-invalid=true]{border-color:#b3260e!important}
+.err{color:#9c1f0a;font-weight:700;font-size:16px;margin-top:6px}
+.kind{border:0;padding:0;margin-top:18px}.kind div{display:flex;gap:10px}
+.kind label{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #6d8a70;border-radius:5px;background:#fff;font-weight:700;cursor:pointer}
+.kind input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.kind label:has(:checked){background:var(--deep);border-color:var(--deep);color:#fff}.kind label:has(:focus-visible){outline:3px solid var(--flag);outline-offset:3px}
+.go{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.small{font-size:15px;color:var(--mid);margin-top:8px}
+.sent{margin-top:22px;background:var(--deep);color:#eaf4e2;padding:22px 24px;border-radius:6px}.sent h3{font-size:29px}.sent p{margin-top:8px}.sent q{quotes:none;display:block;margin-top:12px;padding:14px 16px;background:#1f4a2b;border-radius:4px}
+.sent .btn{margin-top:16px}
+.reach{background:var(--dew2)}
+.reach .in{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:26px 48px}
+.reach a.n{font:700 clamp(32px,3.6vw,46px)/1 var(--head);text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.reach p{color:var(--mid)}
+.reach .m{overflow-wrap:anywhere}
+
+footer{background:var(--deep);color:#cfe0c9;position:relative;padding:30px 0 34px}
+.fe{position:absolute;left:0;top:-57px;width:100%;height:58px;pointer-events:none}
+footer .in{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 40px;align-items:end}
+footer .n{font:700 clamp(44px,7vw,92px)/.95 var(--head);color:#fff;text-decoration:none;display:inline-block;min-height:48px}
+footer .ln{display:flex;flex-wrap:wrap;gap:0 22px;justify-content:flex-end}footer .ln a{display:flex;align-items:center;min-height:44px;font-weight:650}
+.fn{grid-column:1/-1;font-size:14.5px;line-height:1.5;border:0;max-width:92ch;color:#a9c2a8}
+
+@media(max-width:1000px){
+ .bar{grid-template-columns:1fr auto;padding-top:4px}.bar nav{grid-column:1/-1;grid-row:2;justify-content:space-between;margin-inline:-10px}
+ .hunt{height:calc(100svh - 144px);max-height:900px;min-height:510px}
+ .soil .in{grid-template-columns:1fr;min-height:186px;align-content:center}.soil .act{justify-content:flex-start}
+ .picks{grid-template-columns:repeat(4,1fr);gap:24px 16px}
+ .phot{grid-template-columns:1fr}.pbox{min-height:0;justify-items:center}.spots{grid-template-columns:1fr 1fr}
+ .reach .in{grid-template-columns:1fr 1fr}
 }
-@media(max-width:860px){
- .bar{gap:8px;min-height:64px}.fits,.svc{scroll-margin-top:63px}.mark svg{width:78px;height:34px}
- .mark{gap:9px}.tel{padding:8px 14px}
- .menu{display:none}.js .menu{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;background:var(--ink);color:#fff;border:0;font-weight:700;font-size:16px;cursor:pointer}
- nav{flex-wrap:wrap;flex-basis:100%;gap:0}
- .bar{flex-wrap:wrap;padding-block:8px}
- .js nav{display:none}.js nav.open{display:grid;position:absolute;left:0;right:0;top:100%}
- .js nav.open a{min-height:58px;padding:0 var(--pad);font:700 21px/1 var(--head);background:var(--g1)}
- .js nav.open a:nth-child(even){background:var(--g2)}.js nav.open a[aria-current]{background:var(--sun)}
- .hero .say{grid-column:1/-1;padding:30px var(--pad) 28px}
- .hero .say p{margin:14px 0 20px}
- .hero figure{grid-column:1/-1}.hero figure img{min-height:0;height:auto;aspect-ratio:796/466}
- .hero .bands i:nth-child(n+7){display:none}
- .duo,.who,.fits,.reach{grid-template-columns:1fr}
- .duo .pic{display:none}.who{padding-bottom:0}
- .who .pic{min-height:0;aspect-ratio:4/3;margin-inline:calc(-1*var(--pad))}
- .call .in{grid-template-columns:1fr}.call .btn{justify-self:start}.call .bands i:nth-child(n+7){display:none}
- .gal .bands i:nth-child(n+5){display:none}
- .shots li,.shots li.w,.shots li.n{grid-column:span 6}
- .shots .w button,.shots .n button{height:auto;aspect-ratio:4/3}
+@media(min-width:701px) and (max-width:1000px){.svc .in{grid-template-columns:minmax(0,300px) 1fr}.svc:nth-of-type(odd) .in{grid-template-columns:1fr minmax(0,300px)}}
+@media(max-width:700px){
+ .bar{column-gap:10px;min-height:0}.mark svg{width:40px;height:40px}.tel{font-size:21px}
+ .bar nav{gap:0;margin-inline:-8px}nav a{padding:0 9px}nav a::after{left:9px;right:9px}
+ .lawn h1{font-size:min(17vw,10.4svh)}.lawn h1 br{display:inline}
+ .soil .in{min-height:206px;padding-block:12px}.soil h2{font-size:26px}.soil p{font-size:16px;line-height:1.36}
+ .soil .act{flex-wrap:nowrap;gap:10px}.soil .btn{flex:1;padding-inline:6px;font-size:16px;white-space:nowrap}
+ .picks{grid-template-columns:repeat(2,1fr)}.est .picks{grid-template-columns:repeat(3,1fr);gap:22px 10px}.est .pick b{font-size:15px}.est .disc{border-width:5px}
+ .picks .pick:last-child:nth-child(7){grid-column:1/-1}
+ .visit .in,.quotes,.est,.reach .in,footer .in{grid-template-columns:1fr}
+ .svc .in,.svc:nth-of-type(odd) .in{grid-template-columns:1fr}.svc:nth-of-type(odd) .look{order:0}
+ .look{max-width:290px;width:100%;margin:0 auto}
+ .strip{grid-template-columns:1fr 1fr}.strip a{height:200px}.strip a:first-child{grid-column:1/-1}
+ .spots{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(4,1fr)}
+ footer .ln{justify-content:flex-start}
+ .reach .in{gap:18px}
 }
-@media(max-width:600px){
- .signs{grid-template-columns:1fr}
- .sign{flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;min-height:68px;padding:9px var(--pad)}
- .signs li:nth-child(odd)>.sign{background:var(--g1)!important}.signs li:nth-child(even)>.sign{background:var(--g2)!important}
- .sign svg{width:74px;flex:none}.sign b{font-size:20px}.sign small{font-size:15px;margin-top:2px}
- .hero .go{gap:10px}.hero .go .btn{padding-inline:14px;font-size:16px}
- .passes a{grid-template-columns:1fr;gap:4px;align-content:center;padding:18px var(--pad)}
- .said{grid-template-columns:1fr}
- .trio{grid-template-columns:1fr 1fr}.trio img{height:auto;aspect-ratio:1}.trio img:first-child{grid-column:1/-1;aspect-ratio:4/3}
- .svc .in,.svc.core .in{grid-template-columns:1fr;gap:16px;padding-bottom:0}
- .svc h2,.svc.core h2{padding-top:32px}
- .svc .t{padding-bottom:28px}.svc .ph{margin-inline:calc(-1*var(--pad));min-height:0;aspect-ratio:4/3}
- .svc.core .fig{grid-template-columns:1fr;gap:20px;padding-bottom:32px}.core .t{padding-bottom:0}
- .shots li,.shots li.h,.shots li.w,.shots li.n{grid-column:1/-1}
- .week li{font-size:14px;height:160px}
- footer .in{grid-template-columns:1fr}
- .ask{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}
-}
-@media(max-width:374px){.tel{padding:8px 11px;font-size:15px}.js .menu{padding:0 11px;font-size:15px}.mark svg{width:70px}}
-@media(prefers-reduced-motion:reduce){.js .mow i:nth-child(even){animation:none}.sign::before{transition:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <p class="pv">Concept preview by Ferryline Web Studio · not affiliated with or made by A &amp; J Landscaping of SI Inc</p>
 <header><div class="in bar">
-  <a class="mark" href="#/home" aria-label="A &amp; J Landscaping of SI Inc, home">
-    <svg viewBox="0 0 115 50" aria-hidden="true"><defs><clipPath id="lt"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 48 15.5 2h13L44 48H32.6l-2.7-9H14.1l-2.7 9ZM16.8 29.5h10.4L22 12.5Z"/><path d="M103 2h12v30c0 11-6.5 17-17 17-9 0-15-4.5-16.5-13l11.2-2c.7 3.3 2.3 4.8 5 4.8 3.5 0 5.3-2.3 5.3-7Z"/></clipPath></defs>
-    <g clip-path="url(#lt)"><path fill="#0c2e16" d="M0 0h115v50H0z"/><path fill="#3f8f22" d="M11 0h11v50H11zM33 0h11v50H33zM92 0h11v50H92z"/></g>
-    <text x="63.5" y="43" text-anchor="middle" font-family="Futura,Century Gothic,Trebuchet MS,sans-serif" font-weight="700" font-size="36" fill="#0c2e16">&amp;</text></svg>
-    <span>Landscaping<br>of SI Inc</span></a>
-  <nav id="nav" aria-label="Main">
-    <a href="#/home">Home</a><a href="#/lawn-check">Lawn check</a><a href="#/services">Services</a><a href="#/gallery">Gallery</a><a href="#/contact">Contact</a>
-  </nav>
-  <a class="btn tel" href="tel:+17189662461" aria-label="Call the office, (718) 966-2461">(718) 966-2461</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="mark" href="#/" aria-label="A &amp; J Landscaping of SI Inc, home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31 31l12 12" stroke="#ff6a2b" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="20" r="16.5" fill="#2c5a38" stroke="#eef6e6" stroke-width="4"/><path d="M9 29c2-8 1-12-1-16 5 4 6 9 6 17zM17 34c1-10 2-17 7-24-1 9-2 15-2 24zM25 33c0-7 2-12 7-16-2 6-2 10-2 13z" fill="#8cc64c"/></svg><span><b>A &amp; J</b>Landscaping of SI Inc</span></a>
+  <nav aria-label="Main"><a href="#/">The lawn</a><a href="#/services">Services</a><a href="#/photos">Photos</a><a href="#/estimate">Estimate<i id="nb" hidden></i></a></nav>
+  <a class="tel" href="tel:+17189662461" aria-label="Call the office, (718) 966-2461">(718) 966-2461</a>
 </div></header>
 
-<main id="main">
+<main id="main" tabindex="-1" style="outline:none">
 
-<div class="view" id="/home" data-t="">
-  <section class="lawn hero"><span class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <div class="in"><div class="say">
-      <h1 tabindex="-1">Staten Island lawns, done in straight lines.</h1>
-      <p>Lawn care and landscaping for homes and businesses, for over 25 years.</p>
-      <div class="go"><a class="btn" href="#/lawn-check">Check my lawn</a><a class="btn dark" href="#/contact">Free consultation</a></div>
+<div class="view" data-v="" data-t="">
+  <section class="hunt" aria-label="Look over the lawn">
+    <div class="lawn" id="lawn">
+      <canvas id="cback" aria-hidden="true"></canvas>
+      <h1 tabindex="-1" id="h1">Look closer <br>at this lawn.</h1>
+      <canvas id="cfront" aria-hidden="true"></canvas>
+      <div id="flags"></div>
+      <div class="lens" id="lens" tabindex="0" role="application" aria-label="Magnifying glass over the lawn. Arrow keys move it." aria-describedby="ptext"><div class="stick"></div><div class="glass"><canvas id="cdet"></canvas></div><div class="shine"></div><div class="rim"></div><div class="rim hot"></div><div class="no" aria-hidden="true"></div></div>
     </div>
-    <figure><img src="img/front-lawn.jpg" width="796" height="466" alt="A mown front lawn with a thick border of pink, red and white flowers in front of a pale stone house" fetchpriority="high"></figure></div>
+    <div class="soil"><div class="in">
+      <div aria-live="polite"><h2 id="phead">Get down in the grass</h2><p id="ptext"></p><div class="links" id="plinks"></div></div>
+      <div class="act"><button class="btn ghost" type="button" id="hint">Show me one</button><a class="btn" href="#/estimate" id="ask">Free estimate</a></div>
+    </div></div>
   </section>
 
-  <section>
-    <div class="in sec" style="padding-bottom:32px"><h2>What does your grass look like?</h2>
-    <p class="lead">Tap the closest one. We’ll show which of our services fits, and why.</p></div>
-    <ul class="signs">
-      <li><a class="sign" href="#/lawn-check/bare"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 50q0.3 -10.1 3.3 -16.8M7.9 50q0.8 -13.9 7.8 -23.2M12.0 50q-0.6 -12.6 -6.3 -21.0M15.5 50q0.3 -12.6 2.6 -21.0M20.1 50q-0.6 -11.9 -6.0 -19.8M23.7 50q-0.5 -15.1 -5.0 -25.1M27.6 50q-0.8 -15.2 -8.4 -25.3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M62 50q-0.2 -7.1 -2.2 -11.8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M94 50q-0.6 -15.1 -6.4 -25.1M98.0 50q0.3 -14.1 2.8 -23.5M102.0 50q-0.0 -10.8 -0.1 -18.0M105.7 50q-0.2 -12.5 -2.0 -20.8M110.4 50q-0.3 -14.2 -3.1 -23.7M114.5 50q-0.1 -11.3 -0.6 -18.8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Thin or bare patches</b><small>Soil showing through the grass</small></span></a></li>
-      <li><a class="sign" href="#/lawn-check/yellow"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 50q-0.2 -13.5 -2.0 -22.6M7.9 50q-0.1 -13.9 -1.4 -23.2M12.7 50q0.3 -10.7 3.0 -17.8M16.6 50q0.2 -12.2 1.9 -20.3M20.6 50q-0.7 -12.1 -7.0 -20.1M23.8 50q0.0 -13.9 0.4 -23.1M28.2 50q0.3 -15.3 3.3 -25.6M31.3 50q0.1 -11.5 1.2 -19.1M34.8 50q0.8 -15.4 8.0 -25.6M39.5 50q0.5 -12.4 5.0 -20.7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M44 50q-0.0 -10.3 -0.4 -17.1M48.5 50q-0.5 -11.3 -4.8 -18.9M52.2 50q-0.2 -10.3 -2.4 -17.2M55.5 50q-0.1 -10.9 -0.7 -18.1M60.1 50q0.0 -13.2 0.3 -22.0M64.0 50q0.6 -13.1 5.9 -21.8M68.3 50q0.7 -13.2 6.8 -22.0M71.4 50q-0.4 -13.7 -3.6 -22.8M75.4 50q0.3 -13.2 3.3 -22.0M78.6 50q-0.6 -12.4 -6.2 -20.6M82.4 50q-0.1 -13.3 -1.1 -22.1" stroke="#ffe071" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M88 50q0.5 -14.0 5.2 -23.3M92.5 50q-0.1 -9.6 -0.9 -16.1M96.4 50q0.0 -9.9 0.5 -16.6M100.7 50q0.8 -14.6 7.5 -24.3M103.9 50q0.2 -11.0 2.0 -18.3M107.2 50q0.1 -10.9 1.0 -18.2M110.5 50q0.6 -14.3 6.0 -23.8M113.6 50q0.4 -12.8 4.4 -21.3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Yellowing grass</b><small>Pale or patchy color</small></span></a></li>
-      <li><a class="sign" href="#/lawn-check/hard"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M6 34q-0.2 -5.8 -2.2 -9.6M14.3 34q-0.3 -8.1 -2.8 -13.5M21.1 34q0.3 -7.4 3.0 -12.3M27.0 34q0.3 -7.2 2.6 -12.0M34.1 34q-0.3 -5.4 -2.9 -9.0M40.4 34q-0.4 -7.7 -4.1 -12.8M45.6 34q-0.3 -6.1 -3.1 -10.2M51.4 34q0.0 -4.9 0.1 -8.1M59.1 34q-0.3 -6.3 -2.7 -10.6M65.5 34q0.4 -6.9 3.6 -11.5M74.2 34q-0.3 -5.7 -3.2 -9.4M82.4 34q-0.0 -8.1 -0.4 -13.6M90.3 34q0.1 -7.9 1.0 -13.2M98.6 34q-0.1 -4.9 -1.3 -8.1M104.9 34q0.3 -5.2 2.5 -8.7M110.2 34q-0.4 -7.2 -3.6 -12.0" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 36H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M24 37l5 9-6 7M58 37l-4 8 7 6-3 7M94 37l5 7-5 8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Hard, compacted soil</b><small>Water sits on top or runs off</small></span></a></li>
-      <li><a class="sign" href="#/lawn-check/weeds"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 50q-0.2 -6.7 -2.5 -11.1M9.1 50q-0.1 -7.0 -1.5 -11.7M14.6 50q-0.2 -5.9 -2.1 -9.8M19.3 50q-0.2 -6.5 -2.2 -10.9M25.3 50q-0.4 -7.9 -3.6 -13.1" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M90 50q-0.0 -6.1 -0.3 -10.2M94.4 50q0.3 -6.9 3.4 -11.5M99.1 50q0.1 -7.4 0.8 -12.3M104.8 50q0.2 -5.6 1.6 -9.3M110.9 50q-0.2 -7.2 -1.8 -12.0" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M60 50C61 38 57 28 60 17M60 50C48 48 40 42 34 32c6 2 9 1 12 3 1 4 9 6 14 15M60 50c12-2 20-8 26-18-6 2-9 1-12 3-1 4-9 6-14 15" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="60" cy="11" r="8.5" fill="#ffcb1f" stroke="currentColor" stroke-width="2.6"/></svg><span><b>Weeds</b><small>More of them than grass in spots</small></span></a></li>
-      <li><a class="sign" href="#/lawn-check/beds"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 38H116V52H4ZM32 38V52M60 38V52M88 38V52" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M30 38C30 26 32 18 24 15c-6-2-9 3-8 8M62 38C62 24 64 14 72 12c6-1 9 4 7 9M100 38V29M100 34l5-5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 24l4 1 3-3M76 22l4 0 3-3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Tired beds</b><small>Overgrown, empty or faded</small></span></a></li>
-      <li><a class="sign" href="#/lawn-check/scratch"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M2 52H40M80 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M40 52q8-14 20-14t20 14" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M66 40L78 6M73 4l10 4" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 46h6M96 46h6M26 57h5M106 58h4" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Starting from scratch</b><small>New yard or a full redo</small></span></a></li>
-    </ul>
-  </section>
+  <section class="sec"><div class="in">
+    <h2>Seen any of these at your place?</h2><p class="lead">Tap what matches. It goes on your list for a free estimate.</p>
+    <div class="picks" id="hpicks"></div>
+    <div class="after"><a class="btn" href="#/estimate" id="ask2">Go to my list</a><button class="tx over" type="button">Start over</button></div>
+  </div></section>
 
-  <section class="in sec who">
-    <div><h2>Two people at the start. A full crew now.</h2>
-      <p>A &amp; J began as a two-person operation and has grown into a full staff, still working for Staten Island homes and businesses.</p>
-      <p>On a first lawn visit we do a full evaluation. After that we check the lawn each time we come and tell you what is happening on your property.</p>
-      <div class="said">
-        <blockquote>“Very good service, professional”<cite>Vera S</cite></blockquote>
-        <blockquote>“Great work. Personalized service.”<cite>Vito Labella</cite></blockquote>
-      </div></div>
-    <div class="pic"><img src="img/spring-border.jpg" width="800" height="600" loading="lazy" alt="Green lawn curving around a low block wall planted with tulips, beside a round bed with a red maple"></div>
-  </section>
+  <section class="visit sec"><div class="in">
+    <div><h2>The first visit is a full look at your lawn.</h2>
+      <p>We evaluate the whole lawn before any work is planned. Then we check it again each time we come, and tell you what is happening on your property.</p>
+      <p>A &amp; J started as two people and grew into a full staff. We have looked after Staten Island homes and businesses for over 25 years.</p>
+      <p style="margin-top:22px"><a class="btn" href="#/services">See the services</a></p></div>
+    <div class="big"><span class="disc"><img src="img/spring-border.jpg" width="800" height="600" loading="lazy" style="object-position:32% 50%" alt="A red maple in a round block bed beside a green lawn, with tulips along a curved wall"></span></div>
+  </div></section>
 
-  <section class="duo">
-    <div class="pic"><img src="img/red-maple.jpg" width="800" height="607" loading="lazy" alt="A wide, neatly shaped red maple over a ring of tulips in a bright green front lawn"></div>
-    <ul class="passes" aria-label="Services">
-      <li><a href="#/services/lawn-care"><b>Lawn care</b><span>Mowing, trimming, sodding and a lawn evaluation on the first visit</span></a></li>
-      <li><a href="#/services/core-aeration"><b>Core aeration</b><span>Opens up hard soil so roots can breathe and drink</span></a></li>
-      <li><a href="#/services/fertilization"><b>Fertilization</b><span>A feeding plan for your own lawn and plants</span></a></li>
-      <li><a href="#/services/landscaping"><b>Landscaping</b><span>Flowers, shrubs, hedges and trees, planted and maintained</span></a></li>
-      <li><a href="#/services/landscape-design"><b>Landscape design</b><span>A plan for the whole property</span></a></li>
-      <li><a href="#/services/garden-design"><b>Garden design</b><span>Beds that suit your soil, your light and how you’ll use them</span></a></li>
-    </ul>
-  </section>
+  <section class="sec"><div class="in quotes">
+    <blockquote><p>“Very good service, professional”</p><cite>Vera S</cite></blockquote>
+    <blockquote><p>“Great work. Personalized service. Always accommodating to your needs”</p><cite>Vito Labella</cite></blockquote>
+  </div></section>
+  <div class="strip"><a href="#/photos"><img src="img/red-maple.jpg" width="800" height="607" loading="lazy" style="object-position:50% 70%" alt="Wide clipped red maple over a ring of tulips. Open the photos"></a><a href="#/photos"><img src="img/shade-circle.jpg" width="546" height="596" loading="lazy" style="object-position:50% 70%" alt="Shade tree in red mulch with a flower border. Open the photos"></a><a href="#/photos"><img src="img/front-lawn.jpg" width="796" height="466" loading="lazy" style="object-position:70% 80%" alt="Front lawn with a deep border of pink, red and white flowers. Open the photos"></a></div>
+</div>
 
-  <section class="in sec">
-    <div class="row"><h2>From our gallery</h2><a class="txt" href="#/gallery">See all eight photos</a></div>
-    <div class="trio"><img src="img/weeping-cedar.jpg" width="800" height="600" loading="lazy" alt="Sunlit lawn with a red and white flower border under a weeping evergreen"><img src="img/shade-circle.jpg" width="546" height="596" loading="lazy" alt="A shade tree in a mulch ring with bright flowers along a clipped hedge"><img src="img/tulips.jpg" width="800" height="600" loading="lazy" alt="Yellow, red and purple tulips close up"></div>
+<div class="view" data-v="services" data-t="Services">
+  <div class="top"><div class="in"><h1 tabindex="-1">Under the glass</h1><p>Six services for homes and businesses across Staten Island, and the trouble each one deals with. Switch the glass from trouble to healthy.</p></div><canvas class="edge" data-c="leaf" aria-hidden="true"></canvas></div>
+  <section class="svc dk" id="s-lawn"><div class="in">
+    <div class="look"><span class="disc" data-kind="dog" id="lawndisc"></span><div class="sw" role="group" aria-label="Lawn care glass"></div></div>
+    <div><h2>Lawn care</h2><div class="kinds" role="group" aria-label="Lawn trouble"><button type="button" data-k="dog">Dog spots</button><button type="button" data-k="bare">Bare patches</button><button type="button" data-k="dry">Dry grass</button><button type="button" data-k="chew">Chewed blades</button></div>
+      <p class="say" id="lsay" aria-live="polite"></p>
+      <ul class="does"><li>Mowing and trimming</li><li>Sodding</li><li>Re-sodding</li><li>Aeration</li><li>Fertilization</li><li>Irrigation</li></ul>
+      <div class="after"><button class="btn addk" type="button" data-k="dog" id="ladd"></button></div></div></div></section>
+  <section class="svc" id="s-core"><div class="in">
+    <div class="look"><span class="disc" data-kind="core"></span><div class="sw" role="group" aria-label="Core aeration glass" data-w="Packed|Opened up"></div></div>
+    <div><h2>Core aeration</h2><p>Small plugs of soil come out of the lawn. The holes let air, water and nutrients down to the roots.</p><p>It helps most where feet, play or parked cars have packed the ground hard.</p><div class="after"><button class="btn addk" type="button" data-k="pack"></button></div></div></div></section>
+  <section class="svc" id="s-feed" style="background:var(--dew2)"><div class="in">
+    <div class="look"><span class="disc" data-kind="pale"></span><div class="sw" role="group" aria-label="Fertilization glass"></div></div>
+    <div><h2>Fertilization</h2><p>When to feed, what to use and how to put it down all depend on the yard. We assess the property first, then make a plan around what each lawn and plant needs.</p><div class="after"><button class="btn addk" type="button" data-k="pale"></button></div></div></div></section>
+  <section class="svc" id="s-garden"><div class="in">
+    <div class="look"><span class="disc" data-kind="bed"></span><div class="sw" role="group" aria-label="Garden design glass" data-w="Empty|Planted"></div></div>
+    <div><h2>Garden design</h2><p>Three questions come first: what the garden is for, what the soil is like, and how much sun it gets. If you want a garden but aren’t sure of the details, we visit, survey the space and suggest options.</p><div class="after"><button class="btn addk" type="button" data-k="bed"></button></div></div></div></section>
+  <section class="svc dk" id="s-land"><div class="in">
+    <div class="look"><span class="disc"><img src="img/stone-front.jpg" width="644" height="500" loading="lazy" style="object-position:28% 100%" alt="Raised bed with red mulch, a spiral evergreen and golden shrubs"></span></div>
+    <div><h2>Landscaping</h2><p>Flowers, shrubs, hedges and trees, planted and looked after. Ornamentals too. We can take on the garden you have or put in a new one.</p><div class="after"><button class="btn addk" type="button" data-k="plant"></button><a class="tx" href="#/photos">See the photos</a></div></div></div></section>
+  <section class="svc" id="s-design"><div class="in">
+    <div class="look"><span class="disc"><img src="img/street-trees.jpg" width="730" height="900" loading="lazy" style="object-position:100% 88%" alt="Golden shrubs in red mulch along a front walk"></span></div>
+    <div><h2>Landscape design</h2><p>Put the glass down and step back. We plan the whole property, so it looks right from the street and gives you outdoor space you can use. Plants can also mark where your property ends and soften street noise.</p><div class="after"><button class="btn addk" type="button" data-k="yard"></button></div></div></div></section>
+</div>
+
+<div class="view" data-v="photos" data-t="Photos">
+  <div class="top"><div class="in"><h1 tabindex="-1">Now look for what’s right</h1><p>These photos are from A &amp; J’s own gallery. Move the glass over them.</p></div><canvas class="edge" data-c="dew" aria-hidden="true"></canvas></div>
+  <section class="in" style="padding-block:26px 60px">
+    <div class="phot"><div class="pbox"><div class="pst" id="pst"><img id="pimg" alt="" draggable="false"><div class="lens" id="plens" tabindex="0" role="application" aria-label="Magnifying glass over the photo. Arrow keys move it."><div class="stick"></div><div class="glass"><img id="pdet" alt="" draggable="false"></div><div class="shine"></div><div class="rim"></div></div></div></div>
+    <div><h2 id="pt" aria-live="polite" style="font-size:clamp(29px,3vw,40px)"></h2><div class="spots" id="spots"></div><div class="after" style="margin-top:18px"><button class="btn" type="button" id="pnext">Next photo</button><a class="tx" href="#/estimate">Free estimate</a></div></div></div>
+    <div class="thumbs" id="thumbs"></div>
   </section>
 </div>
 
-<div class="view" id="/lawn-check" data-t="Lawn check">
-  <section>
-    <div class="in top"><h1 tabindex="-1">Lawn check</h1><p class="lead" style="margin-top:12px">Tap everything you see in your yard.</p></div>
-    <ul class="signs" id="signs">
-      <li><button class="sign" type="button" aria-pressed="false" data-k="bare" data-l="Thin or bare patches"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 50q0.3 -10.1 3.3 -16.8M7.9 50q0.8 -13.9 7.8 -23.2M12.0 50q-0.6 -12.6 -6.3 -21.0M15.5 50q0.3 -12.6 2.6 -21.0M20.1 50q-0.6 -11.9 -6.0 -19.8M23.7 50q-0.5 -15.1 -5.0 -25.1M27.6 50q-0.8 -15.2 -8.4 -25.3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M62 50q-0.2 -7.1 -2.2 -11.8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M94 50q-0.6 -15.1 -6.4 -25.1M98.0 50q0.3 -14.1 2.8 -23.5M102.0 50q-0.0 -10.8 -0.1 -18.0M105.7 50q-0.2 -12.5 -2.0 -20.8M110.4 50q-0.3 -14.2 -3.1 -23.7M114.5 50q-0.1 -11.3 -0.6 -18.8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Thin or bare patches</b><small>Soil showing through the grass</small></span></button></li>
-      <li><button class="sign" type="button" aria-pressed="false" data-k="yellow" data-l="Yellowing grass"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 50q-0.2 -13.5 -2.0 -22.6M7.9 50q-0.1 -13.9 -1.4 -23.2M12.7 50q0.3 -10.7 3.0 -17.8M16.6 50q0.2 -12.2 1.9 -20.3M20.6 50q-0.7 -12.1 -7.0 -20.1M23.8 50q0.0 -13.9 0.4 -23.1M28.2 50q0.3 -15.3 3.3 -25.6M31.3 50q0.1 -11.5 1.2 -19.1M34.8 50q0.8 -15.4 8.0 -25.6M39.5 50q0.5 -12.4 5.0 -20.7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M44 50q-0.0 -10.3 -0.4 -17.1M48.5 50q-0.5 -11.3 -4.8 -18.9M52.2 50q-0.2 -10.3 -2.4 -17.2M55.5 50q-0.1 -10.9 -0.7 -18.1M60.1 50q0.0 -13.2 0.3 -22.0M64.0 50q0.6 -13.1 5.9 -21.8M68.3 50q0.7 -13.2 6.8 -22.0M71.4 50q-0.4 -13.7 -3.6 -22.8M75.4 50q0.3 -13.2 3.3 -22.0M78.6 50q-0.6 -12.4 -6.2 -20.6M82.4 50q-0.1 -13.3 -1.1 -22.1" stroke="#ffe071" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M88 50q0.5 -14.0 5.2 -23.3M92.5 50q-0.1 -9.6 -0.9 -16.1M96.4 50q0.0 -9.9 0.5 -16.6M100.7 50q0.8 -14.6 7.5 -24.3M103.9 50q0.2 -11.0 2.0 -18.3M107.2 50q0.1 -10.9 1.0 -18.2M110.5 50q0.6 -14.3 6.0 -23.8M113.6 50q0.4 -12.8 4.4 -21.3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Yellowing grass</b><small>Pale or patchy color</small></span></button></li>
-      <li><button class="sign" type="button" aria-pressed="false" data-k="hard" data-l="Hard, compacted soil"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M6 34q-0.2 -5.8 -2.2 -9.6M14.3 34q-0.3 -8.1 -2.8 -13.5M21.1 34q0.3 -7.4 3.0 -12.3M27.0 34q0.3 -7.2 2.6 -12.0M34.1 34q-0.3 -5.4 -2.9 -9.0M40.4 34q-0.4 -7.7 -4.1 -12.8M45.6 34q-0.3 -6.1 -3.1 -10.2M51.4 34q0.0 -4.9 0.1 -8.1M59.1 34q-0.3 -6.3 -2.7 -10.6M65.5 34q0.4 -6.9 3.6 -11.5M74.2 34q-0.3 -5.7 -3.2 -9.4M82.4 34q-0.0 -8.1 -0.4 -13.6M90.3 34q0.1 -7.9 1.0 -13.2M98.6 34q-0.1 -4.9 -1.3 -8.1M104.9 34q0.3 -5.2 2.5 -8.7M110.2 34q-0.4 -7.2 -3.6 -12.0" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 36H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M24 37l5 9-6 7M58 37l-4 8 7 6-3 7M94 37l5 7-5 8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Hard, compacted soil</b><small>Water sits on top or runs off</small></span></button></li>
-      <li><button class="sign" type="button" aria-pressed="false" data-k="weeds" data-l="Weeds"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 50q-0.2 -6.7 -2.5 -11.1M9.1 50q-0.1 -7.0 -1.5 -11.7M14.6 50q-0.2 -5.9 -2.1 -9.8M19.3 50q-0.2 -6.5 -2.2 -10.9M25.3 50q-0.4 -7.9 -3.6 -13.1" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M90 50q-0.0 -6.1 -0.3 -10.2M94.4 50q0.3 -6.9 3.4 -11.5M99.1 50q0.1 -7.4 0.8 -12.3M104.8 50q0.2 -5.6 1.6 -9.3M110.9 50q-0.2 -7.2 -1.8 -12.0" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M2 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M60 50C61 38 57 28 60 17M60 50C48 48 40 42 34 32c6 2 9 1 12 3 1 4 9 6 14 15M60 50c12-2 20-8 26-18-6 2-9 1-12 3-1 4-9 6-14 15" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="60" cy="11" r="8.5" fill="#ffcb1f" stroke="currentColor" stroke-width="2.6"/></svg><span><b>Weeds</b><small>More of them than grass in spots</small></span></button></li>
-      <li><button class="sign" type="button" aria-pressed="false" data-k="beds" data-l="Tired beds"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M4 38H116V52H4ZM32 38V52M60 38V52M88 38V52" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M30 38C30 26 32 18 24 15c-6-2-9 3-8 8M62 38C62 24 64 14 72 12c6-1 9 4 7 9M100 38V29M100 34l5-5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 24l4 1 3-3M76 22l4 0 3-3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Tired beds</b><small>Overgrown, empty or faded</small></span></button></li>
-      <li><button class="sign" type="button" aria-pressed="false" data-k="scratch" data-l="Starting from scratch"><svg viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><path d="M2 52H40M80 52H118" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M40 52q8-14 20-14t20 14" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M66 40L78 6M73 4l10 4" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M12 46h6M96 46h6M26 57h5M106 58h4" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Starting from scratch</b><small>New yard or a full redo</small></span></button></li>
-    </ul>
-    <div class="see"><button type="button" id="see" disabled>Tap at least one</button></div>
-  </section>
-  <section class="in sec fits" id="fits" tabindex="-1" aria-label="Your result">
-    <div>
-      <h2>What fits your yard</h2>
-      <p class="hint" id="hint">Pick one or more of the stripes above and the matching service shows up here.</p>
-      <ul class="res" id="res">
-        <li data-s="Lawn care"><h3>Lawn care</h3>
-          <p data-f="bare">Bare spots often need new grass, and sodding and re-sodding are both part of our lawn care.</p>
-          <p data-f="weeds">Weeds take hold where grass is thin, so a full lawn evaluation comes first, to see why the grass is losing ground.</p>
-          <a class="txt" href="#/services/lawn-care">More on lawn care</a></li>
-        <li data-s="Fertilization"><h3>Fertilization</h3>
-          <p data-f="yellow">Yellow grass is often short on nutrients, though water or pests can cause it too, so we assess the property before we plan any feeding.</p>
-          <a class="txt" href="#/services/fertilization">More on fertilization</a></li>
-        <li data-s="Core aeration"><h3>Core aeration</h3>
-          <p data-f="hard">Pulling small plugs out of packed soil gives air, water and nutrients a way down to the roots.</p>
-          <a class="txt" href="#/services/core-aeration">More on core aeration</a></li>
-        <li data-s="Garden design"><h3>Garden design</h3>
-          <p data-f="beds">We look at the soil, the light and what you want the bed for, then suggest options that suit your property.</p>
-          <a class="txt" href="#/services/garden-design">More on garden design</a></li>
-        <li data-s="Landscape design"><h3>Landscape design</h3>
-          <p data-f="scratch">A new yard goes better with a plan for the whole property before anything is planted.</p>
-          <a class="txt" href="#/services/landscape-design">More on landscape design</a></li>
-      </ul>
-      <p class="hint" id="note">This is a starting point. We confirm it when we see the lawn in person.</p>
-    </div>
-    <div><form class="ask" id="check" novalidate autocomplete="off"><h2>Ask for a free consultation</h2>
-  <div class="fld"><label for="check-name">Your name</label><input id="check-name" name="name" type="text" aria-describedby="check-e1"><p class="err" id="check-e1" hidden>Please add your name.</p></div>
-  <div class="fld"><label for="check-reach">Phone or email</label><input id="check-reach" name="reach" type="text" aria-describedby="check-e2"><p class="err" id="check-e2" hidden>Please add a full phone number or an email address.</p></div>
-  <div class="fld"><label for="check-note">About your property</label><textarea id="check-note" name="note" rows="5" aria-describedby="check-e3"></textarea><p class="err" id="check-e3" hidden>Please say what you need, even a few words.</p></div>
-  <button class="btn" type="submit" disabled>Request a free consultation</button>
-  <p class="small">Demo form. It does not send anything.</p>
-  <div class="sent" role="status" tabindex="-1" hidden></div>
-</form>
-</div>
-  </section>
-</div>
-
-<div class="view" id="/services" data-t="Services">
-  <section class="in top"><h1 tabindex="-1">Six services, one crew.</h1><p class="lead">For homes and businesses across Staten Island.</p></section>
-  <section class="svc has" id="lawn-care"><div class="in"><h2>Lawn care</h2><div class="t">
-    <p>The first visit is a full evaluation of your lawn. After that we check it every time we come and keep you up to date.</p>
-    <ul><li>Mowing and trimming</li><li>Sodding</li><li>Re-sodding</li><li>Aeration</li><li>Fertilization</li><li>Irrigation</li><li>Brown patches left by pets</li></ul></div>
-    <div class="ph"><img src="img/weeping-cedar.jpg" width="800" height="600" loading="lazy" alt="Sunlit lawn edged by a low block wall with red and white flowers and a weeping evergreen"></div></div></section>
-  <section class="svc core" id="core-aeration"><div class="in"><h2>Core aeration</h2><div class="fig"><div class="t">
-    <p>Core aeration means pulling small plugs of soil out of the lawn. The holes they leave let air, water and nutrients reach the roots.</p>
-    <p>It helps most where the ground has been packed hard by feet, play or parked cars. The plugs can stay on the grass, where they break down on their own.</p></div>
-    <figure><svg viewBox="0 0 640 300" role="img" aria-label="Side view of a lawn with small holes in the soil and the plugs lying on the grass">
-      <path fill="#17452a" d="M0 96h640v204H0z"/>
-      <path fill="#74c247" d="M0 84h80v24h-80z"/><path fill="#5eb138" d="M80 84h80v24h-80z"/><path fill="#74c247" d="M160 84h80v24h-80z"/><path fill="#5eb138" d="M240 84h80v24h-80z"/><path fill="#74c247" d="M320 84h80v24h-80z"/><path fill="#5eb138" d="M400 84h80v24h-80z"/><path fill="#74c247" d="M480 84h80v24h-80z"/><path fill="#5eb138" d="M560 84h80v24h-80z"/>
-      <path d="M4 88q0.4 -19.7 3.6 -32.8M8.9 88q1.2 -22.5 12.0 -37.5M14.7 88q-1.0 -18.4 -9.9 -30.7M22.2 88q0.3 -20.8 3.3 -34.7M29.0 88q-0.3 -14.0 -3.1 -23.4M34.2 88q-0.9 -18.4 -8.8 -30.7M41.4 88q-0.1 -17.0 -1.1 -28.3M46.2 88q0.7 -19.4 7.2 -32.3M52.6 88q0.5 -14.6 4.9 -24.4M57.5 88q0.2 -20.9 2.0 -34.9M62.9 88q0.3 -17.5 2.6 -29.2M68.2 88q-0.2 -21.1 -1.9 -35.2M75.4 88q-1.0 -21.0 -9.8 -35.0M81.8 88q0.5 -15.4 4.6 -25.6M87.9 88q0.8 -16.9 7.8 -28.2M92.6 88q-0.4 -18.0 -3.6 -30.0M97.2 88q0.1 -20.1 1.5 -33.6M104.4 88q-0.4 -18.5 -3.5 -30.8M111.8 88q-0.7 -13.2 -6.9 -22.1M118.5 88q-0.3 -16.0 -2.6 -26.7M125.7 88q0.7 -15.5 7.0 -25.9M132.1 88q-0.8 -15.6 -8.0 -25.9M137.3 88q-0.2 -22.5 -2.5 -37.4M142.3 88q0.7 -15.2 7.1 -25.4M147.3 88q-0.9 -20.4 -8.7 -34.0M154.7 88q-0.9 -17.7 -9.4 -29.5M162.0 88q0.4 -15.9 4.3 -26.4M168.1 88q-0.6 -13.0 -6.0 -21.7M173.0 88q-0.7 -13.7 -7.2 -22.9M177.6 88q-1.1 -22.2 -10.6 -37.1M183.7 88q-0.4 -13.3 -4.4 -22.1M190.5 88q-0.1 -22.1 -0.8 -36.9M195.0 88q-1.2 -22.8 -12.0 -38.0M200.6 88q0.8 -17.8 8.1 -29.7M207.6 88q-0.2 -18.6 -2.2 -31.0M214.6 88q0.9 -21.4 9.3 -35.6M221.3 88q-0.3 -13.1 -3.1 -21.8M227.2 88q0.7 -17.5 6.8 -29.1M232.4 88q-0.3 -19.2 -2.8 -32.0M239.3 88q-0.0 -14.1 -0.4 -23.5M244.1 88q0.7 -14.3 7.3 -23.8M249.5 88q0.1 -21.6 0.6 -36.1M254.1 88q-1.1 -20.6 -10.7 -34.3M261.1 88q0.2 -12.1 2.5 -20.2M266.1 88q0.8 -15.7 8.3 -26.2M272.1 88q0.5 -19.1 5.4 -31.8M276.9 88q1.0 -21.1 10.2 -35.1M281.9 88q-0.5 -17.9 -4.5 -29.8M288.6 88q0.0 -12.3 0.2 -20.5M295.5 88q-0.9 -19.9 -9.1 -33.2M302.5 88q0.5 -14.6 5.2 -24.3M308.5 88q0.4 -13.7 3.8 -22.9M315.4 88q1.1 -19.5 10.6 -32.6M320.7 88q-0.6 -14.5 -6.0 -24.2M326.8 88q-0.3 -16.3 -2.7 -27.2M332.7 88q-0.9 -15.0 -8.7 -24.9M338.6 88q-0.1 -15.0 -0.9 -25.0M345.9 88q0.2 -13.9 2.2 -23.2M352.3 88q-0.1 -15.0 -0.5 -25.1M359.7 88q0.4 -15.7 3.9 -26.2M366.7 88q0.9 -15.9 9.1 -26.5M373.1 88q0.4 -17.4 4.4 -29.0M378.9 88q-0.5 -19.7 -5.2 -32.8M386.1 88q-0.5 -17.9 -5.4 -29.8M392.0 88q0.8 -21.7 7.8 -36.1M397.9 88q-0.2 -15.8 -2.3 -26.3M405.4 88q0.6 -13.2 6.0 -22.0M412.4 88q-0.3 -14.4 -2.5 -24.0M418.6 88q1.1 -20.7 10.9 -34.4M426.1 88q-0.5 -15.0 -5.4 -25.1M432.1 88q0.3 -18.0 3.3 -30.0M436.9 88q0.9 -19.0 9.3 -31.6M444.1 88q1.1 -22.2 10.9 -37.0M451.5 88q0.6 -12.5 6.1 -20.9M456.8 88q-0.1 -15.5 -0.7 -25.8M464.2 88q-0.3 -18.5 -3.2 -30.9M469.8 88q0.8 -21.8 8.2 -36.3M474.7 88q-0.2 -14.7 -2.2 -24.5M479.9 88q-0.6 -18.1 -5.8 -30.1M486.1 88q0.9 -22.1 9.0 -36.8M490.9 88q-0.1 -14.2 -1.4 -23.7M497.4 88q-0.5 -16.2 -4.7 -27.0M502.9 88q0.6 -14.2 6.0 -23.7M509.5 88q0.4 -16.4 3.8 -27.4M515.5 88q-0.3 -17.7 -2.7 -29.5M521.5 88q0.8 -22.6 7.5 -37.7M528.5 88q0.0 -13.3 0.1 -22.2M534.1 88q-0.2 -13.0 -1.6 -21.6M538.8 88q0.5 -14.5 5.1 -24.2M545.4 88q-1.0 -19.5 -9.6 -32.6M550.4 88q-0.6 -12.2 -5.7 -20.4M555.2 88q1.0 -22.4 10.3 -37.3M560.3 88q0.8 -14.7 7.9 -24.6M566.5 88q-0.1 -16.0 -0.6 -26.6M571.8 88q0.5 -18.3 4.8 -30.5M577.8 88q-0.9 -20.9 -9.4 -34.8M584.2 88q-0.9 -22.7 -9.3 -37.8M590.1 88q-0.4 -18.8 -3.6 -31.3M597.5 88q-0.0 -17.2 -0.4 -28.7M604.7 88q0.5 -12.2 5.2 -20.3M609.6 88q-0.0 -16.1 -0.2 -26.8M615.6 88q-0.3 -12.4 -2.7 -20.7M621.1 88q1.1 -22.3 10.9 -37.2M627.4 88q0.9 -22.1 9.4 -36.8M633.0 88q0.2 -13.3 1.7 -22.1" stroke="#4c9a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
-      
-      <path fill="#eaf4f8" d="M57 78h26v116a13 13 0 0 1-26 0z"/>
-      <path d="M70 104v74m-6-9 6 10 6-10" stroke="#0c2e16" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M46 110q-9 40 2 72t-8 66M34 110q-4 32-12 60M94 110q8 44-3 80t9 58M107 110q3 30 12 52" stroke="#a9dc8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      
-      <path fill="#eaf4f8" d="M182 78h26v116a13 13 0 0 1-26 0z"/>
-      <path d="M195 104v74m-6-9 6 10 6-10" stroke="#0c2e16" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M171 110q-9 40 2 72t-8 66M159 110q-4 32-12 60M219 110q8 44-3 80t9 58M232 110q3 30 12 52" stroke="#a9dc8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      
-      <path fill="#eaf4f8" d="M307 78h26v116a13 13 0 0 1-26 0z"/>
-      <path d="M320 104v74m-6-9 6 10 6-10" stroke="#0c2e16" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M296 110q-9 40 2 72t-8 66M284 110q-4 32-12 60M344 110q8 44-3 80t9 58M357 110q3 30 12 52" stroke="#a9dc8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      
-      <path fill="#eaf4f8" d="M432 78h26v116a13 13 0 0 1-26 0z"/>
-      <path d="M445 104v74m-6-9 6 10 6-10" stroke="#0c2e16" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M421 110q-9 40 2 72t-8 66M409 110q-4 32-12 60M469 110q8 44-3 80t9 58M482 110q3 30 12 52" stroke="#a9dc8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      
-      <path fill="#eaf4f8" d="M557 78h26v116a13 13 0 0 1-26 0z"/>
-      <path d="M570 104v74m-6-9 6 10 6-10" stroke="#0c2e16" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M546 110q-9 40 2 72t-8 66M534 110q-4 32-12 60M594 110q8 44-3 80t9 58M607 110q3 30 12 52" stroke="#a9dc8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      
-      <g transform="translate(118 66) rotate(-14)"><rect x="-27" y="-11" width="54" height="22" rx="8" fill="#17452a"/><path fill="#74c247" d="M-27-3a8 8 0 0 1 8-8h5v22h-5a8 8 0 0 1-8-8z"/></g><g transform="translate(246 66) rotate(10)"><rect x="-27" y="-11" width="54" height="22" rx="8" fill="#17452a"/><path fill="#74c247" d="M-27-3a8 8 0 0 1 8-8h5v22h-5a8 8 0 0 1-8-8z"/></g><g transform="translate(372 66) rotate(-7)"><rect x="-27" y="-11" width="54" height="22" rx="8" fill="#17452a"/><path fill="#74c247" d="M-27-3a8 8 0 0 1 8-8h5v22h-5a8 8 0 0 1-8-8z"/></g><g transform="translate(500 66) rotate(12)"><rect x="-27" y="-11" width="54" height="22" rx="8" fill="#17452a"/><path fill="#74c247" d="M-27-3a8 8 0 0 1 8-8h5v22h-5a8 8 0 0 1-8-8z"/></g>
-    </svg><figcaption>Side view: the plugs come out, the holes open a path to the roots.</figcaption></figure></div></div></section>
-  <section class="svc d has" id="fertilization"><div class="in"><h2>Fertilization</h2><div class="t">
-    <p>When to feed, with what, and how much depends on the yard. We assess your property and make a plan for the lawn and plants based on what each one needs.</p></div>
-    <div class="ph"><img src="img/red-maple.jpg" width="800" height="607" loading="lazy" style="object-position:50% 100%" alt="Bright green front lawn under a wide red maple ringed with tulips"></div></div></section>
-  <section class="svc has" id="landscaping"><div class="in"><h2>Landscaping</h2><div class="t">
-    <p>Planting and upkeep: flowers, shrubs, hedges, trees and ornamentals. Have us look after the garden you already have, or put in a new one.</p></div>
-    <div class="ph"><img src="img/stone-front.jpg" width="644" height="500" loading="lazy" alt="Raised bed with fresh red mulch, spiral evergreens and golden shrubs in front of a stone house"></div></div></section>
-  <section class="svc d has" id="landscape-design"><div class="in"><h2>Landscape design</h2><div class="t">
-    <p>We plan the whole property so it looks right from the street and works for the people using it. Good planting can also mark where your property ends and soften street noise.</p></div>
-    <div class="ph"><img src="img/street-trees.jpg" width="730" height="900" loading="lazy" style="object-position:50% 75%" alt="Newly planted street trees with mulch, and a row of golden shrubs along a front walk"></div></div></section>
-  <section class="svc has" id="garden-design"><div class="in"><h2>Garden design</h2><div class="t">
-    <p>We start with three questions: what the garden is for, what the soil is like, and how much light it gets. Then we survey the space and suggest a few options.</p></div>
-    <div class="ph"><img src="img/tulips.jpg" width="800" height="600" loading="lazy" alt="Yellow, red and purple tulips in a front garden bed"></div></div></section>
-  <section class="in sec"><h2>Not sure which one you need?</h2><p class="lead">The lawn check takes a few taps.</p><p style="margin-top:22px"><a class="btn" href="#/lawn-check">Check my lawn</a></p></section>
-</div>
-
-<div class="view" id="/gallery" data-t="Gallery">
-  <section class="in top"><h1 tabindex="-1">Lawns and gardens</h1><p class="lead">Photos from A &amp; J’s own gallery. Tap one to see it larger.</p></section>
-  <section class="gal" style="padding-bottom:0"><span class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="in"><ul class="shots">
-    
-    <li class="w"><button type="button" data-cap="Front lawn with a full flower border"><img src="img/front-lawn.jpg" width="796" height="466" loading="lazy" alt="A mown front lawn with a flower border in front of a stone house"></button></li>
-    <li class="n"><button type="button" data-cap="Shade tree ringed with mulch, flowers along the hedge"><img src="img/shade-circle.jpg" width="546" height="596" loading="lazy" alt="A shade tree in a mulch ring with bright flowers along a clipped hedge"></button></li>
-    <li class="h"><button type="button" data-cap="Shaped red maple over tulips"><img src="img/red-maple.jpg" width="800" height="607" loading="lazy" alt="A wide red maple over a ring of tulips"></button></li>
-    <li class="h"><button type="button" data-cap="Raised bed with spiral evergreens"><img src="img/stone-front.jpg" width="644" height="500" loading="lazy" alt="A raised bed with red mulch, spiral evergreens and golden shrubs"></button></li>
-    <li class="n"><button type="button" data-cap="New street trees and a planted front walk"><img src="img/street-trees.jpg" width="730" height="900" loading="lazy" alt="New street trees staked in mulch beside a planted walk"></button></li>
-    <li class="w"><button type="button" data-cap="Curved wall bed in spring"><img src="img/spring-border.jpg" width="800" height="600" loading="lazy" alt="A lawn curving around a wall bed full of tulips"></button></li>
-    <li class="h"><button type="button" data-cap="Spring tulips"><img src="img/tulips.jpg" width="800" height="600" loading="lazy" alt="Yellow, red and purple tulips close up"></button></li>
-    <li class="h"><button type="button" data-cap="Summer lawn and a red and white border"><img src="img/weeping-cedar.jpg" width="800" height="600" loading="lazy" alt="Sunlit lawn with a red and white flower border under a weeping evergreen"></button></li>
-  </ul></div></section>
-</div>
-
-<div class="view" id="/contact" data-t="Contact">
-  <section class="in top"><h1 tabindex="-1">Call, or ask for a free consultation.</h1></section>
-  <section class="in reach" style="padding-bottom:clamp(48px,5.6vw,76px)">
-    <div>
-      <p class="lab" style="margin-top:0">Office</p><a class="big" href="tel:+17189662461">(718) 966-2461</a>
-      <p class="lab">Cell</p><a class="big" href="tel:+19178077668">(917) 807-7668</a>
-      <p class="lab">Email</p><a class="mail" href="mailto:info@ajlandscapingofsi.com">info@ajlandscapingofsi.com</a>
-      <p class="lab">Hours</p>
-      <ul class="week"><li><span>Mon</span><span>8 am to<br>5 pm</span></li><li><span>Tue</span><span>8 am to<br>5 pm</span></li><li><span>Wed</span><span>8 am to<br>5 pm</span></li><li><span>Thu</span><span>8 am to<br>5 pm</span></li><li><span>Fri</span><span>8 am to<br>5 pm</span></li><li class="off"><span>Sat</span><span>Closed</span></li><li class="off"><span>Sun</span><span>Closed</span></li></ul>
-      <p style="margin-top:20px">Staten Island, NY 10308. Cash, check and major cards accepted.</p>
-    </div>
-    <div><form class="ask" id="contact" novalidate autocomplete="off">
-  <div class="fld"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" aria-describedby="contact-e1"><p class="err" id="contact-e1" hidden>Please add your name.</p></div>
-  <div class="fld"><label for="contact-reach">Phone or email</label><input id="contact-reach" name="reach" type="text" aria-describedby="contact-e2"><p class="err" id="contact-e2" hidden>Please add a full phone number or an email address.</p></div>
-  <div class="fld"><label for="contact-note">About your property</label><textarea id="contact-note" name="note" rows="5" aria-describedby="contact-e3"></textarea><p class="err" id="contact-e3" hidden>Please say what you need, even a few words.</p></div>
-  <button class="btn" type="submit" disabled>Request a free consultation</button>
-  <p class="small">Demo form. It does not send anything.</p>
-  <div class="sent" role="status" tabindex="-1" hidden></div>
-</form>
-</div>
-  </section>
+<div class="view" data-v="estimate" data-t="Estimate">
+  <div class="top"><div class="in"><h1 tabindex="-1" id="eh">Your list</h1><p id="ep"></p></div><canvas class="edge" data-c="dew" aria-hidden="true"></canvas></div>
+  <form class="in est" id="form" novalidate autocomplete="off" style="padding-block:26px 60px">
+    <div><h2 id="wh">What needs a look?</h2><p class="small">Tap to add or take off.</p><div class="picks" id="epicks" role="group" aria-labelledby="wh" aria-describedby="e0"></div><p class="err" id="e0" hidden style="margin-top:18px">Pick at least one, or write a note.</p></div>
+    <div><h2>Ask for a free estimate</h2>
+      <div class="fld"><label for="fn">Your name</label><input id="fn" name="name" type="text" aria-describedby="e1"><p class="err" id="e1" hidden>Please add your name.</p></div>
+      <div class="fld"><label for="fr">Phone or email</label><input id="fr" name="reach" type="text" aria-describedby="e2"><p class="err" id="e2" hidden>Please add a full phone number or an email address.</p></div>
+      <fieldset class="kind"><legend>The property is a</legend><div><label><input type="radio" name="place" value="home" checked>Home</label><label><input type="radio" name="place" value="business">Business</label></div></fieldset>
+      <div class="fld"><label for="fm">Anything else? (optional)</label><textarea id="fm" name="note" rows="3"></textarea></div>
+      <div class="go"><button class="btn" type="submit" id="fs">Ask for a free estimate</button><button class="tx over" type="button">Start over</button></div>
+      <p class="small">Demo form. It does not send anything.</p>
+      <div class="sent" id="sent" tabindex="-1" role="status" hidden></div></div>
+  </form>
+  <section class="reach sec"><div class="in"><div><p>Office</p><a class="n" href="tel:+17189662461">(718) 966-2461</a></div><div><p>Cell</p><a class="n" href="tel:+19178077668">(917) 807-7668</a></div><div><p>Monday to Friday, 8 am to 5 pm<br>Closed Saturday and Sunday</p><a class="tx m" href="mailto:info@ajlandscapingofsi.com">info@ajlandscapingofsi.com</a><p>Staten Island, NY 10308</p></div></div></section>
 </div>
 </main>
 
-<section class="lawn call" aria-label="Call us"><span class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="in"><div><p>Monday to Friday, 8 am to 5 pm</p><a class="num" href="tel:+17189662461">(718) 966-2461</a></div><a class="btn dark" href="#/contact">Request a free consultation</a></div></section>
-
-<footer><div class="in">
-  <div><strong>A &amp; J Landscaping of SI Inc</strong>Staten Island, NY 10308<br><a href="tel:+17189662461">Office (718) 966-2461</a><br><a href="tel:+19178077668">Cell (917) 807-7668</a><br><a href="mailto:info@ajlandscapingofsi.com">info@ajlandscapingofsi.com</a></div>
-  <div class="ln"><a href="#/lawn-check">Lawn check</a><a href="#/services">Services</a><a href="#/gallery">Gallery</a><a href="#/contact">Contact</a></div>
-  <p class="fn">This is a concept by Ferryline Web Studio, not the official site of A &amp; J Landscaping of SI Inc. Photos are from their own website. The forms are demos and send nothing.</p>
+<footer><canvas class="fe" aria-hidden="true"></canvas><div class="in">
+  <div><p>Monday to Friday, 8 am to 5 pm</p><a class="n" href="tel:+17189662461">(718) 966-2461</a></div>
+  <div class="ln"><a href="#/">The lawn</a><a href="#/services">Services</a><a href="#/photos">Photos</a><a href="#/estimate">Estimate</a></div>
+  <p class="fn">This is a concept by Ferryline Web Studio, not the official site of A &amp; J Landscaping of SI Inc. The lawn and close-ups are illustrations. Photos and quotes are from A &amp; J’s own website. The form is a demo and sends nothing.</p>
 </div></footer>
-
-<dialog id="dlg" aria-label="Photo"><div class="box"><div><p id="dcount"></p><button type="button" id="dclose">Close</button></div><div class="mid"><img id="dimg" alt=""></div><div><button type="button" id="dprev" aria-label="Previous photo">Back</button><p id="dcap" aria-live="polite"></p><button type="button" id="dnext" aria-label="Next photo">Next</button></div></div></dialog>
 
 <script>
 (function(){
+'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-var views=$$('.view'),nav=$('#nav'),menu=$('.menu'),call=$('.call'),head=$('header'),base=document.title,first=true;
-var byId={};views.forEach(function(v){byId[v.id]=v;v.removeAttribute('id')});
+var calm=matchMedia('(prefers-reduced-motion:reduce)'),dpr=Math.min(window.devicePixelRatio||1,2);
+
+/* what can be found: only trouble that matches a service A & J lists */
+var K={
+ dog:{n:'Dog spot',s:'Lawn care',h:'lawn',t:'Straw in the middle, extra green around it. Treating brown patches left by animals is part of our lawn care.'},
+ bare:{n:'Bare patch',s:'Lawn care',h:'lawn',t:'Nothing but dirt. Sodding and re-sodding put grass back where it has gone.'},
+ dry:{n:'Thirsty grass',s:'Lawn care',h:'lawn',t:'Gray, folded and lying down. Irrigation is part of our lawn care, so the water gets looked at too.'},
+ chew:{n:'Chewed blades',s:'Lawn care',h:'lawn',t:'Ragged tips can be a sign of pest damage. We watch for that when we evaluate a lawn.'},
+ pack:{n:'Packed ground',s:'Core aeration',h:'core',t:'Walked on until it set hard. Core aeration opens it up so air and water reach the roots.'},
+ pale:{n:'Yellow grass',s:'Fertilization',h:'feed',t:'Lost its color. We assess the property first, then make a plan to feed it.'},
+ bed:{n:'Empty flower bed',s:'Garden design',h:'garden',t:'Good wall, nothing growing. We look at the soil, the sun and what you want the bed for.'},
+ plant:{n:'Planting and upkeep',s:'Landscaping',h:'land',img:'img/weeping-cedar.jpg',pos:'62% 60%'},
+ yard:{n:'The whole yard',s:'Landscape design',h:'design',img:'img/red-maple.jpg',pos:'50% 60%'}
+},HUNT=['dog','bare','dry','chew','pack','pale','bed'],ALL=HUNT.concat('plant','yard');
+
+/* ---------- drawing the grass ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var TONE=[['#143a1a','#3f8a2f'],['#17421d','#56a338'],['#1a4a20','#6db440'],['#205424','#8ccb4b'],['#2a5f27','#b0dc62'],
+ ['#5d6a1e','#e3d755'],['#6b7324','#f3ea90'],['#6d5527','#dfbf74'],['#5e4820','#c79f56'],['#0d3516','#2a8a2c'],['#48574b','#a9b8a6'],['#565a48','#c6c3a4']];
+function blade(c,x,y,h,w,l){c.moveTo(x-w/2,y);c.quadraticCurveTo(x-w*.55+l*.15,y-h*.55,x+l,y-h);c.quadraticCurveTo(x+w*.6+l*.3,y-h*.45,x+w/2,y)}
+function bitten(c,x,y,h,w,l,r){var t=y-h*(.62+r*.3),m=x+l*.45;w*=1.45;c.moveTo(x-w/2,y);c.lineTo(m-w*.5,t);c.lineTo(m-w*.12,t+w*.55);c.lineTo(m+w*.12,t-w*.15);c.lineTo(m+w*.42,t+w*.35);c.quadraticCurveTo(m-w*.45,t+w*1.1,m+w*.46,t+w*2);c.lineTo(m+w*.44,t+w*2.6);c.quadraticCurveTo(m-w*.1,t+w*3.1,m*.8+x*.2+w*.47,t+w*3.6);c.lineTo(x+w/2,y)}
+function folded(c,x,y,h,w,l){var d=l<0?-1:1,m=x+d*h*(.1+Math.abs(l)*.012),t=y-h*.72,ex=m+d*h*.42,ey=y-h*(.08+Math.abs(l)*.012);w*=.62;c.moveTo(x-w/2,y);c.lineTo(m-w*.45,t);c.lineTo(m+d*w*.4,t-w*.25);c.lineTo(ex,ey);c.lineTo(m+d*w*.1,t+w*1.35);c.lineTo(x+w/2,y)}
+function dirt(c,z,detail,R){
+ var i,a,g=c.createRadialGradient(z.x,z.y,2,z.x,z.y,z.rx*1.1);
+ g.addColorStop(0,z.k==='pack'?'#a98a68':'#7a5638');g.addColorStop(.75,z.k==='pack'?'#8c6e50':'#5f412a');g.addColorStop(1,'#3b2a1a');
+ c.fillStyle=g;c.beginPath();
+ for(i=0;i<=26;i++){a=i/26*6.283;var q=1+Math.sin(a*5+z.x)*.05+Math.sin(a*3)*.06;c.lineTo(z.x+Math.cos(a)*z.rx*q,z.y+Math.sin(a)*z.ry*q)}c.fill();
+ if(!detail)return;
+ for(i=0;i<170;i++){a=R()*6.283;var d=Math.sqrt(R())*.95,px=z.x+Math.cos(a)*z.rx*d,py=z.y+Math.sin(a)*z.ry*d,s=(R()*R()*3.4+.5)*z.s;c.fillStyle=['#4a3220','#a57f5a','#c9a985','#36241a'][i%4];c.beginPath();c.ellipse(px,py,s,s*.65,R()*3,0,6.3);c.fill()}
+ if(z.k==='pack'){
+  c.strokeStyle='#4b3423';c.lineCap='round';c.lineJoin='round';
+  for(i=0;i<8;i++){a=i/8*6.283+.3;c.lineWidth=(1.7-i%3*.4)*z.s;c.beginPath();var x=z.x+Math.cos(a)*z.rx*.25,y=z.y+Math.sin(a)*z.ry*.3;c.moveTo(x,y);for(var j=0;j<5;j++){a+=R()-.5;x+=Math.cos(a)*z.rx*.15;y+=Math.sin(a)*z.ry*.15;c.lineTo(x,y)}c.stroke()}
+  /* boot print */
+  c.save();c.translate(z.x,z.y-2*z.s);c.rotate(-.5);c.scale(z.s*.92,z.s*.66);c.fillStyle='#5b412c';c.beginPath();c.ellipse(0,-13,11,20,0,0,6.3);c.ellipse(0,21,9,11,0,0,6.3);c.fill();c.strokeStyle='#b3946f';c.lineWidth=2.6;c.beginPath();[-26,-19,-12,-5,2,17,24].forEach(function(v){c.moveTo(-8,v+2);c.lineTo(0,v-2);c.lineTo(8,v+2)});c.stroke();c.restore();
+ }
+}
+function thing(c,z,detail,R,well){
+ var s=z.s,x=z.x,y=z.y,i;
+ if(z.k==='dog'){ /* a lost tennis ball beside the spot */
+  x+=z.rx*.22;y+=z.ry*.2;var r=9.5*s,g=c.createRadialGradient(x-r*.4,y-r*1.4,1,x,y-r,r*1.2);g.addColorStop(0,'#f3fb8c');g.addColorStop(.7,'#c9dc3a');g.addColorStop(1,'#7f9420');
+  c.fillStyle=g;c.beginPath();c.arc(x,y-r,r,0,6.3);c.fill();c.strokeStyle='#fbfff0';c.lineWidth=1.5*s;c.beginPath();c.arc(x-r*1.15,y-r*1.5,r*1.1,-.35,1.25);c.stroke();c.beginPath();c.arc(x+r*1.2,y-r*.5,r*1.1,2.75,4.4);c.stroke();
+ }else if(z.k==='chew'&&detail){ /* beetle, from above */
+  c.save();c.translate(x+3*s,y-6*s);c.rotate(.6);c.scale(s*.95,s*.95);c.strokeStyle='#20140d';c.lineWidth=1.1;c.beginPath();[-4,1,6].forEach(function(v){c.moveTo(-4,v);c.lineTo(-10,v-3);c.lineTo(-12,v+1);c.moveTo(4,v);c.lineTo(10,v-3);c.lineTo(12,v+1)});c.stroke();
+  c.fillStyle='#1d3a2a';c.beginPath();c.ellipse(0,-8,5,3.6,0,0,6.3);c.fill();g=c.createLinearGradient(-7,0,7,0);g.addColorStop(0,'#6b3514');g.addColorStop(.35,'#d28b43');g.addColorStop(1,'#6b3514');c.fillStyle=g;c.beginPath();c.ellipse(0,2.5,7,9.5,0,0,6.3);c.fill();c.strokeStyle='#3d1d0b';c.lineWidth=.9;c.beginPath();c.moveTo(0,-6.5);c.lineTo(0,12);c.stroke();c.restore();
+ }else if(z.k==='dry'&&detail){ /* pop-up sprinkler head, not running */
+  x+=z.rx*.12;y+=5*s;c.fillStyle='#16201b';c.beginPath();c.ellipse(x,y,11*s,5*s,0,0,6.3);c.fill();c.fillStyle='#3b4a43';c.beginPath();c.ellipse(x,y-1.5*s,8.5*s,3.6*s,0,0,6.3);c.fill();
+  g=c.createLinearGradient(x-5*s,0,x+5*s,0);g.addColorStop(0,'#10291a');g.addColorStop(.4,'#5d7567');g.addColorStop(1,'#10291a');c.fillStyle=g;c.fillRect(x-4.4*s,y-23*s,8.8*s,22*s);c.fillStyle='#1c2a23';c.beginPath();c.ellipse(x,y-23*s,6*s,2.6*s,0,0,6.3);c.fill();c.fillRect(x-6*s,y-23*s,12*s,4*s);c.fillStyle='#ff6a2b';c.fillRect(x-1.6*s,y-20.6*s,3.2*s,2.2*s);
+ }
+}
+function wall(c,z,front,R){ /* the stacked block ring from their photos */
+ var n=22,i,a,b,h=11*z.s;
+ for(i=0;i<n;i++){a=(front?0:Math.PI)+i/n*Math.PI;b=a+Math.PI/n;var x1=z.x+Math.cos(a)*z.rx,y1=z.y+Math.sin(a)*z.ry,x2=z.x+Math.cos(b)*z.rx,y2=z.y+Math.sin(b)*z.ry,ix1=z.x+Math.cos(a)*z.rx*.84,iy1=z.y+Math.sin(a)*z.ry*.82,ix2=z.x+Math.cos(b)*z.rx*.84,iy2=z.y+Math.sin(b)*z.ry*.82,k=R()*16|0;
+  if(front){for(var r=0;r<2;r++){c.fillStyle='rgb('+(92+k-r*16)+','+(84+k-r*16)+','+(80+k-r*16)+')';c.beginPath();c.moveTo(x1,y1-h+r*h);c.lineTo(x2,y2-h+r*h);c.lineTo(x2,y2+r*h);c.lineTo(x1,y1+r*h);c.fill()}}
+  c.fillStyle='rgb('+(150+k)+','+(141+k)+','+(133+k)+')';c.beginPath();c.moveTo(x1,y1-h);c.lineTo(x2,y2-h);c.lineTo(ix2,iy2-h);c.lineTo(ix1,iy1-h);c.fill();c.strokeStyle='rgba(40,34,30,.55)';c.lineWidth=.8*z.s;c.stroke()}
+}
+function bed(c,z,R,well){
+ wall(c,z,false,R);var i,h=9*z.s;c.fillStyle=well?'#7c2f1c':'#4a3222';c.beginPath();c.ellipse(z.x,z.y-h,z.rx*.85,z.ry*.83,0,0,6.3);c.fill();
+ for(i=0;i<130;i++){var a=R()*6.283,d=Math.sqrt(R())*.8;c.fillStyle=(well?['#a5452a','#5e2114','#bb5a38']:['#6b4a32','#2f1f15','#80604a'])[i%3];c.beginPath();c.ellipse(z.x+Math.cos(a)*z.rx*d,z.y-h+Math.sin(a)*z.ry*d,2.6*z.s,1.1*z.s,R()*3,0,6.3);c.fill()}
+ var n=well?17:6,col=['#f4c21c','#d9232e','#8d2a8c'];
+ for(i=0;i<n;i++){var u=well?((i*7)%n/(n-1)-.5):(i/(n-1)-.5),x=z.x+u*z.rx*1.3,y=z.y-h+(i/(n-1)-.45)*z.ry*1.05,H=(well?27+R()*9:21+R()*8)*z.s,l=(R()-.5)*8*z.s;
+  if(well){c.fillStyle='#2f7d3a';c.beginPath();blade(c,x-3*z.s,y,H*.75,6*z.s,-9*z.s);blade(c,x+3*z.s,y,H*.7,6*z.s,9*z.s);c.fill();c.strokeStyle='#4c9a45';c.lineWidth=1.8*z.s;c.beginPath();c.moveTo(x,y);c.lineTo(x+l,y-H);c.stroke();
+   var q=6*z.s,X=x+l,Y=y-H;c.fillStyle=col[i%3];c.beginPath();c.moveTo(X,Y+q);c.bezierCurveTo(X-q*1.3,Y+q,X-q,Y-q*.6,X-q*.75,Y-q*1.3);c.lineTo(X-q*.3,Y-q*.7);c.lineTo(X,Y-q*1.5);c.lineTo(X+q*.3,Y-q*.7);c.lineTo(X+q*.75,Y-q*1.3);c.bezierCurveTo(X+q,Y-q*.6,X+q*1.3,Y+q,X,Y+q);c.fill();c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.ellipse(X-q*.35,Y,q*.2,q*.6,.1,0,6.3);c.fill();
+  }else{c.strokeStyle='#a5814f';c.lineWidth=1.7*z.s;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l*.3,y-H*1.1,x+(l<0?-1:1)*10*z.s,y-H*.62);c.stroke();c.fillStyle='#7d5a34';c.beginPath();c.ellipse(x+(l<0?-1:1)*11*z.s,y-H*.55,2.4*z.s,4.6*z.s,l<0?.5:-.5,0,6.3);c.fill()}}
+ wall(c,z,true,R);
+}
+/* o: W,H,top (first row), sc:[far,near], zones, detail, well, seed */
+function grass(c,o){
+ var R=rng(o.seed||7),W=o.W,H=o.H,Z=o.well?o.zones.filter(function(z){return z.k==='bed'}):o.zones,done={},i,z;
+ var gr=c.createLinearGradient(0,o.top,0,H);gr.addColorStop(0,'#5b9a45');gr.addColorStop(.12,'#24592a');gr.addColorStop(1,'#123319');
+ c.fillStyle=gr;c.fillRect(0,o.top,W,H-o.top);
+ Z.forEach(function(z){if(z.k==='bare'||z.k==='pack'){dirt(c,z,o.detail,rng(31));c.globalAlpha=1}});
+ for(var y=o.top;y<H+46;){
+  var f=(y-o.top)/(H-o.top),s=o.sc[0]+(o.sc[1]-o.sc[0])*f,b={},hm=50*s;
+  for(i=0;i<Z.length;i++){z=Z[i];if(!done[z.k]&&y>=z.y+(z.k==='bed'?z.ry*.98:z.ry*.75)){done[z.k]=1;if(z.k==='bed')bed(c,z,rng(11),o.well);else thing(c,z,o.detail,R)}}
+  for(var x=-12-R()*5;x<W+12;x+=4.7*s*(.6+R()*.8)){
+   var r1=R(),r2=R(),r3=R(),r4=R(),h=hm*(.55+r1*.55),w=(3.6+r2*2.6)*s,l=(r3-.5)*30*s,yy=y+(r4-.5)*5*s,mode=0,
+    n=Math.sin(x*.011+y*.017)+Math.sin(x*.023-y*.031+2)*.7+Math.sin(x*.005+1)*.6,t=Math.max(0,Math.min(4,Math.floor(2.2+n*.75+(r2-.5)*2.6))),skip=false;
+   for(i=0;i<Z.length;i++){z=Z[i];var dx=(x-z.x)/z.rx,dy=(yy-z.y)/z.ry,d=dx*dx+dy*dy;if(z.k==="bare"||z.k==="pack"){if(dy>0&&d<4.5&&Math.abs(dx)<1.05){h*=.5}}if(d>1.5)continue;
+    if(z.k==='bed'){if(d<1.02)skip=true;else if(dy>0&&d<1.5)h*=.42;break}
+    if(d>1.25)break;
+    var p=Math.min(1,(1.25-d)*2.4)*(o.detail?1:z.k==='bare'||z.k==='pack'?.86:.6);if(r4>p)break;
+    if(z.k==='dog'){if(d<.55){t=r2<.5?7:8;h*=.62;l*=1.7}else{t=9;h*=1.22}}
+    else if(z.k==='bare'){if(d<.85&&r3<.95)skip=true;else h*=.45}
+    else if(z.k==='pack'){if(r2<.92)skip=true;else{h*=.3;w*=.6;t=r1<.4?7:0}}
+    else if(z.k==='pale'){t=r2<.55?5:6}
+    else if(z.k==='chew'){if(r1<.38)skip=true;else if(r3<.8)mode=1;t=r2<.18?7:r2<.6?3:4}
+    else if(z.k==='dry'){mode=2;t=r2<.55?10:11}
+    break}
+   if(!skip)(b[t]=b[t]||[]).push(x,yy,h,w,l,mode,r2);
+  }
+  for(var k in b){var q=b[k],g=c.createLinearGradient(0,y,0,y-hm*.95);g.addColorStop(0,TONE[k][0]);g.addColorStop(1,TONE[k][1]);c.fillStyle=g;c.beginPath();
+   for(i=0;i<q.length;i+=7){if(q[i+5]===1)bitten(c,q[i],q[i+1],q[i+2],q[i+3],q[i+4],q[i+6]);else if(q[i+5]===2)folded(c,q[i],q[i+1],q[i+2],q[i+3],q[i+4]);else blade(c,q[i],q[i+1],q[i+2],q[i+3],q[i+4])}c.fill();
+   if(o.detail){c.strokeStyle='rgba(255,255,225,.22)';c.lineWidth=.7*s;c.beginPath();for(i=0;i<q.length;i+=7)if(q[i+5]===0){c.moveTo(q[i],q[i+1]);c.quadraticCurveTo(q[i]+q[i+4]*.2,q[i+1]-q[i+2]*.5,q[i]+q[i+4]*.93,q[i+1]-q[i+2]*.93)}c.stroke()}}
+  y+=6.4*s;
+ }
+ if(o.light){c.globalCompositeOperation='source-atop';var L=c.createLinearGradient(0,o.top-24,0,o.top+90);L.addColorStop(0,'rgba(238,244,205,.62)');L.addColorStop(1,'rgba(238,244,205,0)');c.fillStyle=L;c.fillRect(0,o.top-40,W,140);L=c.createLinearGradient(0,H-90,0,H);L.addColorStop(0,'rgba(8,28,14,0)');L.addColorStop(1,'rgba(8,28,14,.42)');c.fillStyle=L;c.fillRect(0,H-90,W,90);c.globalCompositeOperation='source-over'}
+}
+/* side view of the soil for core aeration */
+function section(c,after){
+ var R=rng(5),i,j;var g=c.createLinearGradient(0,40,0,150);g.addColorStop(0,after?'#7a5638':'#94765a');g.addColorStop(1,after?'#4a3222':'#6e553f');c.fillStyle='#d5e9d8';c.fillRect(0,0,150,150);c.fillStyle=g;c.fillRect(0,48,150,102);
+ for(i=0;i<(after?120:260);i++){c.fillStyle=['#3c2819','#a8876a','#c4a686'][i%3];c.globalAlpha=.6;c.beginPath();c.ellipse(R()*150,52+R()*98,1+R()*1.8,.8+R(),R()*3,0,6.3);c.fill()}c.globalAlpha=1;
+ if(after)[34,75,116].forEach(function(x){c.fillStyle='#24170e';c.beginPath();c.moveTo(x-6,46);c.lineTo(x+6,46);c.lineTo(x+5.5,96);c.quadraticCurveTo(x,102,x-5.5,96);c.fill();c.fillStyle='rgba(169,211,218,.55)';for(j=0;j<4;j++){c.beginPath();c.ellipse(x+(j%2?1.6:-1.6),58+j*10,1.5,2.4,0,0,6.3);c.fill()}});
+ c.lineCap='round';for(i=0;i<20;i++){var x=4+i*7.6,d=after?50+R()*38:9+R()*8;c.strokeStyle=after?'#f0dfc0':'#cdb595';c.lineWidth=after?1.1:.9;c.beginPath();c.moveTo(x,48);c.bezierCurveTo(x+(R()-.5)*14,48+d*.3,x+(R()-.5)*18,48+d*.7,x+(R()-.5)*16,48+d);c.stroke()}
+ for(var r=0;r<3;r++){for(i=0;i<46;i++){var X=i*3.4+R()*3,h=(after?20+R()*14:9+R()*8);if([34,75,116].some(function(v){return after&&Math.abs(v-X)<5}))continue;c.fillStyle=after?['#3f8a2f','#6db440','#8ccb4b'][i%3]:['#7f8f3c','#a9a04e','#5f8a3a'][i%3];c.beginPath();blade(c,X,50+r,h,3.2,(R()-.5)*10);c.fill()}}
+ if(after)[[52,42,-.3],[96,43,.25],[13,43,.15]].forEach(function(p){c.save();c.translate(p[0],p[1]);c.rotate(p[2]);c.fillStyle='#5f412a';c.beginPath();c.rect(-11,-4.5,22,9);c.fill();c.fillStyle='#8a6848';c.fillRect(-11,-4.5,22,3);c.fillStyle='#6db440';c.fillRect(-13,-4.5,4,9);c.restore()});
+}
+function specimen(k,well,px){
+ var c=document.createElement('canvas'),x;c.width=c.height=px;x=c.getContext('2d');x.scale(px/150,px/150);
+ if(k==='core')section(x,well);
+ else grass(x,{W:150,H:150,top:-26,sc:[1.02,1.2],seed:21,detail:true,well:well,zones:[{k:k,x:75,y:k==='bed'?88:k==='pack'||k==='bare'?72:84,rx:k==='bed'?60:62,ry:k==='bed'?36:k==='pack'||k==='bare'?50:44,s:k==='pack'?1.55:1.25}]});
+ c.setAttribute('aria-hidden','true');return c;
+}
+function edge(c){var W=c.clientWidth;if(!W)return;c.width=W*dpr;c.height=58*dpr;var x=c.getContext('2d'),R=rng(3),top=c.className==='fe',i,r;x.scale(dpr,dpr);
+ /* grass standing on the next section, or hanging roots of light above the footer */
+ var col=c.dataset.c==='leaf'?['#5f9f4a','#35702f','#1c4527']:['#6fae4d','#a9cf8c','#e6f1dd'];
+ if(top){for(i=0;i<W;i+=4){x.beginPath();blade(x,i+R()*4,58,18+R()*30,5,(R()-.5)*20);x.fillStyle=['#4f9a35','#6db440','#2c6a30','#10291a'][i/4%4];x.fill()}for(i=0;i<W;i+=5){x.beginPath();blade(x,i+R()*4,59,8+R()*16,6,(R()-.5)*12);x.fillStyle='#10291a';x.fill()};return}
+ for(r=0;r<3;r++){x.fillStyle=col[r];x.beginPath();for(i=-6;i<W+6;i+=5+R()*2)blade(x,i,60,(50-r*13)*(.55+R()*.45),6,(R()-.5)*20);x.fill()}
+}
+
+/* ---------- a magnifying glass that can sit on anything ---------- */
+function Lens(el,stage,det,o){
+ var L={x:0,y:0,tx:0,ty:0,r:80,z:2,W:0,H:0,minY:0,used:false},raf=0,grab=null;
+ function paint(){el.style.transform='translate3d('+L.x+'px,'+L.y+'px,0)';det.style.transform='translate3d('+(L.r-L.x*L.z)+'px,'+(L.r-(L.y-(L.oy||0))*L.z)+'px,0)'}
+ function tick(){raf=0;var k=calm.matches||L.now?1:L.ease||.3;L.x+=(L.tx-L.x)*k;L.y+=(L.ty-L.y)*k;if(Math.abs(L.tx-L.x)+Math.abs(L.ty-L.y)<.3){L.x=L.tx;L.y=L.ty}else raf=requestAnimationFrame(tick);paint();if(o.move)o.move(L)}
+ L.go=function(x,y,ease){L.ease=ease||.3;L.tx=Math.max(0,Math.min(L.W,x));L.ty=Math.max(L.minY,Math.min(L.H,y));if(!raf)raf=requestAnimationFrame(tick)};
+ L.set=function(x,y){L.x=L.tx=x;L.y=L.ty=y;paint()};L.paint=paint;
+ function at(e){var b=stage.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+ stage.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&!grab){L.used=true;var p=at(e);L.go(p[0],p[1])}});
+ el.addEventListener('pointerdown',function(e){if(e.button)return;var p=at(e);grab=[p[0]-L.tx,p[1]-L.ty];L.used=true;try{el.setPointerCapture(e.pointerId)}catch(x){}el.classList.add('drag')});
+ el.addEventListener('pointermove',function(e){if(!grab)return;var p=at(e);L.go(p[0]-grab[0],p[1]-grab[1],.55)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){el.addEventListener(n,function(){grab=null;el.classList.remove('drag')})});
+ stage.addEventListener('click',function(e){if(el.contains(e.target)||e.target.closest('button'))return;L.used=true;var p=at(e);L.go(p[0],p[1],.16)});
+ el.addEventListener('keydown',function(e){var s=e.shiftKey?64:22,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!m)return;e.preventDefault();L.used=true;L.go(L.tx+m[0],L.ty+m[1])});
+ return L;
+}
+
+/* ---------- the hunt ---------- */
+var lawn=$('#lawn'),lensEl=$('#lens'),cb=$('#cback'),cf=$('#cfront'),cd=$('#cdet'),h1=$('#h1'),flags=$('#flags'),found=[],want=[],cur='',zones=[],dwell=0,cand='',drawn='',auto='';
+var WIDE={dog:[.09,.42],bare:[.235,.74],pale:[.375,.3],bed:[.52,.6],chew:[.665,.28],pack:[.79,.72],dry:[.925,.38]},
+    TALL={pale:[.17,.17],chew:[.53,.12],dry:[.86,.24],bed:[.47,.42],dog:[.13,.6],pack:[.82,.6],bare:[.42,.8]};
+function back(c,W,top){ /* hazy far side of the yard: the maple, spiral evergreen and weeping cedar in their photos */
+ var R=rng(9),u=W<700?.6:Math.min(1.5,top/140),i,a,d;c.lineCap='round';
+ function tree(x,f){c.save();c.translate(x,top+6);c.scale(u,u);f();c.restore()}
+ function pick(l){return l[R()*l.length|0]}
+ function row(h,cols,step){for(var x=-10;x<W+10;x+=step){c.fillStyle=pick(cols);c.beginPath();c.ellipse(x,top-R()*h,step*(.7+R()*.7),h*(.35+R()*.25),0,0,6.3);c.fill()}c.fillStyle=cols[0];c.fillRect(0,top-h*.5,W,h)}
+ row(30*u,['#a9cbb2','#b5d4bb','#9fc3aa'],9);
+ tree(W*(W<700?.16:.115),function(){c.strokeStyle='#8a756c';[[-26,-60],[-8,-66],[14,-64],[32,-58]].forEach(function(p,i){c.lineWidth=6;c.beginPath();c.moveTo(i*3-4,0);c.quadraticCurveTo(p[0]*.3,-30,p[0],p[1]);c.stroke()});
+  for(i=0;i<900;i++){a=R()*6.283;d=Math.sqrt(R());var x=Math.cos(a)*d*118,y=-88+Math.sin(a)*d*(Math.sin(a)>0?34:46);c.fillStyle=y<-108?pick(['#d39a9b','#c98789','#dba9a6']):pick(['#bd7a7e','#b06d73','#c98789']);c.beginPath();c.ellipse(x,y,5.5,2.6,R()*3,0,6.3);c.fill()}});
+ tree(W*(W<700?.56:.3),function(){for(i=0;i<620;i++){var t=R(),tw=Math.sin(t*19),r=27*(1-t*.86);a=(R()-.5)*2;c.fillStyle=pick(a+tw*.5>.25?['#8fbd9c','#9dc8a8']:['#73a485','#7fae8f']);c.beginPath();c.ellipse(tw*7*(1-t)+a*r,-t*128,3.6,2.4,R()*3,0,6.3);c.fill()}});
+ tree(W*.88,function(){c.strokeStyle='#8b9a86';c.lineWidth=9;c.beginPath();c.moveTo(6,0);c.quadraticCurveTo(-14,-60,10,-108);c.stroke();
+  for(i=0;i<230;i++){var X=(R()-.5)*250,q=X/125,t=-122+q*q*34+R()*22,l=22+R()*52;c.strokeStyle=pick(['#86b59a','#98c2a8','#79a88d','#a7ccb4']);c.lineWidth=2.2+R()*2;c.beginPath();c.moveTo(X,t);c.quadraticCurveTo(X+(R()-.5)*12,t+l*.5,X+(R()-.5)*9,t+l);c.stroke()}});
+ row(13*u,['#8dbb8c','#9cc79a','#83b283'],8);
+}
+var L=Lens(lensEl,lawn,cd,{move:function(l){near(l)}});
+function fit(W){var g=document.createRange(),m=0;g.selectNodeContents(h1);[].forEach.call(g.getClientRects(),function(q){m=Math.max(m,q.width)});var k=W*(W<700?.93:.9)/m;if(k<1)h1.style.fontSize=parseFloat(getComputedStyle(h1).fontSize)*k+'px'}
+function layout(force){
+ var W=lawn.clientWidth,H=lawn.clientHeight;if(!W||!H)return;var key=W+'x'+H;if(key===drawn&&!force)return;drawn=key;
+ var small=W<700,hh=(h1.style.fontSize='',fit(W),h1.offsetHeight),pad=small?22:Math.max(34,H*.085),top=Math.round(pad+hh+(small?9:W<1000?13:4)),old=[L.W?L.x/L.W:0,L.H?(L.y-L.minY)/(L.H-L.minY):0],had=L.W>0;
+ h1.style.top=pad+'px';
+ var P=W<820?TALL:WIDE,lh=H-top,sc=small?[.42,.9]:[.5,1.15],mx=small?.92:1;
+ zones=HUNT.map(function(k){var p=P[k],f=p[1],s=sc[0]+(sc[1]-sc[0])*f,q=.62+.5*f,R=(small?50:82)*Math.max(.72,Math.min(1,lh/330));return{k:k,x:W*p[0]*mx+W*(1-mx)/2,y:top+lh*(.08+f*.82),rx:R*q*(k==='bed'?1.12:1),ry:R*q*(k==='bed'?.5:.62),s:s}});
+ function prep(c,w,h,k){c.width=Math.round(w*k);c.height=Math.round(h*k);if(c!==cd)c.style.height=h+'px';var x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);return x}
+ back(prep(cb,W,H,dpr),W,top);
+ var o={W:W,H:H,top:top,sc:sc,zones:zones,seed:7,light:true};
+ grass(prep(cf,W,H,dpr),o);
+ L.r=small?Math.min(80,lh*.24):Math.min(128,lh*.29);L.z=small?2.35:2.15;lensEl.style.setProperty('--d',L.r*2+'px');
+ var oy=top-30,dh=H-oy,k=Math.min(L.z*dpr,Math.sqrt(9.5e6/(W*dh))),x=prep(cd,W,dh,k);x.translate(0,-oy);o.detail=true;grass(x,o);
+ cd.style.width=W*L.z+'px';cd.style.height=dh*L.z+'px';L.oy=oy;L.W=W;L.H=H-6;L.minY=top+L.r*.42;
+ if(had)L.set(old[0]*W,L.minY+old[1]*(L.H-L.minY));else home();
+ drawFlags();
+}
+function home(){var W=L.W,p=W<700?[.66,.42]:W<820?[.66,.42]:[.6,.6];if(W>=820)p=[.655,.62];L.set(W*p[0],L.minY+(L.H-L.minY)*p[1])}
+function focal(z){return[z.x,z.y-(z.k==='bed'?12:z.k==='pack'||z.k==='bare'?4:14)*z.s]}
+function near(l){
+ var best='',bd=1e9;zones.forEach(function(z){var p=focal(z),d=Math.hypot(l.x-p[0],l.y-p[1]);if(d<Math.max(26,l.r/l.z*.78)&&d<bd){bd=d;best=z.k}});
+ if(best===cand)return;cand=best;clearTimeout(dwell);
+ if(!best){lensEl.classList.remove('hit');return}
+ if(l.used)dwell=setTimeout(function(){hit(best)},found.indexOf(best)>-1?60:190);
+}
+function hit(k){
+ if(found.indexOf(k)<0){found.push(k);if(want.indexOf(k)<0)want.push(k);sync()}
+ cur=k;$('.no',lensEl).textContent=K[k].n;lensEl.classList.add('hit');panel();drawFlags();
+}
+function drawFlags(){
+ flags.textContent='';found.forEach(function(k,i){var z=zones.filter(function(z){return z.k===k})[0];if(!z)return;var b=document.createElement('button');b.type='button';b.className='flagb'+(want.indexOf(k)<0?' off':'');b.style.transform='translate('+Math.min(z.x,L.W-38)+'px,'+(z.y+4)+'px)';b.innerHTML='<i></i><b>'+(i+1)+'</b>';b.setAttribute('aria-label','Flag '+(i+1)+', '+K[k].n);
+  if(seen[k])$$('i,b',b).forEach(function(e){e.style.animation='none'});seen[k]=1;b.onclick=function(){L.used=true;var p=focal(z);cand='';L.go(p[0],p[1],.16);hit(k)};flags.appendChild(b)});
+}
+var seen={};
+function panel(){
+ var n=found.length,h=$('#phead'),t=$('#ptext'),l=$('#plinks'),left=HUNT.length-n;
+ l.textContent='';
+ if(!cur){h.textContent='Get down in the grass';t.textContent=(matchMedia('(hover:hover) and (pointer:fine)').matches?'Move the glass over the lawn.':'Drag the glass over the lawn.')+' Seven things need attention, and we have a service for every one.'}
+ else{h.textContent=K[cur].n;t.textContent=K[cur].t;
+  var a=document.createElement('a');a.className='tx';a.href='#/services/'+K[cur].h;a.textContent=K[cur].s;l.appendChild(a);
+  var b=document.createElement('button');b.type='button';b.className='tx';b.textContent=want.indexOf(cur)>-1?'Take it off':'Put it on my list';b.onclick=function(){toggle(cur);var x=$('#plinks button');if(x)x.focus()};l.appendChild(b);
+  b=document.createElement('button');b.type='button';b.className='tx';b.textContent='Start over';b.onclick=reset;l.appendChild(b)}
+ $('#hint').textContent=!n?'Show me one':left?left+' more to find':'Look again';
+}
+$('#hint').onclick=function(){
+ var k=HUNT.filter(function(k){return found.indexOf(k)<0}).sort(function(a,b){return dist(a)-dist(b)})[0]||HUNT[(HUNT.indexOf(cur)+1)%7],z=zones.filter(function(z){return z.k===k})[0],p=focal(z);
+ L.used=true;L.go(p[0],p[1],.09);
+};
+function dist(k){var z=zones.filter(function(z){return z.k===k})[0];return Math.hypot(z.x-L.x,z.y-L.y)}
+
+/* ---------- the list, shared by every page ---------- */
+function toggle(k){var i=want.indexOf(k);if(i<0)want.push(k);else want.splice(i,1);sync();panel();drawFlags()}
+function pickHTML(k){return '<span class="tab">'+(1?'On my list':'')+'</span><span class="disc"'+(K[k].img?'><img src="'+K[k].img+'" alt="" loading="lazy" style="object-position:'+K[k].pos+'">':' data-kind="'+k+'">')+'</span><b>'+K[k].n+'</b>'}
+HUNT.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='pick';b.dataset.k=k;b.innerHTML=pickHTML(k);b.onclick=function(){toggle(k)};$('#hpicks').appendChild(b)});
+ALL.forEach(function(k){var l=document.createElement('label');l.className='pick';l.dataset.k=k;l.innerHTML='<input type="checkbox" value="'+k+'">'+pickHTML(k);$('input',l).onchange=function(){toggle(k)};$('#epicks').appendChild(l)});
+function low(k){return K[k].n.toLowerCase()}
+function sync(){
+ var n=want.length;
+ $$('#hpicks .pick').forEach(function(b){b.setAttribute('aria-pressed',want.indexOf(b.dataset.k)>-1)});
+ $$('#epicks input').forEach(function(i){i.checked=want.indexOf(i.value)>-1});
+ $$('.addk').forEach(function(b){var k=b.dataset.k,on=want.indexOf(k)>-1;b.textContent=on?'On my list, take it off':'Add to my list: '+low(k);b.classList.toggle('ghost',on)});
+ var nb=$('#nb');nb.hidden=!n;nb.textContent=n;nb.setAttribute('aria-label',n+' on your list');
+ $('#ask').textContent=n?'Ask about '+(n>1?'these '+n:'this one'):'Free estimate';$('#ask2').textContent=n?'Go to my list ('+n+')':'Go to my list';
+ $('#eh').textContent=n?(n===1?'One thing to look at':['','','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n]+' things to look at'):'Your list is empty';
+ $('#ep').textContent=n?'Everything you flagged is here, ready for a free estimate.':'Tap what you see at your place, or go back and look over the lawn.';
+ $('#sent').hidden=true;if(n)$('#e0').hidden=true;
+}
+$$('.addk').forEach(function(b){b.onclick=function(){toggle(b.dataset.k)}});
+
+/* ---------- services ---------- */
+$$('.sw').forEach(function(s){var w=(s.dataset.w||'Trouble|Healthy').split('|'),d=s.parentNode.querySelector('.disc');w.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0);b.onclick=function(){flip(s,i)};s.appendChild(b)})});
+function flip(s,i){$$('button',s).forEach(function(b,j){b.setAttribute('aria-pressed',i===j)});s.parentNode.querySelector('.disc').classList.toggle('well',i===1)}
+function lawnKind(k){$$('.kinds button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});$('#lsay').textContent=K[k].t;$('#ladd').dataset.k=k;var d=$('#lawndisc');d.dataset.kind=k;if(d.firstChild){d.textContent='';fill(d)}flip($('.sw',d.parentNode),0);sync()}
+$$('.kinds button').forEach(function(b){b.onclick=function(){lawnKind(b.dataset.k)}});
+function fill(d){if(d.firstChild||!d.offsetWidth)return;var px=Math.min(860,Math.round(d.offsetWidth*dpr));d.appendChild(specimen(d.dataset.kind,false,px));if(d.closest('.look'))d.appendChild(specimen(d.dataset.kind,true,px))}
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fill(e.target);io.unobserve(e.target)}})},{rootMargin:'500px'}):null;
+$$('.disc[data-kind]').forEach(function(d){if(io)io.observe(d)});
+
+/* ---------- photos ---------- */
+var PH=[
+ ['red-maple',800,607,'Red maple over tulips','A wide, clipped red maple over a ring of tulips in a green front lawn',[['Canopy clipped to a clean line',.86,.44],['Tulips in a ring of block',.52,.75],['Shrubs cut into rounds',.29,.6]]],
+ ['spring-border',800,600,'Curved wall in spring','A lawn curving around a block wall bed full of tulips, beside a round bed with a red maple',[['Block wall that follows the curve',.7,.64],['Red maple in its own round bed',.22,.52],['Tulips, wall to wall',.62,.52]]],
+ ['front-lawn',796,466,'Front lawn and border','A mown front lawn with a deep flower border in front of a pale stone house',[['Flowers packed edge to edge',.6,.6],['Evergreen clipped into a column',.89,.36],['Grass cut right up to the bed',.36,.76]]],
+ ['weeping-cedar',800,600,'Summer border','A sunlit lawn with a red and white flower border under a weeping evergreen',[['Red and white, all the way along',.46,.5],['Evergreen shaped into a spiral',.68,.22],['Low wall holding the bed',.76,.61]]],
+ ['shade-circle',546,596,'Shade tree and mulch','A shade tree in a ring of red mulch with flowers along a clipped hedge',[['Mulch ring around the trunk',.45,.72],['Hedge with a level top',.8,.42],['Flowers along the hedge',.72,.46]]],
+ ['stone-front',644,500,'Raised bed at the front','A raised bed with red mulch, a spiral evergreen and golden shrubs in front of a stone house',[['Spiral evergreen at the corner',.13,.5],['Golden shrubs set apart',.76,.76],['Red mulch, raked level',.6,.82]]],
+ ['street-trees',730,900,'New trees on the walk','Young street trees staked in mulch beside a planted front walk',[['Stakes and ties on a young tree',.42,.7],['A row of golden shrubs',.68,.72],['Edging between mulch and walk',.8,.8]]],
+ ['tulips',800,600,'Spring tulips','Yellow, red and purple tulips in a front garden bed',[['Yellow beside red',.5,.29],['Purple underneath',.63,.49],['Brick edge on the bed',.12,.94]]]
+],pi=0,pst=$('#pst'),pimg=$('#pimg'),pdet=$('#pdet'),PL=Lens($('#plens'),pst,pdet,{move:function(l){var P=PH[pi];$$('#spots button').forEach(function(b,i){var s=P[5][i];b.setAttribute('aria-pressed',l.used&&Math.hypot(l.x-s[1]*l.W,l.y-s[2]*l.H)<l.r*.55)})}});
+PL.oy=0;
+function photo(i){pi=(i+PH.length)%PH.length;var p=PH[pi],src='img/'+p[0]+'.jpg';pst.style.setProperty('--ar',(p[1]/p[2]).toFixed(4));pimg.src=src;pimg.width=p[1];pimg.height=p[2];pimg.alt=p[4];pdet.src=src;$('#pt').textContent=p[3];
+ var s=$('#spots');s.textContent='';p[5].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q[0];b.setAttribute('aria-pressed','false');b.onclick=function(){PL.used=true;PL.go(q[1]*PL.W,q[2]*PL.H,.12)};s.appendChild(b)});
+ $$('#thumbs button').forEach(function(b,j){b.setAttribute('aria-pressed',j===pi)});PL.used=false;psize(true)}
+function psize(re){var W=pst.clientWidth,H=pst.clientHeight;if(!W)return;var ox=PL.W?PL.x/PL.W:.5,oy=PL.H?PL.y/PL.H:.5;PL.W=W;PL.H=H;PL.r=W<520?66:98;PL.z=W<520?2:1.8;$('#plens').style.setProperty('--d',PL.r*2+'px');pdet.style.width=W*PL.z+'px';pdet.style.height=H*PL.z+'px';if(re){ox=PH[pi][5][0][1];oy=PH[pi][5][0][2]}PL.set(ox*W,oy*H)}
+PH.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1)+', '+p[3]);b.innerHTML='<span class="disc"><img src="img/'+p[0]+'.jpg" alt="" loading="lazy"></span>';b.onclick=function(){photo(i);if(innerWidth<1001)$('#pst').scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})};$('#thumbs').appendChild(b)});
+$('#pnext').onclick=function(){photo(pi+1)};
+
+/* ---------- the form: demo only, nothing leaves the page ---------- */
+var form=$('#form'),fn=$('#fn'),fr=$('#fr'),fm=$('#fm'),sent=$('#sent');
+function ok(i){var v=i.value.trim();if(i===fr)return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||(/^[\d\s().+\-]+$/.test(v)&&/^1?\d{10}$/.test(v.replace(/\D/g,'')));return v.length>1}
+function mark(i,bad){if(bad)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');$('#'+i.getAttribute('aria-describedby')).hidden=!bad}
+[fn,fr].forEach(function(i){i.addEventListener('input',function(){sent.hidden=true;if(i.getAttribute('aria-invalid')&&ok(i))mark(i,false)})});
+fm.addEventListener('input',function(){sent.hidden=true;if(fm.value.trim())$('#e0').hidden=true});
+$$('[name=place]').forEach(function(r){r.addEventListener('change',function(){sent.hidden=true})});
+form.addEventListener('submit',function(e){e.preventDefault();sent.hidden=true;var none=!want.length&&!fm.value.trim(),b1=!ok(fn),b2=!ok(fr);mark(fn,b1);mark(fr,b2);$('#e0').hidden=!none;
+ if(b1||b2||none){(b1?fn:b2?fr:$('#epicks input')).focus();return}
+ var say='Hi, this is '+fn.value.trim()+'. I’d like a free estimate for my '+$('[name=place]:checked').value+'.'+(want.length?' Please look at: '+want.map(low).join(', ')+'.':'')+(fm.value.trim()?' '+fm.value.trim():'');
+ sent.innerHTML='<h3>Nothing was sent</h3><p>This is a concept preview, so your request stayed on this page. On a finished site it would go to A &amp; J. Calling instead? You could say:</p><q></q><a class="btn" href="tel:+17189662461">Call (718) 966-2461</a>';
+ $('q',sent).textContent=say;sent.hidden=false;sent.focus({preventScroll:true});sent.scrollIntoView({block:'center'})});
+
+function reset(){
+ found=[];want=[];cur='';cand='';seen={};clearTimeout(dwell);L.used=false;lensEl.classList.remove('hit');if(L.W)home();
+ form.reset();mark(fn,false);mark(fr,false);$('#e0').hidden=true;sync();panel();drawFlags();lawnKind('dog');$$('.sw').forEach(function(s){flip(s,0)});photo(0);
+ if(location.hash==='#/'||!location.hash){scrollTo(0,0);h1.focus({preventScroll:true})}else location.hash='#/';
+}
+$$('.over').forEach(function(b){b.onclick=reset});
+
+/* ---------- pages ---------- */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-
-function shut(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}
-menu.onclick=function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){shut();menu.focus()}});
-document.addEventListener('click',function(e){if(!head.contains(e.target))shut()});
-
+var views=$$('.view'),base=document.title,first=true;
 function route(){
-  if(location.hash==='#main'){return}
-  var p=location.hash.replace(/^#\/?/,'').split('/'),id='/'+(p[0]||'home'),v=byId[id];
-  if(!v){id='/home';v=byId[id]}
-  views.forEach(function(x){x.classList.toggle('on',x===v)});
-  $$('a',nav).forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  call.hidden=id==='/contact';
-  document.title=(v.dataset.t?v.dataset.t+' · ':'')+base;
-  shut();if(dlg.open)dlg.close();
-  if(id==='/lawn-check'&&p[1]&&$('[data-k="'+p[1].replace(/[^a-z]/g,'')+'"]')){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===p[1])});check()}
-  var t=id==='/services'&&p[1]&&document.getElementById(p[1]);
-  if(!first){var h=$('h1',v);if(h)h.focus({preventScroll:true})}
-  if(t)t.scrollIntoView();else scrollTo(0,0);
-  if(first)addEventListener('load',function(){if(t)t.scrollIntoView();else scrollTo(0,0)});
-  first=false;
+ if(location.hash==='#main'){$('#main').focus();return}
+ var p=location.hash.replace(/^#\/?/,'').split('/'),v=views.filter(function(x){return x.dataset.v===p[0]})[0]||views[0];
+ views.forEach(function(x){x.classList.toggle('on',x===v)});
+ $$('nav a').forEach(function(a){if(a.getAttribute('href')==='#/'+v.dataset.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=(v.dataset.t?v.dataset.t+' · ':'')+base;
+ if(!v.dataset.v)layout();if(v.dataset.v==='photos')psize(!PL.W);
+ $$('.edge',v).forEach(function(c){if(c.width!==Math.round(c.clientWidth*dpr))edge(c)});
+ var t=p[1]&&document.getElementById('s-'+p[1]);
+ if(t){if(p[1]==='lawn'&&['dog','bare','dry','chew'].indexOf(cur)>-1)lawnKind(cur);t.scrollIntoView()}else scrollTo(0,0);
+ if(!first)(t?$('h2',t):$('h1',v)).focus({preventScroll:true});first=false;
 }
-
-/* lawn check */
-var btns=$$('#signs .sign'),see=$('#see'),res=$$('#res li'),hint=$('#hint'),after=$('#note'),note=$('#check-note'),auto='';
-function check(){
-  var on=btns.filter(function(b){return b.getAttribute('aria-pressed')==='true'}),keys=on.map(function(b){return b.dataset.k}),names=[];
-  res.forEach(function(li){var any=false;$$('[data-f]',li).forEach(function(p){var y=keys.indexOf(p.dataset.f)>-1;p.hidden=!y;any=any||y});li.hidden=!any;if(any){li.classList.toggle('alt',names.length%2===1);names.push(li.dataset.s)}});
-  hint.hidden=on.length>0;after.hidden=!on.length;
-  see.disabled=!on.length;see.textContent=on.length?(names.length===1?'See what fits: '+names[0]:'See the '+names.length+' services that fit'):'Tap at least one';
-  var txt=on.length?'What I see: '+on.map(function(b){return b.dataset.l.toLowerCase()}).join('; ')+'.\nAsking about: '+names.join(', ').toLowerCase()+'.\n':'';
-  if(note.value.indexOf(auto)===0)note.value=txt+note.value.slice(auto.length);else if(txt)note.value=txt+note.value;
-  auto=txt;if(txt)clear(note);
-}
-btns.forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');check()}});
-see.onclick=function(){var f=$('#fits');f.focus({preventScroll:true});f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-
-/* demo forms */
-function good(i){var v=i.value.trim();if(i.name==='reach')return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||(/^[\d\s().+\-]+$/.test(v)&&/^1?\d{10}$/.test(v.replace(/\D/g,'')));return v.length>1}
-function err(i){return document.getElementById(i.getAttribute('aria-describedby'))}
-function clear(i){i.removeAttribute('aria-invalid');err(i).hidden=true}
-$$('form.ask').forEach(function(f){
-  var ins=$$('input,textarea',f),sent=$('.sent',f);
-  $('button',f).disabled=false;
-  ins.forEach(function(i){i.addEventListener('input',function(){sent.hidden=true;if(i.getAttribute('aria-invalid')&&good(i))clear(i)})});
-  f.addEventListener('submit',function(e){
-    e.preventDefault();sent.hidden=true;var bad=null;
-    ins.forEach(function(i){if(good(i))clear(i);else{i.setAttribute('aria-invalid','true');err(i).hidden=false;bad=bad||i}});
-    if(bad){bad.focus();return}
-    sent.innerHTML='<b>Nothing was sent.</b>This is a concept preview, so your request stayed on this page. On a finished site it would go to A &amp; J. To reach them now, call <a href="tel:+17189662461">(718) 966-2461</a>.';
-    sent.hidden=false;sent.focus({preventScroll:true});sent.scrollIntoView({block:'center'});
-  });
-});
-
-/* photos */
-var dlg=$('#dlg'),shots=$$('.shots button'),at=0;
-function show(n){at=(n+shots.length)%shots.length;var i=$('img',shots[at]),d=$('#dimg');d.src=i.getAttribute('src');d.width=i.getAttribute('width');d.height=i.getAttribute('height');d.alt=i.alt;$('#dcap').textContent=shots[at].dataset.cap;$('#dcount').textContent=(at+1)+' of '+shots.length}
-shots.forEach(function(b,n){b.onclick=function(){show(n);dlg.showModal()}});
-$('#dclose').onclick=function(){dlg.close()};$('#dprev').onclick=function(){show(at-1)};$('#dnext').onclick=function(){show(at+1)};
-dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
-dlg.addEventListener('close',function(){if(shots[at].offsetParent)shots[at].focus()});
-
-check();addEventListener('hashchange',route);route();
-
+$$('.svc h2').forEach(function(h){h.tabIndex=-1});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout();psize();$$('.edge,.fe').forEach(edge)},160)});
+addEventListener('hashchange',route);
+lawnKind('dog');sync();panel();photo(0);route();edge($('.fe'));
 })();
 </script>
 <script src="/fl-count.js" defer></script>
