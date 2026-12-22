@@ -11,6 +11,7 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-22 · Claude · Rebuilt the private prospect preview /better-buy-muffler/ (Zachary approved): a drive along the Overseas Highway to the shop at mile 51 (drive.js canvas), noise buttons, the shop's own photos in img/, live hours, new book.html with a demo-only form. Still noindex, robots Disallow and concept banner. No homepage changes.
 - 2026-12-22 · Claude · Rebuilt the private prospect preview /novellis-catering/ (Zachary approved): build-your-own party hero that grows with the guest count, new look on every page, same menu, prices and tray planner. Added img/hero-*.webp (AI sample hero pictures, labelled on the page). Still noindex, robots Disallow, concept banner and demo-only forms. No homepage changes.
 - 2026-12-22 · Claude · Rebuilt the private prospect preview /3-amigos-landscaping/ (Zachary approved): four pages (index, services, work, estimate) with three hand-coded yard characters in amigos.js, plus the business's own photos. Still noindex, robots Disallow, concept banner and demo-only form. No homepage changes.
 - 2026-12-22 · Claude · Five new private prospect previews for Staten Island businesses: /novellis-catering/, /molfino-masonry/, /van-alphen-bros/, /carmelos-landscaping/, /aj-landscaping/. Each has its own design, the business's own photos, noindex + robots Disallow line, concept banner and demo-only forms. No homepage changes.
