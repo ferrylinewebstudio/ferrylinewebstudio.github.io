@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3 Amigos Landscaping · Indianapolis | Website concept preview</title>
+<meta name="description" content="Concept website preview by Ferryline Web Studio for 3 Amigos Landscaping, Indianapolis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1f4d2b;--moss:#2f6b3a;--sand:#f3ecdf;--soil:#e7dcc8;--clay:#c4572e;--ink:#17261b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 Figtree,Arial,sans-serif;color:var(--ink);background:var(--sand);overflow-x:hidden}
+a{color:inherit}
+.w{max-width:1100px;margin:0 auto;padding:0 22px}
+.note{background:var(--ink);color:#dfe8df;font-size:13px;line-height:1.4;padding:9px 22px;text-align:center}
+h1,h2,h3{font-family:"Bricolage Grotesque",Arial,sans-serif;line-height:1.02;letter-spacing:-.025em}
+header{background:var(--leaf);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.logo{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:21px;text-decoration:none;display:inline-block;padding:10px 0}
+.logo span{color:#f0b48f}
+.bar nav{display:flex;gap:24px}.bar nav a{text-decoration:none;font-weight:600;padding:12px 0}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;padding:46px 0 70px}
+h1{font-size:clamp(44px,7.4vw,92px);font-weight:800}
+h1 em{font-style:normal;color:#f0b48f}
+.hero p{font-size:19px;max-width:31em;margin:20px 0 28px;color:#e4eee4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--clay);color:#fff;font:700 17px Figtree,Arial,sans-serif;text-decoration:none;border:0;border-radius:40px;cursor:pointer}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 2px #fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.card{background:var(--sand);color:var(--ink);border-radius:18px;padding:26px 24px}
+.card small{display:block;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--moss)}
+.card a.num{display:block;font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;font-size:34px;text-decoration:none;margin:6px 0 4px;white-space:nowrap}
+.card p{margin:0;font-size:15px;color:#3d4c40}
+.card hr{border:0;border-top:1px solid var(--soil);margin:16px 0}
+section{padding:72px 0}
+h2{font-size:clamp(34px,4.8vw,56px);font-weight:800;margin-bottom:14px}
+.lead{font-size:19px;max-width:36em;margin-bottom:36px}
+.year{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.season{background:#fff;border-radius:16px;padding:22px 20px 24px;border-top:6px solid var(--moss)}
+.season:nth-child(2){border-color:#7aa23a}.season:nth-child(3){border-color:var(--clay)}.season:nth-child(4){border-color:#6b7f8c}
+.season h3{font-size:25px;margin-bottom:4px}
+.season .when{font-size:14px;color:#5b6a5e;margin-bottom:12px}
+.season ul{padding-left:18px}.season li{margin:4px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:30px;border:2px solid var(--leaf);background:none;color:var(--leaf);font:600 16px Figtree,Arial,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--leaf);color:#fff}
+.svc{display:none;grid-template-columns:1fr 1fr;gap:12px 40px;background:#fff;border-radius:16px;padding:28px}
+.svc.on{display:grid}
+.svc div{padding:12px 0;border-bottom:1px solid var(--soil);font-weight:600}
+.est{background:var(--moss);color:#fff}
+.estg{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px}
+.est .lead{color:#e4eee4}
+.ways a{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid rgba(255,255,255,.25);text-decoration:none;font-weight:600;font-size:18px;gap:12px}
+.ways a b{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:20px;word-break:break-all;text-align:right}
+form{background:var(--sand);color:var(--ink);border-radius:18px;padding:28px}
+label,legend{display:block;font-weight:600;margin-bottom:6px}
+fieldset{border:0;padding:0;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;margin:0}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:30px;background:#fff;border:1px solid var(--soil);font-weight:600;font-size:15px}
+.chips input:checked+span{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.chips input:focus-visible+span,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #f0b48f;outline-offset:2px}
+.f{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--soil);border-radius:10px;font:16px Figtree,Arial,sans-serif;background:#fff;color:var(--ink);margin-bottom:14px}
+textarea.f{min-height:96px;resize:vertical}
+.ok{display:none;margin-top:14px;padding:14px;border-radius:10px;background:#dfeadb}
+.demo{font-size:14px;color:#5b6a5e;margin-top:10px}
+footer{background:var(--ink);color:#cfd9cf;padding:34px 0 110px;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.call{display:none}
+@media(max-width:860px){.year{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.bar nav{display:none}.hero{grid-template-columns:1fr;gap:26px;padding:16px 0 46px}.hero p{font-size:17px;margin:14px 0 22px}
+section{padding:50px 0}.estg{grid-template-columns:1fr;gap:30px}.svc{grid-template-columns:1fr;padding:20px}
+.call{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:10px 12px;background:var(--ink);z-index:5}.call .btn{flex:1}}
+@media(max-width:480px){.year{grid-template-columns:1fr}.card a.num{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note">Concept preview made by Ferryline Web Studio for 3 Amigos Landscaping. Not affiliated with or endorsed by the business. The form is a demo and sends nothing.</div>
+<header>
+<div class="w">
+<div class="bar"><a class="logo" href="#top">3 Amigos <span>Landscaping</span></a>
+<nav><a href="#year">Our year</a><a href="#services">Services</a><a href="#estimate">Free estimate</a></nav></div>
+<div class="hero" id="top">
+<div>
+<h1>Give your lawn that <em>personal touch.</em></h1>
+<p>Tres Amigos is a full-service landscaping company for homes and businesses in Indianapolis and the surrounding areas: mowing, mulch and stone, flowers, clean-ups, and tree and storm work.</p>
+<div class="acts"><a class="btn" href="#estimate">Get a free estimate</a><a class="btn ghost" href="tel:+13174530701">Call (317) 453-0701</a></div>
+</div>
+<div class="card">
+<small>One number for everything</small>
+<a class="num" href="tel:+13174530701">(317) 453-0701</a>
+<p>Call or text. Or email <a href="mailto:tres.amigos11@yahoo.com">tres.amigos11@yahoo.com</a></p>
+<hr>
+<small>Find us</small>
+<p>5925 E. 44th Street, Indianapolis, IN 46226</p>
+</div>
+</div>
+</div>
+</header>
+
+<section id="year">
+<div class="w">
+<h2>Your yard, season by season</h2>
+<p class="lead">What we take care of through the year, so you know who to call when the grass starts growing or the storm comes through.</p>
+<div class="year">
+<div class="season"><h3>Spring</h3><p class="when">Wake the yard up</p><ul><li>Spring clean-up</li><li>Fresh mulch and decorative stone</li><li>Seasonal flower planting</li><li>Lawn renovation and slice seeding</li></ul></div>
+<div class="season"><h3>Summer</h3><p class="when">Keep it sharp</p><ul><li>Mowing</li><li>Mechanical edging</li><li>Seasonal flower care</li><li>Commercial and residential maintenance</li></ul></div>
+<div class="season"><h3>Fall</h3><p class="when">Get it ready for winter</p><ul><li>Fall clean-up</li><li>Slice seeding</li><li>Tree and shrub planting</li></ul></div>
+<div class="season"><h3>After a storm</h3><p class="when">Any time of year</p><ul><li>Storm damage assessment</li><li>Storm clean-up</li><li>Tree removal</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="services" style="padding-top:0">
+<div class="w">
+<h2>Services</h2>
+<p class="lead">Don't see it here? Just call, text or email. There's much more we can do.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="a">Landscaping</button>
+<button role="tab" aria-selected="false" data-t="b">Lawn care</button>
+<button role="tab" aria-selected="false" data-t="c">Tree &amp; shrub care</button>
+</div>
+<div class="svc on" id="t-a" role="tabpanel"><div>Mulch and decorative stone installation</div><div>Seasonal flower installation</div><div>Seasonal flower care</div><div>Spring clean-up</div><div>Fall clean-up</div></div>
+<div class="svc" id="t-b" role="tabpanel"><div>Mowing</div><div>Lawn renovation</div><div>Mechanical edging</div><div>Slice seeding</div></div>
+<div class="svc" id="t-c" role="tabpanel"><div>Storm damage assessment and clean-up</div><div>Tree removal</div><div>Tree installation</div></div>
+</div>
+</section>
+
+<section class="est" id="estimate">
+<div class="w estg">
+<div>
+<h2>Free estimate</h2>
+<p class="lead">Tell us about your yard and our team will get back to you to plan the work together.</p>
+<div class="ways">
+<a href="tel:+13174530701">Call <b>(317) 453-0701</b></a>
+<a href="sms:+13174530701">Text <b>(317) 453-0701</b></a>
+<a href="mailto:tres.amigos11@yahoo.com">Email <b>tres.amigos11@yahoo.com</b></a>
+</div>
+</div>
+<form id="f">
+<fieldset><legend>What do you need?</legend>
+<div class="chips">
+<label><input type="checkbox" name="s" value="Mowing"><span>Mowing</span></label>
+<label><input type="checkbox" name="s" value="Mulch / stone"><span>Mulch / stone</span></label>
+<label><input type="checkbox" name="s" value="Flowers"><span>Flowers</span></label>
+<label><input type="checkbox" name="s" value="Clean-up"><span>Clean-up</span></label>
+<label><input type="checkbox" name="s" value="Trees / storm"><span>Trees / storm</span></label>
+</div></fieldset>
+<fieldset><legend>Property</legend>
+<div class="chips">
+<label><input type="radio" name="p" value="Home" checked><span>Home</span></label>
+<label><input type="radio" name="p" value="Business"><span>Business</span></label>
+</div></fieldset>
+<label for="n">Name</label><input class="f" id="n" autocomplete="name" required>
+<label for="ph">Phone</label><input class="f" id="ph" type="tel" autocomplete="tel" required>
+<label for="a">Street address</label><input class="f" id="a" autocomplete="street-address">
+<label for="m">Anything else?</label><textarea class="f" id="m"></textarea>
+<button class="btn" type="submit" style="width:100%">Request my free estimate</button>
+<div class="ok" id="ok" role="status">Thanks! In the real site this would go straight to 3 Amigos. (Demo only: nothing was sent.)</div>
+<p class="demo">Demo form for this preview.</p>
+</form>
+</div>
+</section>
+
+<footer><div class="w"><span>3 Amigos Landscaping · 5925 E. 44th Street, Indianapolis, IN 46226 · <a href="tel:+13174530701">(317) 453-0701</a></span><span>Concept preview by Ferryline Web Studio</span></div></footer>
+<div class="call"><a class="btn" href="tel:+13174530701">Call</a><a class="btn ghost" href="sms:+13174530701">Text</a></div>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+document.querySelectorAll('.svc').forEach(function(p){p.classList.toggle('on',p.id==='t-'+b.dataset.t)});});});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+</script>
+<script src="/fl-count.js" defer></script>
+</body>
+</html>
