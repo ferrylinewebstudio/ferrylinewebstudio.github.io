@@ -11,6 +11,7 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-22 · Claude · Rebuilt the private prospect preview /3-amigos-landscaping/ (Zachary approved): four pages (index, services, work, estimate) with three hand-coded yard characters in amigos.js, plus the business's own photos. Still noindex, robots Disallow, concept banner and demo-only form. No homepage changes.
 - 2026-12-22 · Claude · Five new private prospect previews for Staten Island businesses: /novellis-catering/, /molfino-masonry/, /van-alphen-bros/, /carmelos-landscaping/, /aj-landscaping/. Each has its own design, the business's own photos, noindex + robots Disallow line, concept banner and demo-only forms. No homepage changes.
 - 2026-12-22 · Claude · Deleted /moni-capital/ (client declined) and its robots.txt line. Added private prospect preview /3-amigos-landscaping/ (noindex + robots Disallow line, concept banner, demo-only form). No homepage changes.
 - 2026-12-21 · Claude · New private prospect preview /better-buy-muffler/ (Better Buy Muffler Brake and Tires, Marathon, FL): one page, noindex + robots Disallow line, concept banner, demo-only booking form. First-contact email sent. No homepage changes.
