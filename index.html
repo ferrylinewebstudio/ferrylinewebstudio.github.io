@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Ferryline Web Studio">
 <meta name="twitter:description" content="We build your new website first. You decide after. Websites from $499.99.">
 <meta name="twitter:image" content="https://ferrylinewebstudio.com/og.jpg?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ferryline Web Studio","url":"https://ferrylinewebstudio.com/","email":"ferrylinewebstudio@gmail.com","telephone":"+1-332-301-4089","image":"https://ferrylinewebstudio.com/og.jpg?v=2","logo":"https://ferrylinewebstudio.com/icon-512.png","description":"Small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after.","address":{"@type":"PostalAddress","streetAddress":"19 Keating Pl","addressLocality":"Staten Island","addressRegion":"NY","postalCode":"10314","addressCountry":"US"},"areaServed":"US","priceRange":"$499.99 - $1,999.99+","sameAs":["https://www.instagram.com/ferrylinewebstudio/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ferryline Web Studio","url":"https://ferrylinewebstudio.com/","email":"ferrylinewebstudio@ferryline.net","telephone":"+1-332-301-4089","image":"https://ferrylinewebstudio.com/og.jpg?v=2","logo":"https://ferrylinewebstudio.com/icon-512.png","description":"Small web design studio on Staten Island, NY. We build your new website first, for free, and you decide after.","address":{"@type":"PostalAddress","streetAddress":"19 Keating Pl","addressLocality":"Staten Island","addressRegion":"NY","postalCode":"10314","addressCountry":"US"},"areaServed":"US","priceRange":"$499.99 - $1,999.99+","sameAs":["https://www.instagram.com/ferrylinewebstudio/"]}</script>
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4">
 <link rel="icon" type="image/png" sizes="144x144" href="/icon-144.png?v=4">
@@ -692,7 +692,7 @@ textarea{min-height:130px;resize:vertical}
     </form>
     <p class="fine" id="leadErr" role="alert" hidden></p>
     <div class="done" id="leadDone" role="status" tabindex="-1"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><path d="M23 37l9 9 17-19"/></svg><h3>Request sent.</h3><p id="leadDoneP">We'll email your preview link. Keep an eye on your spam folder too, just in case.</p></div>
-    <p class="mailline">Rather email? Write to <button class="copy" type="button" data-copy="ferrylinewebstudio@gmail.com" aria-label="Copy ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</button></p>
+    <p class="mailline">Rather email? Write to <button class="copy" type="button" data-copy="ferrylinewebstudio@ferryline.net" aria-label="Copy ferrylinewebstudio@ferryline.net">ferrylinewebstudio@ferryline.net</button></p>
     <p class="mailline" style="margin-top:4px">Rather talk? Call <a class="tel" href="tel:+13323014089">(332) 301-4089</a>. Our AI receptionist picks up any time and passes your details to Zachary.</p>
   </div></div>
 </section>
@@ -700,7 +700,7 @@ textarea{min-height:130px;resize:vertical}
 
 <footer class="wrap">
   <div class="foot">
-    <p><b>Ferryline Web Studio</b><br>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@gmail.com">ferrylinewebstudio@gmail.com</a><br><a class="tel" href="tel:+13323014089">(332) 301-4089</a><br><a href="https://www.instagram.com/ferrylinewebstudio/" target="_blank" rel="noopener">Instagram: @ferrylinewebstudio</a></p>
+    <p><b>Ferryline Web Studio</b><br>19 Keating Pl, Staten Island, NY 10314<br><a href="mailto:ferrylinewebstudio@ferryline.net">ferrylinewebstudio@ferryline.net</a><br><a class="tel" href="tel:+13323014089">(332) 301-4089</a><br><a href="https://www.instagram.com/ferrylinewebstudio/" target="_blank" rel="noopener">Instagram: @ferrylinewebstudio</a></p>
     <div><p>&copy; 2026 Ferryline Web Studio</p><ul><li><a href="https://ferrylinewebstudio.com/privacy/">Privacy</a></li><li><a href="https://ferrylinewebstudio.com/terms/">Terms</a></li><li><a href="https://ferrylinewebstudio.com/terms/#refunds">Refunds</a></li><li><a href="https://ferrylinewebstudio.com/cookies/">Cookies</a></li><li><a href="https://ferrylinewebstudio.com/privacy/#delete">Delete my data</a></li></ul></div>
     <p id="speed"></p>
   </div>
@@ -834,12 +834,12 @@ function send(form){
   const d={type:'lead',name:v('l-name'),business:v('l-biz'),email:v('l-email'),phone:v('l-phone'),site:v('l-site'),city:v('l-city'),style:'',notes:v('l-notes'),source:src,website_url:''};
   const err=$('#leadErr');err.hidden=true;busy(form,true,'Sending...');
   return post(d).then(()=>{$('#leadDoneP').textContent="We'll email your preview link to "+d.email+". Keep an eye on your spam folder too, just in case."},e=>{busy(form,false,'Request my free preview');
-   const m='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent('Free website preview request for '+d.business)+'&body='+encodeURIComponent('Name: '+d.name+'\nBusiness: '+d.business+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nCurrent website: '+d.site+'\nCity and state: '+d.city+'\n\n'+d.notes);
+   const m='mailto:ferrylinewebstudio@ferryline.net?subject='+encodeURIComponent('Free website preview request for '+d.business)+'&body='+encodeURIComponent('Name: '+d.name+'\nBusiness: '+d.business+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nCurrent website: '+d.site+'\nCity and state: '+d.city+'\n\n'+d.notes);
    err.innerHTML='That didn\'t go through. Your details are still here, so you can try again, or <a>send them by email instead</a>.';err.querySelector('a').href=m;err.hidden=false;throw e})}
  const sel=$('#r-site'),opt=sel.options[sel.selectedIndex],other=sel.value==='other';
  const d={name:v('r-name'),business:v('r-biz'),site:other?v('r-other'):sel.value,project:(opt&&opt.dataset.id)||'',rating:Number($('input[name=rating]:checked').value),text:v('r-text'),related:$('#r-rel').checked,consent:true,website_url:''};
  if(form.dataset.mail){const sub='Ferryline review from '+d.business,body='Name: '+d.name+'\nBusiness: '+d.business+'\nWebsite: '+d.site+'\nRating: '+d.rating+' / 5'+(d.related?'\nConnection: I am a relative, friend or employee of someone at Ferryline.':'')+'\n\nReview:\n'+d.text+'\n\nI agree that Ferryline Web Studio can post this review, my name and business on its website.';
-  location.href='mailto:ferrylinewebstudio@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);return Promise.resolve()}
+  location.href='mailto:ferrylinewebstudio@ferryline.net?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);return Promise.resolve()}
  busy(form,true,'Posting...');
  return post(d).then(r=>{busy(form,false,'Send my review');if(!r.duplicate){REVIEWS.push({name:d.name,business:d.business,project:d.project,site:d.site,rating:d.rating,text:d.text,date:new Date().toISOString().slice(0,10),connection:d.related?'Relative, friend or employee of Ferryline':''});drawReviews()}},
   e=>{busy(form,false,'Send my review by email');form.dataset.mail='1';setErr($('#r-ok'),"We couldn't post it just now. Press the button again to send it by email instead.");throw e})}
