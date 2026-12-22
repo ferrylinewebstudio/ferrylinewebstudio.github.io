@@ -7,10 +7,11 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - The approved live homepage is the Dec 19 remake (Zachary made it official on Dec 19): root index.html with its pictures and font in /home/. The Dec 17 Reel build and everything before it are retired; do not restore them. The old site/ folder is no longer used by the homepage, but other pages may still link to it, so leave it.
 - Scheduled jobs must not replace the homepage or shared files (`site/`, `img/`, `index.html`).
 - Prospect and client previews stay in their own folders, private (noindex + robots Disallow) until Zachary approves.
-- The MONI Capital preview (`/moni-capital/`) is now the Dec 18 v5 build Zachary approved (graphite + logo gold, hand-coded amount dial up to $1M). Don't redesign it unless he asks.
+- MONI Capital: the client said no (Dec 22). Its preview was deleted; do not rebuild or restore it.
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-22 · Claude · Deleted /moni-capital/ (client declined) and its robots.txt line. Added private prospect preview /3-amigos-landscaping/ (noindex + robots Disallow line, concept banner, demo-only form). No homepage changes.
 - 2026-12-21 · Claude · New private prospect preview /better-buy-muffler/ (Better Buy Muffler Brake and Tires, Marathon, FL): one page, noindex + robots Disallow line, concept banner, demo-only booking form. First-contact email sent. No homepage changes.
 - 2026-12-21 · Claude · /cafe-gianna/ preview rethemed to match the shop interior: grey barnwood page, red brick bands, black chalkboard plaques with cut corners and neon chalk lettering (Caveat Brush), awning header kept, red buttons only. Files: site.css, site.js, index/menu/gallery/visit.html (?v=20). No content or facts changed.
 - 2026-12-21 · Claude · New private prospect preview /cafe-gianna/ (Cafe Gianna, 4076c Hylan Blvd, Staten Island), Professional tier: 4 pages (home, menu, gallery, visit), the shop's own photos, real Square prices, drink builder from their counter board. noindex + robots Disallow, concept banner, demo-only buttons and form. No homepage changes.

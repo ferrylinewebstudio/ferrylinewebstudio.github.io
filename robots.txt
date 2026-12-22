@@ -57,7 +57,6 @@ Disallow: /ta-mobile-mechanic/
 Disallow: /troy-paint-body/
 Disallow: /two-brothers/
 Disallow: /victory-nursery/
-Disallow: /moni-capital/
 Disallow: /plyo-athletics/
 Disallow: /richmond-hill-bagels/
 Disallow: /preview/
@@ -65,5 +64,6 @@ Disallow: /home-next/
 Disallow: /examples-next/
 Disallow: /cafe-gianna/
 Disallow: /better-buy-muffler/
+Disallow: /3-amigos-landscaping/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
