@@ -65,5 +65,10 @@ Disallow: /examples-next/
 Disallow: /cafe-gianna/
 Disallow: /better-buy-muffler/
 Disallow: /3-amigos-landscaping/
+Disallow: /novellis-catering/
+Disallow: /molfino-masonry/
+Disallow: /van-alphen-bros/
+Disallow: /carmelos-landscaping/
+Disallow: /aj-landscaping/
 
 Sitemap: https://ferrylinewebstudio.com/sitemap.xml
