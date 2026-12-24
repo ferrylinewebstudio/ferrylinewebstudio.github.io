@@ -596,7 +596,7 @@ textarea{min-height:130px;resize:vertical}
           <label class="opt"><input type="checkbox" data-p="3" value="A custom feature"><span>A custom feature</span></label>
           <label class="opt"><input type="checkbox" data-p="3" value="Priority turnaround"><span>Priority turnaround</span></label></div>
         <div><h4>Ongoing (optional)</h4>
-          <label class="opt"><input type="checkbox" id="qCare" value="Care Plan"><span>Care Plan, $25/mo</span></label>
+          <label class="opt"><input type="checkbox" id="qCare" value="Care Plan"><span>Care Plan, $39.97/mo</span></label>
           <label class="opt"><input type="checkbox" id="qDomain" value="We manage my domain"><span>We manage my domain, $20/yr</span></label></div>
         <div><h4>AI add-ons (optional)</h4>
           <label class="opt"><input type="checkbox" data-ai="rec" data-m="199" data-s="499" value="AI Receptionist"><span>AI Receptionist, $199/mo</span></label>
@@ -616,8 +616,8 @@ textarea{min-height:130px;resize:vertical}
       </aside>
     </div>
 
-    <div class="panel care"><p class="amt"><small>Optional</small>$25/mo</p>
-      <div><h3>Care Plan</h3><p>We keep your site checked, secure and up to date, and make small changes each month, like new hours, prices or photos. Your domain renewal is included. For Premium sites the Care Plan is $50 a month, because booking, stores and custom features take more looking after.</p></div>
+    <div class="panel care"><p class="amt"><small>Optional</small>$39.97/mo</p>
+      <div><h3>Care Plan</h3><p>We keep your site checked, secure and up to date, and make small changes each month, like new hours, prices or photos. Your domain renewal is included. For Premium sites the Care Plan starts at $100 a month, because booking, stores and custom features take more looking after.</p></div>
       <a class="btn ghost" href="#contact" data-plan="Care Plan">Ask about the Care Plan</a></div>
     <div class="small2"><p class="panel"><b>Low running costs.</b> Our sites run on fast, reliable free hosting. We can register your domain in your name for $20 a year until you cancel (included in the Care Plan). Rather manage your own domain? That's fine too.</p><p class="panel"><b>No surprises.</b> If you want changes after launch, we tell you the price before doing any paid work.</p></div>
   </div>
@@ -670,7 +670,7 @@ textarea{min-height:130px;resize:vertical}
       <details class="qa"><summary>Do I have to get on a call?<i aria-hidden="true"></i></summary><div class="ans"><div><p>No. Everything can be done by email, on your schedule.</p></div></div></details>
       <details class="qa"><summary>Can you build a 3D website?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Yes. 3D scenes and scroll effects come with the Premium plan. Like everything we build, it's designed from scratch for your business, and we make sure it still loads fast and works on phones.</p></div></div></details>
       <details class="qa"><summary>What areas do you serve?<i aria-hidden="true"></i></summary><div class="ans"><div><p>We're based on Staten Island, NY, and work with small businesses across the United States. Everything happens online, so we can build your site wherever you are.</p></div></div></details>
-      <details class="qa"><summary>What if I need changes after launch?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Email us. Small updates are quick, and we always tell you the price before any paid work. Or join the Care Plan ($25 a month, or $50 a month for Premium sites) and we'll handle small changes for you.</p></div></div></details>
+      <details class="qa"><summary>What if I need changes after launch?<i aria-hidden="true"></i></summary><div class="ans"><div><p>Email us. Small updates are quick, and we always tell you the price before any paid work. Or join the Care Plan ($39.97 a month, or from $100 a month for Premium sites) and we'll handle small changes for you.</p></div></div></details>
     </div>
   </div>
 </section>
@@ -806,10 +806,10 @@ $$('.step').forEach((b,i)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='t
    if(/\d/.test(ch)){const col=document.createElement('i');for(let n=0;n<10;n++){const b=document.createElement('b');b.textContent=n;col.appendChild(b)}d.appendChild(col);d.dataset.v=ch}else d.textContent=ch;odo.appendChild(d)});
   requestAnimationFrame(()=>requestAnimationFrame(()=>odo.querySelectorAll('.d[data-v]').forEach((d,k)=>{d.firstChild.style.transitionDelay=k*30+'ms';d.firstChild.style.transform=`translateY(-${d.dataset.v}em)`})))}
  let lvl=0;
- function update(){let l=1;$$('.opt input[data-p]:checked').forEach(x=>l=Math.max(l,+x.dataset.p));const p=plans[l],care=$('#qCare').checked,dom=$('#qDomain').checked,cp=l===3?50:25;
-  $('#qCare').nextElementSibling.textContent=`Care Plan, $${cp}/mo`;
+ function update(){let l=1;$$('.opt input[data-p]:checked').forEach(x=>l=Math.max(l,+x.dataset.p));const p=plans[l],care=$('#qCare').checked,dom=$('#qDomain').checked,cp=l===3?'from $100':'$39.97';
+  $('#qCare').nextElementSibling.textContent=`Care Plan, ${cp}/mo`;
   const ai=$$('.opt input[data-ai]:checked').map(x=>`+ ${x.value}, $${x.dataset.m}/mo`+(+x.dataset.s?`, $${(x.dataset.s/2).toFixed(2)} setup`:''));
-  $('#add').textContent=[care?`+ Care Plan, $${cp}/mo`+(dom?' (domain renewal included)':''):dom?'+ domain managed by us, $20/yr':'',...ai].filter(Boolean).join('\n');
+  $('#add').textContent=[care?`+ Care Plan, ${cp}/mo`+(dom?' (domain renewal included)':''):dom?'+ domain managed by us, $20/yr':'',...ai].filter(Boolean).join('\n');
   if(l===lvl)return;const changed=lvl>0;lvl=l;
   /* plan changes: the card gives a thump and the plan name slides up into place */
   if(changed){fx($('.card'),[{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:500,easing:SPRING});
