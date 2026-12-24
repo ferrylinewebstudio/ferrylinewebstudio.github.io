@@ -195,7 +195,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
   function upd(){var tier=0,picked=[];boxes.forEach(function(b){if(b.checked){tier=Math.max(tier,+b.dataset.tier);picked.push(b.value)}});
     dom.disabled=care.checked;if(care.checked)dom.checked=false;dom.parentNode.style.opacity=care.checked?.45:1;
     var t=T[tier];plan.textContent=t.n;price.innerHTML=t.p+'<span>'+t.c+'</span>';split.textContent=t.s;
-    var cp=tier===2?50:25;document.getElementById('qCareL').textContent='Care Plan, $'+cp+'/mo';var ex=[];if(care.checked)ex.push('+ $'+cp+'/mo Care Plan (domain renewal included)');if(dom.checked)ex.push('+ $20/yr for your domain');
+    var cp=tier===2?'from $100':'$39.97';document.getElementById('qCareL').textContent='Care Plan, '+cp+'/mo';var ex=[];if(care.checked)ex.push('+ '+cp+'/mo Care Plan (domain renewal included)');if(dom.checked)ex.push('+ $20/yr for your domain');
     extra.hidden=!ex.length;extra.innerHTML=ex.map(function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}).join('<br>');
     why.textContent=t.w;box.dataset.summary=t.n+(picked.length?' ('+picked.join(', ')+')':'')+(care.checked?' + Care Plan':'')+(dom.checked?' + domain management':'')}
   box.addEventListener('change',upd);upd();
