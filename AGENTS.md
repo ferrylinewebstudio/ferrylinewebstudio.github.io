@@ -11,6 +11,7 @@ Two assistants work on Ferryline Web Studio for Zachary: **Claude** and **ChatGP
 - Ignore internal test leads "Ferryline QA" and "FL17R".
 
 ## Change log (newest first)
+- 2026-12-28 (Claude): Care Plan price for Professional sites is now $79.99 a month (Zachary asked). Basic stays $49.99, Premium stays from $99.99. Changed only the price text and the quote calculator in index.html, home-next, preview, site/site.js and terms.
 - 2026-12-27 (Claude): New Ferryline icon, at Zachary's request: replaced favicon.ico, favicon.svg, favicon-32x32, favicon-48x48, icon-96/144/192/512 and apple-touch-icon in the root. In index.html only the icon version numbers changed (v4 to v5, plus the logo address in the business data); same in site.webmanifest. Nothing else on the homepage changed.
 - 2026-12-24 · Claude · New Care Plan prices (Zachary asked): $49.99 a month for Basic and Professional, from $99.99 a month for Premium (were $25 and $50). Changed only the price text and the quote calculator on the homepage, /terms/, /home-next/, /preview/ and site.js in /site/ and /preview/. The Stripe links that charged $25 and $50 are off; do not reuse them.
 - 2026-12-22 · Claude · Rebuilt four private prospect previews at their existing addresses (Zachary: "take care of everything yourself"): /molfino-masonry/ (lay your own patio), /carmelos-landscaping/ (one truck, four seasons), /aj-landscaping/ (magnifying glass over a lawn), /van-alphen-bros/ (tap what broke, the truck backs in). Still noindex, concept banner, demo-only forms. Do not restore the plain versions.
