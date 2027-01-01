@@ -1,0 +1,23 @@
+.call .n{white-space:pre}@media(max-width:1080px){.call .n{display:none}}
+.head{padding:72px 0 64px}.head h1{font-size:clamp(38px,6.2vw,92px);max-width:13ch}.head p{font-size:20px;max-width:48ch;margin-top:22px}
+/* the peel: three sheets of masking paper over a photo */
+.sheets{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sheets button{position:absolute;border:0;padding:0;background:var(--paper) url(../img/paper.jpg) 0 48%/cover;visibility:hidden;opacity:0;transition:transform .5s cubic-bezier(.2,.8,.25,1),opacity .18s linear,visibility 0s .5s;will-change:transform}
+.sheets button::before,.sheets button::after{content:"";position:absolute;background:url(../img/tape-tile.jpg) 0 50%/auto 130%}
+.sheets button::before{left:-5%;right:-5%;top:-15px;height:31px}.sheets button::after{left:-5%;right:-3%;bottom:-15px;height:31px}
+.sheets button:nth-child(1){left:-4%;right:-3%;top:-3%;height:42%;--in:rotate(-1.5deg);--off:translate(60%,-90%) rotate(24deg);background-position:0 8%}
+.sheets button:nth-child(2){left:-5%;right:-2%;top:32%;height:38%;--in:rotate(1deg);--off:translate(-70%,20%) rotate(-28deg)}
+.sheets button:nth-child(3){left:-2%;right:-5%;top:64%;height:39%;--in:rotate(-.6deg);--off:translate(50%,100%) rotate(20deg);background-position:0 92%}
+.sheets button{transform:var(--off)}.sheets button.on{transform:var(--in);visibility:visible;opacity:1;pointer-events:auto;transition:transform .42s cubic-bezier(.2,.8,.25,1),opacity .1s linear}
+.sheets button span{position:absolute;right:9%;top:50%;transform:translateY(-50%);font:400 30px/1 var(--pen)}.sheets button:nth-child(3) span{top:27%}
+.tag{position:absolute;z-index:1;margin:0;left:5%;bottom:7%;padding:8px 30px 10px 24px;font:400 clamp(22px,2.3vw,31px)/1 var(--pen);transform:rotate(-2deg)}
+.pb{visibility:hidden}.done .pb{visibility:visible}
+.go{position:absolute;z-index:5;min-width:200px;font-size:21px}
+.pair{background:var(--primer);font-size:15px;color:var(--soft);padding:12px 0}.pair .wrap{display:block}
+/* tape list */
+.strips a{display:table;text-decoration:none;padding:.2em 1.1em .26em 60px;margin-left:-40px;font-family:var(--big);letter-spacing:-.02em;line-height:1.05;font-size:clamp(23px,4vw,56px);margin-bottom:12px;transition:transform .25s ease-out}
+.strips li:nth-child(odd) a{transform:rotate(-.8deg)}.strips li:nth-child(even) a{transform:rotate(.6deg)}.strips a:hover{transform:translateX(22px)}
+@media(min-width:901px){.fix .strips li:nth-child(even) a{margin-left:auto;margin-right:-60px;padding-right:84px}.fix .strips li{margin-bottom:-6px}}
+.cta{padding:84px 0}.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:clamp(34px,4.8vw,68px);max-width:15ch}
+@media(max-width:900px){.head{padding:44px 0}}
+@media(max-width:560px){.strips a{display:flex;align-items:center;width:fit-content;min-height:48px;margin-left:-34px;padding:0 24px 0 40px;font-size:4.8vw;margin-bottom:8px;white-space:nowrap}.deal .big{margin-left:-40px;padding-left:40px;font-size:6.6vw}.cta{padding:60px 0}.sheets button span{font-size:25px}.go{min-width:150px;min-height:50px;font-size:18px}}
